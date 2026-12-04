@@ -243,16 +243,25 @@ jobs:
         run: |
           set -euo pipefail
           TAG="ios-${MARKETING_VERSION}"
-          NOTES=$(cat <<EOF
-          Unsigned iOS build of Cockham Superheroes ${MARKETING_VERSION}.
-
-          Import this IPA into eSign and sign it with your own certificate before installing it. iOS will not launch this file until eSign has signed it.
-
-          Bundle ID: ${BUNDLE_ID}
-          eSign source: https://raw.githubusercontent.com/crazyp83/Cockham_Superheroes/main/docs/esign.json
-
-          Over-bitrate videos inside this IPA were re-encoded so the file stays under GitHub's 2 GiB release limit. Pictures stay full size unless that was not enough. The game files in the repository are unchanged.
-          EOF
+          # macOS bash 3.2 rejects an unquoted heredoc inside $(). Python writes the notes.
+          NOTES=$(python3 - "$MARKETING_VERSION" "$BUNDLE_ID" << 'PY'
+          import sys
+          version, bundle = sys.argv[1], sys.argv[2]
+          sys.stdout.write(
+              "Unsigned iOS build of Cockham Superheroes {version}.\n"
+              "\n"
+              "Import this IPA into eSign and sign it with your own certificate before installing it. "
+              "iOS will not launch this file until eSign has signed it.\n"
+              "\n"
+              "Bundle ID: {bundle}\n"
+              "eSign source: https://raw.githubusercontent.com/crazyp83/Cockham_Superheroes/main/docs/esign.json\n"
+              "\n"
+              "Over-bitrate videos inside this IPA were re-encoded so the file stays under GitHub's 2 GiB release limit. "
+              "Pictures stay full size unless that was not enough. The game files in the repository are unchanged.\n".format(
+                  version=version, bundle=bundle
+              )
+          )
+          PY
           )
           # The workflow's own token creates the release. A re-run replaces the same tag.
           if gh release view "$TAG" >/dev/null 2>&1; then
