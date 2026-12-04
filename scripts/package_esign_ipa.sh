@@ -10,7 +10,7 @@ APP=""
 OUTPUT=""
 BUNDLE_ID=""
 DISPLAY_NAME="Cockham"
-SHORT_VERSION="0.7"
+SHORT_VERSION="0.8.2"
 BUILD_VERSION="1"
 
 while [[ $# -gt 0 ]]; do

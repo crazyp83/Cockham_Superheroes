@@ -2,7 +2,7 @@ Cockham Superheroes - Read Me
 Game Title: Cockham Superheroes
 Developer: EpicLust
 Platform: Ren’Py
-Version: 0.7 (latest as of November 2024)
+Version: 0.8.2
 Description
 Cockham Superheroes is an adult visual novel game developed by EpicLust. In this game, you play as a young, muscle-bound superhero who has recently joined the Cockham League of Justice. Your mission is to fight sex crimes in a pervert-infested city. As you progress, you will face choices that determine whether you use your superpowers to bring notorious super-villains to justice or succumb to the temptation of evil and become a super-villain yourself. The game features explicit adult content, including various sexual themes and scenarios, and is known for its humor and parody elements.
 Installation
@@ -14,7 +14,7 @@ System Requirements
 •  Operating System: Windows, macOS, Linux, or Android
 •  RAM: 2GB minimum (recommended for smooth performance)
 •  Graphics: A decent graphics card is recommended for optimal visual quality
-•  Storage: Approximately 2.84 GB of free disk space (for version 0.7)
+•  Storage: Approximately 3.5 GB of free disk space (for version 0.8.2)
 Gameplay
 •  The game is a choice-based visual novel where your decisions affect the story’s outcome.
 •  You can save your progress at any time and load previous saves to explore different story paths.
@@ -33,14 +33,14 @@ This “Read Me” provides everything you need to get started with Cockham Supe
 iOS with eSign
 The iPhone build is an unsigned IPA. eSign downloads it, signs it with your certificate, and installs it. Finished IPAs are attached to GitHub Releases.
 
-The PC build is about 2.8 GB. GitHub Release files have to be under 2 GB, so the iPhone package re-encodes the short video loops that were saved at a very high bitrate. They keep the same pixel size. The pictures stay full size unless that is still not enough. The files in this repository are not changed.
+The PC build is about 3.5 GB. GitHub Release files have to be under 2 GB, so the iPhone package re-encodes the short video loops that were saved at a very high bitrate. They keep the same pixel size. The pictures stay full size unless that is still not enough, and are scaled down only in that case. The files in this repository are not changed.
 
 Run a build
 A build starts when you push to main, when you push a tag that starts with v, or when you start it yourself. Pushes that only change this readme or the docs folder do not start one.
 
 To start it yourself: on GitHub open Actions, open "Build Ren'Py iOS App", and choose Run workflow.
 
-The job runs on a Mac. When it finishes, open the Releases page. The release name looks like Cockham Superheroes 0.7.12, and the file is Cockham.ipa. The version comes from the game's 0.7 plus the Actions run number.
+The job runs on a Mac. When it finishes, open the Releases page. The release name looks like Cockham Superheroes 0.8.2, and the file is Cockham.ipa. That version is the game's 0.8.2.
 
 The workflow signs in with the token GitHub Actions already provides. If creating the release fails with a permissions error, open Settings, then Actions, then General, and set Workflow permissions to "Read and write permissions".
 
@@ -62,4 +62,4 @@ You can also download Cockham.ipa from the GitHub Release in Safari and share th
 The phone needs a couple of gigabytes free. The app is landscape and needs iOS 13 or later. It will not open until eSign has signed it.
 
 What to check on a phone
-Confirm the source loads, the download finishes, and the signed app reaches the main menu with its pictures, movies, and saves. This game was written in Ren'Py 7.2, and the iPhone build uses Ren'Py 8.3.7. If a script from that older version does not run, Ren'Py shows an error screen. A screenshot of that screen shows what to fix.
+Confirm the source loads, the download finishes, and the signed app reaches the main menu with its pictures, movies, and saves. This release was made with Ren'Py 8.3.7, and the iPhone build uses that same version. If a script does not run, Ren'Py shows an error screen. A screenshot of that screen shows what to fix.

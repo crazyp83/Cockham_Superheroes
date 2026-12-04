@@ -204,8 +204,15 @@ jobs:
           BUNDLE_ID="${IOS_BUNDLE_ID:-com.crazyp83.cockhamsuperheroes}"
           VERSION=$(sed -n 's/.*config.version = "\([^"]*\)".*/\1/p' game/options.rpy | head -n 1)
           VERSION="${VERSION%%$'\n'*}"
+          VERSION="${VERSION//$'\r'/}"
           VERSION="${VERSION#v}"
-          VERSION="${VERSION:-0.7}.${GITHUB_RUN_NUMBER}"
+          # The game's config.version is the version shown on the iPhone.
+          # The Actions run number is CFBundleVersion, passed separately as the build number.
+          VERSION="${VERSION:-0.8.2}"
+          if [[ "$VERSION" != "0.8.2" ]]; then
+            echo "Expected the iOS version to read 0.8.2, got ${VERSION}" >&2
+            exit 1
+          fi
           echo "XCODEPROJ=$XCODEPROJ" >> "$GITHUB_ENV"
           echo "SCHEME=${SCHEME:-$TARGET}" >> "$GITHUB_ENV"
           echo "BUNDLE_ID=$BUNDLE_ID" >> "$GITHUB_ENV"
