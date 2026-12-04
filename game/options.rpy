@@ -134,7 +134,12 @@ default preferences.afm_time = 15
 define config.save_directory = "Cockham"
 init -1:
     python hide:
-        config.developer = True
+        # Desktop builds keep the console. The iOS IPA and other mobile
+        # packages ship with developer mode off.
+        if renpy.ios or renpy.android or renpy.variant("mobile"):
+            config.developer = False
+        else:
+            config.developer = True
 
 
 ## Icon ########################################################################
