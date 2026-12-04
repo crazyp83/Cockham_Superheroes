@@ -108,10 +108,22 @@ jobs:
         run: |
           set -euo pipefail
           SDK="$RUNNER_TEMP/renpy-8.3.7-sdk"
-          # A square icon in the project root is what renios turns into the home-screen icon.
-          if [[ -f game/gui/window_icon.png ]]; then
-            cp game/gui/window_icon.png ios-icon.png
+          # renios scales ios-icon.png in the project root into every AppIcon size.
+          # The desktop window icon is a separate 250px image and must not replace this.
+          if [[ ! -f "$GITHUB_WORKSPACE/ios-icon.png" ]]; then
+            echo "ios-icon.png is missing from the project root" >&2
+            exit 1
           fi
+          python3 - << 'PY'
+          from PIL import Image
+          icon = Image.open("ios-icon.png")
+          icon.load()
+          if icon.size != (1024, 1024):
+              raise SystemExit(f"ios-icon.png must be 1024x1024, got {icon.size}")
+          if "A" in icon.getbands() and icon.getchannel("A").getextrema() != (255, 255):
+              raise SystemExit("ios-icon.png must not have transparency")
+          print(f"ios-icon.png {icon.mode} {icon.size[0]}x{icon.size[1]}")
+          PY
           rm -rf "$GITHUB_WORKSPACE/ios"
           # renpy.sh resolves the "launcher" project from the working directory.
           # This repo also contains a renpy/ folder, so the command has to run from the SDK.
@@ -119,6 +131,25 @@ jobs:
           ./renpy.sh launcher ios_create "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE/ios"
           ./renpy.sh launcher ios_populate "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE/ios"
           find "$GITHUB_WORKSPACE/ios" -maxdepth 2 -name '*.xcodeproj' -print
+          ICON1024=$(find "$GITHUB_WORKSPACE/ios" -path '*AppIcon.appiconset/ios-icon-1024.png' -print -quit)
+          if [[ -z "$ICON1024" ]]; then
+            echo "renios did not write AppIcon ios-icon-1024.png" >&2
+            exit 1
+          fi
+          python3 - "$ICON1024" << 'PY'
+          import sys
+          from PIL import Image, ImageChops
+          source = Image.open("ios-icon.png").convert("RGB").resize((64, 64))
+          generated = Image.open(sys.argv[1]).convert("RGB")
+          if generated.size != (1024, 1024):
+              raise SystemExit(f"generated app icon is {generated.size}, expected 1024x1024")
+          generated = generated.resize((64, 64))
+          diff = ImageChops.difference(source, generated).convert("L")
+          mean = sum(index * count for index, count in enumerate(diff.histogram())) / (64 * 64)
+          print(f"app icon matches ios-icon.png (mean difference {mean:.2f})")
+          if mean > 12:
+              raise SystemExit("renios did not install the project ios-icon.png")
+          PY
 
       - name: Build an unsigned device app
         run: |
@@ -236,6 +267,12 @@ jobs:
           IPA_SIZE=$(stat -f%z "$IPA")
           echo "IPA_SIZE=$IPA_SIZE" >> "$GITHUB_ENV"
           echo "IPA is $IPA_SIZE bytes"
+          echo "Icon files inside the IPA:"
+          zipinfo -1 "$IPA" | grep -E 'Assets\.car|AppIcon|ios-icon|Icon' || true
+          if ! zipinfo -1 "$IPA" | grep -q 'Assets\.car\|AppIcon\|ios-icon'; then
+            echo "The IPA does not contain an app icon" >&2
+            exit 1
+          fi
 
       - name: Publish the GitHub Release and eSign source
         env:
