@@ -2,7 +2,7 @@ label Intro:
 stop music
 
 label IntroCreation:
-play channel1 "sounds/intromusic.mp3"
+play channel1 "images/sounds/intromusic.mp3"
 scene mcintro01:
     subpixel True
     xpos -0.1
@@ -12,33 +12,40 @@ show mcintro01text:
     xpos 1100 ypos 400
 show mcintro01textb:
     xpos 50 ypos 600
-"Before you embark on your superhero journey, give yourself a SUPERHERO name."
+nar "Before you embark on your superhero journey, give yourself a SUPERHERO name."
 window hide
-$ hero = renpy.input("My Superhero name is...", default = "Alpha-Boy", length = 24)
+show introsuperheroname:
+    xpos 100 ypos 900    
+$ hero = renpy.input("", default = "Alpha-Boy", length = 24)
 $ hero = hero.strip()
 if not hero:
     $ hero = "Alpha-Boy"
 scene mcintro02 with dissolve
 show mcintro02textb:
     xpos 900 ypos 800
-"And also a first name for more... intimate moments..."
+nar "And also a first name for more... intimate moments..."
 window hide
 show mcintro02text:
     xpos 1000 ypos 200    
-$ name = renpy.input("My first name is...", default = "Magnus", length = 12)
+show introfirstname:
+    xpos 100 ypos 900   
+$ name = renpy.input("", default = "Magnus", length = 12)
 $ name = name.strip()
 if not name:
     $ name = "Magnus"
 scene mcintro03 with dissolve
-"How old is [hero]?"
+nar "How old is [hero]?"
 window hide
 label IntroAgeInput:
-$ age = int(renpy.input("My age is...", default = 18, allow="0123456789"))
+show introage:
+    xpos 150 ypos 900
+$ age = int(renpy.input("", default = 18, allow="0123456789"))
 if 18 <= age <= 25:
     jump IntroNext
 jump IntroAgeInput
 label IntroNext:
-"Here are your starting superpowers... Click over them to discover what they are."
+hide introage
+nar "Here are your starting superpowers... Click over them to discover what they are."
 show yoursuperpowers:
     xpos 1200 ypos 50
 show nexticon:
@@ -48,18 +55,18 @@ screen intropowers():
     modal True
     imagebutton:
         focus_mask True
-        idle "icons/introstrengthidle.png"
-        hover "icons/introstrengthhover.png" hovered Play("sound", "sounds/rollover.mp3")
+        idle "images/icons/introstrengthidle.png"
+        hover "images/icons/introstrengthhover.png" hovered Play("sound", "images/sounds/rollover.mp3")
         action Return(1)
     imagebutton:
         focus_mask True
-        idle "icons/introseductionidle.png"
-        hover "icons/introseductionhover.png" hovered Play("sound", "sounds/rollover.mp3")
+        idle "images/icons/introseductionidle.png"
+        hover "images/icons/introseductionhover.png" hovered Play("sound", "images/sounds/rollover.mp3")
         action Return(2)
     imagebutton:
         focus_mask True
-        idle "icons/introstudidle.png"
-        hover "icons/introstudhover.png" hovered Play("sound", "sounds/rollover.mp3")
+        idle "images/icons/introstudidle.png"
+        hover "images/icons/introstudhover.png" hovered Play("sound", "images/sounds/rollover.mp3")
         action Return(3)
     button:
         xpos 1750
@@ -76,29 +83,29 @@ show introresistanceidle
 show introsensesidle
 show introagilityidle
 show introcombatidle
-"You may choose an extra power to begin the game. Click on the icon of the superpower you wish to acquire."
+nar "You may choose an extra power to begin the game. Click on the icon of the superpower you wish to acquire."
 call screen introextrapower()
 screen introextrapower():
     modal True
     imagebutton:
         focus_mask True
-        idle "icons/introresistanceidle.png"
-        hover "icons/introresistancehover.png" hovered Play("sound", "sounds/rollover.mp3")
+        idle "images/icons/introresistanceidle.png"
+        hover "images/icons/introresistancehover.png" hovered Play("sound", "images/sounds/rollover.mp3")
         action Return(1)
     imagebutton:
         focus_mask True
-        idle "icons/introsensesidle.png"
-        hover "icons/introsenseshover.png" hovered Play("sound", "sounds/rollover.mp3")
+        idle "images/icons/introsensesidle.png"
+        hover "images/icons/introsenseshover.png" hovered Play("sound", "images/sounds/rollover.mp3")
         action Return(2)
     imagebutton:
         focus_mask True
-        idle "icons/introagilityidle.png"
-        hover "icons/introagilityhover.png" hovered Play("sound", "sounds/rollover.mp3")
+        idle "images/icons/introagilityidle.png"
+        hover "images/icons/introagilityhover.png" hovered Play("sound", "images/sounds/rollover.mp3")
         action Return(3)
     imagebutton:
         focus_mask True
-        idle "icons/introcombatidle.png"
-        hover "icons/introcombathover.png" hovered Play("sound", "sounds/rollover.mp3")
+        idle "images/icons/introcombatidle.png"
+        hover "images/icons/introcombathover.png" hovered Play("sound", "images/sounds/rollover.mp3")
         action Return(4)
 $ extrasuperpower = _return
 if extrasuperpower == 1:
@@ -115,7 +122,7 @@ if extrasuperpower == 4:
     $ mccombat = 1
 stop channel1
 
-play channel1 "sounds/suspense.mp3"
+play channel1 "images/sounds/suspense.mp3"
 scene cockhamintro01
 show introwatch01:
     xpos 520 ypos 200
@@ -203,7 +210,7 @@ $ supergirltraining = False
 $ agtoldmassage = True
 $ seentriad = True
 
-$ day = 20
+$ day = 23
 $ usedcombat = 1
 $ usedseduction = 1
 $ usedstrength = 1
@@ -330,7 +337,7 @@ stop channel1
 jump Level02lab
 
 label Intro01:
-play channel2 "sounds/nightsounds.mp3"
+play channel2 "images/sounds/nightsounds.mp3"
 scene cockhamintro01:
     subpixel True
     xpos -0.1
@@ -339,15 +346,15 @@ with fade
 voice "narrator/intro01"
 nar "Cockham City. A grim metropolis where crime is rife..."
 scene cockham02a with dissolve
-play sound "sounds/gunfire.mp3"
+play sound "images/sounds/gunfire.mp3"
 voice "narrator/intro02"
 nar "Gang warfare..."
-play sound "sounds/gunfire.mp3"
+play sound "images/sounds/gunfire.mp3"
 st "--. The Narrows are MINE, MOTHAFUCKAS!"
 scene cockham02b with dissolve
 voice "narrator/intro03"
 nar "Bank robberies..."
-play sound "sounds/gun.mp3"
+play sound "images/sounds/gun.mp3"
 jo "Why so serious? It's just a withdrawal..."
 scene intromugging01 with dissolve
 stop sound
@@ -376,7 +383,7 @@ with fastdissolve
 sm "It's not my fault if reproduction is different on Krypton!"
 scene cockhamintro02 with dissolve
 voice "narrator/intro08"
-nar "And this dude is just a billionnaire with a fancy car, he doesn't even have real superpowers."
+nar "And this dude is just a billionaire with a fancy car, he doesn't even have real superpowers."
 scene cockhamintro03 with fastdissolve
 bm "Hey! That's not fair, I can fly! Like... a bit. For a short while."
 voice "narrator/intro09"
@@ -430,7 +437,7 @@ sm "Not that you would know anything about the economic strife of the average pe
 scene league12 with dissolve
 voice "milf/intro04"
 cm "So let me introduce the new addition to our League of Justice!"
-play sound "sounds/drumroll.mp3"
+play sound "images/sounds/drumroll.mp3"
 scene leaguemc01 with dissolve
 $ renpy.pause(2.0, hard='True')
 voice "batman/intro04"
@@ -441,7 +448,7 @@ sm "Ha ha, nice one Batman, his superhero name is probably Cocktail Boy!"
 voice "batman/intro05"
 bm "Hey, Cocktail Boy, I need some ice for my martini!"
 scene leaguemc02 with dissolve
-play sound "sounds/audiencegasp.mp3"
+play sound "images/sounds/audiencegasp.mp3"
 mc "Hi everyone, I'm [hero]."
 voice "milf/intro05"
 cm "You were saying, BOYS?"
@@ -493,16 +500,16 @@ cm "And remember to get ready for tonight's Charity Ball at Vayne Tower. We head
 
 label IntroLeagueHall:
 stop music
-play music "sounds/piano01.mp3"
+play music "images/sounds/piano01.mp3"
 scene allleaguedialogues with fade
-"Get to know the other members of the Cockham League of Justice by talking to them. Start with Captain MILF."
+nar "Get to know the other members of the Cockham League of Justice by talking to them. Start with Captain MILF."
 jump IntroLeagueHallc
 label IntroLeagueHallb:
 scene allleaguedialogues with fade
 if agspeak04:
     jump EndIntroLeague
 label IntroLeagueHallc:
-play music "sounds/piano01.mp3"
+play music "images/sounds/piano01.mp3"
 call screen introleague()
 screen introleague():
     modal True
@@ -1031,7 +1038,7 @@ menu:
         show allleaguemilf02 at centerleft
         with fastdissolve
         voice "milf/intro29"
-        cm "Finally, you can hang out at the pool or the jaccuzzi or read here. We have a wonderful library."
+        cm "Finally, you can hang out at the pool or the jacuzzi or read here. We have a wonderful library."
         mc "What about just hanging out in the city and getting the feel of it?"
         hide allleaguemilf02
         show allleaguemilf05 at centerleft
@@ -1195,7 +1202,7 @@ menu:
         hide allleaguepower02
         show allleaguepower03a
         with fastdissolve
-        play music "sounds/piano02.mp3"
+        play music "images/sounds/piano02.mp3"
         while pianocount <= 5:
             hide allleaguepower03a
             show allleaguepower03b
@@ -1236,7 +1243,7 @@ menu:
         show powereyeblink
         with fastdissolve        
         voice "power/intro24"
-        pg "You'll know because the option to take me with you won't be available. That's how You'll KNOW."
+        pg "You'll know because the option to take me with you won't be available. That's how you'll KNOW."
         jump PGDialogueLeague
     "Will you be going to that Charity Ball?" if pgspeak04 == False:
         hide powereyeblink
@@ -1292,7 +1299,7 @@ menu:
         show allleaguesuper04 at centerleft
         with fastdissolve
         voice "superman/intro09"
-        sm "I have a love interest for your information! Lois Pane, a reporter from the Cockham Planet. I work wih her. Undercover as Clark Kunt."
+        sm "I have a love interest for your information! Lois Pane, a reporter from the Cockham Planet. I work with her. Undercover as Clark Kunt."
         mc "Why are you undercover anyway?"
         hide allleaguesuper04
         show allleaguesuper03 at centerleft
@@ -1357,7 +1364,7 @@ menu:
         show allleaguesuper02 at centerleft
         with fastdissolve
         voice "superman/intro17"
-        sm "The CCPD are USELESS! She just seduces the guard with her Super-Seduction powers and they let her out."
+        sm "The CCPD are USELESS! She just seduces the guards with her Super-Seduction powers and they let her out."
         mc "I bet you're IMMUNE to Super-Seduction. Having no dick and all that."
         hide allleaguesuper02
         show allleaguesuper01 at centerleft
@@ -1670,7 +1677,7 @@ bm "Err, yeah, you know what, I think I'll take the speedboat. Just this time."
 label VIP:
 hide screen folders
 stop music
-play channel1 "sounds/gala.mp3"
+play channel1 "images/sounds/gala.mp3"
 scene loisvip01 with fade    
 voice "lois/intro01"
 lp "Welcome to the Vayne Enterprises Charity Ball, I'm Lois Pane, reporting from Vayne Tower where the city's elite will gather tonight under the auspices of Bruce Vayne."
@@ -1686,7 +1693,7 @@ lp "And here he is walking down the red carpet with his socialite daughter Cathe
 scene mayorvip02 with dissolve
 voice "lois/intro05"
 lp "Catherine is wearing an expensive designer gown which is getting the paparazzi's attention."
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 scene mayorvip02 with fastflash
 voice "lois/intro06a"
 lp "The mayor waves at the crowd, I will attempt an interview..."
@@ -1702,13 +1709,13 @@ lp "Sorry to interrupt you Mister Mayor, but the Black Widow and Powergirl have 
 ck "Let's move daddy, I want to get inside."
 
 scene widowvip01 with dissolve
-play channel2 "sounds/crowd.mp3"
+play channel2 "images/sounds/crowd.mp3"
 voice "lois/intro09"
 lp "The Black Widow and Powergirl are walking down the red carpet. Please pose for your adoring fans, ladies!"
 scene widowvip02 with dissolve
 voice "lois/intro10"
 lp "That is a sure crowd-pleaser. These two Cockham Superheroes are really popular with the men."
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 voice "lois/intro11"
 lp "And I now see the boys arriving..."
 scene supermanvip01 with dissolve
@@ -1717,7 +1724,7 @@ lp "It's Batman and Superman!"
 scene supermanvip02 with dissolve
 voice "lois/intro13"
 lp "Still fighting crime in our city after decades and unfortunately getting little progress with their super-villain enemies."
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 scene supermanvip02 with fastflash
 stop channel2
 voice "lois/intro14"
@@ -1737,33 +1744,33 @@ voice "lois/intro17"
 lp "And Batman, what do you make of Bruce Vayne's continuous absence from his own company's annual Charity Ball?"
 scene supermanvip04 with dissolve
 voice "batman/intro21"
-bm "Well, err... I'm sure he is a very busy man, you know, being a super-rich BILLIONNAIRE, and there is absolutely nothing to..."
+bm "Well, err... I'm sure he is a very busy man, you know, being a super-rich BILLIONAIRE, and there is absolutely nothing to..."
 voice "superman/intro24"
 sm "Bruce Vayne is a FRAUD!"
 voice "lois/intro18"
 lp "Well, thank you fellows, I believe your boss is about to arrive, so you really should get going..."
 scene milfvip01 with dissolve
-play channel2 "sounds/crowd.mp3"
+play channel2 "images/sounds/crowd.mp3"
 voice "lois/intro19"
 lp "Captain MILF is making her entrance into Vayne Tower wearing a see-thru gala dress that leaves very little to the imagination. I don't think she's even wearing any panties." 
 scene milfvip02 with dissolve
 voice "lois/intro20"
 lp "The paparazzis are going berserk..." 
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 scene milfvip02 with fastflash
 voice "lois/intro21"
 lp "We apologize to our viewers for the flash photography."
 scene milfvip03 with dissolve
 voice "lois/intro22"
 lp "And look at her flexing her huge muscles for the crowd..."
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 scene milfvip03 with fastflash
 voice "lois/intro23"
 lp "I will attempt a short interview. Captain MILF, Captain MILF, over here!"
 scene milfvip04 with dissolve
 voice "lois/intro24"
 lp "Could you please tell us more about the NEW superhero who joined the Cockham League of Justice recently please? What kind of crime will he be fighting exactly?"
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 stop channel2
 scene milfvip04 with fastflash
 voice "milf/intro40a"
@@ -1785,7 +1792,7 @@ lp "Barbara Keen, the self-proclaimed nightlife Queen of Cockham has just arrive
 scene keenvip02 with dissolve
 voice "lois/intro29"
 lp "Are you here to corrupt Mayor Krass like you usually do Ms Keen?"
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 scene keenvip02 with fastflash
 bk "No comment..."
 window hide
@@ -1794,9 +1801,9 @@ lp "As usual... Let's wait for the next guest, who according to my list is Ms Sc
 scene scarletvip01 with dissolve
 voice "lois/intro31"
 lp "There she is, posing for the photographers after having walked down the red carpet."
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 scene scarletvip01 with fastflash
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 voice "lois/intro32"
 lp "Ms Scarlet, a word with the Cockham Planet please?"
 scene scarletvip02 with dissolve
@@ -1820,11 +1827,11 @@ hq "Hello everyone!"
 scene harleyvip02 with dissolve
 voice "harley/intro02"
 hq "Kisses to all of you!"
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 scene harleyvip02 with fastflash
 voice "lois/intro37"
 lp "Ms Quiff! Lois Pane here!"
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 scene harleyvip02 with fastflash
 voice "harley/intro03"
 hq "Yes, go on, ask your silly question..."
@@ -1843,14 +1850,14 @@ lp "...Deceased Dr. Weakheart who was recently found dead in his bed in a puddle
 voice "harley/intro06"
 hq "Err, yeah, that one."
 voice "lois/intro41"
-lp "Thank you for you honest answer Ms Quiff, I will let you go as billionnaire socialite Emma Frost is scheduled for arrival..."
+lp "Thank you for your honest answer Ms Quiff, I will let you go as billionaire socialite Emma Frost is scheduled for arrival..."
 voice "harley/intro07"
 hq "That slut? Who cares about her!"
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 scene emmafrostvip01 with dissolve
 voice "lois/intro42"
 lp "And there she is, in a dress befitting of her title of \"White Queen\" and CEO of Frost International."
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 scene emmafrostvip02:
     subpixel True
     xpos -0.1
@@ -1858,14 +1865,14 @@ scene emmafrostvip02:
 with dissolve
 voice "lois/intro43"
 lp "I will let her finish posing for the photographers..."
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 scene emmafrostvip02:
     xpos 0.0
 with fastflash
 voice "lois/intro44"
 lp "Some people claim that Ms Frost is the most beautiful woman in the world but with the competition we have seen tonight, I am not so su..."
 scene emmafrostvip03 with dissolve
-play sound "sounds/radiation02.mp3"
+play sound "images/sounds/radiation02.mp3"
 $ renpy.pause(1.0, hard='True')
 voice "lois/intro45"
 lp "I... I am actually SURE that she IS the MOST beautiful woman on PLANET EARTH."
@@ -1875,13 +1882,13 @@ stop sound
 scene loisvip01 with dissolve
 voice "lois/intro46"
 lp "And now for the long-awaited arrival of the Cockham League of Justice's new addition, I give you..."
-play channel2 "sounds/crowd.mp3"
+play channel2 "images/sounds/crowd.mp3"
 scene mcvip01 with dissolve
 lp "[hero]!"
 scene mcvip02 with dissolve
 voice "lois/intro47"
 lp "Oh my God, look at his incredible physique, he puts Superman to shame! And what a gorgeous smile!"
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 scene mcvip02 with fastflash
 voice "lois/intro48"
 lp "Marty, zoom in on that MASSIVE bulge! Our viewers need to see THIS!"
@@ -1895,7 +1902,7 @@ scene mcvip04:
 with dissolve
 voice "lois/intro50"
 lp "Oh damn, I'm getting ... funny between the legs."
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 scene mcvip04:
         xpos -0.1
 with fastflash
@@ -1930,9 +1937,9 @@ with fade
 mc "Ah, off to sleep in my new SUPERHERO bed after this boring charity ball... I hope I have nice dreams."
 scene intromcsleep02
 with dissolve
-play sound "sounds/dream.mp3"
+play sound "images/sounds/dream.mp3"
 $ renpy.pause(1.0, hard='True')
-play music "sounds/introdreaming.mp3"
+play music "images/sounds/introdreaming.mp3"
 scene intromcsleep02a
 with fade
 show angela01a at topleft with moveinleft
@@ -2037,7 +2044,7 @@ scene intromcshower01:
     xpos 0.0
     linear 3.0 xpos -0.04
 with fade
-play music "sounds/shower.mp3"
+play music "images/sounds/shower.mp3"
 mc "Mmh yeah, that hot water is clearing my mind..."
 scene intromcshower02 with dissolve
 mc "I shouldn't be late. Let's head to the main hall. To get my SUPERHERO assignments for the day."
@@ -2120,7 +2127,7 @@ with fastdissolve
 voice "widow/intro23"
 bw "Let's just go and get this over with."
 
-play channel1 "sounds/suspense.mp3"
+play channel1 "images/sounds/suspense.mp3"
 scene cockhamintro01
 show introwatch02:
     xpos 500 ypos 300
@@ -2185,7 +2192,7 @@ scene frostoffice05 with dissolve
 voice "frost/intro08"
 ef "Just sit back [hero], and let our bodies do the TALKING."
 hide screen calendar
-play music "sounds/sexy01.mp3"
+play music "images/sounds/sexy01.mp3"
 scene frostofficebackground
 show froststrip00:
     zoom 0.5 xpos 100 ypos 0    
@@ -2222,7 +2229,7 @@ show frostofficebackground at frostzoombackgroundright
 show widowoffice02 at widowzoomleft02
 $ renpy.pause(1.5, hard='True')
 voice "frost/intro12"
-ef "Your breasts are no where near as perfect as mine!"
+ef "Your breasts are nowhere near as perfect as mine!"
 voice "widow/intro32"
 bw "I'll let [hero] be the judge of that..."
 window hide
@@ -2360,7 +2367,7 @@ window hide
 scene frosttitfuckbackground
 show frostofficemc03
 with dissolve
-play sound "sounds/gasp.mp3"
+play sound "images/sounds/gasp.mp3"
 voice "frost/intro22"
 ef "Damn boy, that thing is just MASSIVE..."
 voice "widow/intro42"
@@ -2402,7 +2409,7 @@ show cum:
 show licking:
     xpos 50 ypos 500
 label FrostTitfuck:
-play channel1 "sounds/wank.mp3"
+play channel1 "images/sounds/wank.mp3"
 call screen screentitfuck()
 screen screentitfuck():
     modal True
@@ -2444,7 +2451,7 @@ with dissolve
 show titfucking:
     xpos 50 ypos 500
 stop channel1
-play channel1 "sounds/lick01.ogg"
+play channel1 "images/sounds/lick01.ogg"
 call screen screenlickfuck()
 screen screenlickfuck():
     modal True
@@ -2470,7 +2477,7 @@ $ renpy.pause(2.0, hard='True')
 hide frostofficetitfuck
 hide cum
 stop channel1
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 scene frosttitfuckbackground
 show frosttitfuckcum01
 with dissolve
@@ -2503,7 +2510,7 @@ show frosttitfuckcum03b
 with fastdissolve
 voice "frost/intro32"
 ef "COVER my face in your red-hot nectar!"
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 window hide
 with fastflash
 voice "widow/intro47"
@@ -2511,7 +2518,7 @@ bw "You dirty whore, you're STEALING his cum from ME! Let me SWALLOW your cream,
 hide frosttitfuckcum03b
 show frosttitfuckcum04
 with dissolve
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 voice "widow/intro48"
 bw "Gimme, gimme, gimme... mmggllurb...."
 window hide
@@ -2530,7 +2537,7 @@ ef "De...li...glllb...cious!"
 hide frosttitfuckcum05
 show frosttitfuckcum06
 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 stop channel1
 stop music fadeout 1.0
 voice "widow/intro49"
@@ -2605,7 +2612,7 @@ menu:
         with fastdissolve
         voice "frost/intro42"
         ef "How dare you!"
-        play sound "sounds/slap.mp3"
+        play sound "images/sounds/slap.mp3"
         mc "Hey! I didn't deserve that!"
         hide froststrip07
         hide widowoffice08
@@ -2763,7 +2770,7 @@ with fastdissolve
 mc "Yes, Captain MILF."
 
 label LaraCrotchIntro:
-play music "sounds/croftintro.mp3"
+play music "images/sounds/croftintro.mp3"
 scene laraplace with fade
 show lara01 with moveinright
 show lara01 at center:
@@ -2884,7 +2891,7 @@ lc "Oh bugger, that's where I was innit? I could have gotten it while I was ther
 mc "Yes, you could have. Indeed. That would have saved us quite a bit of time."
 scene lara09 with dissolve
 voice "lara/intro17"
-lc "\"The Ring wil grant the wearer the ability to produce ungodly amounts of cum.\" That could be useful to you I'm going to guess."
+lc "\"The Ring will grant the wearer the ability to produce ungodly amounts of cum.\" That could be useful to you I'm going to guess."
 mc "I come plenty as it is I'll have you know!"
 scene lara11 with dissolve
 voice "lara/intro18"
@@ -2956,7 +2963,7 @@ if evilness == 6:
     
 call screen statsscreeninterfacefirst()
 screen statsscreeninterfacefirst():
-    add "icons/returnicon.png"
+    add "images/icons/returnicon.png"
     text "{font=Gui/Heroes Legend.ttf}[hero]{/font}" color "#ff0000" size 40 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at posstatshero
     button:
         xpos 1730
@@ -3002,7 +3009,7 @@ lc "You could always re-play the lewd scenes you've been in so far. Get out of t
 window hide
 call screen questsscreeninterfacefirst()
 screen questsscreeninterfacefirst():
-    add "icons/returnicon.png"
+    add "images/icons/returnicon.png"
     button:
         xpos 1730
         ypos 1020
@@ -3069,7 +3076,7 @@ scene mcwake01:
     xpos 0.0
     linear 3.0 xpos -0.04
 with fade
-play sound "sounds/yawn.mp3"
+play sound "images/sounds/yawn.mp3"
 pause
 stop sound
 mc "Let's head to the main hall. I think this day is going to be AWESOME!"
@@ -3115,7 +3122,7 @@ voice "milf/intro64"
 cm "Ah, this is where our giant Cockham interactive map comes in handy! Let me show you."
 scene hallwallformap01 with dissolve
 voice "milf/intro65"
-cm "There it is. I hang in in the Main Hall to track our adversaries based on their last known locations. I haven't had much success so far..."
+cm "There it is. I hang it in the Main Hall to track our adversaries based on their last known locations. I haven't had much success so far..."
 scene hallwallformap02 with dissolve
 voice "milf/intro66"
 cm "Hopefully, you will help the League add more knowledge to it..."
@@ -3133,14 +3140,14 @@ voice "milf/intro68a"
 cm "Our compound is located on a secure island on the City's west Coast, facing Old Cockham."
 voice "milf/intro68b"
 cm "All you have to do is click on the icon for the Cockham Planet Offices to get there... by your own means of transportation. The underground in your case at this stage since you can't fly."
-mc "What's those other places I see?"
+mc "What are those other places I see?"
 voice "milf/intro69"
 cm "The grey ones are unavailable so far I'm afraid. But the CCPD, in Old Cockham, is a place you might also want to visit soon. Captain Sawyer might give you a mission if she's had reports of a major SEX CRIME."
 mc "Right, so I guess, right now, I have to choose between Lois Pane and a photoshoot or the CCPD and a mission... Let me ponder that for a while..."
 call screen cockhammapintro()
 screen cockhammapintro():
     modal True    
-    add "icons/returnicon.png"
+    add "images/icons/returnicon.png"
     button:
         xpos 1730
         ypos 1020

@@ -1,6 +1,6 @@
 label FrostGallery:
 stop channel3
-play channel3 "sounds/coolmusic.mp3"
+play channel3 "images/sounds/coolmusic.mp3"
 scene frostbackground
 show frostmaingallery at gallerypos01 with moveinleft
 call screen galleryfrost()
@@ -29,34 +29,48 @@ screen galleryfrost():
         action Jump ("FrostGallery01")
     text "{font=Gui/Heroes Legend.ttf}Intro w/Widow{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext01
 
-    if renpy.seen_image("frostfuck01"):
+    if renpy.seen_image("frostfuck01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/frostgallery02.png" xpos 750 ypos 100
             hover "gallery/frostgallery02.png"
             action Jump ("FrostGallery02")
     text "{font=Gui/Heroes Legend.ttf}Fuck Lair{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext02
-    if renpy.seen_image("frostfuck01") == False:
+    if renpy.seen_image("frostfuck01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 750 ypos 100
             hover "gallery/gallerylocked.png"
             action Jump ("FrostGallery")
 
-    if renpy.seen_image("frostanalcum02"):
+    if renpy.seen_image("frostanalcum02") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/frostgallery03.png" xpos 1100 ypos 100
             hover "gallery/frostgallery03.png"
             action Jump ("FrostGallery02")
-    text "{font=Gui/Heroes Legend.ttf}Lair + Anal{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext03
-    if renpy.seen_image("frostanalcum02") == False:
+    text "{font=Gui/Heroes Legend.ttf}Lair + Anal{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext03
+    if renpy.seen_image("frostanalcum02") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 1100 ypos 100
             hover "gallery/gallerylocked.png"
             action Jump ("FrostGallery")
     text "{font=Gui/Heroes Legend.ttf}Villain{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytexthero03
+
+    if renpy.seen_image("frostfemdom04") or persistent.galUnlock:
+        imagebutton:
+            focus_mask True
+            idle "v081/frostgallery04.webp" xpos 1450 ypos 100
+            hover "v081/frostgallery04.webp"
+            action [Hide ("galleryfrost"), Jump ("FrostGallery04")]
+    text "{font=Gui/Heroes Legend.ttf}Femdom Sex{/font}" color "#8B0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext04
+    if renpy.seen_image("frostfemdom04") == False and persistent.galUnlock == False:
+        imagebutton:
+            focus_mask True
+            idle "gallery/gallerylocked.png" xpos 1450 ypos 100
+            hover "gallery/gallerylocked.png"
+            action Jump ("FrostGallery")
 
 label FrostGalleryAnim:
 call screen screenanimfrost()
@@ -97,7 +111,7 @@ screen screenanimfrost():
 label FrostGallery01:
 stop channel3
 $ frostlicksawx = False
-play music "sounds/sexy01.mp3"
+play music "images/sounds/sexy01.mp3"
 scene frostofficebackground
 show handsfreescene at posiconup
 show froststrip00:
@@ -250,7 +264,7 @@ window hide
 scene frosttitfuckbackground
 show frostofficemc03
 with dissolve
-play sound "sounds/gasp.mp3"
+play sound "images/sounds/gasp.mp3"
 ef "Damn boy, that thing is just MASSIVE... {w=4.0}{nw}"
 bw "It's even BIGGER than I imagined. {w=4.0}{nw}"
 ef "This double-titfuck is going to be EPIC! {w=4.0}{nw}"
@@ -287,7 +301,7 @@ show cum:
 show licking:
     xpos 50 ypos 500
 label FrostTitfuckxx:
-play channel1 "sounds/wank.mp3"
+play channel1 "images/sounds/wank.mp3"
 call screen screentitfuckxx()
 screen screentitfuckxx():
     modal True
@@ -325,7 +339,7 @@ with dissolve
 show titfucking:
     xpos 50 ypos 500
 stop channel1
-play channel1 "sounds/lick01.ogg"
+play channel1 "images/sounds/lick01.ogg"
 call screen screenlickfuckxx()
 screen screenlickfuckxx():
     modal True
@@ -348,7 +362,7 @@ $ renpy.pause(2.0, hard='True')
 hide frostofficetitfuck
 hide cum
 stop channel1
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 scene frosttitfuckbackground
 show frosttitfuckcum01
 with dissolve
@@ -373,13 +387,13 @@ hide frosttitfuckcum03a
 show frosttitfuckcum03b
 with fastdissolve
 ef "COVER my face in your red-hot nectar! {w=2.0}{nw}"
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 with fastflash
 bw "You dirty whore, you're STEALING his cum from ME! Let me SWALLOW your cream, [hero]... {w=5.0}{nw}"
 hide frosttitfuckcum03b
 show frosttitfuckcum04
 with dissolve
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 bw "Gimme, gimme, gimme... mmggllurb.... {w=2.0}{nw}"
 with fastflash
 ef "My turn, I'm gonna drain him with my mouth! {w=3.0}{nw}"
@@ -392,7 +406,7 @@ ef "De...li...glllb...cious! {w=2.0}{nw}"
 hide frosttitfuckcum05
 show frosttitfuckcum06
 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 stop channel1
 stop music fadeout 1.0
 bw "I think he's drained. For NOW. {w=2.0}{nw}"
@@ -430,7 +444,7 @@ ef "You know the drill. Get into those \"easy-fuck-access\" shorts and I'll get 
 mc "Err, alright."
 scene frostfuck02 with dissolve
 mc "Right, I'm ready. Ah, here she comes..."
-play music "sounds/sexy02.mp3"
+play music "images/sounds/sexy02.mp3"
 window hide
 show frostfuck03 blurred:
     zoom 1.1 xoffset 0 yoffset -1000
@@ -465,7 +479,7 @@ ef "Now that's better, I can feel it ENGORGING."
 mc "Ooh yeah! Fuck, that's a warm, WIDE mouth!"
 scene frostfuck09 with dissolve
 ef "It can get even WIDER and WARMER... If you FUCK MY MOUTH WITH IT!"
-play channel1 "v032/blow03.mp3"
+play channel1 "images/v032/blow03.mp3"
 $ frostbedsuckslowx = False
 
 label FrostBedSuckSlowx:
@@ -481,7 +495,7 @@ $ renpy.pause(1.0, hard='True')
 hide frostbedsuckfastvideo
 hide frostbedsuckpovslowvideo
 with dissolve
-play channel1 "v032/blow03.mp3"
+play channel1 "images/v032/blow03.mp3"
 $ frostbedsuckfastx = False
 if frostbedsuckslowx == False:
     mc "Damn, your mouth was really made for sucking HUGE COCKS!"
@@ -491,7 +505,7 @@ pause
 show nexticon:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
      xpos 50 ypos 500     
 call screen frostbedsuckslowx()
@@ -526,7 +540,7 @@ $ renpy.pause(1.0, hard='True')
 hide frostbedsuckslowvideo
 hide frostbedsuckpovfastvideo
 with dissolve
-play channel1 "sounds/blow02.mp3"
+play channel1 "images/sounds/blow02.mp3"
 $ frostbedsuckslowx = False
 if frostbedsuckfastx == False:
     mc "Let me pump my shaft in that warm throat even FASTER!"
@@ -536,9 +550,9 @@ pause
 show nexticon:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show pov:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen frostbedsuckfastx()
 screen frostbedsuckfastx():
     modal True
@@ -571,7 +585,7 @@ $ renpy.pause(1.0, hard='True')
 hide frostbedsuckslowvideo
 hide frostbedsuckpovfastvideo
 with dissolve
-play channel1 "v032/blow03.mp3"
+play channel1 "images/v032/blow03.mp3"
 $ frostbedsuckfastx = False
 if frostbedsuckslowx == False:
     mc "Damn, your mouth was really made for sucking HUGE COCKS!"
@@ -581,9 +595,9 @@ pause
 show nexticon:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show front:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen frostbedsuckpovslowx()
 screen frostbedsuckpovslowx():
     modal True
@@ -616,7 +630,7 @@ $ renpy.pause(1.0, hard='True')
 hide frostbedsuckfastvideo
 hide frostbedsuckpovslowvideo
 with dissolve
-play channel1 "sounds/blow02.mp3"
+play channel1 "images/sounds/blow02.mp3"
 $ frostbedsuckslowx = False
 if frostbedsuckfastx == False:
     mc "Let me pump my shaft in that warm throat even FASTER!"
@@ -626,9 +640,9 @@ pause
 show nexticon:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show front:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen frostbedsuckpovfastx()
 screen frostbedsuckpovfastx():
     modal True
@@ -657,11 +671,11 @@ hide front
 
 stop channel1
 scene frostpostsuck01 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 ef "Let me clean up your godly boyhood..."
 mc "Be my guest. I think you missed a spot."
 scene frostpostsuck02 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 ef "There?"
 mc "Yeah, oooh, that's better..."
 scene frostpostsuck03 with dissolve
@@ -679,14 +693,14 @@ if age >= 20:
 if age >= 18 and age <= 19:
     ef "Good, now come and make me WET. Make me DESIRE you. You and your giant TEENAGE BOYMEAT!"
 scene frostpostsuck06 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 ef "Mmh, I like my boys MUSCULAR and HUNG! And you are th..."
 scene frostpostsuck07 with dissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 ef "* kiss * You know how to NOT TALK to a woman..."
 scene frostpostsuck08 with dissolve
 mc "Let's get this pussy nice and wet for a MASSIVE INSERTION!"
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 ef "Oooh..."                                  
 
 label FrostRoomFuckSlowx:
@@ -696,7 +710,7 @@ hide slower
 show frostbedfuckslowvideo behind frostbedfuckfastvideo
 $ renpy.pause(1.0, hard=True)
 hide frostbedfuckfastvideo with dissolve
-play channel1 "sounds/womansex03.mp3"
+play channel1 "images/sounds/womansex03.mp3"
 ef "I've never been stretched like this before in my life, you're a SEX GOD!"
 show cum:
     xpos 1750 ypos 1020    
@@ -723,12 +737,12 @@ hide slower
 ef "Fuck me FASTER, I NEED to CUM!"
 show frostbedfuckfastvideo behind frostbedfuckslowvideo
 $ renpy.pause(1.0, hard=True)
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 hide frostbedfuckslowvideo with dissolve
 show cum:
     xpos 1750 ypos 1020   
 show slower:
-     xpos 50 ypos 500
+    xpos 50 ypos 500
 call screen frostbefuckfastx()
 screen frostbefuckfastx():
     modal True
@@ -748,29 +762,29 @@ hide cum
 hide slower
 hide faster
 ef "Oh, I'm cumming, just right there, just right... THERE... AAAH!"
-play sound "v032/womancum04.mp3"
+play sound "images/v032/womancum04.mp3"
 scene frostfuckcum01 with dissolve
 stop channel1
-play channel1 "sounds/splooge02.mp3"
-play channel2 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/splooge02.mp3"
+play channel2 "images/sounds/boyorgasm01.mp3"
 mc "So am I!"
 window hide
 with fastflash
 ef "Yes, give me your YOUNG CUM!"
 scene frostfuckcum02 with dissolve
-play sound "sounds/womancum01.mp3"
+play sound "images/sounds/womancum01.mp3"
 ef "AAAH, so DEEP!"
 window hide
 with hpunch
 mc "Fuck yeah, take that, CUM-SLUT!"
 scene frostfuckcum03 with dissolve
-play sound "sounds/womancum02.mp3"
+play sound "images/sounds/womancum02.mp3"
 ef "You're insulting me but I don't care, I just LOVE the feel of your massive shots filling me up!"
 window hide
 with fastflash
 mc "There's more for YOU, as DEEP as I can go! EIGHTEEN INCHES DEEP!"
 scene frostfuckcum04 with dissolve
-play sound "v032/womancum03.mp3"
+play sound "images/v032/womancum03.mp3"
 ef "AAAH!"
 window hide
 with hpunch
@@ -779,7 +793,7 @@ scene frostfuckcum05 with dissolve
 mc "That's right! I'm gonna make you pregnant and you're going to be MINE!"
 window hide
 with fastflash
-play sound "v032/womancum04.mp3"
+play sound "images/v032/womancum04.mp3"
 ef "Dear Lord, you're a CUM-MACHINE! AAAH!"
 scene frostfuckcum06 with dissolve
 ef "gggg....So...Gggg-oood!"
@@ -789,7 +803,7 @@ mc "Here's the last of my monster load, RHAAA!"
 stop channel2
 stop channel1
 scene frostfuckcum07 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Wow, I totally impregnated you. Again."
 ef "And I totally will take an abortion pill to stop my pregnancy. Again."
 mc "DAMN IT!"
@@ -797,7 +811,7 @@ if renpy.seen_image("frostanalcum02"):
     scene frostpreanal01 with dissolve
     ef "But since you've been such a VILLAINOUS Super-hero, I'm offering you my ASS as a SEX REWARD!"
     mc "Alright!"
-    play sound "sounds/slurp.mp3"
+    play sound "images/sounds/slurp.mp3"
     ef "After I finish cleaning myself up. I don't like being dirty at all."
     jump FrostGallery03
 ef "Now go back to the gallery, I need to get cleaned up. STUD."    
@@ -806,7 +820,7 @@ jump FrostGallery
 
 label FrostGallery03:
 stop music
-play music "sounds/sexy13.mp3" volume 0.5
+play music "images/sounds/sexy13.mp3" volume 0.5
 scene frostpreanal02 with dissolve
 ef "First, I want you to show me how NASTY you can be, boy! By giving me a RIMJOB!"
 mc "I've done it before and I'll gladly do it again. If ANAL SEX follows, obviously."
@@ -821,27 +835,27 @@ with dissolve
 mc "It does look... appetizing."
 ef "Of course it is, I keep it squeaky clean!"
 scene frostpreanal05 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 ef "Mmh, yeah. Stick that tongue in there and WIGGLE IT!"
 window hide
-play channel1 "sounds/lick02.mp3"
+play channel1 "images/sounds/lick02.mp3"
 show frostrimjobvideo
 $ renpy.pause(1.0, hard='True')
 pause
 stop channel1
 scene frostpreanal06 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 ef "Mmmh, you did very well, my young trainee..."
 scene frostpreanal07 with dissolve
 mc "Then it's time to move on to the MAIN COURSE. My [age]yo SUPER-COCK in your SUPER-TIGHT ASS!"
 scene frostpreanal08 with dissolve
 mc "First, let's stick the head in..."
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 ef "Slowly please..."
 mc "And the rest should follow..."
 scene frostpreanal09 with dissolve
 mc "...Like so..."
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 ef "AAAH!"
 scene frostpreanal10 with dissolve
 mc "And now we're ready for ANAL DESTRUCTION!"
@@ -855,7 +869,7 @@ show frostanalslowvideo behind frostanalfastvideo
 show frostanalslowvideo behind frostanalbackslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide frostanalfastvideo
 hide frostanalbackslowvideo
 hide cum
@@ -870,9 +884,9 @@ if frostanalslowx == False:
 show cum:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show backicon:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen frostanalslowx()
 screen frostanalslowx():
     modal True
@@ -899,7 +913,7 @@ show frostanalfastvideo behind frostanalslowvideo
 show frostanalfastvideo behind frostanalbackfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide frostanalbackfastvideo
 hide frostanalslowvideo
 hide cum
@@ -915,9 +929,9 @@ window hide
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show backicon:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen frostanalfastx()
 screen frostanalfastx():
     modal True
@@ -944,7 +958,7 @@ show frostanalbackslowvideo behind frostanalslowvideo
 show frostanalbackslowvideo behind frostanalbackfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide frostanalbackfastvideo
 hide frostanalslowvideo
 hide cum
@@ -959,9 +973,9 @@ if frostanalslowx == False:
 show cum:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show sceneicon:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen frostanalbackfuckslowx()
 screen frostanalbackfuckslowx():
     modal True
@@ -988,7 +1002,7 @@ show frostanalbackfastvideo behind frostanalfastvideo
 show frostanalbackfastvideo behind frostanalbackslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide frostanalfastvideo
 hide frostanalbackslowvideo
 hide cum
@@ -1003,9 +1017,9 @@ window hide
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show sceneicon:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen frostanalbackfuckfastx()
 screen frostanalbackfuckfastx():
     modal True
@@ -1033,8 +1047,8 @@ hide slower
 hide backicon
 ef "Come on, I can't take much more of this, BLOW YOUR NUTSAUCE IN MY ASS!"
 mc "I could be Super-Villain and carry on but since you're my landlord, I'll..."
-play channel2 "v031/boyorgasm02.mp3"
-play channel1 "sounds/splooge02.mp3"
+play channel2 "images/v031/boyorgasm02.mp3"
+play channel1 "images/sounds/splooge02.mp3"
 scene frostanalcum01 with dissolve
 mc "...give you what you want, RHAAA!!!"
 window hide
@@ -1046,7 +1060,7 @@ window hide
 with hpunch
 mc "RIGHT UP YOUR INTESTINES!"
 scene frostanalcum03 with dissolve
-play sound "sounds/womancum01.mp3"
+play sound "images/sounds/womancum01.mp3"
 ef "AAAH, you're so fucking DEEP!!!!"
 window hide
 with fastflash
@@ -1059,7 +1073,7 @@ scene frostanalcum04:
     zoom 1
     ease 8 xpos -0.05 ypos -0.05 zoom 1.05
 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 ef "I'm so full... so fulll... Uuuuh..."
 window hide
 with vpunch
@@ -1079,9 +1093,17 @@ scene frostanalcum06:
     xpos 0.0
     linear 4.0 xpos -0.1        
 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 ef "Uuh... there's so much cum pouring out of my gaping ass..."
 mc "Yeah, I ain't doing a rimjob anymore, that's for sure..."
 stop music
 stop sound
+jump FrostGallery
+
+label FrostGallery04:
+$ renpy.call_replay("FrostFuckLevelTHREE")
+stop music
+stop channel2
+stop channel1
+stop channel3
 jump FrostGallery

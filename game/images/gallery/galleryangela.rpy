@@ -1,6 +1,6 @@
 label AngelaGallery:
 stop channel3
-play sound "sounds/angel.mp3"
+play sound "images/sounds/angel.mp3"
 scene angelabackground
 show angelamaingallery at gallerypos01 with moveinleft
 call screen galleryangela()
@@ -22,33 +22,47 @@ screen galleryangela():
             xysize(300, 60)
             action [Hide ("galleryangela"), Jump ("AngelaGalleryAnim")]
     
-    if renpy.seen_image("angelaroom01"):
+    if renpy.seen_image("angelaroom01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/angelagallery01.png" xpos 400 ypos 100
             hover "gallery/angelagallery01.png"
             action Jump ("AngelaGallery01")
     text "{font=Gui/Heroes Legend.ttf}Dreamy Handjob{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext01
-    if renpy.seen_image("angelaroom01") == False:
+    if renpy.seen_image("angelaroom01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 400 ypos 100
             hover "gallery/gallerylockedhint.png"
             action Jump ("AngelaGallery01hint")
 
-    if renpy.seen_image("angelaroom11"):
+    if renpy.seen_image("angelaroom11") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/angelagallery02.png" xpos 750 ypos 100
             hover "gallery/angelagallery02.png"
             action Jump ("AngelaGallery02")
     text "{font=Gui/Heroes Legend.ttf}Dreamy Fuck{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext02
-    if renpy.seen_image("angelaroom11") == False:
+    if renpy.seen_image("angelaroom11") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 750 ypos 100
             hover "gallery/gallerylockedhint.png"
             action Jump ("AngelaGallery02hint")
+
+    if renpy.seen_image("angelalevelthree01") or persistent.galUnlock:
+        imagebutton:
+            focus_mask True
+            idle "v082/angelagallery03.png" xpos 1100 ypos 100
+            hover "v082/angelagallery03.png"
+            action [Hide ("galleryangela"), Jump ("AngelaGallery03")]
+    text "{font=Gui/Heroes Legend.ttf}Anal Paradise{/font}" color "#8B0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext03
+    if renpy.seen_image("angelalevelthree01") == False and persistent.galUnlock == False:
+        imagebutton:
+            focus_mask True
+            idle "gallery/gallerylocked.png" xpos 1100 ypos 100
+            hover "gallery/gallerylockedhint.png"
+            action Jump ("AngelaGallery")
 
 label AngelaGallery01hint:
 show angelamaingallery at gallerypos01
@@ -67,11 +81,11 @@ pause
 hide angelagalleryhint02
 hide angelagallery02
 call screen galleryangela()
-
+    
 label AngelaGalleryAnim:
 stop sound
 stop channel3
-play channel3 "sounds/sexy01.mp3"
+play channel3 "images/sounds/sexy01.mp3"
 call screen screenanimangela()
 screen screenanimangela():
     modal True
@@ -111,9 +125,9 @@ label AngelaGallery01:
 stop channel3
 scene intromcsleep02
 with dissolve
-play sound "sounds/dream.mp3"
+play sound "images/sounds/dream.mp3"
 $ renpy.pause(1.0, hard='True')
-play music "sounds/introdreaming.mp3"
+play music "images/sounds/introdreaming.mp3"
 show angela01a at topleft with moveinleft
 hide angela01a
 show angelafly01 at topleft
@@ -125,13 +139,13 @@ mc "But... You're gone?"
 voice "angel/handjob02"
 an "I'm still here, just REALLY open your eyes and look down this time..."
 stop music
-play sound "sounds/angel.mp3"
+play sound "images/sounds/angel.mp3"
 scene angelaroom01 with fade
 mc "Are... Are you for real?"
 voice "angel/handjob03"
 an "Maybe. Maybe not. Does it matter?"
 scene angelaroom02 with dissolve
-play music "sounds/sexy12.mp3"
+play music "images/sounds/sexy12.mp3"
 mc "Oh wow, it's like a DREAM come TRUE then!"
 voice "angel/handjob04"
 an "That's right, because you've been such a GOOD boy!"    
@@ -145,7 +159,7 @@ scene angelaroom05 with dissolve
 voice "angel/handjob06"
 an "...handjob? Yes. But it won't be lousy, I promise!"
 scene angelaroom06 with dissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 voice "angel/handjob07"
 an "Mmmh, I love your big cock..."
 mc "Aren't angels supposed to be sexless?"
@@ -156,8 +170,8 @@ voice "angel/handjob09a"
 an "It's just so GIGANTIC, [name]! Even in the heavens, we don't have boys THAT big!"
 voice "angel/handjob09b"
 an "I'm going to jerk you so HARD, you'll come all over the place!"
-play channel1 "sounds/wank.mp3"
-play channel2 "sounds/boymoan02.mp3"
+play channel1 "images/sounds/wank.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 window hide
 $ angelajerktoldx = False
 label AngelaJerkSlowx: 
@@ -229,7 +243,7 @@ hide angelajerkfastvideo
 hide angelajerkslowvideo
 stop channel1
 stop channel2
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 voice "angel/handjob12"
 an "Mmh, release that pent-up baby-batter, young hero!"
 window hide
@@ -274,11 +288,12 @@ stop channel2
 scene intromcsleep04 with fade
 mc "Oh shit, it wasn't real after all... And I came all over myself instead of all over Angela's face... * sigh *"
 jump AngelaGallery
+
 label AngelaGallery02:
 scene intromcsleep02
-play sound "sounds/dream.mp3"
+play sound "images/sounds/dream.mp3"
 $ renpy.pause(1.0, hard='True')
-play music "sounds/introdreaming.mp3"
+play music "images/sounds/introdreaming.mp3"
 show angela01a at topleft with moveinleft
 hide angela01a
 show angelafly01 at topleft
@@ -290,17 +305,17 @@ hide angelafly01 with dissolve
 mc "But... You're gone?"
 an "I'm still here, just REALLY open your eyes and look down this time..."
 stop music
-play sound "sounds/angel.mp3"
+play sound "images/sounds/angel.mp3"
 scene angelaroom11 with fade
 mc "Are... Are you for real?"
 an "Maybe. Maybe not. Does it matter?"
 scene angelaroom12 with dissolve
-play music "sounds/sexy12.mp3"
+play music "images/sounds/sexy12.mp3"
 mc "Oh wow, it's like a DREAM come TRUE then!"
 an "That's right, because you've been such a GOOD boy!"    
 scene angelaroom13 with dissolve
-"And I can't get enough of these eighteen inches of young meat you're carrying between your muscular legs!"
-mc "To fuck you in tha ass this time, right?"
+an "And I can't get enough of these eighteen inches of young meat you're carrying between your muscular legs!"
+mc "To fuck you in that ass this time, right?"
 scene angelaroom14 with dissolve
 an "No, we're still on the pussy step."
 mc "Pussy step?"    
@@ -318,7 +333,7 @@ window hide
 
 label AngelaFuckSlowx: 
 stop channel2
-play channel2 "sounds/womansex06.mp3"
+play channel2 "images/sounds/womansex06.mp3"
 hide cum
 hide faster
 hide slower
@@ -358,7 +373,7 @@ an "What if I rode you even FASTER? Would you enjoy this better, young hero?"
 mc "YY... Yes... Angela!"
 hide angelafuckslowvideo with dissolve
 stop channel1
-play channel2 "sounds/womansex06.mp3"
+play channel2 "images/sounds/womansex06.mp3"
 show cum:
     xpos 1750 ypos 1020    
 show slower:
@@ -387,7 +402,7 @@ mc "Y... Yes, just about to..."
 scene angelafuckcum01 with dissolve
 stop channel1
 stop channel2
-play channel1 "v031/boyorgasm02.mp3"
+play channel1 "images/v031/boyorgasm02.mp3"
 mc "...CUUU-UUU-M! AAAH!"
 window hide 
 with hpunch
@@ -416,4 +431,12 @@ mc "Oh shit, it wasn't real after all... And I came all over myself instead of i
 stop music
 stop channel1
 stop channel2
+jump AngelaGallery
+
+label AngelaGallery03:
+$ renpy.call_replay("AngelaLevelThree")
+stop music
+stop channel2
+stop channel1
+stop channel3
 jump AngelaGallery

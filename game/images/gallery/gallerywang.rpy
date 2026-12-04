@@ -1,6 +1,6 @@
 label WangGallery:
 stop channel3
-play sound "sounds/gong.mp3"
+play sound "images/sounds/gong.mp3"
 scene wangbackground with dissolve
 show wangmaingallery at gallerypos01 with moveinleft
 call screen gallerywang()
@@ -22,14 +22,14 @@ screen gallerywang():
             xysize(300, 60)
             action [Hide ("gallerywang"), Jump ("WangGalleryAnim")]
     
-    if renpy.seen_image("chinesemassage01"):
+    if renpy.seen_image("chinesemassage01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/wanggallery01.png" xpos 400 ypos 100
             hover "gallery/wanggallery01.png"
             action Jump ("WangGallery01")
     text "{font=Gui/Heroes Legend.ttf}Chinese Massage{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext01
-    if renpy.seen_image("chinesemassage01") == False:
+    if renpy.seen_image("chinesemassage01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 400 ypos 100
@@ -37,14 +37,14 @@ screen gallerywang():
             action Jump ("WangGallery")
 
     if adafuta == False:
-        if renpy.seen_image("wangroom02"):
+        if renpy.seen_image("wangroom02") or persistent.galUnlock:
             imagebutton:
                 focus_mask True
                 idle "gallery/wanggallery02.png" xpos 750 ypos 100
                 hover "gallery/wanggallery02.png"
                 action Jump ("WangGallery02")
         text "{font=Gui/Heroes Legend.ttf}Cock Choking{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext02
-        if renpy.seen_image("wangroom02") == False:
+        if renpy.seen_image("wangroom02") == False and persistent.galUnlock == False:
             imagebutton:
                 focus_mask True
                 idle "gallery/gallerylocked.png" xpos 750 ypos 100
@@ -52,14 +52,14 @@ screen gallerywang():
                 action Jump ("WangGallery")
 
     if adafuta:
-        if renpy.seen_image("wangroom02"):
+        if renpy.seen_image("wangroom02") or persistent.galUnlock:
             imagebutton:
                 focus_mask True
                 idle "gallery/wanggallery02b.png" xpos 750 ypos 100
                 hover "gallery/wanggallery02b.png"
                 action Jump ("WangGallery02")
         text "{font=Gui/Heroes Legend.ttf}Cock Choking{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext02
-        if renpy.seen_image("wangroom02") == False:
+        if renpy.seen_image("wangroom02") == False and persistent.galUnlock == False:
             imagebutton:
                 focus_mask True
                 idle "gallery/gallerylocked.png" xpos 750 ypos 100
@@ -67,14 +67,14 @@ screen gallerywang():
                 action Jump ("WangGallery")
 
     if adafuta == False:
-        if renpy.seen_image("adaroom13"):
+        if renpy.seen_image("adaroom13") or persistent.galUnlock:
             imagebutton:
                 focus_mask True
                 idle "gallery/wanggallery03.png" xpos 1100 ypos 100
                 hover "gallery/wanggallery03.png"
                 action Jump ("WangGallery03")
         text "{font=Gui/Heroes Legend.ttf}Harem Anal Sex{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext03
-        if renpy.seen_image("adaroom13") == False:
+        if renpy.seen_image("adaroom13") == False and persistent.galUnlock == False:
             imagebutton:
                 focus_mask True
                 idle "gallery/gallerylocked.png" xpos 1100 ypos 100
@@ -82,22 +82,24 @@ screen gallerywang():
                 action Jump ("WangGallery")
 
     if adafuta:
-        if renpy.seen_image("adaroom13"):
+        if renpy.seen_image("adaroom13") or persistent.galUnlock:
             imagebutton:
                 focus_mask True
                 idle "gallery/wanggallery03b.png" xpos 1100 ypos 100
                 hover "gallery/wanggallery03b.png"
                 action Jump ("WangGallery03")
         text "{font=Gui/Heroes Legend.ttf}Harem Anal Sex{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext03
-        if renpy.seen_image("adaroom13") == False:
+        if renpy.seen_image("adaroom13") == False and persistent.galUnlock == False:
             imagebutton:
                 focus_mask True
                 idle "gallery/gallerylocked.png" xpos 1100 ypos 100
                 hover "gallery/gallerylocked.png"
                 action Jump ("WangGallery")
+
+
 label WangGalleryAnim:
 stop channel3
-play channel3 "sounds/sexy02.mp3"
+play channel3 "images/sounds/sexy02.mp3"
 call screen screenanimada()
 screen screenanimada():
     modal True
@@ -164,7 +166,7 @@ screen screenanimada():
 label WangGallery01:
 stop sound
 scene chinesemassage01 with fade
-play music "sounds/asianmusic02.mp3"
+play music "images/sounds/asianmusic02.mp3"
 aj "Welcome to Misohawny Chinese Parlor, [hero]."
 mc "Thank you for the warm welcome, err, ninja girl. Who is now in a sexy kimono."
 scene chinesemassage02 with dissolve
@@ -183,7 +185,7 @@ scene chinesemassage04 with dissolve
 mc "* I'm even getting a semi just thinking about how GOOD it will feel... * "
 aj "I will start with your muscular back."
 scene chinesemassage05 with dissolve
-play sound "sounds/boymoan04.mp3"
+play sound "images/sounds/boymoan04.mp3"
 aj "Does this feel pleasant to you, [hero]?"
 mc "Mmmh, yeah..."
 scene chinesemassage06 with dissolve
@@ -193,11 +195,11 @@ scene chinesemassage07 with dissolve
 aj "These are some nice tight buns you have there, [hero]."
 mc "Thanks, I like to keep in s..."
 scene chinesemassage08 with dissolve
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 mc "Aaah, what are you...?"
 scene chinesemassage09 with dissolve
 aj "Just massaging your prostate. From the INSIDE. Feels good, doesn't it?"
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 mc "Oooh... That's a first, someone's sticking something up my ass. Good thing it's not a cock..."
 scene chinesemassage10 with dissolve
 aj "It appears this is causing an uncontrollable and PLENTIFUL precum leakage from your urethra... Let me call the clean-up girl..."
@@ -207,26 +209,28 @@ aj "Yes. Lian Shi will clean your cummy mess. And provide you with a side of num
 mc "Ooh, where is she?"
 aj "Underneath the table."
 scene chinesemassage12 with dissolve
-play sound "sounds/boymoan.mp3"
+play sound "images/sounds/boymoan.mp3"
 mc "AAAH! Is... Is that her grabbing my knob?"
 aj "Of course. She is a skilled milking expert with her hands. You will see."
 scene chinesemassage13 with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 ls "I need to put some more STEEL in that massive weapon..."
 scene chinesemassage14 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 if age >= 20:
     ls "Your Alpha King Dong is growing... And getting harder."
-if age >= 18 and age <= 19:
+if age >= 13 and age <= 19:
     ls "Your Teen King Dong is growing... And getting harder."
+if age <= 12:
+    ls "Your Preteen King Dong is growing... And getting harder."
 scene chinesemassage14b with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 ls "A few more tugs of that great big donkey-dick..."
 scene chinesemassage14 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 mc "Oh God..."
 scene chinesemassage14c with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 ls "You are splattering pre-cum all over my breasts, you dirty boy... I think you are ready."
 mc "Ready for what?"
 scene chinesemassage15 with dissolve
@@ -235,7 +239,7 @@ scene chinesemassage16 with dissolve
 mc "UUUUH! What's going on?"
 ls "Don't worry, it will eventually allow you to reach a PRODIGIOUS orgasm."
 scene chinesemassage17 with dissolve
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 mc "AAAH, It hurts!"
 ls "Only for a short while. Once I remove it, you will reach the NIRVANA of PLEASURE!"
 scene chinesemassage18 with dissolve
@@ -246,39 +250,39 @@ scene chinesemassage19 with dissolve
 aj "And a good spanking for being such a horse-hung stud and hiding this from us all this time..."
 mc "I didn't hide it, I only just recently grew this enormous dong!"
 scene chinesemassage20 with dissolve
-play sound "sounds/slap.mp3"
+play sound "images/sounds/slap.mp3"
 aj "Liar! That's not what I heard!"
 mc "Ouch!"
 scene chinesemassage19 with dissolve
 aj "You were already hung like a fucking horse when you were a kid, admit it!"
 scene chinesemassage20 with dissolve
-play sound "sounds/slap.mp3"
+play sound "images/sounds/slap.mp3"
 mc "Please!"
 scene chinesemassage19 with dissolve
 aj "And you already had huge muscles too, SAY IT!"
 scene chinesemassage20 with dissolve
-play sound "sounds/slap.mp3"
+play sound "images/sounds/slap.mp3"
 mc "Alright, alright, I admit it!"
 scene chinesemassage19 with dissolve
 aj "Now that's better! You filthy, dirty, donkey-dicked boy..."
 scene chinesemassage30 with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 ls "And I'm gonna make that donkey-dick EXPLODE soon!..."
 scene chinesemassage31 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 ls "But first, I want to lick it. ALL OVER."
 scene chinesemassage30 with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 $ renpy.pause(0.5, hard='True')
 scene chinesemassage31 with dissolve
 $ renpy.pause(0.5, hard='True')
 scene chinesemassage30 with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 $ renpy.pause(0.5, hard='True')
 scene chinesemassage31 with dissolve
 $ renpy.pause(0.5, hard='True')
 scene chinesemassage30 with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 $ renpy.pause(0.5, hard='True')
 scene chinesemassage31 with dissolve
 $ renpy.pause(0.5, hard='True')
@@ -289,19 +293,19 @@ scene chinesemassage32 with dissolve
 ls "It is now time for your RELEASE."
 mc "Uuuuh, finally... My dong feels like it's going to burst..."
 scene chinesemassage33 with dissolve
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 mc "AAAAH! FU-UUUU-UUUCCCCCKKKKK!"
 scene chinesemassage34 with dissolve
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 ls "let it all out [hero], whitewash the floor with your scum!"
 scene chinesemassage35 with dissolve
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 mc "GODAMM-MMMM-MIT!"
 scene chinesemassage36 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 aj "AAAH, keep pumping TONS of boycum! I'm getting there myself!"
 scene chinesemassage34 with dissolve
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 ls "Mmmh, it's STILL leaking everywhere... Let me slurp it up!"
 stop sound
 scene chinesemassage37 with dissolve
@@ -326,7 +330,7 @@ if adafuta == False:
     scene wangthrone05 with dissolve
 aw "Join me in my chambers to discuss this matter further..."
 mc "Of course, your Empressness."
-play music "sounds/sexy08.mp3"
+play music "images/sounds/sexy08.mp3"
 hide screen calendar
 hide screen statscreenicon
 hide screen questscreenicon
@@ -398,11 +402,13 @@ if adafuta:
     with dissolve
 if adafuta == False:
     scene wangroom05 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 if age >= 20:
     aw "That's a good boy. A good horse-hung YOUNG boy."
-if age >= 18 and age <= 19:
+if age >= 13 and age <= 19:
     aw "That's a good boy. A good horse-hung TEENAGE boy."
+if age <= 12:
+    aw "That's a good boy. A good horse-hung PRETEEN boy."
 if adafuta:
     scene wangroom06
     show wangroom06b
@@ -417,12 +423,12 @@ if adafuta:
     with dissolve
 if adafuta == False:
     scene wangroom07 with dissolve
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 aw "It fits just snugly, doesn't it?"
 mc "I... I guess so..."
 aw "And now, let's begin the session!"
-play channel1 "sounds/wetmassage.mp3"
-play channel2 "sounds/boymoan04.mp3"
+play channel1 "images/sounds/wetmassage.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 $ adawankslowx = False
 
 if adafuta:
@@ -803,7 +809,7 @@ if adafuta == False:
     with dissolve    
 stop channel1
 stop channel2
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 mc "AAAH, TOO LATE, SO-RRRRYYYYY!"
 window hide
 with fastflash
@@ -826,22 +832,24 @@ if adafuta == False:
     with dissolve    
 if age >= 20:
     aw "Keep going, you filthy boy! You're spewing EVERYWHERE!"
-if age >= 18 and age <= 19:
+if age >= 13 and age <= 19:
     aw "Keep going, you filthy teenage boy! You're spewing EVERYWHERE!"
+if age <= 12:
+    aw "Keep going, you filthy pre-teen boy! You're spewing EVERYWHERE!"
 window hide
 with hpunch
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 mc "My balls are on FIRE, AAAH!"
 if adafuta:
     scene adawankcum04b with dissolve
-    play sound "sounds/moan06.ogg"
+    play sound "images/sounds/moan06.ogg"
     aw "AAH, let's cum together!"
     window hide
     with fastflash
     mc "Gggg...."
 if adafuta == False:
     scene adawankcum04 with dissolve    
-    play sound "sounds/boymoan03.mp3"
+    play sound "images/sounds/boymoan03.mp3"
     aw "That's it, let it ALL out, empty your huge ballsack for your Mistress!"
     window hide
     with fastflash
@@ -849,7 +857,7 @@ if adafuta == False:
 stop channel1
 if adafuta:
     scene adawankcum05b with dissolve
-    play sound "sounds/moan05.mp3"
+    play sound "images/sounds/moan05.mp3"
     aw "I'm coming all over your head, OOOH!"
     window hide
     with fastflash
@@ -859,7 +867,7 @@ if adafuta == False:
     aw "It looked like it was really GOOD for you, wasn't it?"
     mc "Y...yes....rhawwww..."
 scene adawankcum06 with dissolve    
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 aw "You did reasonably well... I might have to work on you a bit more before I decide to USE you."
 mc "My...my pleasure..."
 stop music
@@ -869,7 +877,7 @@ label WangGallery03:
 stop channel3
 stop music
 
-play music "sounds/sexy08.mp3" volume 0.5
+play music "images/sounds/sexy08.mp3" volume 0.5
 hide screen calendar
 hide screen statscreenicon
 hide screen questscreenicon
@@ -957,7 +965,7 @@ if adafuta:
         xpos 0.0
         linear 6.0 xpos -0.03
     with fastdissolve
-play sound "sounds/wow.mp3"
+play sound "images/sounds/wow.mp3"
 aw "You could split a woman in half with this dong!"  
 mc "You'd think so and yet it fits. Most of the times."
 
@@ -967,7 +975,7 @@ if adafuta:
     scene adaroom06
     show adaroom06b
     with dissolve
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 aw "And it's already leaking so much precum!"
 mc "A necessary leakage so as to lube it up for maximum penetration."
 
@@ -979,7 +987,7 @@ if adafuta:
     with dissolve
 aw "I still think I should make it easier on my little backdoor. By lubing it up even more with my mouth!"
 
-play sound "sounds/blow01.mp3"
+play sound "images/sounds/blow01.mp3"
 if adafuta == False:
     scene adaroom08 with dissolve
 
@@ -994,11 +1002,13 @@ if adafuta == False:
 
 if adafuta:
     scene adaroom09b with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 if age >= 20:
     aw "You like that don't you, dirty boy? You like having a mature woman slurp up all the excess pre-cum that you MEGA-DONG can produce?"
-if age >= 18 and age <= 18:
+if age >= 13 and age <= 18:
     aw "You like that don't you, dirty boy? You like having a mature woman slurp up all the excess pre-cum that you TEENAGE MEGA-DONG can produce?"
+if age <= 12:
+    aw "You like that don't you, dirty boy? You like having a mature woman slurp up all the excess pre-cum that you PRE-TEEN MEGA-DONG can produce?"
    
 
 if adafuta == False:
@@ -1028,7 +1038,7 @@ if adafuta == False:
     hide adasuckpovslowvideo
     hide adasuckharderslowvideo
     with dissolve
-    play channel2 "sounds/blow01.mp3"
+    play channel2 "images/sounds/blow01.mp3"
     show harder:
         xpos 1700 ypos 700    
     show faster:
@@ -1075,7 +1085,7 @@ if adafuta == False:
     hide adasuckpovfastvideo
     hide adasuckharderfastvideo
     with dissolve
-    play channel2 "sounds/blow02.mp3"
+    play channel2 "images/sounds/blow02.mp3"
     window hide
     show harder:
         xpos 1700 ypos 700    
@@ -1121,7 +1131,7 @@ if adafuta == False:
     hide adasuckpovfastvideo
     hide adasuckharderpovslowvideo
     with dissolve
-    play channel2 "sounds/blow01.mp3"
+    play channel2 "images/sounds/blow01.mp3"
     show harder:
         xpos 1700 ypos 700    
     show faster:
@@ -1169,7 +1179,7 @@ if adafuta == False:
     hide adasuckfastvideo
     hide adasuckharderpovfastvideo
     with dissolve
-    play channel2 "sounds/blow02.mp3"
+    play channel2 "images/sounds/blow02.mp3"
     window hide
     show harder:
         xpos 1700 ypos 700    
@@ -1217,7 +1227,7 @@ if adafuta == False:
     hide adasuckharderpovslowvideo
     hide adasuckslowvideo
     with dissolve
-    play channel2 "v032/blow03.mp3"
+    play channel2 "images/v032/blow03.mp3"
     show cum:
         xpos 1750 ypos 1020    
     show softer:
@@ -1271,7 +1281,7 @@ if adafuta == False:
     hide adasuckharderpovfastvideo
     hide adasuckfastvideo
     with dissolve
-    play channel2 "v032/blow03.mp3"
+    play channel2 "images/v032/blow03.mp3"
     show cum:
         xpos 1750 ypos 1020    
     show softer:
@@ -1325,7 +1335,7 @@ if adafuta == False:
     hide adasuckharderpovfastvideo
     hide adasuckpovslowvideo
     with dissolve
-    play channel2 "v032/blow03.mp3"
+    play channel2 "images/v032/blow03.mp3"
     window hide
     show cum:
         xpos 1750 ypos 1020    
@@ -1381,7 +1391,7 @@ if adafuta == False:
     hide adasuckpovfastvideo
     with dissolve
     window hide
-    play channel2 "v032/blow03.mp3"
+    play channel2 "images/v032/blow03.mp3"
     show cum:
         xpos 1750 ypos 1020    
     show softer:
@@ -1435,7 +1445,7 @@ if adafuta:
     hide adasuckpovslowvideo
     hide adasuckharderfutaslowvideo
     with dissolve
-    play channel2 "sounds/blow01.mp3"
+    play channel2 "images/sounds/blow01.mp3"
     show harder:
         xpos 1700 ypos 700    
     show faster:
@@ -1482,7 +1492,7 @@ if adafuta:
     hide adasuckpovfastvideo
     hide adasuckharderfutafastvideo
     with dissolve
-    play channel2 "sounds/blow02.mp3"
+    play channel2 "images/sounds/blow02.mp3"
     window hide
     show harder:
         xpos 1700 ypos 700    
@@ -1528,7 +1538,7 @@ if adafuta:
     hide adasuckpovfastvideo
     hide adasuckharderpovslowvideo
     with dissolve
-    play channel2 "sounds/blow01.mp3"
+    play channel2 "images/sounds/blow01.mp3"
     show harder:
         xpos 1700 ypos 700    
     show faster:
@@ -1576,7 +1586,7 @@ if adafuta:
     hide adasuckfutafastvideo
     hide adasuckharderpovfastvideo
     with dissolve
-    play channel2 "sounds/blow02.mp3"
+    play channel2 "images/sounds/blow02.mp3"
     window hide
     show harder:
         xpos 1700 ypos 700    
@@ -1624,7 +1634,7 @@ if adafuta:
     hide adasuckharderpovslowvideo
     hide adasuckfutaslowvideo
     with dissolve
-    play channel2 "v032/blow03.mp3"
+    play channel2 "images/v032/blow03.mp3"
     show cum:
         xpos 1750 ypos 1020    
     show softer:
@@ -1678,7 +1688,7 @@ if adafuta:
     hide adasuckharderpovfastvideo
     hide adasuckfutafastvideo
     with dissolve
-    play channel2 "v032/blow03.mp3"
+    play channel2 "images/v032/blow03.mp3"
     show cum:
         xpos 1750 ypos 1020    
     show softer:
@@ -1732,7 +1742,7 @@ if adafuta:
     hide adasuckharderpovfastvideo
     hide adasuckpovslowvideo
     with dissolve
-    play channel2 "v032/blow03.mp3"
+    play channel2 "images/v032/blow03.mp3"
     window hide
     show cum:
         xpos 1750 ypos 1020    
@@ -1788,7 +1798,7 @@ if adafuta:
     hide adasuckpovfastvideo
     with dissolve
     window hide
-    play channel2 "v032/blow03.mp3"
+    play channel2 "images/v032/blow03.mp3"
     show cum:
         xpos 1750 ypos 1020    
     show softer:
@@ -1832,7 +1842,7 @@ hide sceneicon
 with dissolve
 mc "You're gonna make me blow if you keep this up! I..."
 stop channel2
-play channel2 "sounds/boyorgasm01.mp3"
+play channel2 "images/sounds/boyorgasm01.mp3"
 if adafuta == False:
     scene adasuckcum01 with dissolve
 if adafuta:
@@ -1870,7 +1880,7 @@ if adafuta:
 window hide
 with fastflash
 aw "MMMMHHH! GGLLLBBB!"
-play sound "v061/blowend.mp3"
+play sound "images/v061/blowend.mp3"
 if adafuta == False:
     scene adasuckcum04 with dissolve
     aw "Sssoo, ssssooo MUCH! I can't swallow it all!"
@@ -1892,7 +1902,7 @@ if adafuta:
         xpos 0.0
         linear 6.0 xpos -0.1
     with dissolve
-play sound "sounds/wow.mp3"
+play sound "images/sounds/wow.mp3"
 aw "Your shots are so POWERFUL, Harem MASTER!"
 window hide
 with vpunch
@@ -1904,7 +1914,7 @@ if adafuta:
     scene adasuckcum06
     show adasuckcum06b
     with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 aw "But... * slup * ...What about your ASS REWARD?"
 mc "Don't you worry about that... I'll get hard again in no time, cos I'm a SUPER-STUD!"
 
@@ -1951,7 +1961,7 @@ if adafuta:
         linear 6.0 xpos -0.1
     with dissolve
     mc "Then come and FEEL its HARDNESS pressing against your...still-hard but smaller futa-dick..."
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 aw "Oooh..."
 if adafuta == False:
     scene adaroom11 with dissolve
@@ -1970,7 +1980,7 @@ if adafuta:
     scene adaroom12
     show adaroom12b
     with dissolve
-play sound "sounds/ripping.mp3"
+play sound "images/sounds/ripping.mp3"
 aw "That was an expensive set!"
 mc "Just buy a new one with that drug money. DO AS YOU'RE TOLD!"
 
@@ -1990,7 +2000,7 @@ if adafuta:
         xpos -0.01 ypos -0.01 zoom 1
         linear 6 xpos -0.05 ypos -0.05 zoom 1.05
     with dissolve
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 aw "That feeling... OF a HUMONGOUS HORSECOCK right up my buttcrack..."
 mc "Hop on the sofa, you need to stick your rosebud MUCH HIGHER than that!"
 
@@ -2005,10 +2015,10 @@ if adafuta == False:
     scene adaanalstart with dissolve
 if adafuta:
     scene adaanalfutastart with dissolve
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 aw "OOOH... It's so BIG AND DEEP ALREADY!"
 mc "Just take a deep breath. And..."
-play channel2 "sounds/womansex04.mp3"
+play channel2 "images/sounds/womansex04.mp3"
 
 $ adaanalslowx = True
 
@@ -2071,7 +2081,7 @@ if adafuta == False:
     with dissolve
     if adaanalfastx == False:
         $ adaanalfastx = True
-        play sound "sounds/boymoan02.mp3"
+        play sound "images/sounds/boymoan02.mp3"
         mc "Oh Damn... Faster is BETTER!"    
     window hide
     show cum:
@@ -2156,7 +2166,7 @@ if adafuta == False:
     hide closer
     if adaanalfastx == False:
         $ adaanalfastx = True
-        play sound "sounds/boymoan02.mp3"
+        play sound "images/sounds/boymoan02.mp3"
         mc "Oh Damn... Faster is BETTER!"    
     window hide
     show cum:
@@ -2243,7 +2253,7 @@ if adafuta:
     with dissolve
     if adaanalfast == False:
         $ adaanalfastx = True
-        play sound "sounds/boymoan02.mp3"
+        play sound "images/sounds/boymoan02.mp3"
         mc "Oh Damn... Faster is BETTER!"    
     window hide
     show cum:
@@ -2328,7 +2338,7 @@ if adafuta:
     hide closer
     if adaanalfastx == False:
         $ adaanalfastx = True
-        play sound "sounds/boymoan02.mp3"
+        play sound "images/sounds/boymoan02.mp3"
         mc "Oh Damn... Faster is BETTER!"    
     window hide
     show cum:
@@ -2368,8 +2378,8 @@ if adafuta == False:
 if adafuta:
     scene adaanalcum01b with dissolve
 stop channel2
-play channel2 "v031/boyorgasm02.mp3"
-play channel1 "sounds/splooge02.mp3"
+play channel2 "images/v031/boyorgasm02.mp3"
+play channel1 "images/sounds/splooge02.mp3"
 
 mc "Like, RIGHT NOW! RHAAA!"
 window hide
@@ -2382,7 +2392,7 @@ if adafuta == False:
     
 if adafuta:
     scene adaanalcum02b with dissolve
-    play sound "sounds/womancum01.mp3"
+    play sound "images/sounds/womancum01.mp3"
     aw "And it's making me cum again too!"
 window hide
 with hpunch
@@ -2419,7 +2429,7 @@ window hide
 with hpunch
 mc "Claiming it as MY OWN as a TRUE HAREM MASTER!!!"
 stop channel2
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 if adafuta == False:
     scene adaanalcum05:
         subpixel True
@@ -2434,7 +2444,7 @@ if adafuta:
     with dissolve
 aw "I'm going to have to get Ajizzai and Lian to help me clean up this massive CUM MESS you made..."
 mc "Well, I think my job as Harem Master is done here."
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 aw "My poor little harem slave ass..."
 stop music
 stop sound

@@ -1,5 +1,5 @@
 label SirensClub:
-play music "sounds/barmusic.mp3"
+play music "images/sounds/barmusic.mp3"
 jump SirensDay
 #if period == 1:
 #    jump SirensNight
@@ -139,7 +139,7 @@ menu:
 label BarbaraStrip:
 $ seenbarbarastrip = True
 stop music
-play music "sounds/sexy07.mp3"
+play music "images/sounds/sexy07.mp3"
 scene barbarastrip01 with dissolve
 mc "* Damn... Hot strip just for ME! *"
 scene barbarastrip02 with dissolve
@@ -238,7 +238,7 @@ if mission03 == False or mission03end:
 
 label TabithaStrip:
 stop music
-play music "sounds/bellydance.mp3"
+play music "images/sounds/bellydance.mp3"
 $ seentabithastrip = True
 scene tabithadance01 with dissolve
 ta "In that case, I'll show you my belly-dancing routine... Even though I'm not wearing my proper costume for that..."
@@ -302,7 +302,7 @@ hide tabithalingerie02
 show tabithalingerie01 at midright
 with fastdissolve
 bk "Now step on the stage and show us the goods, [hero]..."
-play music "sounds/sexy06.mp3"
+play music "images/sounds/sexy06.mp3"
 scene sirensbackroom01 with dissolve
 mc "This is super-embarrassing. My cock is literally hanging out..."
 bk "Never mind that. Take a bow, we're your audience."
@@ -335,7 +335,7 @@ bk "That's what you are. At our clientele's disposal. And therefore at OUR dispo
 mc "I get it. I want the job badly so I'll do as I'm told. Plus, I'm just too horny right now."
 stop music fadeout 2.0
 bk "Your routine was quite good. But it could be better. Why don't you stand next to me while Tabitha shows you how to perform a PROPER pole dance routine?..."
-play music "sounds/sexy11.mp3"
+play music "images/sounds/sexy11.mp3"
 scene sirensbackroom10:
     subpixel True
     xpos 0.0
@@ -383,17 +383,17 @@ mc "Spectacular!"
 stop music
 ta "You ain't seen nothing yet, [hero]... Barbara, why don't you join me on stage?"
 scene sirensbackroom21 with dissolve
-play music "sounds/sexy13.mp3"
+play music "images/sounds/sexy13.mp3"
 bk "I thought you'd never ask. Let me take my top off..."
 scene sirensbackroom22 with dissolve
 ta "Your breast are so soft... I never tire of playing with them!"
 scene sirensbackroom23 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 bk "And I LOVE how you play so delicately with them too..."
 scene sirensbackroom24 with dissolve
 ta "There's something else soft and tender that I'd like to play with..."
 scene sirensbackroom25 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 bk "Mmmh... In front of this... young muscle stud... You're going to make him so jealous..."
 scene sirensbackroom26 with dissolve
 mc "You girls are making me so FUCKING HORNY!"
@@ -404,16 +404,16 @@ scene sirensbackroom28 with dissolve
 ta "I'm going to lick that sumptuous pussy."
 scene sirensbackroom29 with dissolve
 mc "While I finger your sumptuous PUSSY!"
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 ta "Oooh, that's so NAUGHTY!"
 scene sirensbackroom30 with dissolve
-play channel2 "sounds/lick01.ogg"
+play channel2 "images/sounds/lick01.ogg"
 bk "Oooh... That's so..."
 scene sirensbackroom31 with dissolve
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 bk "...GOOOD!"
 scene sirensbackroom30 with fastdissolve
-play channel1 "sounds/moan02.mp3"
+play channel1 "images/sounds/moan02.mp3"
 $ renpy.pause(0.5, hard='True')
 scene sirensbackroom31 with fastdissolve
 $ renpy.pause(1.0, hard='True')
@@ -443,7 +443,7 @@ bk "So what are you going to do, Super-Strong Boy?"
 mc "I'm going to stick my giant pud up your twat so far, you'll be able to TASTE IT!"
 bk "Let' see if you can keep promises then..."
 scene sirensbackroom34 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 bk "OOOOH! It's... * panting * ...already QUITE deep... Just go slow at first..."
 
 label SirensBarbShortFuckSlow:
@@ -454,7 +454,7 @@ show sirensbarbshortslowvideo behind sirensbarbshortpovslowvideo
 show sirensbarbshortslowvideo behind sirensbarbslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide sirensbarbshortfastvideo
 hide sirensbarbshortpovslowvideo
 hide sirensbarbslowvideo
@@ -469,9 +469,9 @@ with dissolve
 show harder:
     xpos 1700 ypos 700    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen sirensbarbshortslow()
 screen sirensbarbshortslow():
     modal True
@@ -499,7 +499,7 @@ show sirensbarbshortfastvideo behind sirensbarbshortpovfastvideo
 show sirensbarbshortfastvideo behind sirensbarbfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide sirensbarbshortslowvideo
 hide sirensbarbshortpovfastvideo
 hide sirensbarbfastvideo
@@ -515,9 +515,9 @@ window hide
 show harder:
     xpos 1700 ypos 700    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen sirensbarbshortfast()
 screen sirensbarbshortfast():
     modal True
@@ -545,7 +545,7 @@ show sirensbarbshortpovslowvideo behind sirensbarbshortpovfastvideo
 show sirensbarbshortpovslowvideo behind sirensbarbpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide sirensbarbshortslowvideo
 hide sirensbarbshortpovfastvideo
 hide sirensbarbpovslowvideo
@@ -560,9 +560,9 @@ with dissolve
 show harder:
     xpos 1700 ypos 700    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen sirensbarbshortpovslow()
 screen sirensbarbshortpovslow():
     modal True
@@ -590,7 +590,7 @@ show sirensbarbshortpovfastvideo behind sirensbarbshortfastvideo
 show sirensbarbshortpovfastvideo behind sirensbarbpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide sirensbarbshortpovslowvideo
 hide sirensbarbshortfastvideo
 hide sirensbarbpovfastvideo
@@ -606,9 +606,9 @@ window hide
 show harder:
     xpos 1700 ypos 700    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen sirensbarbshortpovfast()
 screen sirensbarbshortpovfast():
     modal True
@@ -640,7 +640,7 @@ show sirensbarbslowvideo behind sirensbarbpovslowvideo
 show sirensbarbslowvideo behind sirensbarbshortslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide sirensbarbfastvideo
 hide sirensbarbpovslowvideo
 hide sirensbarbshortslowvideo
@@ -657,9 +657,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen sirensbarbslow()
 screen sirensbarbslow():
     modal True
@@ -696,7 +696,7 @@ show sirensbarbfastvideo behind sirensbarbpovfastvideo
 show sirensbarbfastvideo behind sirensbarbshortfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide sirensbarbslowvideo
 hide sirensbarbpovfastvideo
 hide sirensbarbshortfastvideo
@@ -714,9 +714,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen sirensbarbfast()
 screen sirensbarbfast():
     modal True
@@ -753,7 +753,7 @@ show sirensbarbpovslowvideo behind sirensbarbpovfastvideo
 show sirensbarbpovslowvideo behind sirensbarbshortpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide sirensbarbslowvideo
 hide sirensbarbpovfastvideo
 hide sirensbarbshortpovslowvideo
@@ -770,9 +770,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen sirensbarbpovslow()
 screen sirensbarbpovslow():
     modal True
@@ -809,7 +809,7 @@ show sirensbarbpovfastvideo behind sirensbarbfastvideo
 show sirensbarbpovfastvideo behind sirensbarbshortpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide sirensbarbpovslowvideo
 hide sirensbarbfastvideo
 hide sirensbarbshortpovfastvideo
@@ -827,9 +827,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen sirensbarbpovfast()
 screen sirensbarbpovfast():
     modal True
@@ -874,7 +874,7 @@ show sirensbarbpovfastvideo behind sirensbarbfastvideo
 show sirensbarbpovfastvideo behind sirensbarbshortpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide sirensbarbpovslowvideo
 hide sirensbarbfastvideo
 hide sirensbarbshortpovfastvideo
@@ -882,7 +882,7 @@ mc "Alright, I'll show you how a SUPERSTUD COMES!"
 window hide
 pause 1.0
 stop channel1
-play channel1 "sounds/splooge02.mp3"
+play channel1 "images/sounds/splooge02.mp3"
 show sirenscum01 at truecenter:
     subpixel True
     linear 3.0 zoom 1.2 xoffset 0 yoffset 0 
@@ -894,14 +894,14 @@ scene sirenscum02 with dissolve
 mc "AND MORE! RHAAA!"
 window hide
 with hpunch
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 bk "AAAAH!"
 window hide
 with fastflash
 ta "Pull out, she loves to be DOUSED in warm ball-batter!"
 scene sirenscum03 with dissolve
 stop channel1
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 mc "HERE YOU ARE, WARM CUM COMING YOUR WAY!!!"
 window hide
 with fastflash
@@ -911,17 +911,17 @@ if age >= 18 and age <= 19:
     bk "He's CAKING me in red-hot TEEN SPUNK!"
 scene sirenscum05 with dissolve
 stop channel1
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Damn it... I'm still HARD. I'm gonna fuck ANOTHER PUSSY!"
 bk "I guess it's your turn, Tabitha..."
 ta "Is he really STILL HARD?"
 scene sirenscum04 with dissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 mc "Does this sound answer your question?"
 ta "Oh fuck... This is UNREAL..."
 
 scene sirenscum06 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 ta "I can feel his HUGE HELMET... Already distending my pussylips..."
 
 label SirensTabFuckSlow:
@@ -931,7 +931,7 @@ show sirenstabslowvideo behind sirenstabfastvideo
 show sirenstabslowvideo behind sirenstabpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex03.mp3"
+play channel1 "images/sounds/womansex03.mp3"
 hide sirenstabfastvideo
 hide sirenstabpovslowvideo
 hide cum
@@ -943,9 +943,9 @@ with dissolve
 show cum:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen sirenstabslow()
 screen sirenstabslow():
     modal True
@@ -974,7 +974,7 @@ show sirenstabfastvideo behind sirenstabslowvideo
 show sirenstabfastvideo behind sirenstabpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex05.mp3"
+play channel1 "images/sounds/womansex05.mp3"
 hide sirenstabslowvideo
 hide sirenstabpovfastvideo
 hide cum
@@ -987,9 +987,9 @@ window hide
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen sirenstabfast()
 screen sirenstabfast():
     modal True
@@ -1016,7 +1016,7 @@ show sirenstabpovslowvideo behind sirenstabslowvideo
 show sirenstabpovslowvideo behind sirenstabpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex03.mp3"
+play channel1 "images/sounds/womansex03.mp3"
 hide sirenstabslowvideo
 hide sirenstabpovfastvideo
 hide cum
@@ -1028,9 +1028,9 @@ with dissolve
 show cum:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen sirenstabpovslow()
 screen sirenstabpovslow():
     modal True
@@ -1059,7 +1059,7 @@ show sirenstabpovfastvideo behind sirenstabpovslowvideo
 show sirenstabpovfastvideo behind sirenstabfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex05.mp3"
+play channel1 "images/sounds/womansex05.mp3"
 hide sirenstabpovslowvideo
 hide sirenstabfastvideo
 hide cum
@@ -1072,9 +1072,9 @@ window hide
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen sirenstabpovfast()
 screen sirenstabpovfast():
     modal True
@@ -1101,49 +1101,49 @@ bk "He's gonna pump you FULL of his seed, Tabitha. You'd better get prepared!"
 ta "Oh, I AM READY!"
 scene sirenstabcum01 with dissolve
 stop channel1
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 mc "Fuck, AAAAAHHH!"
 window hide
 with fastflash
 ta "YES, YES, I'M CUMMING TOO!"
 scene sirenstabcum02 with dissolve
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 mc "ALL THE WAY IN!"
 window hide
 with hpunch
 ta "AAAAH, IT'S SO DEEP!!!"
 scene sirenstabcum03 with dissolve
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 mc "OH GOD, I still NEED TO CUM SO MUCH, AAAH!"
 window hide
 with fastflash
 bk "EMPTY THOSE BALLS, COME ON, COVER ME AGAIN IN YOUR SPUNK!"
 scene sirenstabcum04 with dissolve
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 mc "I'm CUMMING, BIG TIIIIMMME!"
 window hide
 with fastflash
 ta "I can even HEAR his MASSIVE cumblasts!"
 window hide 
 with hpunch
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 mc "Take those last few shots, my little cum-sluts! RHAAA!"
 scene sirenstabcum05 with dissolve
 bk "He did it again... I'm absolutely DRENCHED in his [age]yo scum..."
 ta "I can feel his goo sliding down my poor ass... And he called us \"cum-sluts\", you heard that?"
 bk "Yes, that was highly inappropriate, even though some of our clientele DO like to be domin..."
-play sound "sounds/spanking.mp3"
+play sound "images/sounds/spanking.mp3"
 scene sirenstabcum06 with dissolve
 ta "Ouch! What.. what are you doing?"
 mc "You deserve a punishment for being my little cock-sluts today..."
 scene sirenstabcum05 with dissolve
 bk "He's so MANLY, even though he's just a BOY!"
-play sound "sounds/spanking.mp3"
+play sound "images/sounds/spanking.mp3"
 scene sirenstabcum06 with dissolve
 ta "AAAH, yes, slap me Daddy!"
 scene sirenstabcum05 with dissolve
 bk "Daddy? Why are you calling him that???"
-play sound "sounds/spanking.mp3"
+play sound "images/sounds/spanking.mp3"
 scene sirenstabcum06 with dissolve
 ta "Ow! Err... I don't know, I just blurted it out..."
 show screen calendar
@@ -1175,7 +1175,7 @@ if period == 0:
     $ period += 1
 stop channel1
 stop music
-play music "sounds/barmusic.mp3"
+play music "images/sounds/barmusic.mp3"
 scene sirens01
 show tabithaclub01 at centerleft
 with fade
@@ -1214,10 +1214,10 @@ mc "Err... Nobody. He's a nobody. Without a dick."
 scene backstage06 with dissolve
 da "I'd better get going so as not to rouse suspicion. I'll see you later [hero] and we can... exchange information."
 mc "Sure, I'll see how you're doing and get ready for my... err... stripshow."
-play music "sounds/sexy06.mp3" volume 0.75
+play music "images/sounds/sexy06.mp3" volume 0.75
 scene danistrip01 with dissolve
 mc "* The room is packed. I hope she makes a good impression... *"
-play sound "v061/applause.mp3"
+play sound "images/v061/applause.mp3"
 scene danistrip02:
     subpixel True
     xpos 0.0
@@ -1258,11 +1258,11 @@ scene danistrip13:
     zoom 1
     ease 10 xpos -0.05 ypos -0.05 zoom 1.05
 with dissolve
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 mc "* Now she's even playing with her pussy. *"
 scene danistrip14 with dissolve
 "(guest) Great pussy and nice tits!"
-play sound "v061/applause.mp3"
+play sound "images/v061/applause.mp3"
 scene danistrip15:
     zoom 1.0 xoffset -80 yoffset 0    
 show danistrip15 at powerpoolfullup
@@ -1274,7 +1274,7 @@ ta "Your turn. Get on the stage and make sure to display that boymeat of yours f
 mc "I feel just so cheap..."
 ta "You ARE cheap. You work for free, remember?"
 stop music
-play music "sounds/sexy11.mp3" volume 0.5
+play music "images/sounds/sexy11.mp3" volume 0.5
 scene mcstrip01 with dissolve
 mc "* Now I'm super-stressed... *"
 scene mcstrip02 with dissolve
@@ -1291,11 +1291,11 @@ $ renpy.pause(.5, hard='True')
 scene mcstrip06b with dissolve
 $ renpy.pause(.5, hard='True')
 scene mcstrip03 with dissolve
-play sound "sounds/wow.mp3"
+play sound "images/sounds/wow.mp3"
 mc "* Someone likes it at least... *"
 show helicock
 pause
-play sound "v061/applause.mp3"
+play sound "images/v061/applause.mp3"
 mc "* I got my first applause... *"
 scene mcstrip07 with dissolve
 mc "* Now I need to concentrate for my next acrobatic move... *"
@@ -1307,7 +1307,7 @@ with dissolve
 mc "* Come on, I can do it... *"
 
 scene mcstrip09 with dissolve
-play sound "v061/applause.mp3"
+play sound "images/v061/applause.mp3"
 mc "* I'm getting some more applause! *"
 scene mcstrip10 with dissolve
 "(female guest) GET THAT THING HARD FOR US!"
@@ -1318,7 +1318,7 @@ scene mcstrip12:
     zoom 1
     ease 10 xpos -0.05 ypos -0.05 zoom 1.05    
 with dissolve
-play sound "sounds/audiencegasp.mp3"
+play sound "images/sounds/audiencegasp.mp3"
 mc "* Yeah, that shut them up alright! *"
 scene mcstrip13 with dissolve
 mc "* Check this mammoth rock-hard boymeat, you filthy perverts! *"
@@ -1327,10 +1327,10 @@ scene mcstrip14:
     zoom 1
     ease 10 xpos -0.05 ypos -0.05 zoom 1.05    
 with dissolve
-play sound "sounds/boymoan.mp3"
+play sound "images/sounds/boymoan.mp3"
 mc "* Yeah... Fondling my balls and twisting my nipple... *"
 stop music
-play music "sounds/sexy14.mp3" volume 0.5
+play music "images/sounds/sexy14.mp3" volume 0.5
 scene mcstrip15 with dissolve
 mc "Sergeant Dani??? What are you doing?"
 da "They want us to put on a show, so we'd better do as we're told, I don't want to blow my cover..."
@@ -1338,7 +1338,7 @@ scene mcstrip16 with dissolve
 da "So I'll blow YOU instead! Just play along..."
 mc "ALRIGHT!"
 scene mcstrip17 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 if age >= 20:
     da "It looks like it's getting you very EXCITED to know that I'm about to suck on your giant dong in front of all these people..."
 if age >= 18 and age <= 19:
@@ -1346,7 +1346,7 @@ if age >= 18 and age <= 19:
 mc "Ohhh.... Fuck..."
 scene mcstrip18 with dissolve
 mc "AAAH..."
-play channel1 "sounds/blow01.mp3"
+play channel1 "images/sounds/blow01.mp3"
 
 label DaniBlowSlow:
 $ daniblowfast = False
@@ -1368,9 +1368,9 @@ if daniblowslow == False:
 show nexticon:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show sceneicon:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen daniblowslow()
 screen daniblowslow():
     modal True
@@ -1411,9 +1411,9 @@ window hide
 show nexticon:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show sceneicon:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen daniblowfast()
 screen daniblowfast():
     modal True
@@ -1453,9 +1453,9 @@ if daniblowslow == False:
 show nexticon:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show pov:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen daniblowscenefuckslow()
 screen daniblowscenefuckslow():
     modal True
@@ -1495,9 +1495,9 @@ window hide
 show nexticon:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show pov:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen daniblowscenefuckfast()
 screen daniblowscenefuckfast():
     modal True
@@ -1525,14 +1525,14 @@ hide slower
 hide pov
 mc "Fuck yeah... Now hold it still..."
 scene mcstrip19 with dissolve
-play sound "sounds/blow02.mp3"
+play sound "images/sounds/blow02.mp3"
 mc "Hold it..."
 scene mcstrip20 with dissolve
-play sound "v032/blow03.mp3"
+play sound "images/v032/blow03.mp3"
 mc "Let me help you get my shaft DEEPER down your hungry throat..."
 scene mcstrip21 with dissolve
 mc "Yeah, that's nice... Now keep going on your own, you can do it..."
-play channel1 "sounds/blow02.mp3"
+play channel1 "images/sounds/blow02.mp3"
 
 label DaniBlowHarderSlow:
 $ daniblowharderfast = False
@@ -1554,9 +1554,9 @@ if daniblowharderslow == False:
 show nexticon:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show pov:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen daniblowharderslow()
 screen daniblowharderslow():
     modal True
@@ -1597,9 +1597,9 @@ window hide
 show nexticon:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show pov:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen daniblowharderfast()
 screen daniblowharderfast():
     modal True
@@ -1639,9 +1639,9 @@ if daniblowharderslow == False:
 show nexticon:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show sceneicon:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen daniblowharderpovfuckslow()
 screen daniblowharderpovfuckslow():
     modal True
@@ -1681,9 +1681,9 @@ window hide
 show nexticon:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show sceneicon:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen daniblowharderpovfuckfast()
 screen daniblowharderpovfuckfast():
     modal True
@@ -1710,10 +1710,10 @@ hide faster
 hide slower
 hide pov
 mc "Oh fuck, I'm gonna blow..."
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 scene mcstripcum01 with dissolve
 stop channel1
-play channel1 "v031/boyorgasm02.mp3"
+play channel1 "images/v031/boyorgasm02.mp3"
 mc "Ohhhh!"
 window hide
 with hpunch
@@ -1734,7 +1734,7 @@ with dissolve
 show mcstripcum04:
     subpixel True
     linear 8.0 zoom 1.0 xpos -0.5 ypos -0.5
-play sound "sounds/splooge03.mp3"
+play sound "images/sounds/splooge03.mp3"
 if age >= 20:
     da "Looks like your erupting MEGA-DONG needed some fresh air! Look at that MONSTER SHOT!!!"
 if age >= 18 and age <= 19:
@@ -1743,7 +1743,7 @@ window hide
 with fastflash
 mc "AAAH! Oh God!!!"
 scene mcstripcum05 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 da "Keep going, cover me in your red-hot ball-batter!!!!"
 window hide
 with fastflash
@@ -1753,7 +1753,7 @@ with fastflash
 mc ".... The last of it... Phew..."
 stop channel1
 scene mcstripcum06 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 da "There's so much warm cum... We really gave them quite a show..."
 mc "And yet, they didn't even give us a tip. Ungrateful high-society pirates..."
 stop music
@@ -1774,7 +1774,7 @@ scene backstage10 with dissolve
 da "You can laugh all you want, at least I'm getting somewhere. I'd better get back to work, Tabitha has been looking at me strangely..."
 mc "Fine, I'll try and find out what's going on and I'll keep an eye on you also, Dani."
 
-play music "sounds/barmusic.mp3"
+play music "images/sounds/barmusic.mp3"
 scene frontbar01:
     subpixel True
     xpos 0.0
@@ -1842,7 +1842,7 @@ scene frontbar09 with dissolve
 mc "* Uh oh. And now the Mayor is being whisked away by this devious assassin Tabitha. I'd better follow him."
 label MoonStart:
 stop music
-play music "sounds/suspense.mp3"        
+play music "images/sounds/suspense.mp3"        
 scene backstage11 with dissolve
 mc "* Why did he go backstage? It looks like he's about to pick a gown... *"
 scene backstage12 with dissolve
@@ -1853,7 +1853,7 @@ menu:
     "Byzantium.":
         scene moonentrance02 with dissolve
         ta "WRONG ANSWER!"
-        play sound "sounds/knifecut.mp3"
+        play sound "images/sounds/knifecut.mp3"
         ta "And now, you DIE, just like Ra's Al-Ghul did..."
         show gameovericon:
             xpos 600 ypos 400
@@ -1865,7 +1865,7 @@ menu:
     "Password? What password?":
         scene moonentrance02 with dissolve
         ta "WRONG ANSWER!"
-        play sound "sounds/knifecut.mp3"
+        play sound "images/sounds/knifecut.mp3"
         ta "And now, you DIE, just like Ra's Al-Ghul did..."
         show gameovericon:
             xpos 600 ypos 400
@@ -1874,7 +1874,7 @@ menu:
 
 label SacrificeCeremony:
 stop music
-play music "v061/ominous.mp3" volume 0.5
+play music "images/v061/ominous.mp3" volume 0.5
 scene moontemple01:
     subpixel True
     xpos 0.0
@@ -1889,11 +1889,11 @@ mc "* Sergeant Dani is the sacrificial lamb? *"
 scene moontemple04 with dissolve
 mc "* She looks totally drugged out. Probably on Chromium. So I doubt she's playing along. *"
 scene moontemple05 with dissolve
-play sound "sounds/coldwind.mp3"
+play sound "images/sounds/coldwind.mp3"
 bk "BEHOLD the mighty power of Ra's Al-Ghul's shadow as it enters into this temple!"
 scene moontemple06 with dissolve
 ta "Here is the Dagger that killed Ra's Al-Ghul! Watch it GLOW with the anticipation of this unholy sacrifice!"
-play sound "sounds/audiencegasp.mp3"
+play sound "images/sounds/audiencegasp.mp3"
 bk "Hand it over. I alone can summon the Shadow Army of Ra's-Al-Ghul!!"
 scene moontemple07:
     subpixel True
@@ -1925,7 +1925,7 @@ lu "Just KILL her godammit! You have a mole in here, I recognize her, she works 
 ta "And I'll kill Mayor Krass and rid this city of him once and for all!"
 mc " *Damn it, now I need to reveal myself and do something, this is turning into total mayhem! *"
 stop music
-play music "sounds/battlemusic.mp3"
+play music "images/sounds/battlemusic.mp3"
 menu:
     "Attempt to seize the dagger (Super-Agility)":
         jump MoonDagger
@@ -1960,7 +1960,7 @@ menu:
             xpos 0.0
             linear 4.0 xpos -0.1        
         with dissolve
-        play sound "sounds/whoosh.mp3"
+        play sound "images/sounds/whoosh.mp3"
         bk "My dagger, My PRECIOUS Dagger!!"
         call Good
         scene moontemple21 with dissolve
@@ -1972,7 +1972,7 @@ menu:
             xpos 0.0
             linear 4.0 xpos -0.1        
         with dissolve
-        play sound "sounds/knifecut.mp3"
+        play sound "images/sounds/knifecut.mp3"
         mc "You want some of me, Tabitha? I want some of you too, I'm gonna take a bite off your arm!"
         ta "AAAH!"
         scene moontemple29 with dissolve
@@ -1984,10 +1984,10 @@ menu:
     "Throw the dagger to Emma Frost (+1 Villain)" if evilness >= 13:
         $ emmadagger = True
         scene moontemple20 with dissolve
-        play sound "sounds/whoosh.mp3"
+        play sound "images/sounds/whoosh.mp3"
         bk "My dagger, My PRECIOUS Dagger!!"
         call Evil
-        play sound "sounds/punch.mp3"
+        play sound "images/sounds/punch.mp3"
         hq "Take THAT, you BORE!"
         scene moontemple21 with dissolve
         ef "I have it! Now I can escape and leave you all to FIGHT, HA HA HA!"
@@ -1998,7 +1998,7 @@ menu:
             xpos 0.0
             linear 4.0 xpos -0.1        
         with dissolve
-        play sound "sounds/knifecut.mp3"
+        play sound "images/sounds/knifecut.mp3"
         mc "You want some of me, Tabitha? I want some of you too, I'm gonna take a bite off your arm!"
         ta "AAAH!"
         scene moontemple29 with dissolve
@@ -2009,7 +2009,7 @@ menu:
         
     "Keep the dagger":
         scene moontemple22 with dissolve
-        play sound "sounds/knifecut.mp3"
+        play sound "images/sounds/knifecut.mp3"
         ta "And now, you DIE, just like Ra's Al-Ghul did..."
         mc "AAAH! I was too greedy and selfish..."
         window hide
@@ -2022,7 +2022,7 @@ label DaggerNoAgility:
 scene moontemple23 with dissolve
 mc "I missed entirely! What a loser!"
 scene moontemple22 with dissolve
-play sound "sounds/knifecut.mp3"
+play sound "images/sounds/knifecut.mp3"
 ta "And now, take THIS!"
 mc "AAAH! That fucking hurts! Like I'm about to DIE..."
 window hide
@@ -2040,12 +2040,12 @@ if mccombat <= 1 or usedcombat <= 2:
     jump TabithaNoCombat
 $ usedcombat += 1
 scene moontemple26 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 mc "Ouch! That is LITERALLY below the belt!"
 ta "SuperVillains don't play by any RULES!"
 mk "Please, somebody help me, she's going to kill me!"
 scene moontemple27 with dissolve
-play sound "sounds/whoosh.mp3"
+play sound "images/sounds/whoosh.mp3"
 lc "Super-Heroes can also bend the rules! I'll take this dagger, thank you very much!"
 bk "What? Where did she come from???"
 scene moontemple28:
@@ -2053,7 +2053,7 @@ scene moontemple28:
     xpos 0.0
     linear 4.0 xpos -0.1        
 with dissolve
-play sound "sounds/knifecut.mp3"
+play sound "images/sounds/knifecut.mp3"
 mc "You don't play by the rules? Then neither do I, I'm gonna take a bite off your arm!"
 ta "AAAH!"
 bk "Tabitha, the Dagger! They've taken THE DAGGER!!!"
@@ -2070,7 +2070,7 @@ jump MoonEnd
 
 label TabithaNoCombat:
 scene moontemple22 with dissolve
-play sound "sounds/knifecut.mp3"
+play sound "images/sounds/knifecut.mp3"
 ta "You can't FIGHT FOR SHIT! Not against ME!"
 mc "AAAH! That fucking hurts! Like I'm about to DIE..."
 window hide
@@ -2081,7 +2081,7 @@ return
 
 label MoonEnd:
 stop music
-play sound "sounds/policemusic.mp3"
+play sound "images/sounds/policemusic.mp3"
 scene moontemple30 with dissolve
 cs02 "Everyone, FREEZE!"
 scene moontemple31 with dissolve
@@ -2102,14 +2102,14 @@ show screen calendar
 show screen statscreenicon
 show screen questscreenicon
 stop music
-play music "sounds/ccpdoffice.mp3"
+play music "images/sounds/ccpdoffice.mp3"
 scene ccpd01
 show ccpd01back
 with fade
 show sawyereyeblink at centerleft with dissolve
 cs01 "Thanks to you, we've arrested both Barbara Keen AND Harley Quiff. This is a glorious day for the CCPD!"
 window hide
-play sound "sounds/winning.mp3"
+play sound "images/sounds/winning.mp3"
 show mission07icon at poslocation
 $ renpy.pause(0.5, hard='True')
 show winicon at poswin
@@ -2137,7 +2137,7 @@ show dani03 at farleft with moveinleft
 if saveddani:
     da "Thanks for saving my life [hero]! You are a CCPD HERO now! And you will always be MY hero in my heart..."
     window hide
-    play sound "sounds/achievement.mp3"
+    play sound "images/sounds/achievement.mp3"
     show haremgirldani at posharem
     $ renpy.pause(0.5, hard='True')
     show haremgirltext at posharemtext
@@ -2210,7 +2210,7 @@ scene harleycell04 with dissolve
 voice "harley/jail08"
 hq "Oh well, I guess you'll just have to make sure I get out of here soon, won't ya puddin'?"
 mc "What do you mean?"
-play music "sounds/sexy08.mp3" volume 0.25
+play music "images/sounds/sexy08.mp3" volume 0.25
 scene harleycell06 with dissolve
 voice "harley/jail09"
 hq "I heard that you saw EVERYTHING at that crazy cult party! You definitely saw that nasty Batman assault me with a baseball bat didn't ya? * wink *"
@@ -2259,7 +2259,7 @@ scene harleycell13:
     zoom 1
     ease 10 xpos -0.05 ypos -0.05 zoom 1.05    
 with dissolve
-play sound "sounds/wow.mp3"
+play sound "images/sounds/wow.mp3"
 if age >= 20:
     voice "harley/jail19a"
     hq "My! You have such a MASSIVE manmeat for me, Mr Rapist!"
@@ -2275,13 +2275,13 @@ mc "I may not be the right man, but I have the right dong, so get working!"
 voice "harley/jail21"
 hq "Now you're getting the hang of it, Mr Rapist!"
 scene harleycell16 with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 mc "AAAH..."
 voice "harley/jail22"
 hq "I'll start from that end and make my way to the other side!"
 
-play channel1 "sounds/blow01.mp3" volume 0.75
-play channel2 "sounds/wank.mp3" volume 0.5
+play channel1 "images/sounds/blow01.mp3" volume 0.75
+play channel2 "images/sounds/wank.mp3" volume 0.5
 
 label HarleyBlowSlow:
 $ harleyblowfast = False
@@ -2303,9 +2303,9 @@ if harleyblowslow == False:
 show nexticon:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show pov:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen harleyblowslow()
 screen harleyblowslow():
     modal True
@@ -2346,9 +2346,9 @@ window hide
 show nexticon:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show pov:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen harleyblowfast()
 screen harleyblowfast():
     modal True
@@ -2388,9 +2388,9 @@ if harleyblowslow == False:
 show nexticon:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show sceneicon:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen harleyblowpovfuckslow()
 screen harleyblowpovfuckslow():
     modal True
@@ -2430,9 +2430,9 @@ window hide
 show nexticon:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show sceneicon:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen harleyblowpovfuckfast()
 screen harleyblowpovfuckfast():
     modal True
@@ -2465,10 +2465,10 @@ if age >= 18 and age <= 19:
 stop channel1
 stop channel2
 scene harleychoke01 with dissolve
-play sound "v061/blowgulp.mp3"
+play sound "images/v061/blowgulp.mp3"
 hq "Mmmmgggbb...I...gg-can...mm-do...IT!"
 mc "Not bad, but I think you need a little bit of help..."
-play channel2 "sounds/blow02.mp3"
+play channel2 "images/sounds/blow02.mp3"
 scene harleychoke02:
     subpixel True
     zoom 1
@@ -2487,12 +2487,12 @@ window hide
 show harleychoke
 pause
 stop channel2
-play sound "v061/blowend.mp3"
+play sound "images/v061/blowend.mp3"
     
 scene harleychoke06 with dissolve
 mc "And... Release."
 scene harleychoke07 with dissolve
-play sound "v031/cough.mp3"
+play sound "images/v031/cough.mp3"
 mc "Ah, that was good. For me. How was it for you? Not that I care."
 voice "harley/jail23"
 hq "* cough * Usually, I'm the one who fucks with people's heads!"
@@ -2524,7 +2524,7 @@ if age >= 18 and age <= 19:
 scene harleycell25 with dissolve
 mc "You won't need that, Harley Quiff!"
 scene harleycell26 with dissolve
-play sound "sounds/ripping.mp3"
+play sound "images/sounds/ripping.mp3"
 voice "harley/jail29"
 hq "That was my only pair! Are you CRAZY?"
 scene harleycell27 with dissolve
@@ -2534,14 +2534,14 @@ hq "What have I done to deserve this, Mr Rapist?"
 scene harleycell28 with dissolve
 mc "You've been a very NAUGHTY girl and I'm going to slap some SENSE into you..."
 scene harleycell29 with dissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 mc "... With THIS!"
 scene harleycell28 with dissolve
 voice "harley/jail31"
 hq "Oooh! Slap me again! I've been such a BAD girl!"
 show harleyslap
 window hide
-play channel1 [ "sounds/thud.mp3", "<silence .72>" ]
+play channel1 [ "images/sounds/thud.mp3", "<silence .72>" ]
 show harleyslap
 pause
 stop channel1
@@ -2555,11 +2555,11 @@ voice "harley/jail33"
 hq "Ooh, no Mr Rapist! Don't stick your massive wang inside my poor little innocent hole, please!"
 mc "Err... I'm going to say you're playing along and this isn't really rape. For Patreon rules purposes that is."
 scene harleycell32 with dissolve
-play sound "sounds/womancum01.mp3"
+play sound "images/sounds/womancum01.mp3"
 voice "harley/jail34"
 hq "UUUH, AAAH! That wasn't simulated, I can assure you, you're in SO DEEP already!"
 stop sound
-play channel2 "sounds/womansex05.mp3"
+play channel2 "images/sounds/womansex05.mp3"
 label HarleyPoundSlow:
 $ harleypoundfast = False
 window hide
@@ -2574,16 +2574,16 @@ hide faster
 hide slower
 hide front
 with dissolve
-play channel2 "sounds/womansex02.mp3"
+play channel2 "images/sounds/womansex02.mp3"
 if harleypoundslow == False:
     $ harleypoundslow = True
     mc "Damn you... * puff * I'm going to fuck you silly!"
 show nexticon:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show front:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen harleypoundslow()
 screen harleypoundslow():
     modal True
@@ -2617,7 +2617,7 @@ hide faster
 hide slower
 hide front
 with dissolve
-play channel2 "v031/womansex08.mp3"
+play channel2 "images/v031/womansex08.mp3"
 if harleypoundfast == False:
     $ harleypoundfast = True    
     voice "harley/jail35"
@@ -2626,9 +2626,9 @@ window hide
 show nexticon:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show front:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen harleypoundfast()
 screen harleypoundfast():
     modal True
@@ -2662,7 +2662,7 @@ hide faster
 hide slower
 hide front
 with dissolve
-play channel2 "sounds/womansex02.mp3"
+play channel2 "images/sounds/womansex02.mp3"
 if harleypoundslow == False:
     $ harleypoundslow = True
     hq "Do you like my little innocent sex-crazed hole, Mr Rapist?"
@@ -2670,9 +2670,9 @@ if harleypoundslow == False:
 show nexticon:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show sceneicon:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen harleypoundfrontfuckslow()
 screen harleypoundfrontfuckslow():
     modal True
@@ -2705,7 +2705,7 @@ hide front
 hide faster
 hide slower
 hide front
-play channel2 "v031/womansex08.mp3"
+play channel2 "images/v031/womansex08.mp3"
 if harleypoundfast == False:
     $ harleypoundfast = True    
     voice "harley/jail35"
@@ -2714,9 +2714,9 @@ window hide
 show nexticon:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show sceneicon:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen harleypoundfrontfuckfast()
 screen harleypoundfrontfuckfast():
     modal True
@@ -2746,20 +2746,20 @@ voice "harley/jail36"
 hq "Now is the perfect time to DUMP that load in my fertile womb, Mr Rapist!"
 mc "What? I..."
 stop channel2
-play channel2 "sounds/boyorgasm01.mp3"
+play channel2 "images/sounds/boyorgasm01.mp3"
 scene harleyfuckcum01:
     subpixel True
     xpos 0.0
     linear 4.0 xpos -0.1        
 with dissolve
-play channel3 "sounds/splooge02.mp3"
+play channel3 "images/sounds/splooge02.mp3"
 mc "......COMING! AAAH!"
 window hide 
 with fastflash
 voice "harley/jail37"
 hq "That's it, but it's not ENOUGH!"
 scene harleyfuckcum02 with dissolve
-play sound "sounds/womancum02.mp3"
+play sound "images/sounds/womancum02.mp3"
 voice "harley/jail38"
 hq "Just KEEP PUMPING PUDDIN'! I WANT YOUR BABY YOU HEAR ME!"
 window hide
@@ -2772,7 +2772,7 @@ with hpunch
 voice "harley/jail39"
 hq "I just want to make sure I'll get PREGNANT from your nutsauce!"
 scene harleyfuckcum04 with dissolve
-play sound "v032/womancum04.mp3"
+play sound "images/v032/womancum04.mp3"
 voice "harley/jail40"
 hq "So just REALLY POUND my uterus with your baby-making ball-batter, Mr Rapist!"
 window hide
@@ -2784,16 +2784,16 @@ hq "Have you dumped ENOUGH nutsauce in my belly you reckon? It sure seems to hav
 mc "I've dumped the biggest load you'll ever h..."
 scene harleyfuckcum06 with dissolve
 stop channel3
-play sound "sounds/splooge03.mp3"
+play sound "images/sounds/splooge03.mp3"
 voice "harley/jail42"
 hq "Back to the sender! Hee hee!"
 mc "What the?..."
 scene harleyfuckcum07 with dissolve
 stop channel2
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 voice "harley/jail43"
 hq "Get off me, Mr Rapist! Here, let me HELP YOU!"
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 mc "UUUH!"
 scene harleyfuckcum08 with dissolve
 voice "harley/jail44"
@@ -2813,7 +2813,7 @@ stop music
 show screen calendar
 show screen statscreenicon
 show screen questscreenicon
-play music "sounds/ccpdoffice.mp3"
+play music "images/sounds/ccpdoffice.mp3"
 scene ccpd01
 show ccpd01back
 with fade

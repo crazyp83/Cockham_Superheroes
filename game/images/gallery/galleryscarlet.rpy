@@ -1,6 +1,6 @@
 label ScarletGallery:
 stop channel3
-play channel3 "sounds/mental.mp3"
+play channel3 "images/sounds/mental.mp3"
 scene scarletbackground
 show scarletmaingallery at gallerypos01 with moveinleft
 call screen galleryscarlet()
@@ -22,31 +22,45 @@ screen galleryscarlet():
             xysize(300, 60)
             action [Hide ("galleryscarlet"), Jump ("ScarletGalleryAnim")]
     
-    if renpy.seen_image("scarlettpsych03"):
+    if renpy.seen_image("scarlettpsych03") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/scarletgallery01.png" xpos 400 ypos 100
             hover "gallery/scarletgallery01.png"
             action Jump ("ScarletGallery01")
     text "{font=Gui/Heroes Legend.ttf}Mind BE/PE{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext01
-    if renpy.seen_image("scarlettpsych03") == False:
+    if renpy.seen_image("scarlettpsych03") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 400 ypos 100
             hover "gallery/gallerylocked.png"
             action Jump ("ScarletGallery")
 
-    if renpy.seen_image("scarlettpsychmuscle03"):
+    if renpy.seen_image("scarlettpsychmuscle03") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/scarletgallery02.png" xpos 750 ypos 100
             hover "gallery/scarletgallery02.png"
             action Jump ("ScarletGallery02")
     text "{font=Gui/Heroes Legend.ttf}Mind FMG/PE{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext02
-    if renpy.seen_image("scarlettpsychmuscle03") == False:
+    if renpy.seen_image("scarlettpsychmuscle03") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 750 ypos 100
+            hover "gallery/gallerylocked.png"
+            action Jump ("ScarletGallery")
+
+    if renpy.seen_image("postastral01") or persistent.galUnlock:
+        imagebutton:
+            focus_mask True
+            idle "v082/scarletgallery03.png" xpos 1100 ypos 100
+            hover "v082/scarletgallery03.png"
+            action [Hide ("ScarletGallery01"), Jump ("ScarletGallery03")]
+    text "{font=Gui/Heroes Legend.ttf}Level 3 Ride{/font}" color "#8B0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext03
+    if renpy.seen_image("postastral01") == False and persistent.galUnlock == False:
+        imagebutton:
+            focus_mask True
+            idle "gallery/gallerylocked.png" xpos 1100 ypos 100
             hover "gallery/gallerylocked.png"
             action Jump ("ScarletGallery")
 
@@ -101,11 +115,11 @@ screen screenanimscarlet():
         ypos 800
         xysize(100, 100)        
         action [SetVariable ("animcount", 4), Show ("screenanimscarlet")]
-            
+
 label ScarletGallery01:
 stop channel3
 stop music
-play music "sounds/sexy14.mp3"
+play music "images/sounds/sexy14.mp3"
 window hide
 show psychevalback blurred:
     zoom 1.1 xoffset 0 yoffset -1000
@@ -144,7 +158,7 @@ sc "AAAH, my tits! They are GROWING!"
 hide scarlettpsych06
 show scarlettpsych07
 with dissolve
-play sound "sounds/ripping.mp3"
+play sound "images/sounds/ripping.mp3"
 mc "FUCK YEAH!"
 sc "Why are you thinking of me as a SEX OBJECT, [hero]?"
 hide psychevalback blurred
@@ -169,8 +183,10 @@ show scarlettpsych10
 with dissolve
 if age >= 20:
     sc "Are you saying that because you have an ALPHA-COCK?"
-if age >= 18 and age <= 19:
+if age >= 13 and age <= 19:
     sc "Are you saying that because you have a teenage ALPHA-COCK?"
+if age <= 12:
+    sc "Are you saying that because you have a pre-teen ALPHA-COCK?"
 hide psychevalback blurred
 hide scarlettpsych10
 show psychevalback blurred:
@@ -181,12 +197,12 @@ sc "And you would like to... AAAH!... stick it up my wet snatch?"
 hide scarlettpsych11
 show scarlettpsych12
 with dissolve
-play sound "sounds/womancum01.mp3"
+play sound "images/sounds/womancum01.mp3"
 mc "Yeah, now you're READY for my GIANT COCK!"
 scene scarlettpsychbackground02
 show scarlettpsych13
 with dissolve
-play sound "sounds/gasp.mp3"
+play sound "images/sounds/gasp.mp3"
 sc "What the??? This is MUCH BIGGER than I anticipated!"
 mc "Is it? I thought that was my normal size."
 sc "It's your IMAGINARY size! And it's much TOO LARGE, it will never fit!"
@@ -201,16 +217,18 @@ show psychprefuck01
 with dissolve
 if age >= 20:
     mc "Don't be scared and spread those thighs open for me. My 21-inch CUM-CANNON is about to give you a 21-gun salute!"
-if age >= 18 and age <= 19:
+if age >= 13 and age <= 19:
     mc "Don't be scared and spread those thighs open for me. My 21-inch teen CUM-CANNON is about to give you a 21-gun salute!"
+if age <= 12:
+    mc "Don't be scared and spread those thighs open for me. My 21-inch preteen CUM-CANNON is about to give you a 21-gun salute!"
 hide psychprefuck01
 show psychprefuck02
 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 sc "AAAH, your cock is already so deep inside me!"
 mc "What? That's just like the helmet. Brace yourself for the rest of my arm-thick shaft!"
 stop channel1
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 label PsychFuckSlowx:
 scene scarlettpsychbackground05
 show psychfuckslowvideo 
@@ -239,8 +257,10 @@ screen psychfuckslowscreenx():
 label PsychFuckFastx:
 if age >= 20:
     sc "I LOVE your giant horsedick! FUCK ME FASTER!"
-if age >= 18 and age <= 19:
+if age >= 13 and age <= 19:
     sc "I LOVE your giant teenage horsedick! FUCK ME FASTER!"
+if age <= 12:
+    sc "I LOVE your giant preteen horsedick! FUCK ME FASTER!"
 scene scarlettpsychbackground05
 show psychfuckfastvideo 
 with dissolve
@@ -340,17 +360,17 @@ hide pov
 show psychfuckcum01
 with dissolve
 stop channel1
-play channel1 "sounds/splooge01.mp3"
-play sound "sounds/boymoan05.mp3"
+play channel1 "images/sounds/splooge01.mp3"
+play sound "images/sounds/boymoan05.mp3"
 mc "And I can feel it ERUPTING, like a VOLCANO!"
 window hide
 with hpunch
 mc "RHAAA! Take my scalding seed!"
-play channel2 "sounds/boyorgasm01.mp3"
+play channel2 "images/sounds/boyorgasm01.mp3"
 hide psychfuckcum01
 show psychfuckcum02
 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 sc "You're BLASTING so DEEP inside my poor pussy! And you're OVERFLOWING IT!!!"
 window hide
 with fastflash
@@ -359,7 +379,7 @@ hide psychfuckcum02
 show psychfuckcum03
 with dissolve
 stop channel1
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 sc "Mmmmh, COVER my body in your filthy spunk, you horse-hung SUPERHERO!"
 window hide
 with fastflash
@@ -376,7 +396,7 @@ jump ScarletGallery
 
 label ScarletGallery02:
 stop channel3
-play music "sounds/sexy04.mp3"
+play music "images/sounds/sexy04.mp3"
 window hide
 show psychevalback blurred:
     zoom 1.1 xoffset 0 yoffset -1000
@@ -437,12 +457,12 @@ mc "FUCK YEAH!"
 hide scarlettpsychmuscle08
 show scarlettpsychmuscle09
 with dissolve
-play sound "sounds/womangroan.mp3"
+play sound "images/sounds/womangroan.mp3"
 pause 1.0
 hide scarlettpsychmuscle09
 show scarlettpsychmuscle10
 with dissolve
-play sound "sounds/womangroan.mp3"
+play sound "images/sounds/womangroan.mp3"
 pause 1.0
 mc "Pump those muscles, Ms Scarlet, you're getting me HARD!"
 hide scarlettpsychmuscle10
@@ -452,12 +472,12 @@ sc "Now watch THIS!"
 hide scarlettpsychmuscle08
 show scarlettpsychmuscle13
 with dissolve
-play sound "sounds/womangroan.mp3"
+play sound "images/sounds/womangroan.mp3"
 pause 1.0
 hide scarlettpsychmuscle13
 show scarlettpsychmuscle11
 with dissolve
-play sound "sounds/womangroan.mp3"
+play sound "images/sounds/womangroan.mp3"
 sc "BOTH OF THEM!"
 hide scarlettpsychmuscle11
 show scarlettpsychmuscle12
@@ -466,7 +486,7 @@ sc "I feel so STRONG!"
 hide scarlettpsychmuscle12
 show scarlettpsychmuscle14
 with dissolve
-play sound "sounds/womangroan.mp3"
+play sound "images/sounds/womangroan.mp3"
 sc "I could do it with weights that are TEN TIMES HEAVIER!"
 show scarlettpsychmuscle14 at farright with move
 show scarlettpsychmuscle16 at left with moveinleft
@@ -474,7 +494,7 @@ mc "How about you swing my kettlebell then?"
 hide scarlettpsychmuscle14
 show scarlettpsychmuscle15 at farright
 with dissolve
-play sound "sounds/gasp.mp3"
+play sound "images/sounds/gasp.mp3"
 sc "What is this??? Your cock has grown absolutely MASSIVE!!! I NEED to WORSHIP IT!"
 hide scarlettpsychmuscle15
 hide scarlettpsychmuscle16
@@ -486,19 +506,21 @@ sc "I LOVE IT! I can't even get halfway around its GIGANTIC girth!"
 hide scarlettpsychmuscle17
 show scarlettpsychmuscle18
 with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 mc "Oh God, you're licking directly INSIDE my cumhole!"
 hide scarlettpsychmuscle18
 show scarlettpsychmuscle19
 with dissolve
 if age >= 20:
     sc "And now... Ggglbb... I'm going to SUCK YOUR HUGE DONG!"
-if age >= 18 and age <= 19:
+if age >= 13 and age <= 19:
     sc "And now... Ggglbb... I'm going to SUCK YOUR HUGE TEENAGE DONG!"
+if age <= 12:
+    sc "And now... Ggglbb... I'm going to SUCK YOUR HUGE PRETEEN DONG!"
 hide scarlettpsychmuscle19
 show scarlettpsychmuscle20
 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 mc "Yeah, you're doing good, Ms Scarlet! Take a few more inches in!"
 hide scarlettpsychmuscle20
 show scarlettpsychmuscle21
@@ -507,8 +529,8 @@ mc "Oh FUCK! You're gonna suck the cum out of me!..."
 hide scarlettpsychmuscle21
 show scarlettpsychmuscle22
 with dissolve
-play channel1 "sounds/boyorgasm01.mp3"
-play sound "sounds/splooge01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
+play sound "images/sounds/splooge01.mp3"
 mc "AAAAH! CUMMING DIRECTLY DOWN YOUR GULLET!"
 window hide
 with fastflash
@@ -516,7 +538,7 @@ sc "* Ggggllllbbbb *"
 scene scarlettpsychbackground03
 show scarlettpsychmuscle23
 with dissolve
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 mc "FFF-UUUU-CCCKKK!!!!"
 window hide
 with hpunch
@@ -535,8 +557,10 @@ stop channel1
 stop sound
 if age >= 20:
     sc "Wow, your TITANIC fuckstick just came a gallon of cum all over me... I feel so DIRTY."
-if age >= 18 and age <= 19:
+if age >= 13 and age <= 19:
     sc "Wow, your TITANIC TEEN fuckstick just came a gallon of cum all over me... I feel so DIRTY."
+if age <= 12:
+    sc "Wow, your TITANIC PRETEEN fuckstick just came a gallon of cum all over me... I feel so DIRTY."
 mc "It's full of proteins, it will make your muscles GROW even more!"
 hide scarlettpsychmuscle25
 show scarlettpsychmuscle26
@@ -544,6 +568,16 @@ with dissolve
 mc "Hang on, why are you disappearing?"
 sc "I must have disconnec..."
 stop music
+stop channel1
+stop channel2
+jump ScarletGallery
+
+label ScarletGallery03:
+$ renpy.call_replay("PostAstralSex")
+stop music
+stop channel2
+stop channel1
+stop channel3
 stop channel1
 stop channel2
 jump ScarletGallery

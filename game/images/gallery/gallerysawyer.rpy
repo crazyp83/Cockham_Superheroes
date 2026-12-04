@@ -1,6 +1,6 @@
 label SawyerGallery:
 stop channel3
-play channel3 "sounds/policemusic.mp3"
+play channel3 "images/sounds/policemusic.mp3"
 scene sawyerbackground
 show sawyermaingallery at gallerypos01 with moveinleft
 call screen gallerysawyer()
@@ -22,42 +22,42 @@ screen gallerysawyer():
             xysize(300, 60)
             action [Hide ("gallerysawyer"), Jump ("SawyerGalleryAnim")]
     
-    if renpy.seen_image("sawyerfootcum01"):
+    if renpy.seen_image("sawyerfootcum01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/sawyergallery01.png" xpos 400 ypos 100
             hover "gallery/sawyergallery01.png"
             action Jump ("SawyerGallery01")
     text "{font=Gui/Heroes Legend.ttf}Footjob{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext01
-    if renpy.seen_image("sawyerfootcum01") == False:
+    if renpy.seen_image("sawyerfootcum01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 400 ypos 100
             hover "gallery/gallerylockedhint.png"
             action Jump ("SawyerGallery01hint")
 
-    if renpy.seen_image("sophiaoffice19"):
+    if renpy.seen_image("sophiaoffice19") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/sawyergallery02.png" xpos 750 ypos 100
             hover "gallery/sawyergallery02.png"
             action Jump ("SawyerGallery02")
     text "{font=Gui/Heroes Legend.ttf}3some w/ Sophia{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext02
-    if renpy.seen_image("sophiaoffice19") == False:
+    if renpy.seen_image("sophiaoffice19") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 750 ypos 100
             hover "gallery/gallerylocked.png"
             action Jump ("SawyerGallery")
 
-    if renpy.seen_image("wallsawyercum01"):
+    if renpy.seen_image("wallsawyercum01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/sawyergallery03.png" xpos 1100 ypos 100
             hover "gallery/sawyergallery03.png"
             action Jump ("SawyerGallery03")
     text "{font=Gui/Heroes Legend.ttf}Office Sex{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext03
-    if renpy.seen_image("wallsawyercum01") == False:
+    if renpy.seen_image("wallsawyercum01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 1100 ypos 100
@@ -76,7 +76,7 @@ call screen gallerysawyer()
 
 label SawyerGalleryAnim:
 stop channel3
-play channel3 "sounds/sexy14.mp3"
+play channel3 "images/sounds/sexy14.mp3"
 call screen screenanimsawyer()
 screen screenanimsawyer():
     modal True
@@ -131,7 +131,7 @@ screen screenanimsawyer():
             
 label SawyerGallery01:
 scene sawyerstrip01 with fade
-play music "sounds/sexy03.mp3"
+play music "images/sounds/sexy03.mp3"
 mc "* Oooh, she's getting undressed behind that curtain. Let's use my Super-Senses to see better..."
 scene sawyerstrip02b with dissolve
 mc "* That's much better, I can totally see through this ..., it's like it's transparent. I like that Super-Power... *"
@@ -151,19 +151,19 @@ scene sawyerprefoot01 with dissolve
 mc "Err... Sorry, I couldn't help it... Your body... It's so HOT!"
 cs02 "Is that so? Well, we can't go out with your giant cock sticking out like that for all to see. So I'm cancelling the mission for today."
 scene sawyerprefoot00 with dissolve
-play sound "sounds/dispatch.mp3"
+play sound "images/sounds/dispatch.mp3"
 cs02 "Chief Sawyer here. Tell Mrs Porker to come back tomorrow with apologies from the CCPD."
 scene sawyerprefoot02 with dissolve
 stop sound
 cs02 "As for you... you deserve a PUNISHMENT for the crime of \"Misuse of Superpowers\"!"
 mc "Uh oh..."
 cs02 "Get on your knees and lick my feet!"
-play channel1 "sounds/sexy03.mp3"
+play channel1 "images/sounds/sexy03.mp3"
 scene sawyerprefoot03 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 cs02 "A bit higher now. While I tame that hard BEAST of yours..."
 scene sawyerprefoot04 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 cs02 "That's good... You like my fishnet stockings, don't you, naughty boy?"
 mc "Yes, Captain Sawyer."
 if age >= 20:
@@ -171,7 +171,7 @@ if age >= 20:
 if age == 18 or age == 19:
     cs02 "It's time to take the edge off your donkey-dick then. Lie against the sofa on the floor and let my FEET work that giant teeenage meat!"
 show sawyerfootslowstart
-play channel2 "sounds/wank.mp3"
+play channel2 "images/sounds/wank.mp3"
 scene sawyerfootslowvideo with dissolve
 window hide
 $ renpy.pause(3.0, hard='True')
@@ -193,7 +193,7 @@ with dissolve
 cs02 "Ooh yeah, you're real close, you're spattering pre-cum all over the pl..."
 scene sawyerfootcum02 with dissolve
 stop channel2
-play channel2 "sounds/boyorgasm01.mp3"
+play channel2 "images/sounds/boyorgasm01.mp3"
 mc "AAAAH!"
 window hide
 with fastflash
@@ -209,7 +209,7 @@ cs02 "YES IT IS! This is what happens when you MISUSE YOUR SUPERPOWERS!"
 stop channel1
 stop channel2
 scene sawyerfootcum04 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Aaah... I came too much..."
 cs02 "And now you're TIRED and USELESS. So much for that so-called Super-Studliness Captain MILF warned me about. My FEET defeated YOUR superpower!"
 scene sawyerfootcum05 with dissolve
@@ -227,12 +227,12 @@ mc "I sure do, Captain Sawyer, I soundly defeated Poison Ivy and I now have the 
 scene sophiaoffice16 with dissolve
 so "Really? Oh my God, this is the most exciting day of my life, even better than when one of my students went as far as lifting my skirt in the shool corridor! Please give me that antidote!"
 cs01 "Please drink only a small amount, we need to make large quantities out of it for the other inflicted women, I'm sure Vayne Industries will oblige."
-play music "sounds/sexy04.mp3"
+play music "images/sounds/sexy04.mp3"
 scene sophiaoffice17 with dissolve
 mc "And I would suggest you take your top off, you wouldn't want to rip your bra..."
 cs01 "* sigh *"
 scene sophiaoffice18 with dissolve
-play sound "v032/gulp.mp3"
+play sound "images/v032/gulp.mp3"
 cs01 "That's enough Mrs Porker!"
 scene sophiaboobsmall with dissolve
 mc "Now let's see if it worked... In real-time."
@@ -240,7 +240,7 @@ show sophiaboobgrowvideo
 $ renpy.pause(1.0, hard='True')
 hide sophiaboobgrowvideo
 show sophiaboobbig
-play sound "sounds/wow.mp3"
+play sound "images/sounds/wow.mp3"
 so "Wow!"
 show nexticon:
     xpos 1750 ypos 1020    
@@ -261,7 +261,7 @@ screen sophiaslowmoxx():
         action Jump ("SophiaBoobsEndxx")    
 
 label SophiaBoobsSlowmoxx:
-play sound "v032/wowslow.mp3"
+play sound "images/v032/wowslow.mp3"
 hide slowmoicon
 hide nexticon
 hide sophiaboobbig
@@ -274,7 +274,7 @@ hide nexticon
 hide slowmoicon
 mc "Wow indeed..."
 scene sophiaoffice19 with dissolve
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 so "I just LOVE my new big tits! What about you, Mr [hero]?"
 scene sophiaoffice20 with dissolve
 mc "I can safely say that I love them too."
@@ -295,27 +295,27 @@ if age >= 18 and age <= 19:
 mc "Ooh yeah! Perfectly adequate!"
 scene sophiaoffice23 with dissolve
 cs01 "Then let's get her ready for her sentence!"
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 window hide 
 with hpunch
 so "Oooh! I'm really going to get PUNISHED this time!"
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 scene sophiaoffice24 with dissolve
 mc "Interesting pose..."
 cs01 "That way, I can lick her pussy while you take her from the other end."
 scene sophiaoffice25 with dissolve
 so "Oooh, Captain Sawyer!"
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 mc "I'm gonna have to kneel to fuck her mouth properly then."
 scene sophiapreblow01 with dissolve
 so "Your cock is just... too MASSIVE, Mr Officer [hero]!"
 cs01 "Your sentence includes gagging on a monstercock, Mrs Porker!"
 mc "Also, the dev somehow always manages to make it fit."
 scene sophiapreblow02 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 mc "See? It fits just fine..."
 stop sound
-play channel1 "v032/blow03.mp3"
+play channel1 "images/v032/blow03.mp3"
 $ sophiablowslowxx = False
 
 label SophiaBlowSlowxx:
@@ -487,14 +487,14 @@ if age >= 8 and age <= 19:
     mc "Let me first see how far she can take my fat teen pole..."
 scene sophiaoffice30 with dissolve
 stop channel1
-play sound "sounds/blow02.mp3"
+play sound "images/sounds/blow02.mp3"
 mc "Damn, almost to the balls!"
 window hide 
 with hpunch
 so "GGGGllll..."
 scene sophiaoffice31 with dissolve
 stop sound
-play sound "v031/cough.mp3"
+play sound "images/v031/cough.mp3"
 mc "Well done, you must have taken like, 15 inches or something. God only knows where they went."
 cs01 "Now for the next part of your sentence. I authorize [hero] here to fuck you senseless on my desk!"
 mc "Alright!"
@@ -502,7 +502,7 @@ scene sophiaoffice32 with dissolve
 mc "Let's get this show on the road. Since Mrs Porker here is still recovering from barely being able to breathe for the last fifteen minutes, I'll take matters in my own hands."
 so "Dear Lord, I'm in for a mighty POUNDING!"
 scene sophiaoffice33 with dissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 so "Oooh, you're so rough and MANLY, Mr Officer [hero]!"
 scene sophiaoffice34 with dissolve
 mc "I won't ask if you're ready, cos this is part of your SENTENCE!"
@@ -521,7 +521,7 @@ show sophiadeskslowvideo behind sophiadeskpovslowvideo
 show sophiadeskslowvideo behind sophiadeskfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex03.mp3"
+play channel1 "images/sounds/womansex03.mp3"
 hide sophiadeskpovslowvideo
 hide sophiadeskfastvideo
 if sophiadeskslowxx == False:
@@ -561,7 +561,7 @@ show sophiadeskpovslowvideo behind sophiadeskslowvideo
 show sophiadeskpovslowvideo behind sophiadeskpovfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex03.mp3"
+play channel1 "images/sounds/womansex03.mp3"
 hide sophiadeskslowvideo
 hide sophiadeskpovfastvideo
 if sophiadeskslowxx == False:
@@ -606,7 +606,7 @@ show sophiadeskfastvideo behind sophiadeskslowvideo
 show sophiadeskfastvideo behind sophiadeskpovfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 hide sophiadeskslowvideo
 hide sophiadeskpovfastvideo
 pause
@@ -652,7 +652,7 @@ show sophiadeskpovfastvideo behind sophiadeskpovslowvideo
 show sophiadeskpovfastvideo behind sophiadeskfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 hide sophiadeskpovslowvideo
 hide sophiadeskfastvideo
 pause
@@ -691,8 +691,8 @@ cs01 "I think she's begging for your cum, [hero]. Fill her up, turn her slutty p
 mc "Oh fuck, you girls are so nast..."
 scene sophiadeskcum01 with dissolve
 stop channel1
-play channel1 "sounds/boyorgasm01.mp3"
-play sound "sounds/splooge02.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
+play sound "images/sounds/splooge02.mp3"
 mc "...AAAAH!"
 window hide
 with hpunch
@@ -703,19 +703,19 @@ window hide
 with fastflash
 cs01 "Keep pumping that fat load deep inside her pussy and shut her up!"
 scene sophiadeskcum03 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 mc "Take that Mrs Porker, RHAAA!"
 window hide
 with hpunch
 so "Sssooo much CUM, AAAH!"
 scene sophiadeskcum04 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 mc "I've got MORE for your hungry hole!"
 window hide
 with fastflash
 cs01 "Keep going, I want you to empty yourself!"
 scene sophiadeskcum03 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 mc "AAAH, yes!"
 scene sophiadeskcum04 with dissolve
 mc "Here you go!"
@@ -728,7 +728,7 @@ with hpunch
 cs01 "You did good, she's overfilled with your [age]yo scum..."
 scene sophiadeskcum05 with dissolve
 stop channel1
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 so "You've turned my fuckhole inside out... I don't think I will ever be able to feel my hubby's tiny dick ever again. Or any of my pupils' for that matter."
 mc "Now, as you may have noticed, I am still HARD, despite the monstrous load I just dumped inside Mrs Porker."
 scene sophiadeskcum06 with dissolve
@@ -745,7 +745,7 @@ mc "Try me!"
 cs01 "Fine, go and sit down on the sofa and wait for us..."
 scene sophiadeskcum08 with dissolve
 cs01 "I'm gonna hold this monster tight while we slowly lick the whole shaft to a mighty explosion!"
-play channel1 "sounds/lick01.ogg"
+play channel1 "images/sounds/lick01.ogg"
 $ sophialickslowxx = False
 
 label SophiaLickSlowxx:
@@ -912,18 +912,18 @@ hide sceneicon
 hide pov
 mc "Oh God, oh..."
 scene sophialickcum01 with dissolve
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 so "He's leaking pre-slime like a faucet!"
 cs01 "That means he's about to bust his nut."
 scene sophialickcum02 with dissolve
 stop channel1
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 so "Let my tongue take him over the edge then..."
 scene sophialickcum03 with dissolve
 mc "AAAH!"
 window hide
 with hpunch
-play sound "sounds/wow.mp3"
+play sound "images/sounds/wow.mp3"
 so "Oh my God, it's flying so high up!"
 scene sophialickcum04 with dissolve
 if age >= 20:
@@ -943,10 +943,10 @@ with fastflash
 so "My face has been BUKKAKED! And so has yours, Captain Sawyer!"
 scene sophialickcum06 with dissolve
 stop channel1
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 so "Mmmh, it's so thick and chunky."
 cs01 "And there's so much of it..."
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 so "* lick * I'm going to have to buy new outfits to fit my bigger tits... Hopefully, that will lead to some of my students feeling up some new fabric."
 cs01 "I think it's time for you to get cleaned up and go back to your family, Mrs Porker."
 cs01 "And for you to go back to the gallery..."
@@ -958,7 +958,7 @@ jump SawyerGallery
 label SawyerGallery03:
 stop channel3
 stop music
-play music "sounds/sexy02.mp3"
+play music "images/sounds/sexy02.mp3"
 scene sawyerprelick01
 cs01 "I suppose you want me to help you get a hardon?"
 mc "That would help. Sexual intercourse is best with a HARD dick."
@@ -988,7 +988,7 @@ pause
 mc "Yeah, I know that."
 cs01 "And I see that your cock is now ROCK-HARD."
 scene sawyerprelick05 with dissolve
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 cs01 "I can feel it pushing against my back... It's so amazingly HUGE!"
 if age >= 20:
     mc "Yep, eighteen inches of SUPER-HERO COCK right there for you, Captain Sawyer..."
@@ -1002,7 +1002,7 @@ scene sawyerprelick07 with dissolve
 cs01 "I'm gonna hold this monster tight while I slowly lick the whole shaft to a mighty explosion!"
 $ sawyerlickslowx = False
 
-play channel1 "sounds/lick01.ogg"
+play channel1 "images/sounds/lick01.ogg"
 label SawyerLickSlowx:
 window hide
 $ sawyerlickfastx = False
@@ -1166,11 +1166,11 @@ hide sceneicon
 hide pov
 mc "Oh God, oh..."
 scene sawyerlickcum01 with dissolve
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 cs01 "You're leaking pre-slime like a faucet! That means you're about to bust your nut!"
 scene sawyerlickcum02 with dissolve
 stop channel1
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 mc "AAAH!"
 window hide
 with hpunch
@@ -1195,17 +1195,17 @@ with hpunch
 mc "AAAH, AAAAH!"
 scene sawyerlickcum05 with dissolve
 stop channel1
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 cs01 "Mmmh, it's so thick and chunky. And there's so much of it..."
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 cs01 "I've defeated your mighty cock once ag..."
 scene sawyerprefuck01 with dissolve
-play sound "sounds/gasp.mp3"
+play sound "images/sounds/gasp.mp3"
 mc "No you haven't! I'm only just STARTING to have fun!"
 cs01 "What? You're... LIFTING ME UP WITH YOUR COCK???"
 mc "That's right, and I'm going to pound your pussy against the wall now!"
 scene sawyerprefuck02 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 mc "So let me help you get these panties down..."
 scene sawyerprefuck03 with dissolve
 cs01 "You're so... ROUGH. You're gonna fuck my poor pussy while I'm still CAKED in your cum?"
@@ -1217,7 +1217,7 @@ cs01 "Fine, get on with it, just FUCK M..."
 hide sawyerprefuck04
 show sawyerprefuck05
 with fastdissolve
-play sound "sounds/spanking.mp3"
+play sound "images/sounds/spanking.mp3"
 mc "Shut up and let me do the talking!"
 hide sawyerprefuck05
 show sawyerprefuck04
@@ -1226,7 +1226,7 @@ cs01 "Ouch! Why did you do that..."
 hide sawyerprefuck04
 show sawyerprefuck05
 with fastdissolve
-play sound "sounds/spanking.mp3"
+play sound "images/sounds/spanking.mp3"
 cs01 "AAAH! I'm at your service!"
 scene sawyerprefuck06 with dissolve
 mc "Good, now let's start the FUCKING!"
@@ -1244,11 +1244,11 @@ show sawyerwallslowvideo behind sawyerwallpovslowvideo
 show sawyerwallslowvideo behind sawyerwallfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex05.mp3"
+play channel1 "images/sounds/womansex05.mp3"
 hide sawyerwallfastvideo
 hide sawyerwallpovslowvideo
 show sawyerfuckbackground at sawyerstreetbackground behind sawyerwallslowvideo
-if sawyerwallsloxw == False:
+if sawyerwallslowx == False:
     $ sawyerwallslowx = True
     cs01 "You fuck me so good... AAAH!"
 window hide
@@ -1283,7 +1283,7 @@ show sawyerwallpovslowvideo behind sawyerwallpovfastvideo
 show sawyerwallpovslowvideo behind sawyerfuckbackground
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex05.mp3"
+play channel1 "images/sounds/womansex05.mp3"
 hide sawyerfuckbackground
 hide sawyerwallslowvideo
 hide sawyerwallpovfastvideo
@@ -1325,7 +1325,7 @@ show sawyerwallfastvideo behind sawyerwallpovfastvideo
 show sawyerwallfastvideo behind sawyerwallslowvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 hide sawyerwallslowvideo
 hide sawyerwallpovfastvideo
 show sawyerfuckbackground at sawyerstreetbackgroundb behind sawyerwallfastvideo
@@ -1371,7 +1371,7 @@ show sawyerwallpovfastvideo behind sawyerwallpovslowvideo
 show sawyerwallpovfastvideo behind sawyerfuckbackground
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 hide sawyerfuckbackground
 hide sawyerwallfastvideo
 hide sawyerwallpovslowvideo
@@ -1407,51 +1407,51 @@ hide faster
 hide slower
 hide sceneicon
 hide pov
-cs01 "You're TEARING my pussy apart, please just me give your seed, I WANT IT!"
+cs01 "You're TEARING my pussy apart, please just give me your seed, I WANT IT!"
 stop channel1
 scene wallsawyercum01 with dissolve
-play channel1 "v031/boyorgasm02.mp3"
-play channel2 "sounds/splooge02.mp3"
+play channel1 "images/v031/boyorgasm02.mp3"
+play channel2 "images/sounds/splooge02.mp3"
 mc "Fuck, OH, here it comes!"
 window hide
 with fastflash
 cs01 "I can take your load, I can tak..."
 scene wallsawyercum02 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 cs01 "...AAAAH, I'm cumming!"
 window hide
 with hpunch
 mc "I'm gonna FLOOD your insides Maggie, RHAAA!"
 scene wallsawyercum03 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 cs01 "You're pumping so much cum, I can't believe it!"
 window hide
 with hpunch
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 cs01 "Show me what a STUD you are, pull it out and douse my back with your mighty spunk!"
 scene wallsawyercum04 with dissolve
 stop channel2
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 mc "AAAAH, FUCK!"
 window hide
 with fastflash
 cs01 "That's it, EMPTY YOUR BALLS ON ME, AAAH!" 
 scene wallsawyercum05 with dissolve
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 cs01 "Oh my God, you're just a CUM MACHINE!"
 window hide
 with hpunch
-play sound "sounds/splat.ogg"
+play sound "images/sounds/splat.ogg"
 mc "Y...YES, RHAAA! A little bit more..."
 scene wallsawyercum06 with dissolve
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 cs01 "STILL?"
 window hide
 with fastflash
 mc "Fuck yeah, AAAH!"
 scene wallsawyercum07 with dissolve
 stop channel1
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Phew..."
 cs01 "You've made such a mess... I'm gonna have to call Sergeant Dani to help me clean all this nasty [age]yo spunk..."
 mc "Oooh, can I watch?"

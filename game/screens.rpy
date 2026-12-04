@@ -187,7 +187,7 @@ screen input(prompt):
             text prompt style "input_prompt"
             input id "input"
 
-style input_prompt is default
+style input_prompt is say_dialogue1
 
 style input_prompt:
     xalign gui.dialogue_text_xalign
@@ -297,7 +297,7 @@ screen navigation():
         style_prefix "navigation"
 
         xpos gui.navigation_xpos
-        yalign 0.5
+        yalign 0.2
 
         spacing gui.navigation_spacing
 
@@ -314,8 +314,6 @@ screen navigation():
         textbutton _("Load") action ShowMenu("load")
 
         textbutton _("Preferences") action ShowMenu("preferences")
-
-        textbutton _("Patreon") text_color "#f96854" action OpenURL("https://www.patreon.com/epiclust")
 
         if _in_replay:
 
@@ -337,7 +335,18 @@ screen navigation():
             ## The quit button is banned on iOS and unnecessary on Android.
             textbutton _("Quit") action Quit(confirm=not main_menu)
 
-        imagebutton idle "icons/epicbanner.png" hover "icons/epicbanner.png" xpos 0 ypos 0 focus_mask True action OpenURL("https://www.patreon.com/epiclust")
+    imagebutton:
+        auto "gui/subscribestar_%s.png"
+        xpos 60
+        ycenter 740
+        focus_mask True
+        action OpenURL("https://subscribestar.adult/epiclust")
+    imagebutton:
+        auto "gui/discord_%s.png"
+        xpos 60
+        ycenter 840
+        focus_mask True
+        action OpenURL("https://discord.gg/XfPcWsXnBj")
 
 style navigation_button is gui_button
 style navigation_button_text is gui_button_text
@@ -559,7 +568,7 @@ screen about():
             ## gui.about is usually set in options.rpy.
             if gui.about:
                 text "[gui.about!t]\n"
-            text _("{size=20}{font=gui/Heroes Legend.ttf}A game by Epiclust, also developer of Apocalypse. Android version by the66. {/font}{/size}")
+            text _("{size=20}{font=gui/Heroes Legend.ttf}A game by Epiclust, also developer of Barbarian Conquests. Android version by the66. {/font}{/size}")
             text _("\n")            
             text _("{size=20}{font=gui/Heroes Legend.ttf}Please follow me on my {a=https://timdonehy200.deviantart.com}{size=20}{font=gui/Heroes Legend.ttf}Deviant Art{/font}{/size}{/a} page. {/font}{/size}")
             text _("\n")            
@@ -589,29 +598,48 @@ screen changelog():
             ## gui.about is usually set in options.rpy.
             if gui.about:
                 text "[gui.about!t]\n"
-            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Mission08 implemented. Talk to Excella or Ada Wang to trigger. (allows either Excella or Ada to join harem){/font}{/size}")
+            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} Naughty galleries accessible by pressing \"g\" in-game!{/font}{/size}")
+            text _("\n")
+            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Super-Combat Fight Scene with Black Widow and She-Hulk at the gym. Fail then Win. (THREESOME, HJ, BJ, VAGINAL, impregnate She-Hulk on Villain Route){/font}{/size}")
+            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Level 3 dream scene wth Angela on Hero Route (ANAL).{/font}{/size}")
+            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Level 3 dream scene wth Demona on Villain Route (ANAL).{/font}{/size}")
+            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Sexy pregnancy scene with Captain MILF in her room at night if she has been impregnated (BREASTFEEDING).{/font}{/size}")
+            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Scene with Ms Scarlet at Arkham Asylum. (Fight Batman and Superman, then SEX with Scarlet - reach Level 3 Super-Strength, needs to have beaten BW and She-Hulk first){/font}{/size}")
+            text _("\n")
+            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} Previous changelog for version 0.8\n {/font}{/size}")
+            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Several sexy scenes at the gym with Captain MILF and the Black Widow. {/font}{/size}")
+            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Level 3 solo bedroom Sex with Captain MILF (VAGINAL, impregnation possible).{/font}{/size}")
+            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Level 3 handjob from Powergirl at the pool available. {/font}{/size}")
+            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Level 3 Audit Girl jacuzzi cleaning scene (VAGINAL).{/font}{/size}")
+            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Level 3 Emma Frost SEX scene (BLOWJOB, VAGINAL).{/font}{/size}")
+            text _("\n")
+            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Powergirl can join the Harem. Meet her at night in her room to trigger. Two separate paths (hero and villain). {/font}{/size}")
+            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Quest08 implemented. Talk to Captain MILF in hall and then Lara Crotch to trigger. (SEX with Queen Mera){/font}{/size}")
+            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Levelling up to Level 3 implemented. Need to have finished all quests and missions so far plus have all possible girls in Harem. {/font}{/size}")
+            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Post-leveling up SEX THREESOME with Captain MILF and Lara. Lara can join Harem. (ANAL, BLOWJOB, TITJOB){/font}{/size}")
+            text _("\n")
+            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} Previous changelog for version 0.7\n {/font}{/size}")
+            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Mission08 implemented. Talk to Excella or Ada Wang to trigger. (allows either Excella or Ada to join Harem){/font}{/size}")
             text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Anal SEX scene with Excella Gionne if chose to help the Mafia in Mission 08. {/font}{/size}")
             text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Anal SEX scene with Ada Wang if chose to help triad in Mission 08. {/font}{/size}")
             text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Extra SEX scene with Audit Girl in the gym. {/font}{/size}")
             text _("\n")
-            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} Naughty galleries accessible by pressing \"g\" in-game!{/font}{/size}")
-            text _("\n")
             text _("{size=40}{font=gui/Boogaloo-Regular.ttf} Previous changelogs for versions 0.6\n {/font}{/size}")
-            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Mission07 implemented. Talk to Captain MILF to trigger. (BLOWJOB with Dani, SEX with Harley (voiced), allows Sergeant Dani to join harem){/font}{/size}")
+            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Mission07 implemented. Talk to Captain MILF to trigger. (BLOWJOB with Dani, SEX with Harley (voiced), allows Sergeant Dani to join Harem){/font}{/size}")
             text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Visit Mayor after completing mission to receive missing gift. {/font}{/size}")
             text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Captain MILF can join the Harem on Hero Route, extra scene with her in her room at night (VAGINAL SEX). {/font}{/size}")
             text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Extra SEX scene with Emma Frost on Villain Route (ANAL SEX). {/font}{/size}")
             text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Some v04 slow vids redone to 60fps. {/font}{/size}")
             text _("\n")
             text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - 2 new gym scenes with She-Hulk available, visit her to trigger option (FMG). {/font}{/size}")
-            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - SEX scene with the Black Widow and Natalya in her room at night (THREESOME). Allows for the BW to join harem. {/font}{/size}")
-            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - TWO new SEX cenes with Wonder Woman in her room at night. One repeatable, allows for her to join harem. (TITFUCK, ANAL) {/font}{/size}")
+            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - SEX scene with the Black Widow and Natalya in her room at night (THREESOME). Allows for the BW to join Harem. {/font}{/size}")
+            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - TWO new SEX scenes with Wonder Woman in her room at night. One repeatable, allows for her to join Harem. (TITFUCK, ANAL) {/font}{/size}")
             text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - New Harem Girls screen and Agent Natalya added to dossier (available from Stats screen). {/font}{/size}")
             text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - All v05 upwards slow vids redone to 60fps. {/font}{/size}")
             text _("\n")
             text _("{size=40}{font=gui/Boogaloo-Regular.ttf} Previous changelogs for versions 0.5\n {/font}{/size}")
             text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Major SEX scene with Captain MILF in her room at night (TITJOB, FOOTJOB, ANAL). {/font}{/size}")
-            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - SEX scene with Excella Gionne (go to mafia loc to launch). {/font}{/size}")
+            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - SEX scene with Excella Gionne (go to Mafia loc to launch). {/font}{/size}")
             text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - New sexy scene with Audit Girl in the gym. {/font}{/size}")
             text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Continuation of Lois Pane BDSM training in her flat (VAGINAL). {/font}{/size}")
             text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - New SEX scene with She-Hulk after fucking Emma Frost in her office (if she has escaped). {/font}{/size}")
@@ -719,11 +747,11 @@ screen changelog():
             text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - GAMEPLAY: This will be used in the future for Super-Power progress. {/font}{/size}")
             text _("\n")
             text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Audit Girl costume quest implemented. Another quest also available. {/font}{/size}")
-            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Mission 01  implemented. Sex with Sophia Porker, optional footjob by Captain Sawyer (Super-Senses needed) {/font}{/size}")
+            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Mission 01 implemented. Sex with Sophia Porker, optional footjob by Captain Sawyer (Super-Senses needed) {/font}{/size}")
             text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Compound locations: MC room, girls' rooms, pool, main hall, library, added. {/font}{/size}")
             text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Cockham City map implemented with 2 locations added. {/font}{/size}")
             text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Side naughty scenes: Twister game with Wonder Woman, photoshoot session with Lois Pane, Back rub with Audit Girl, jerk off in jacuzzi. {/font}{/size}")
-            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Quest screen with hints implemented (all mssions and quests so far are EASY). {/font}{/size}")
+            text _("{size=40}{font=gui/Boogaloo-Regular.ttf} - Quest screen with hints implemented (all missions and quests so far are EASY). {/font}{/size}")
 
 ## This is redefined in options.rpy to add text to the about screen.
 define gui.about = ""
@@ -1015,6 +1043,9 @@ screen preferences(show_voice_ext=False):
                     textbutton _("After Choices") action Preference("after choices", "toggle")
                     textbutton _("Transitions") action InvertSelected(Preference("transitions", "toggle"))
 
+                vbox:
+                    style_prefix "check"
+                    textbutton _("Unlock All Galleries") action If(not persistent.galUnlock, Confirm(_("Be aware that temporarily unlocking the gallery will spoil game content!\nAre you sure?"), ToggleVariable("persistent.galUnlock"), NullAction()), ToggleVariable("persistent.galUnlock"))
 
             null height (4 * gui.pref_spacing)
 

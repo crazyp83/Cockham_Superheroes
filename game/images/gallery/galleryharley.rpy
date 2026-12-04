@@ -1,6 +1,6 @@
 label HarleyGallery:
 stop channel3
-play channel3 "sounds/sexy08.mp3"
+play channel3 "images/sounds/sexy08.mp3"
 scene harleybackground
 show harleymaingallery at gallerypos01 with moveinleft
 call screen galleryharley()
@@ -22,42 +22,42 @@ screen galleryharley():
             xysize(300, 60)
             action [Hide ("galleryharley"), Jump ("HarleyGalleryAnim")]
     
-    if renpy.seen_image("harleybikini01"):
+    if renpy.seen_image("harleybikini01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/harleygallery01.png" xpos 400 ypos 100
             hover "gallery/harleygallery01.png"
             action Jump ("HarleyGallery01")
     text "{font=Gui/Heroes Legend.ttf}Anal Rape{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext01
-    if renpy.seen_image("harleybikini01") == False:
+    if renpy.seen_image("harleybikini01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 400 ypos 100
             hover "gallery/gallerylockedhint.png"
             action Jump ("HarleyGallery01hint")
 
-    if renpy.seen_image("harleystore07"):
+    if renpy.seen_image("harleystore07") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/harleygallery02.png" xpos 750 ypos 100
             hover "gallery/harleygallery02.png"
             action Jump ("HarleyGallery02")
     text "{font=Gui/Heroes Legend.ttf}Lingerie Store{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext02
-    if renpy.seen_image("harleystore07") == False:
+    if renpy.seen_image("harleystore07") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 750 ypos 100
             hover "gallery/gallerylocked.png"
             action Jump ("HarleyGallery")
 
-    if renpy.seen_image("harleycell01"):
+    if renpy.seen_image("harleycell01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/harleygallery03.png" xpos 1100 ypos 100
             hover "gallery/harleygallery03.png"
             action Jump ("HarleyGallery03")
     text "{font=Gui/Heroes Legend.ttf}Jail Sex{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext03
-    if renpy.seen_image("harleycell01") == False:
+    if renpy.seen_image("harleycell01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 1100 ypos 100
@@ -117,10 +117,10 @@ screen screenanimharley():
         ypos 800
         xysize(100, 100)        
         action [SetVariable ("animcount", 3), Show ("screenanimharley")]
-            
+
 label HarleyGallery01:
 stop channel3
-play music "sounds/sexy04.mp3"
+play music "images/sounds/sexy04.mp3"
 scene harleyplace02 with fade
 mc "Where is she?..."
 window hide
@@ -185,12 +185,12 @@ mc "I'm not supposed to get aroused by a Super-Villainess!..."
 voice "harley/lair15"
 hq "Give me a softie, I dare ya!"
 mc "No! I must resis..."
-play sound "sounds/buzz.mp3"
+play sound "images/sounds/buzz.mp3"
 scene harleyelectric with hpunch
 mc "What the hell, what is this?"
 voice "harley/lair16"
 hq "This thing is just ELECTRIC! Y'know, [hero]? I always thought there was a spark between us..."
-play sound "sounds/buzz.mp3"
+play sound "images/sounds/buzz.mp3"
 scene harleyelectric with hpunch
 mc "Hey, you crazy bitch, stop this, I don't have Super-Resistance to electric shock yet!"
 voice "harley/lair17"
@@ -225,7 +225,7 @@ mc "A sign of what?"
 voice "harley/lair23"
 hq "A sign you're ready to stick your superhero pud in my ASS!"
 stop music
-play channel2 "sounds/crazytrain.mp3"
+play channel2 "images/sounds/crazytrain.mp3"
 voice "harley/lair24"
 hq "Let's start slow and then bring up the pace to INSANE speeds!"
 jump HarleyBikiniFuckbx
@@ -235,7 +235,7 @@ voice "harley/lair25"
 hq "First stop! Choo-choo! All sane people disembark!"
 label HarleyBikiniFuckbx:
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 scene harleysidebackground blurred
 show harleysidevideo 
 with dissolve
@@ -262,7 +262,7 @@ voice "harley/lair25"
 hq "First stop! Choo-choo! All sane people disembark!"
 label HarleyBikiniFuckZoombx:
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 scene harleyassbackground blurred at harleyassbackgroundpos01
 show harleyassvideo 
 with dissolve
@@ -289,7 +289,7 @@ voice "harley/lair26"
 hq "All aboard, ha ha ha, this is the express train to CRAZYTOWN!"
 label HarleyBikiniFuckFastbx:
 stop channel1
-play channel1 "sounds/womansex03.mp3"
+play channel1 "images/sounds/womansex03.mp3"
 scene harleysidebackground blurred
 show harleysidefastvideo 
 with dissolve
@@ -323,7 +323,7 @@ voice "harley/lair26"
 hq "All aboard, ha ha ha, this is the express train to CRAZYTOWN!"
 label HarleyBikiniFuckZoomFastbx:
 stop channel1
-play channel1 "sounds/womansex03.mp3"
+play channel1 "images/sounds/womansex03.mp3"
 scene harleyassbackground blurred at harleyassbackgroundpos02
 show harleyassfastvideo 
 with dissolve
@@ -357,7 +357,7 @@ voice "harley/lair27"
 hq "Don't you move Puddin', I'm going off the rails on the crazy train!"
 label HarleyBikiniFuckFasterbx:
 stop channel1
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 scene harleysidebackground blurred
 show harleysideveryvideo 
 with dissolve
@@ -391,7 +391,7 @@ voice "harley/lair27"
 hq "Don't you move Puddin', I'm going off the rails on the crazy train!"
 label HarleyBikiniFuckZoomFasterbx:
 stop channel1
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 scene harleyassbackground blurred at harleyassbackgroundpos03
 show harleyassveryvideo 
 with dissolve
@@ -431,14 +431,14 @@ stop channel2
 scene harleyassbackground blurred
 show harleybikinicum01
 with dissolve
-play sound "sounds/splooge02.mp3"
-play channel1 "sounds/boyorgasm01.mp3"
+play sound "images/sounds/splooge02.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 mc "DAMN, FUCK, AAAHHHHH!"
 window hide
 with fastflash
 voice "harley/lair30"
 hq "You gotta listen to my words, fuck ME, YEAH!"
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 hide harleybikinicum01
 show harleybikinicum02
 with fastdissolve
@@ -455,7 +455,7 @@ show harleybikinicum01
 with fastdissolve
 voice "harley/lair34"
 hq "Not enough, I want MORE!"
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 hide harleybikinicum01
 show harleybikinicum02
 with fastdissolve
@@ -468,7 +468,7 @@ mc "AAAH!"
 hide harleybikinicum01
 show harleybikinicum02
 with fastdissolve
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 voice "harley/lair36"
 hq "and even MORE!"
 window hide
@@ -483,7 +483,7 @@ hq "You're getting there Puddin'!"
 scene harleyassbackground blurred
 show harleybikinicum04
 with dissolve
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 voice "harley/lair39"
 hq "Mama gonna paint this office with cum!"
 window hide
@@ -492,10 +492,10 @@ mc "Godam, I can't..."
 scene harleycumbackground
 show harleybikinicum05
 with dissolve
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 voice "harley/lair40"
 hq "Sure you can, and even if you can't, you WILL! HA HA HA!"
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 scene harleysidebackground blurred
 show harleybikinicum06
 with dissolve
@@ -503,18 +503,18 @@ voice "harley/lair41"
 hq "Oooh, I can feel it, I hear the voices in my vagina! Isn't that just CRAZY?"
 window hide
 with fastflash
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 mc "You're... DRAINING MY NUTS!"
 window hide
 with fastflash
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 voice "harley/lair42"
 hq "That's the idea, silly!"
 mc "I can't come THAT much!"
 voice "harley/lair43"
 hq "Too late, you JUST DID! And it's POURING cum out of my backhole!" 
 stop channel1
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 scene harleycumbackground
 show harleybikinicum07
 with dissolve
@@ -531,7 +531,6 @@ stop channel3
 stop channel1
 stop channel2
 jump HarleyGallery
-
 label HarleyGallery02:
 stop music
 stop channel3
@@ -545,7 +544,7 @@ hq "Na, I want something else, so get me something SEXY you stupid bitch!"
 ka "Yy..yes ma'am, of course!"
 scene harleystore07 with dissolve
 mc "Kate is clearly being FORCED to comply at batpoint. But I need to see more before intervening... Also, I want to see what sexy outfit Harley will be wearing next."
-play music "sounds/sexy08.mp3"
+play music "images/sounds/sexy08.mp3"
 scene harleystore08:
     subpixel True
     xpos 0.0
@@ -585,10 +584,10 @@ hq "My pussy is welcoming you with open legs!"
 scene harleystore16 with dissolve
 hq "Go on, have a good lick, twist that tongue in there!"
 scene harleystore17 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 hq "Mmh, yes, just like that, mamma's gonna paint your face with white juice!"
 scene harleystore18 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 hq "Sweetie, you're getting mommy's bazookas all tingly!"
 scene harleystore12 with dissolve
 hq "That was good, now it's my turn to return the favor. So get naked, my sweet girl, cos Mamma has a SURPRISE for you!"
@@ -599,7 +598,7 @@ ka "Wh.. What are you going to do with this???"
 jo "It's getting steamy in here, I'll just, like, polish my gun real quick..."
 hq "Do it quietly puddin, I can hear your voices inside my head!"
 scene harleystore21 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 hq "Isn't it tasty, darlin'? Hang on, I'm the one choking on it, silly me!"
 hq "Just come over here and I'll let your backdoor have a real good taste of it too!"
 scene harleystore22 with dissolve
@@ -607,15 +606,15 @@ ka "I've never had something this huge inside my hole, please be gentle, Ms Quif
 hq "It's not that big, I've had bigger, so don't ya worry! Your ass looks ready to swallow it whole!"
 ka "But, no, plea..."
 scene harleystore23 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 ka "AAAH!"
 hq "Tada! I always wanted to be a magician and make stuff disappear inside holes. But I'm stuck with a clown..."
 jo "Not clown, Joker!"
 scene harleystore24 with dissolve
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 hq "How deep is that rabid hole, only one way to find out!"
 window hide
-play channel2 "sounds/moan04.ogg"
+play channel2 "images/sounds/moan04.ogg"
 show harleystoredildo with dissolve
 pause
 stop channel2
@@ -623,11 +622,11 @@ scene harleystore24 with fastdissolve
 hq "How about we have a DEEPER look at that gaping hole of yours?"
 ka "No, please Ms Quiff, this is too deep already, I can't take that much!"
 scene harleystore25 with dissolve
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 ka "AAAAAHHHH!"
 hq "I’m sorry girl, I’m just a terrible person I guess."
 scene harleystore26 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 hq "Well, look at that, your ass looks happier than your face!"
 scene harleystore27 with dissolve
 hq "I wonder if it'll be THRILLED if I go EVEN DEEPER?"
@@ -636,8 +635,8 @@ ka "NO, I BEG YOU!"
 mc "Maybe I should do something now. Even if I am quite intrigued to see how deep she can take it..."
 scene harleystore28 with dissolve
 stop music
-play music "sounds/dark.mp3"
-play sound "sounds/moan04.ogg"
+play music "images/sounds/dark.mp3"
+play sound "images/sounds/moan04.ogg"
 mc "Drop that dildo! And that gun!"
 hq "What a party-pooper, boo-hoo!"
 scene harleystore29 with dissolve
@@ -660,7 +659,7 @@ scene harleystore33 with dissolve
 jo "Now you just stand over there while we escape, and don't you move an inch, or I put a bullet in your DONG!"
 scene harleystore34 with dissolve
 hq "Don't smile puddin', it's for the camera!"
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 window hide
 with fastflash
 jo "I used to think my life was a tragedy, but now I realize it's a comedy! Ha ha ha!"
@@ -702,7 +701,7 @@ scene harleycell04 with dissolve
 voice "harley/jail08"
 hq "Oh well, I guess you'll just have to make sure I get out of here soon, won't ya puddin'?"
 mc "What do you mean?"
-play music "sounds/sexy08.mp3" volume 0.5
+play music "images/sounds/sexy08.mp3" volume 0.5
 scene harleycell06 with dissolve
 voice "harley/jail09"
 hq "I heard that you saw EVERYTHING at that crazy cult party! You definitely saw that nasty Batman assault me with a baseball bat didn't ya? * wink *"
@@ -751,7 +750,7 @@ scene harleycell13:
     zoom 1
     ease 10 xpos -0.05 ypos -0.05 zoom 1.05    
 with dissolve
-play sound "sounds/wow.mp3"
+play sound "images/sounds/wow.mp3"
 if age >= 20:
     voice "harley/jail19a"
     hq "My! You have such a MASSIVE manmeat for me, Mr Rapist!"
@@ -767,13 +766,13 @@ mc "I may not be the right man, but I have the right dong, so get working!"
 voice "harley/jail21"
 hq "Now you're getting the hang of it, Mr Rapist!"
 scene harleycell16 with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 mc "AAAH..."
 voice "harley/jail22"
 hq "I'll start from that end and make my way to the other side!"
 
-play channel1 "sounds/blow01.mp3" volume 0.75
-play channel2 "sounds/wank.mp3" volume 0.5
+play channel1 "images/sounds/blow01.mp3" volume 0.75
+play channel2 "images/sounds/wank.mp3" volume 0.5
 
 $ harleyblowslowx = False
 
@@ -959,10 +958,10 @@ if age >= 18 and age <= 19:
 stop channel1
 stop channel2
 scene harleychoke01 with dissolve
-play sound "v061/blowgulp.mp3"
+play sound "images/v061/blowgulp.mp3"
 hq "Mmmmgggbb...I...gg-can...mm-do...IT!"
 mc "Not bad, but I think you need a little bit of help..."
-play channel2 "sounds/blow02.mp3"
+play channel2 "images/sounds/blow02.mp3"
 scene harleychoke02:
     subpixel True
     zoom 1
@@ -981,11 +980,11 @@ window hide
 show harleychoke
 pause
 stop channel2
-play sound "v061/blowend.mp3"
+play sound "images/v061/blowend.mp3"
 scene harleychoke06 with dissolve
 mc "And... Release."
 scene harleychoke07 with dissolve
-play sound "v031/cough.mp3"
+play sound "images/v031/cough.mp3"
 mc "Ah, that was good. For me. How was it for you? Not that I care."
 voice "harley/jail23"
 hq "* cough * Usually, I'm the one who fucks with people's heads!"
@@ -1017,7 +1016,7 @@ if age >= 18 and age <= 19:
 scene harleycell25 with dissolve
 mc "You won't need that, Harley Quiff!"
 scene harleycell26 with dissolve
-play sound "sounds/ripping.mp3"
+play sound "images/sounds/ripping.mp3"
 voice "harley/jail29"
 hq "That was my only pair! Are you CRAZY?"
 scene harleycell27 with dissolve
@@ -1027,14 +1026,14 @@ hq "What have I done to deserve this, Mr Rapist?"
 scene harleycell28 with dissolve
 mc "You've been a very NAUGHTY girl and I'm going to slap some SENSE into you..."
 scene harleycell29 with dissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 mc "... With THIS!"
 scene harleycell28 with dissolve
 voice "harley/jail31"
 hq "Oooh! Slap me again! I've been such a BAD girl!"
 show harleyslap
 window hide
-play channel1 [ "sounds/thud.mp3", "<silence .72>" ]
+play channel1 [ "images/sounds/thud.mp3", "<silence .72>" ]
 show harleyslap
 pause
 stop channel1
@@ -1048,11 +1047,11 @@ voice "harley/jail33"
 hq "Ooh, no Mr Rapist! Don't stick your massive wang inside my poor little innocent hole, please!"
 mc "Err... I'm going to say you're playing along and this isn't really rape. For Patreon rules purposes that is."
 scene harleycell32 with dissolve
-play sound "sounds/womancum01.mp3"
+play sound "images/sounds/womancum01.mp3"
 voice "harley/jail34"
 hq "UUUH, AAAH! That wasn't simulated, I can assure you, you're in SO DEEP already!"
 stop sound
-play channel2 "sounds/womansex05.mp3"
+play channel2 "images/sounds/womansex05.mp3"
 $ harleypoundslowx = False
 
 label HarleyPoundSlowx:
@@ -1069,7 +1068,7 @@ hide faster
 hide slower
 hide front
 with dissolve
-play channel2 "sounds/womansex02.mp3"
+play channel2 "images/sounds/womansex02.mp3"
 if harleypoundslowx == False:
     $ harleypoundslowx = True
     mc "Damn you... * puff * I'm going to fuck you silly!"
@@ -1112,7 +1111,7 @@ hide faster
 hide slower
 hide front
 with dissolve
-play channel2 "v031/womansex08.mp3"
+play channel2 "images/v031/womansex08.mp3"
 if harleypoundfastx == False:
     $ harleypoundfastx = True    
     voice "harley/jail36"
@@ -1157,7 +1156,7 @@ hide faster
 hide slower
 hide front
 with dissolve
-play channel2 "sounds/womansex02.mp3"
+play channel2 "images/sounds/womansex02.mp3"
 if harleypoundslowx == False:
     $ harleypoundslowx = True
     hq "Do you like my little innocent sex-crazed hole, Mr Rapist?"
@@ -1200,7 +1199,7 @@ hide front
 hide faster
 hide slower
 hide front
-play channel2 "v031/womansex08.mp3"
+play channel2 "images/v031/womansex08.mp3"
 if harleypoundfastx == False:
     $ harleypoundfastx = True    
     voice "harley/jail36"
@@ -1241,20 +1240,20 @@ voice "harley/jail36"
 hq "Now is the perfect time to DUMP that load in my fertile womb, Mr Rapist!"
 mc "What? I..."
 stop channel2
-play channel2 "sounds/boyorgasm01.mp3"
+play channel2 "images/sounds/boyorgasm01.mp3"
 scene harleyfuckcum01:
     subpixel True
     xpos 0.0
     linear 4.0 xpos -0.1        
 with dissolve
-play channel3 "sounds/splooge02.mp3"
+play channel3 "images/sounds/splooge02.mp3"
 mc "......COMING! AAAH!"
 window hide 
 with fastflash
 voice "harley/jail37"
 hq "That's it, but it's not ENOUGH!"
 scene harleyfuckcum02 with dissolve
-play sound "sounds/womancum02.mp3"
+play sound "images/sounds/womancum02.mp3"
 voice "harley/jail38"
 hq "Just KEEP PUMPING PUDDIN'! I WANT YOUR BABY YOU HEAR ME!"
 window hide
@@ -1267,7 +1266,7 @@ with hpunch
 voice "harley/jail39"
 hq "I just want to make sure I'll get PREGNANT from your nutsauce!"
 scene harleyfuckcum04 with dissolve
-play sound "v032/womancum04.mp3"
+play sound "images/v032/womancum04.mp3"
 voice "harley/jail40"
 hq "So just REALLY POUND my uterus with your baby-making ball-batter, Mr Rapist!"
 window hide
@@ -1279,16 +1278,16 @@ hq "Have you dumped ENOUGH nutsauce in my belly you reckon? It sure seems to hav
 mc "I've dumped the biggest load you'll ever h..."
 scene harleyfuckcum06 with dissolve
 stop channel3
-play sound "sounds/splooge03.mp3"
+play sound "images/sounds/splooge03.mp3"
 voice "harley/jail42"
 hq "Back to the sender! Hee hee!"
 mc "What the?..."
 scene harleyfuckcum07 with dissolve
 stop channel2
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 voice "harley/jail43"
 hq "Get off me, Mr Rapist! Here, let me HELP YOU!"
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 mc "UUUH!"
 scene harleyfuckcum08 with dissolve
 voice "harley/jail44"

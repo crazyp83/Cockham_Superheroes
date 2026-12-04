@@ -92,7 +92,7 @@ menu:
         show auditeyeblink
         with fastdissolve
         jump LibraryAuditGirlDialogue
-    "I know where we can get you a costume for you." if loclingerie == False and knowlingerie:
+    "I know where we can get you a costume." if loclingerie == False and knowlingerie:
         hide auditeyeblink
         show allleagueaudit04
         with fastdissolve
@@ -158,8 +158,10 @@ menu:
         ag "Alright. I guess I do start to stink a bit..."
         mc "Yeah, good thing no one has Super-Smell in this compound or they w..."
         ag "Alright, I get it!"
-        if mclevel02:
+        if mclevel02 and lclevel03 == False:
             jump AuditJacuzziLevel02
+        if mclevel03:    
+            jump AuditJacuzziLevel03
         jump AuditJacuzzi
     "I feel tense. I think I need a massage. From YOU." if loclingerie and mclevel02 == False:
         hide auditeyeblink
@@ -226,7 +228,7 @@ menu:
             breathe
         mc "Err..."        
         jump LibraryMILFDialogue
-    "I'm loooking for a book.":
+    "I'm looking for a book.":
         cm "Then you're in the right place, this is the library. What book are you after?"
         mc "Something about HOT SEX. We can read it together if you'd like... * wink *"
         hide librarymilf02
@@ -252,7 +254,7 @@ menu:
         hide librarymilf03
         show librarymilf04
         with fastdissolve
-        cm "Fine, I'll do that. Because you're my sweet tenant and you always pay your rent on time. And I'm level 3 in SuUper-Resistance!"
+        cm "Fine, I'll do that. Because you're my sweet tenant and you always pay your rent on time. And I'm level 3 in Super-Resistance!"
         mc "Be careful though, there's also a ghost in there."
         cm "Pff!"
         scene librarymilfbackground
@@ -273,7 +275,7 @@ menu:
             breathe
         cm "Here's your board game. I took the first one I saw on the shelf for obvious reasons... Now go back to your room and try and sleep..."
         $ inventorytwister = True
-        play sound "sounds/achievement.mp3"
+        play sound "images/sounds/achievement.mp3"
         show questwondertwister at poslocation
         $ renpy.pause(0.5, hard='True')
         show winicon at poswin
@@ -291,7 +293,7 @@ menu:
         show librarymilf04
         with fastdissolve
         cm "I suppose so... Well, there is a store downtown that has exclusive rights to sell superhero costumes... Whether they have HER size..."
-        play sound "sounds/skill.mp3"
+        play sound "images/sounds/skill.mp3"
         show auditquestcostumeprogress01 at poslocation
         $ renpy.pause(0.5, hard='True')
         mc "Great, I'll take her there then!"
@@ -325,7 +327,7 @@ menu:
 label CompoundLibraryTwister:
 scene library02a with dissolve
 mc "So, fourth shelf on the left..."
-play sound "sounds/glitch.mp3"
+play sound "images/sounds/glitch.mp3"
 scene library02b with fastdissolve
 $ renpy.pause(0.2, hard=True)
 scene library02a with fastdissolve
@@ -335,10 +337,10 @@ $ renpy.pause(0.2, hard=True)
 scene library02a with fastdissolve
 $ renpy.pause(0.3, hard=True)
 scene library02b with fastdissolve
-mc "Ah, shit, what happened? I can't see a  damn thing."
+mc "Ah, shit, what happened? I can't see a damn thing."
 scene library04 with dissolve
 mc "I think this is where the game shelf should be..."
-play sound "sounds/coldwind.mp3"
+play sound "images/sounds/coldwind.mp3"
 scene library04 with hpunch
 mc "It's super-cold in here suddenly, I..."
 if mcresistance >= 1:
@@ -346,7 +348,7 @@ if mcresistance >= 1:
 
 label FleeTwister:
 $ fleeghost = True
-play music "sounds/lalala.mp3"
+play music "images/sounds/lalala.mp3"
 mc "What's that sound???"
 window hide
 show ghost01:
@@ -363,7 +365,7 @@ stop music
 scene libraryauditbackground
 show auditeyeblink
 with fade
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 ag "So did you find the game shelf?"
 mc "I just saw a ghost!"
 hide auditeyeblink
@@ -388,7 +390,7 @@ $ usedresistance += 1
 mc "I'll just take whatever game I can grab and leave quickly before I freeze to death..."
 window hide
 $ inventorytwister = True
-play sound "sounds/achievement.mp3"
+play sound "images/sounds/achievement.mp3"
 show questwondertwister at poslocation
 $ renpy.pause(0.5, hard='True')
 show winicon at poswin

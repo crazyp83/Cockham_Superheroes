@@ -6,12 +6,12 @@ if seenloisflat:
     jump LoisBedroom
 if seenloisflat == False:
     $ seenloisflat  = True
-    play music "sounds/nightsounds.mp3"
+    play music "images/sounds/nightsounds.mp3"
     scene loisflatentrance01 with fade
     mc "Ah, this is the address..."
     stop music
     scene loisflatentrance02 with dissolve    
-    play sound "sounds/doorbell.mp3"
+    play sound "images/sounds/doorbell.mp3"
     mc "I hope she's in and that I didn't come for nothing."    
     if mclevel02 == False:
         scene loisflatentrance03 with dissolve
@@ -22,7 +22,7 @@ if seenloisflat == False:
 
 label LoisBedroom:
 stop channel1
-play channel1 "sounds/sexy04.mp3"
+play channel1 "images/sounds/sexy04.mp3"
 scene loisbedroom01 with dissolve
 if loistoldbedroom:
     lp "So, what are you into for tonight's BDSM entertainment? I need to feel some PAIN. Lots of it."
@@ -76,13 +76,13 @@ label LoisSlapHand:
 scene loisrack03 with dissolve
 mc "A naughty girl needs to have her ass SLAPPED!"
 lp "You're so strong, it's going to HURT a LOT!"
-play sound "sounds/slap.mp3"
+play sound "images/sounds/slap.mp3"
 scene loisrack04 with dissolve
 mc "Take that, you filthy slut!"
 scene loisrack03 with dissolve
 lp "AAH! MORE! MORE please! I deserve it!"
 window hide
-play music [ "sounds/slap.mp3", "<silence .7>" ]
+play music [ "images/sounds/slap.mp3", "<silence .7>" ]
 scene loisrackhand
 pause
 stop music
@@ -93,12 +93,12 @@ scene loisrack05 with dissolve
 mc "A filthy girl like you needs to have her ass SLAPPED! By a HARD COCK!"
 lp "Your giant shaft is so HEAVY, it's going to HURT a LOT!"
 scene loisrack06 with dissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 mc "Take that, you filthy slut!"
 scene loisrack05 with dissolve
 lp "AAH! MORE! MORE please! I deserve it!"
 window hide
-play music [ "sounds/thud.mp3", "<silence .8>"]
+play music [ "images/sounds/thud.mp3", "<silence .8>"]
 scene loisrackcock
 pause
 stop music
@@ -115,10 +115,10 @@ if age >= 18 and age <= 19:
     lp "It's so BIG. you're such a fucking TEEN BULLSTUD!"
 mc "You got that right, Lois!"
 scene loispresuck01 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 lp "Call me \"cumdump\", that's what I am. YOUR cumdump. Fuck my mouth with your monster schlong!"
 scene loispresuck02 with dissolve
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 mc "You want that dick, don't you, cumdump? Here it comes!"
 stop sound
 window hide
@@ -128,7 +128,7 @@ hide faster
 hide slower
 show loissuckslowvideo behind loissuckfastvideo
 pause 1.0
-play music "sounds/blow02.mp3"
+play music "images/sounds/blow02.mp3"
 hide loissuckfastvideo with dissolve
 if loissucktold01 == False:
     mc "Slowly to begin with... Yeah, just like that..."
@@ -137,7 +137,7 @@ if loissucktold01 == False:
 show cum:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 
 call screen loissuckslow()
 screen loissuckslow():
@@ -161,12 +161,12 @@ hide slower
 mc "That throat is so warm, I think I'm going to face-fuck you FASTER, whether you're ready or not!"
 lp "* gllur *"
 stop music
-play music "sounds/blow01.mp3"
+play music "images/sounds/blow01.mp3"
 hide loissuckslowvideo with dissolve
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 
 call screen loissuckfast()
 screen loissuckfast():
@@ -188,7 +188,7 @@ hide slower
 hide faster
 mc "That's it, cumdump, I'm going to..."
 stop music
-play music "sounds/splooge02.mp3"
+play music "images/sounds/splooge02.mp3"
 scene loissuckcum01 with dissolve
 mc "...FUCKING BLOW!!!"
 window hide
@@ -207,19 +207,19 @@ with fastflash
 mc "And now I'm gonna cover your face in my seed!"
 stop music
 scene loissuckcum04 with dissolve
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 lp "Oooh, you're STILL cumming?"
 window hide
 with fastflash
 mc "FUCK YEAH, YOU BET, AAAH!"
 scene loissuckcum05 with dissolve
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 lp "You're blasting like a stallion on fire!"
 window hide
 with fastflash
 mc "OOOH, DAMN RIGHT! Take those last half-dozen shots then!"
 scene loissuckcum06 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "You did well. Swallowing ounces of my ball-batter like that."
 lp "I'm... so glad to have served you well, Master."  
 mc "That was a nice little appetizer, don't you agree?"
@@ -258,7 +258,7 @@ lp "I'm... ready to serve you. In ANY which way you desire."
 mc "Good. Then I'll untie you, but keep your wrists bound."
 scene loissofa05 with dissolve
 lp "Wh... What should I do, Master?"
-mc "I think you know perfectly well. Grind you ass on my ROCKHARD shaft and you'd better MAKE ME CUM or you will face SEVERE punishment!"
+mc "I think you know perfectly well. Grind your ass on my ROCKHARD shaft and you'd better MAKE ME CUM or you will face SEVERE punishment!"
 stop sound
 window hide
 label LoisSofaSlow:  
@@ -267,7 +267,7 @@ hide faster
 hide slower
 show loissofaslowvideo behind loissofafastvideo
 pause 1.0
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 hide loissofafastvideo with dissolve
 if loissofatold01 == False:
     mc "Slowly to begin with... Yeah, just like that..."
@@ -277,7 +277,7 @@ if loissofatold01 == False:
 show cum:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
      
 call screen loissofaslow()
 screen loissofaslow():
@@ -300,13 +300,13 @@ hide faster
 show loissofafastvideo behind loissofaslowvideo
 mc "Now move those glutes FASTER!"
 lp "Of course, my ass is here to make you EXPLODE with desire!"
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 window hide
 hide loissofaslowvideo with dissolve
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 
 call screen loissofafast()
 screen loissofafast():
@@ -332,7 +332,7 @@ scene loissofacum01 with dissolve
 hide loissofaslowvideo
 hide loissofafastvideo
 mc "...FUCKING BLOW!!!"
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 window hide
 with fastflash
 mc "AAAH!"
@@ -342,7 +342,7 @@ window hide
 with fastflash
 mc "...from, RHOOAAAAR!"
 scene loissofacum03 with dissolve
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 lp "You're such a fucking STALLION, Master!"
 window hide
 with fastflash
@@ -353,11 +353,11 @@ window hide
 with fastflash
 lp "I belong to YOU, Master, ONLY YOU!"
 scene loissofacum05 with dissolve
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 lp "Are you... finished Master? I'm totally CAKED in your warm boycum..."
 mc "Yeah, for now. Turn round and suck the afterdregs..."
 scene loissofacum06 with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 if age >= 20:
     lp "Did I do good Master? Did I satiate your monster cum-cannon well enough?"
 if age >= 18 and age <= 19:
@@ -369,7 +369,7 @@ label LoisPostScene:
 mc "Now I want you to change into something more provocative, befitting of a little cock-slut like you. I want to see some TITTIES, you hear me? And call me MASTER!"
 lp "Y...Yes, Master..."
 scene loisshame00 with fade
-play music "sounds/sexy04.mp3"
+play music "images/sounds/sexy04.mp3"
 lp "Is this better Master?"
 mc "Yeah, come forward, my little cock-slave..."
 scene loisshame01a with dissolve
@@ -390,54 +390,54 @@ if age >= 18 and age <= 19:
     lp "Y... Yes, Master. I am entirely devoted to your monster teenage phallus."
 mc "Then come and worship it!"
 scene loisshame04 with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 mc "I'm drooling pre-cum all over your face. I'm marking my TERRITORY. You know why?"
 lp "Because I'm your cock-slut?"
 scene loisshame05 with dissolve
 mc "And ONLY MY cock-slut!"
 scene loisshame06 with fastdissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 mc "Now remember this!"
 scene loisshame05 with dissolve
 lp "Yes Master!"
 scene loisshame06 with fastdissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 mc "I think you need a few more cock-slaps to your face to really understand what this means..."
 scene loisshame05 with dissolve
 $ renpy.pause(.5, hard='True')
 scene loisshame06 with fastdissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 $ renpy.pause(0.2, hard='True')
 scene loisshame05 with dissolve
 $ renpy.pause(.5, hard='True')
 scene loisshame06 with fastdissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 $ renpy.pause(0.2, hard='True')
 scene loisshame05 with dissolve
 $ renpy.pause(.5, hard='True')
 scene loisshame06 with fastdissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 $ renpy.pause(0.2, hard='True')
 scene loisshame05 with dissolve
 mc "Because what it means is that I don't want you to see Clarke Kunt again! EVER!"
 scene loisshame06 with fastdissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 mc "Did you get that?"
 scene loisshame05 with dissolve
 lp "Y... Yes Master..."
 mc "And to seal the contract, I'm signing with my CUM!"
 scene loisshame07 with dissolve
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 mc "AAAH, it's coming..."
 scene loisshame08 with dissolve
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 mc "FUCK, RHAAA!!!"
 window hide
 with fastflash
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 lp "I belong to you, Master!"
 scene loisshame09 with dissolve
-play sound "sounds/boymoan.mp3"
+play sound "images/sounds/boymoan.mp3"
 lp "You've caked me in your scalding spunk again, Master..."
 mc "I sure did. And now I'm off to bed in MY bed. While you must remain here covered in my cream for the WHOLE night, you hear me?"
 lp "Yes, Master. I will obey."
@@ -460,12 +460,12 @@ hide screen calendar
 hide screen statscreenicon
 hide screen questscreenicon
 stop music
-play music "sounds/sexy04.mp3"
+play music "images/sounds/sexy04.mp3"
 $ seenloisdildo = True
 scene loisbedroomlevel02a with dissolve
 if loisharem:
     lp "I'm wearing my slave outfit for you, Master. Now that I am officially in your harem..."
-    mc "I applaud  my slave's efforts at pleasing her Master."
+    mc "I applaud my slave's efforts at pleasing her Master."
     scene loisbedroomlevel02b with dissolve
     lp "I designed the nipple pasties myself especially for YOU, Master."
     scene loisbedroomlevel02c with dissolve
@@ -515,7 +515,7 @@ lp "I'm sure he is, he's such an ALPHA-STUD. But your slave needs to make sure s
 scene loisdildo02 with dissolve
 lp "Watch your sex slave take her 12-inch huge dildo up her ASS for you, Master!"
 scene loisdildo03 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 mc "You're going to need to make more than just a few inches, slave!"
 lp "Ughh... Of... course, Master..."
 
@@ -526,7 +526,7 @@ show loisdildoslowvideo behind loisdildofastvideo
 show loisdildoslowvideo behind loisdildofrontslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/moan02.mp3"
+play channel1 "images/sounds/moan02.mp3"
 hide loisdildofastvideo
 hide loisdildofrontslowvideo
 hide nexticon
@@ -541,9 +541,9 @@ if loisdildofuckslow == False:
 show nexticon:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show front:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen loisdildofuckslow()
 screen loisdildofuckslow():
     modal True
@@ -570,7 +570,7 @@ show loisdildofastvideo behind loisdildoslowvideo
 show loisdildofastvideo behind loisdildofrontfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide loisdildofrontfastvideo
 hide loisdildoslowvideo
 hide nexticon
@@ -581,14 +581,14 @@ hide front
 with dissolve
 if loisdildofuckfast == False:
     $ loisdildofuckfast = True    
-    mc "You're doing good, take it HARD and FAST, tht's the way I like to anally POUND my women!"
+    mc "You're doing good, take it HARD and FAST, that's the way I like to anally POUND my women!"
 window hide
 show nexticon:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show front:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen loisdildofuckfast()
 screen loisdildofuckfast():
     modal True
@@ -616,7 +616,7 @@ show loisdildofrontslowvideo behind loisdildoslowvideo
 show loisdildofrontslowvideo behind loisdildofrontfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/moan02.mp3"
+play channel1 "images/sounds/moan02.mp3"
 hide loisdildofrontfastvideo
 hide loisdildoslowvideo
 hide nexticon
@@ -631,9 +631,9 @@ if loisdildofuckslow == False:
 show nexticon:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen loisdildofrontfuckslow()
 screen loisdildofrontfuckslow():
     modal True
@@ -660,7 +660,7 @@ show loisdildofrontfastvideo behind loisdildofastvideo
 show loisdildofrontfastvideo behind loisdildofrontslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide loisdildofastvideo
 hide loisdildofrontslowvideo
 hide nexticon
@@ -670,14 +670,14 @@ hide slower
 hide front
 if loisdildofuckfast == False:
     $ loisdildofuckfast = True    
-    mc "You're doing good, take it HARD and FAST, tht's the way I like to anally POUND my women!"
+    mc "You're doing good, take it HARD and FAST, that's the way I like to anally POUND my women!"
 window hide
 show nexticon:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen loisdildofrontfuckfast()
 screen loisdildofrontfuckfast():
     modal True
@@ -707,11 +707,11 @@ mc "I'm going to cum and show you how superior your Master's loads are to anyone
 lp "Yes Master, cum with me, drown me in your sweet [age]yo spunk!"
 scene loisdildo04 with dissolve
 stop channel1
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 mc "Here it CU-UUU-MMMS!"
 window hide
 with hpunch
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 lp "I'm cumming too Master, AAAH!"
 scene loisdildo05 with dissolve
 mc "Now take those shots, feel the POWER of my SUPER-SPUNK!"
@@ -719,7 +719,7 @@ window hide
 with fastflash
 lp "My God, Master, your sperm plumes are sssooo MASSIVE and POWERFUL! AAAH!"
 scene loisdildo06 with dissolve
-mc "I'm ain't done yet, RHAAA!"
+mc "I ain't done yet, RHAAA!"
 window hide
 with fastflash
 if age >= 20:
@@ -751,14 +751,14 @@ menu:
 label LoisPunishment:
 label LoisPunishmentB:
 mc "And now, I'm going to leave you like that. But I'll be magnagnimous and stick that dildo up your dirty slave poontang."
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 lp "Uuuh, thank you, Master..."
 scene loisdildo08 with dissolve
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 if age >= 19:
-    mc "I order you to stay in that position for the whole night. It's the only way you're going be STRETCHED ENOUGH to accomodate my giant cock."
+    mc "I order you to stay in that position for the whole night. It's the only way you're going be STRETCHED ENOUGH to accommodate my giant cock."
 if age >= 18 and age <= 19:
-    mc "I order you to stay in that position for the whole night. It's the only way you're going be STRETCHED ENOUGH to accomodate my giant teenage cock."
+    mc "I order you to stay in that position for the whole night. It's the only way you're going be STRETCHED ENOUGH to accommodate my giant teenage cock."
 if loisevil == False:
     lp "But... I can't stay like this all night, I'll get cramps!"
     mc "I didn't ask for your worthless opinion, you do as you're told!"
@@ -768,16 +768,16 @@ jump LoisPunishmentEnd
 
 label LoisPunishmentPussy:
 scene loisdildo11 with dissolve
-play sound "v041/plop.mp3"
+play sound "images/v041/plop.mp3"
 mc "Let's get rid of this tiny dildo..."
 lp "Tiny??? But...."
 scene loisdildo12 with dissolve
 mc "Tiny compared to THIS!"
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 lp "It feels so BIG laying in my ass-crack, Master!"
 scene loisdildo13 with dissolve
 mc "Fuck yeah! And I'm going to use this tight ass-crack to prime it for what's coming..."
-play channel1 "sounds/wetmassage.mp3"
+play channel1 "images/sounds/wetmassage.mp3"
 scene loisasscrack
 pause
 
@@ -786,18 +786,18 @@ stop channel1
 lp "I feel like such a filthy SLUT for you, Master..."
 mc "Good, cos that's what you are."
 scene loisdildo15 with fastdissolve
-play sound "sounds/slap.mp3"
+play sound "images/sounds/slap.mp3"
 mc "MY filthy slave SLUT!"
 lp "YES MASTER!"
 scene loisdildo14 with fastdissolve
 mc "And don't you forget it!"
 scene loisdildo15 with fastdissolve
-play sound "sounds/slap.mp3"
+play sound "images/sounds/slap.mp3"
 lp "AAAH! I NEVER WILL, MASTER!"
 scene loisdildo16 with dissolve
 mc "Now let's get down to the serious business..."
 scene loisdildo17 with dissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 lp "Your young cock is... so HEAVY!"
 mc "Ten pounds of boymeat right there... Not counting the balls."
 scene loisdildo18 with dissolve
@@ -805,10 +805,10 @@ lp "I hope I stretched myself out enough for your immense pillar to...."
 scene loisdildo19 with dissolve
 mc "We're about to find out..."
 scene loisdildo20 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 lp "...AAAAH!"
 mc "It fits."
-play channel1 "v031/womansex07.mp3"
+play channel1 "images/v031/womansex07.mp3"
 
 label LoisPussyPunishSlow:
 $ loispussypunishfast = False
@@ -847,9 +847,9 @@ if loispussypunishslow == False and loispussypunishstart == False:
 show harder:
     xpos 1700 ypos 700    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show backicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen loispussypunishslow()
 screen loispussypunishslow():
     modal True
@@ -895,9 +895,9 @@ window hide
 show harder:
     xpos 1700 ypos 700    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show backicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen loispussypunishfast()
 screen loispussypunishfast():
     modal True
@@ -941,9 +941,9 @@ hide loispussypunishharderpovslowvideo
 show harder:
     xpos 1700 ypos 700    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen loispussypunishslowpov()
 screen loispussypunishslowpov():
     modal True
@@ -990,9 +990,9 @@ window hide
 show harder:
     xpos 1700 ypos 700    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen loispussypunishfastpov()
 screen loispussypunishfastpov():
     modal True
@@ -1026,7 +1026,7 @@ show loispussypunishharderslowvideo behind loispussypunishharderpovslowvideo
 show loispussypunishharderslowvideo behind loispussypunishslowvideo
 pause 1.0
 stop channel1
-play channel1 "v031/womansex08.mp3"
+play channel1 "images/v031/womansex08.mp3"
 hide loispussypunishharderfastvideo
 hide loispussypunishharderpovslowvideo
 hide loispussypunishslowvideo
@@ -1043,9 +1043,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show backicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen loispussypunishharderslow()
 screen loispussypunishharderslow():
     modal True
@@ -1084,7 +1084,7 @@ show loispussypunishharderfastvideo behind loispussypunishharderpovfastvideo
 show loispussypunishharderfastvideo behind loispussypunishfastvideo
 pause 1.0
 stop channel1
-play channel1 "v031/womansex08.mp3"
+play channel1 "images/v031/womansex08.mp3"
 hide loispussypunishharderslowvideo
 hide loispussypunishharderpovfastvideo
 hide loispussypunishfastvideo
@@ -1102,9 +1102,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show backicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen loispussypunishharderfast()
 screen loispussypunishharderfast():
     modal True
@@ -1143,7 +1143,7 @@ show loispussypunishharderpovslowvideo behind loispussypunishharderpovfastvideo
 show loispussypunishharderpovslowvideo behind loispussypunishslowpovvideo
 pause 1.0
 stop channel1
-play channel1 "v031/womansex08.mp3"
+play channel1 "images/v031/womansex08.mp3"
 hide loispussypunishharderslowvideo
 hide loispussypunishharderpovfastvideo
 hide loispussypunishslowpovvideo
@@ -1160,9 +1160,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen loispussypunishharderpovslow()
 screen loispussypunishharderpovslow():
     modal True
@@ -1201,7 +1201,7 @@ show loispussypunishharderpovfastvideo behind loispussypunishharderfastvideo
 show loispussypunishharderpovfastvideo behind loispussypunishfastpovvideo
 pause 1.0
 stop channel1
-play channel1 "v031/womansex08.mp3"
+play channel1 "images/v031/womansex08.mp3"
 hide loispussypunishharderpovslowvideo
 hide loispussypunishharderfastvideo
 hide loispussypunishfastpovvideo
@@ -1219,9 +1219,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen loispussypunishharderpovfast()
 screen loispussypunishharderpovfast():
     modal True
@@ -1258,14 +1258,14 @@ mc "You want my cum, don't you SLAVE?"
 lp "I... would be honored if you flooded my insides with your virile seed, Master..."
 scene loispunishmentcum01 with dissolve
 stop channel1
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 mc "IMMINENT FLOODING ALERT! RHAAA!"
 window hide
 with fastflash
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 lp "AAAH, Master, thank you so much!"
 scene loispunishmentcum02 with dissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 lp "You're coming so DEEP inside me!"
 window hide
 with hpunch
@@ -1274,20 +1274,20 @@ scene loispunishmentcum03 with dissolve
 mc "Gonna dump a MASTER load inside your SLAVE pussy, RHAAA!"
 window hide
 with fastflash
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 lp "Yes, YES! Knock me up, Master, your slave will carry your baby!"
 scene loispunishmentcum04 with dissolve
 mc "You want some STRONG sperm?"
 scene loispunishmentcum05 with dissolve
-play sound "sounds/thud.mp3"
-mc "Here's SOME BILLIONS OF THEM!"
+play sound "images/sounds/thud.mp3"
+mc "Here are SOME BILLIONS OF THEM!"
 window hide
 with fastflash
 lp "SO STRONG!"
 scene loispunishmentcum04 with dissolve
 mc "Not done yet!"
 scene loispunishmentcum05 with dissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 mc "RHAAA!"
 window hide
 with hpunch
@@ -1295,14 +1295,14 @@ lp "I'm getting PREGNANT with your load!"
 scene loispunishmentcum04 with dissolve
 mc "That's the idea!"
 scene loispunishmentcum05 with dissolve
-play sound "sounds/slap.mp3"
+play sound "images/sounds/slap.mp3"
 mc "TAKE SOME MORE, TAKE ALL OF IT!!!"
 window hide
 with vpunch 
 lp "AAAH, Master, you're the BEST MASTER EVER!!!"
 scene loispunishmentcum06 with dissolve
 stop channel1
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Now get that mouth over here..."
 lp "You...You want to kiss your slave?"
 scene loispunishmentcum07:

@@ -1,6 +1,6 @@
 label LaraGallery:
 stop channel3
-play channel3 "sounds/croftintro.mp3"
+play channel3 "images/sounds/croftintro.mp3"
 scene larabackground
 show laramaingallery at gallerypos01 with moveinleft
 call screen gallerylara()
@@ -22,45 +22,59 @@ screen gallerylara():
             xysize(300, 60)
             action [Hide ("gallerylara"), Jump ("LaraGalleryAnim")]
     
-    if renpy.seen_image("laratemple22"):
+    if renpy.seen_image("laratemple22") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/laragallery01.png" xpos 400 ypos 100
             hover "gallery/laragallery01.png"
             action Jump ("LaraGallery01")
     text "{font=Gui/Heroes Legend.ttf}Temple of Lust{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext01
-    if renpy.seen_image("laratemple22") == False:
+    if renpy.seen_image("laratemple22") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 400 ypos 100
             hover "gallery/gallerylocked.png"
             action Jump ("LaraGallery")
 
-    if renpy.seen_image("larapoolcum01"):
+    if renpy.seen_image("larapoolcum01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/laragallery02.png" xpos 750 ypos 100
             hover "gallery/laragallery02.png"
             action Jump ("LaraGallery02")
     text "{font=Gui/Heroes Legend.ttf}Pool Sex{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext02
-    if renpy.seen_image("larapoolcum01") == False:
+    if renpy.seen_image("larapoolcum01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 750 ypos 100
             hover "gallery/gallerylocked.png"
             action Jump ("LaraGallery")
 
-    if renpy.seen_image("larawidowpool01"):
+    if renpy.seen_image("larawidowpool01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/laragallery03.png" xpos 1100 ypos 100
             hover "gallery/laragallery03.png"
             action Jump ("LaraGallery03")
     text "{font=Gui/Heroes Legend.ttf}Lesbian w/Widow{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext03
-    if renpy.seen_image("larawidowpool01") == False:
+    if renpy.seen_image("larawidowpool01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 1100 ypos 100
+            hover "gallery/gallerylocked.png"
+            action Jump ("LaraGallery")
+
+    if renpy.seen_image("laralevel01") or persistent.galUnlock:
+        imagebutton:
+            focus_mask True
+            idle "v08/laragallery04.png" xpos 1450 ypos 100
+            hover "v08/laragallery04.png"
+            action [Hide ("gallerylara"), Jump ("LaraGallery04")]
+    text "{font=Gui/Heroes Legend.ttf}Level 3 Threesome{/font}" color "#8B0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext04
+    if renpy.seen_image("laralevel01") == False and persistent.galUnlock == False:
+        imagebutton:
+            focus_mask True
+            idle "gallery/gallerylocked.png" xpos 1450 ypos 100
             hover "gallery/gallerylocked.png"
             action Jump ("LaraGallery")
 
@@ -110,9 +124,9 @@ screen screenanimlara():
     
 label LaraGallery01:
 stop channel3
-play channel2 "sounds/waterrun.mp3"
+play channel2 "images/sounds/waterrun.mp3"
 stop music
-play music "sounds/croft02.mp3"
+play music "images/sounds/croft02.mp3"
 scene laratemple20 with dissolve   
 voice "lara/temple18"
 lc "Finally, we reach the heart of the Temple. This is where the biggest dangers lie. Usually."
@@ -133,7 +147,7 @@ mc "Is the water temperature nice? Like, my huge nuts won't shrivel up?"
 voice "lara/temple22"
 lc "Just get in the water, will you? We must find these artefacts as fast as we can, before..."
 scene laratemple26 with dissolve 
-play sound "sounds/diving.mp3"
+play sound "images/sounds/diving.mp3"
 voice "lara/temple23"
 lc "What is this dreadful creature?"
 scene laratemple27 with dissolve   
@@ -141,12 +155,12 @@ mc "Looks like a giant octopus with cock-tentacles to me."
 voice "lara/temple24"
 lc "AAAH, it is trying to find its way into MY inner sanctum! I need... to reach... for my blade!"
 scene laratemple28 with dissolve   
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 mc "I think it found it..."
 voice "lara/temple25"
 lc "Damn you, vile creature!"
 scene laratemple29 with dissolve   
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 voice "lara/temple26"
 lc "Get in there and stop that sperm-tacle from going any deeper, [name]!"
 scene laratemple30 with dissolve   
@@ -156,41 +170,41 @@ if mccombat >= 1:
 
 label LaraTempleNoCombatx:
 scene laratemple31b with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 mc "Uh..."
 voice "lara/temple27"
 lc "That was kinda useless, now I have to deal with this monster on MY OWN! First, I need to cut off the constraining tentacle..."
-play sound "sounds/knifecut.mp3"
+play sound "images/sounds/knifecut.mp3"
 voice "lara/temple28"
 lc "There!"
 scene laratemple32b with dissolve
-play sound "sounds/femalegrunt01.mp3"
+play sound "images/sounds/femalegrunt01.mp3"
 voice "lara/temple29"
 lc "And now for the sperm-tacle! HIYAAH!"
 scene laratemple33
 show laratemple33b
 with dissolve
-play sound "sounds/knifecut.mp3"
+play sound "images/sounds/knifecut.mp3"
 voice "lara/temple30"
 lc "My trusted blade will bleed this thing to death!"
 jump LaraTempleEndCombatx
 
 label LaraTempleCombatx:
 scene laratemple31 with dissolve 
-play sound "sounds/knifecut.mp3"
+play sound "images/sounds/knifecut.mp3"
 voice "lara/temple31"
 lc "Hold it still while I cut off the constraining tentacle! There, got you!"
-play sound "sounds/mangrunt01.mp3"
+play sound "images/sounds/mangrunt01.mp3"
 mc "Stop moving, you damn sperm-tacle!"
 scene laratemple32 with dissolve 
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 mc "Hey, this fucking thing is spewing all over me!"
-play sound "sounds/femalegrunt01.mp3"
+play sound "images/sounds/femalegrunt01.mp3"
 voice "lara/temple32"
 lc "Hang tight, I'm free from the grip of its other tentacle now!"
 scene laratemple33 with dissolve 
 mc "YUCK! I've got slimy squid-sperm on my face!"
-play sound "sounds/knifecut.mp3"
+play sound "images/sounds/knifecut.mp3"
 voice "lara/temple33"
 lc "I'm going to cut this bloody sperm-tacle in half with my trusted blade!"
 
@@ -200,16 +214,16 @@ voice "lara/temple34"
 lc "Finally, this horrible creature has perished... We can now dive into the pool and retrieve the Sacred Bowl."
 mc "Err, maybe I'll let you do that. That way, I can keep an eye out for any FURTHER snares. And wipe my face clean of that filthy spunk."
 scene laratemple35 with dissolve 
-play sound "sounds/diving.mp3"
+play sound "images/sounds/diving.mp3"
 voice "lara/temple35"
 lc "Fine, I'll get it. ON MY OWN."                               
 scene laratemple36 with dissolve 
 stop channel2
-play channel2 "sounds/underwater.mp3"
+play channel2 "images/sounds/underwater.mp3"
 mc "* Hopefully, she finds it, this place is super-creepy... I mean, sperm-tacles, really? Who came up with this shit? *"
 scene laratemple37 with dissolve 
 stop channel2
-play channel2 "sounds/waterrun.mp3"
+play channel2 "images/sounds/waterrun.mp3"
 voice "lara/temple36"
 lc "Here, I got it, innit?"
 mc "Oh cool, let's get out of this dark pool pronto before more tentacles emerge."
@@ -236,7 +250,7 @@ voice "lara/temple42"
 lc "Fine, I'll will undress for you then..."
 stop channel2
 stop music
-play channel2 "sounds/sexy07.mp3"
+play channel2 "images/sounds/sexy07.mp3"
 scene laratemplestrip01:
     subpixel True
     ypos 0.0
@@ -271,7 +285,7 @@ scene laratemple43 with dissolve
 mc "Fuck yeah, just the rubbing from your thighs as my shaft pummels between your legs will be enough to make me cum."
 voice "lara/temple47"
 lc "Use my thighs as your personal wanksheath then, [name]!"
-play music "sounds/wank.mp3"
+play music "images/sounds/wank.mp3"
 stop channel1
 window hide
 
@@ -281,7 +295,7 @@ show laratemplewankslowvideo behind laratemplewankfastvideo
 show laratemplewankslowvideo behind laratemplesideslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex05.mp3"
+play channel1 "images/sounds/womansex05.mp3"
 hide laratemplewankfastvideo
 hide laratemplesideslowvideo
 hide cum
@@ -323,7 +337,7 @@ show laratemplewankfastvideo behind laratemplewankslowvideo
 show laratemplewankfastvideo behind laratemplesidefastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex05.mp3"
+play channel1 "images/sounds/womansex05.mp3"
 hide laratemplesidefastvideo
 hide laratemplewankslowvideo
 hide cum
@@ -367,7 +381,7 @@ show laratemplesideslowvideo behind laratemplewankslowvideo
 show laratemplesideslowvideo behind laratemplesidefastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex03.mp3"
+play channel1 "images/sounds/womansex03.mp3"
 hide laratemplesidefastvideo
 hide laratemplewankslowvideo
 hide cum
@@ -409,7 +423,7 @@ show laratemplesidefastvideo behind laratemplewankfastvideo
 show laratemplesidefastvideo behind laratemplesideslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex03.mp3"
+play channel1 "images/sounds/womansex03.mp3"
 hide laratemplewankfastvideo
 hide laratemplesideslowvideo
 hide laratemplewankslowvideo
@@ -463,15 +477,15 @@ hide laratemplesidefastvideo
 hide laratemplewankslowvideo
 stop music
 stop channel1
-play channel1 "sounds/splooge02.mp3"
-play sound "sounds/moan03.mp3"
+play channel1 "images/sounds/splooge02.mp3"
+play sound "images/sounds/moan03.mp3"
 mc "Too late, RHAAA!"
 window hide
 with fastflash
 voice "lara/temple53"
 lc "Aim for the bowl!"
 scene laratemplecum02a with dissolve
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 mc "I can't aim, I'm CUUUU-UUU-MMMIIING!"
 window hide
 with fastflash
@@ -482,11 +496,11 @@ voice "lara/temple55"
 lc "We're not even CLOSE to filling it up!"
 window hide
 with fastflash
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 mc "That's the last of it, AAAH!"
 stop channel1
 scene laratemplecum03 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 voice "lara/temple56"
 lc "That was a BAD idea, there's more cum OUTSIDE the bowl than INSIDE and it's only HALF-FULL!"
 mc "Who says I can't keep on going?"
@@ -499,12 +513,12 @@ voice "lara/temple58"
 lc "You ARE indeed... Seeing your rock-hard leaking shaft makes me want to SLURP on your fat bullballs!"
 mc "Be my guest, Lara... That'll help me churn up another HUGE load."
 scene laratemplecum06 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 mc "Yeah, try and get one massive testicle in your mouth, you can do it..."
 lc "Mmmgggbbb..."
 mc "That's enough, I'm fucking horny for your PUSSY now!"
 scene laratemplecum07 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 mc "Are you ready to get impaled on my Superhero cock, Lara?"
 voice "lara/temple59"
 lc "Y...Yes, I am. Fuck me, fuck me HARD like the Super-Stud that you are!"
@@ -516,7 +530,7 @@ show laratemplefuckslowvideo behind laratemplefuckfastvideo
 show laratemplefuckslowvideo behind laratempledownslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide laratemplefuckfastvideo
 hide laratempledownslowvideo
 hide laratempledownfastvideo
@@ -557,7 +571,7 @@ show laratemplefuckfastvideo behind laratemplefuckslowvideo
 show laratemplefuckfastvideo behind laratempledownfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide laratemplefuckslowvideo
 hide laratempledownslowvideo
 hide laratempledownfastvideo
@@ -600,7 +614,7 @@ show laratempledownslowvideo behind laratemplefuckslowvideo
 show laratempledownslowvideo behind laratempledownfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide laratemplefuckslowvideo
 hide laratemplefuckfastvideo
 hide laratempledownfastvideo
@@ -641,7 +655,7 @@ show laratempledownfastvideo behind laratemplefuckfastvideo
 show laratempledownfastvideo behind laratempledownslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide laratemplefuckslowvideo
 hide laratemplefuckfastvideo
 hide laratempledownslowvideo
@@ -693,8 +707,8 @@ hide laratemplefuckfastvideo
 hide laratempledownslowvideo
 hide laratempledownfastvideo
 stop channel1
-play channel1 "sounds/splooge01.mp3"
-play music "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/splooge01.mp3"
+play music "images/sounds/boyorgasm01.mp3"
 mc "BLOW.... RHAAAA!"
 window hide
 with fastflash
@@ -703,7 +717,7 @@ lc "Godammit boy, you're doing it again, you're NOT pumping your seed into the b
 with hpunch
 window hide
 with fastflash
-play sound "sounds/womancum02.mp3"
+play sound "images/sounds/womancum02.mp3"
 voice "lara/temple62"
 lc "You're pumping DIRECTLY into my womb, aaah!"
 scene laratemplefuckcum02 with dissolve
@@ -720,49 +734,49 @@ lc "Pull me up, I'm getting bloated with your cream!"
 scene laratemplefuckcum03 with dissolve
 stop music
 stop channel1
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Fuck yeah, that was another SPUNKY load..."
 voice "lara/temple65"
 lc "Now put me down, I need to check whether the Sacred Bowl is finally full... And whether we need ANOTHER load from you or not..."
 scene laratemplefuckcum04 with dissolve
 stop channel2
-play music "sounds/waterrun.mp3"
+play music "images/sounds/waterrun.mp3"
 voice "lara/temple66"
 lc "This time, you managed to fill up the Sacred Bowl to the brim... Thanks God, I don't think my poor pussy could have taken another pounding like that..."
 mc "Too bad, I could go ON and ON if I wanted to... * wink *"
 voice "lara/temple67"
 lc "Keep your strength, you must remain hard for the next phase. The magical transfer of the Prince Albert Cockring of Lust to your giant phallus!"
 scene laratemplefuckcum05 with dissolve
-play sound "sounds/coldwind.mp3"
+play sound "images/sounds/coldwind.mp3"
 mc "That sound is ominous..."
 voice "lara/temple68"
 lc "Do not fear, we have followed what my notebook says, it should be fi..."
 scene laratemplefuckcum06 with dissolve
 with hpunch
-play sound "sounds/magic.mp3"
+play sound "images/sounds/magic.mp3"
 mc "What the?..."
 scene laratemplefuckcum07 with dissolve
 voice "lara/temple69"
 lc "The Cockring of Lust has been transferred to your phallus!"
 $ inventorylustring = True
-play sound "sounds/achievement.mp3"
+play sound "images/sounds/achievement.mp3"
 show acquiredcockring at poslocation
 $ renpy.pause(0.5, hard='True')
 pause
 mc "Fuck yeah!"
 scene laratemplefuckcum08 with dissolve
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 mc "AAAHHHH!!!!!"
 with hpunch
 window hide
 with fastflash
 voice "lara/temple70"
 lc "What the? Why are you cumming like that?"
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 with hpunch
 window hide
 with fastflash
-play sound "sounds/boymoan04.mp3"
+play sound "images/sounds/boymoan04.mp3"
 mc "I can't help myself, it just came out like that, RHAAAA!"
 scene laratemplefuckcum09 with dissolve
 stop sound
@@ -770,7 +784,7 @@ voice "lara/temple71"
 lc "Finally, your MEGA-ORGASM is over..."
 mc "And my cock ring is disappearing... Why is this happening?"
 scene laratemplefuckcum10 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 voice "lara/temple72"
 lc "Don't you worry, this was to be expected. It is an invisible ring. But it is there, and you should see it in your inventory..."
 mc "Oh cool, we didn't do all this for nothing then."
@@ -783,13 +797,13 @@ jump LaraGallery
 
 label LaraGallery02:
 stop channel3
-play music "sounds/croftintro.mp3"
+play music "images/sounds/croftintro.mp3"
 scene larapool01 with fade
 lc "You remember my private pool? We've been here before..."
 mc "Damn, I sure remember Lara!"
 scene larapool02 with dissolve
 lc "Last one in is a chicken-shit superhero adventurer!"
-play sound "sounds/diving.mp3"
+play sound "images/sounds/diving.mp3"
 mc "Hey!"
 scene larapool03 with dissolve
 lc "Come on, are you scared or something?"
@@ -801,7 +815,7 @@ scene larapool05 with dissolve
 lc "I could check if you want..."
 mc "Check what?"
 scene larapool06 with dissolve
-play sound "sounds/underwater.mp3"
+play sound "images/sounds/underwater.mp3"
 mc "* Ah, now I get it... Maybe I should get HARD for her then... *"
 scene larapool07 with dissolve
 mc "* Yeah... That's it, get hard, cock!"
@@ -809,7 +823,7 @@ scene larapool08 with dissolve
 stop sound
 mc "She's fondling my shaft... This is about to get STEAMY!"
 scene larapool09 with dissolve
-play sound "sounds/underwater.mp3"
+play sound "images/sounds/underwater.mp3"
 mc "* Oooh, fuck, she's pulling my speedoes down... Just in time as I'm getting... *"
 scene larapool10 with dissolve
 mc "* ... ROCK-HARD! *"
@@ -817,14 +831,14 @@ scene larapool11 with dissolve
 stop sound
 mc "Fuck yeah, my cock is so fucking BIG now, need to hold it steady before I blow my load!"
 scene larapool12 with dissolve
-play sound "sounds/underwater.mp3"
+play sound "images/sounds/underwater.mp3"
 mc "* Oh God, she's sucking my balls... underwater. *"
 window hide
 stop sound
-play channel1 "sounds/lick02.mp3"
+play channel1 "images/sounds/lick02.mp3"
 show larapoollickvideo with dissolve
 pause 1.0
-play channel2 "sounds/boymoan04.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 mc "* And now she's licking all the way up my shaft.... *"
 window hide
 pause
@@ -840,7 +854,7 @@ if age >= 18 and age <= 19:
     lc "Then let's switch places. Get in the water and prep your giant teenage tool while I remove my bikini bottom..."
 
 scene larapool20 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 lc "Pound me real good with it please, [name]!"
 mc "My SUPER-STUD powers will be on full display, don't you worry about that!"
 scene larapool21 with dissolve
@@ -857,7 +871,7 @@ show larapoolslowvideo behind larapoolfastvideo
 show larapoolslowvideo behind larapoolpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide larapoolfastvideo
 hide larapoolpovslowvideo
 hide cum
@@ -901,7 +915,7 @@ show larapoolfastvideo behind larapoolslowvideo
 show larapoolfastvideo behind larapoolpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide larapoolpovfastvideo
 hide larapoolslowvideo
 hide cum
@@ -950,7 +964,7 @@ show larapoolpovslowvideo behind larapoolslowvideo
 show larapoolpovslowvideo behind larapoolpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide larapoolpovfastvideo
 hide larapoolslowvideo
 hide cum
@@ -994,7 +1008,7 @@ show larapoolpovfastvideo behind larapoolfastvideo
 show larapoolpovfastvideo behind larapoolpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide larapoolfastvideo
 hide larapoolpovslowvideo
 hide cum
@@ -1044,52 +1058,52 @@ lc "You're gonna pump a fat load inside my pussy aren't you?"
 mc "Y... Yes, I'm..."
 scene larapoolcum01 with dissolve
 stop channel1
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 mc "... BLOWING, AAAH!"
 window hide
 with hpunch
-play channel2 "sounds/moan04.ogg"
+play channel2 "images/sounds/moan04.ogg"
 lc "I can feel it, I'm coming too!"
 scene larapoolcum02 with dissolve
 stop channel2
-play channel2 "sounds/splooge02.mp3"
+play channel2 "images/sounds/splooge02.mp3"
 lc "You're filling me up with so much spunk!"
 window hide
 with fastflash
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 lc "Mmmh, kiss me while you cum DEEP inside me, STUD!"
 scene larapoolcum03 with dissolve
 lc "Mmmhh, you're a good kisser."
 window hide
 with fastflash
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 lc "And a good CUMMER!"
 scene larapoolcum04 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 lc "I want you to pull out your disgorging dong and COVER MY TITS in your thick scum. Can you do that for me, [name]?"
 scene larapoolcum05 with dissolve
 stop channel2
-play channel2 "sounds/boyorgasm01.mp3"
+play channel2 "images/sounds/boyorgasm01.mp3"
 mc "I'm... STILL BLOWING BIG TIME!"
 window hide
 with fastflash
 lc "I can see THAT! It's FLYING everywhere!"
 scene larapoolcum06 with dissolve
-play sound "sounds/splooge03.mp3"
+play sound "images/sounds/splooge03.mp3"
 lc "For Queen's sake, try and aim your giant spurts better! You've pumping half of it all over my face!"
 window hide
 with fastflash
 mc "AAAAH, sorry, can't control myself when I'm NU-UUU-TTTING!"
 scene larapoolcum07 with dissolve
 stop channel2
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 lc "Finally, your cum-cannon is done spewing its GIGANTIC load all over the place..."
 scene larapoolcum08 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 lc "Mmh, it's very tasty actually. I think I might... * slurp * stick around a bit longer..."
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Rhuuu...."
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 lc "But you seem to be rather drained, so you'd better go back and get some rest, [name]...."
 stop music
 stop channel1
@@ -1098,7 +1112,7 @@ jump LaraGallery
 
 label LaraGallery03:
 stop channel3
-play channel2 "sounds/waterrun.mp3"
+play channel2 "images/sounds/waterrun.mp3"
 scene larawidowpool01 with dissolve
 lc "I'm so glad you came. I heard you were... rather busy lately."
 bw "Yeah, I am. But I thought it would be a nice change from my NEW routine."
@@ -1114,7 +1128,7 @@ scene larawidowpool04:
 with dissolve
 bw "That's better... I see you are ready to abandon your depraved ways."
 stop music
-play music "sounds/sexy03.mp3"
+play music "images/sounds/sexy03.mp3"
 scene larawidowpool05 with dissolve
 bw "Now there's ONE thing that needs sharing more than money..."
 lc "And what is that?"
@@ -1122,34 +1136,34 @@ scene larawidowpool06 with dissolve
 bw "LOVE..."
 lc "Oooh... I ssooo agree..."
 scene larawidowpool07 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 lc "Mmmh..."
 scene larawidowpool08 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 lc "Aaah... You know my weak spots, Natasha..."
 scene larawidowpool09 with dissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 bw "And you know mine..."
 scene larawidowpool10 with dissolve
 mc "Mmmh, I wonder whether now is a good time? My Super-Libido tells me to wait a bit longer for this lesbian show to escalate..."
 lc "Now it's my turn to return the favor. I'm gonna hold you up in the water so you can play with your pussy in zero gravity..."
 scene larawidowpool11a with dissolve
 bw "Oh yeah, I like that..."
-play channel1 "sounds/wank.mp3"
+play channel1 "images/sounds/wank.mp3"
 window hide
 show widowlarapoolwank with fastdissolve
 pause
 bw "Gonna..."
 scene larawidowpool12 with dissolve
 stop channel1
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 bw "... CUM, AAAHH!"
 scene larawidowpool13 with dissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 bw "That was wonderful... Now your pussy needs some tender loving too... From my fingers!"
 scene larawidowprewank01 with dissolve
 lc "Ooooh..."
-play channel1 "sounds/wetmassage.mp3"
+play channel1 "images/sounds/wetmassage.mp3"
 window hide
 
 label LaraPoolWankSlowx: 
@@ -1210,14 +1224,14 @@ hide faster
 lc "Just like that, just like that...You're going to make me..."
 scene larawidowpostwank01 with dissolve
 stop channel1
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 lc "...SQUIRT! AAAH!"
 scene larawidowpool14 with dissolve
 bw "Now I NEED to taste those yummy juices of yours..."
 scene larawidowpool15 with dissolve
-play channel1 "sounds/moan02.mp3"
+play channel1 "images/sounds/moan02.mp3"
 lc "Oh God... Your tongue..."
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 bw " * lick *"
 scene larawidowpool16 with dissolve
 lc "Yes, just keep going Natasha... "
@@ -1225,14 +1239,14 @@ mc "* Why is she holding her hand like that? *"
 scene larawidowpool17 with dissolve
 mc "* Oh, I got it. NOW is the time! Here's the gem, Lara! *"
 scene larawidowpool18 with dissolve
-play sound "sounds/magic.mp3"
+play sound "images/sounds/magic.mp3"
 lc "Patra-Khok-..."
 scene larawidowpool19 with dissolve
 lc "...Mindh-Khon-Troll!"
 scene larawidowpool20 with dissolve
 lc "Let go of your mind, Natasha! Remove the lock and escape from the grip of your enslaver! You are not working for the Soviets!"
 scene larawidowpool21 with dissolve
-play sound "sounds/magic.mp3"
+play sound "images/sounds/magic.mp3"
 lc "I FREE YOU, by the Power of the Queen Jewel!"
 scene larawidowpool22 with dissolve
 mc "Did it work?"
@@ -1242,4 +1256,12 @@ lc "She needs to recover from the exhaustion. Let me take her back to the galler
 stop music
 stop channel1
 stop channel2
+jump LaraGallery
+
+label LaraGallery04:
+$ renpy.call_replay("LevelUp03Sex")
+stop music
+stop channel2
+stop channel1
+stop channel3
 jump LaraGallery

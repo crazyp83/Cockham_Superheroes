@@ -1,6 +1,6 @@
 label LuthorGallery:
 stop channel3
-play channel3 "sounds/underworld.mp3"
+play channel3 "images/sounds/underworld.mp3"
 scene luthorbackground
 show luthormaingallery at gallerypos01 with moveinleft
 call screen galleryluthor()
@@ -22,28 +22,19 @@ screen galleryluthor():
             xysize(300, 60)
             action [Hide ("galleryluthor"), Jump ("LuthorGalleryAnim")]
     
-    if renpy.seen_image("luthorcase20"):
+    if renpy.seen_image("luthorcase20") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/luthorgallery01.png" xpos 400 ypos 100
             hover "gallery/luthorgallery01.png"
             action Jump ("LuthorGallery01")
     text "{font=Gui/Heroes Legend.ttf}Sexiest Prisoner{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext01
-    if renpy.seen_image("luthorcase20") == False:
+    if renpy.seen_image("luthorcase20") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 400 ypos 100
             hover "gallery/gallerylockedhint.png"
             action Jump ("LuthorGallery01hint")
-
-label LuthorGallery01hint:
-show luthormaingallery at gallerypos01
-show luthorgallery01 at posgalleryhintpic
-show luthorgalleryhint01 at posgalleryhint
-pause
-hide luthorgalleryhint01
-hide luthorgallery01
-call screen galleryluthor()
 
 label LuthorGalleryAnim:
 call screen screenanimluthor()
@@ -109,7 +100,7 @@ scene luthorcase09:
     xpos 0.0
     linear 4.0 xpos -0.1
 with dissolve
-play sound "sounds/radiation02.mp3"
+play sound "images/sounds/radiation02.mp3"
 lu "Dani, why don't you share that lovely pizza with me?..."
 da "What? Oh, thanks for offering, I'm starving!"
 mc "It's a ruse, GET OUT OF THERE RIGHT NOW!"
@@ -119,7 +110,7 @@ lu "I think we would be more comfortable WITHOUT clothes, don't you agree, Dani?
 da "Y...Yes, I agree. Let me take my skirt off. And my shirt."
 mc "Uh oh, full lesbian seduction ahead..."
 stop music
-play music "sounds/sexy04.mp3"
+play music "images/sounds/sexy04.mp3"
 scene luthorcase11 with dissolve
 lu "Now, Dani. I have something that I would like you to taste for me... Something much TASTIER than that pizza..."
 da "What is it?"
@@ -131,8 +122,8 @@ lu "Too bad, your loss... Dani here is going to really ENJOY herself, I can guar
 scene luthorcase13 with dissolve
 lu "You'll see, Dani, it's the tastiest pussy in town!"
 mc "Damn, what should I do? Except watch obviously... And think later."
-play channel1 "sounds/lick01.ogg"
-play channel2 "sounds/moan02.mp3"
+play channel1 "images/sounds/lick01.ogg"
+play channel2 "images/sounds/moan02.mp3"
 scene luthorlickcasevideo with dissolve
 pause
 mc "Make her cum with your tongue, Dani! She might get tired..."
@@ -141,14 +132,14 @@ scene luthorcasepostlick01 with dissolve
 lu "Right there, just right... th..."
 scene luthorcasepostlick02 with dissolve
 stop channel1
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 lu "AAAH, I'm CUMMING!"
 window hide
 with fastflash
 mc "Great, you did it, Dani!"
 scene luthorcasepostlick03 with dissolve
 stop channel2
-play sound "sounds/womancum01.mp3"
+play sound "images/sounds/womancum01.mp3"
 lu "UUUUUHH!!!!"
 window hide
 with fastflash
@@ -160,12 +151,12 @@ mc "I can't let you do that!"
 lu "Oh well, I guess you'll just have to enter my cell and try and stop me then..."
 mc "Damn you, Sexy Luthor, DAMN YOUR EVIL GENIUS!"
 scene luthorcase15 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 lu "Oh yeah, keep going, lick my cunt until you PASS OUT!"
 scene luthorcase16 with dissolve
 mc "That's it, I have to intervene or poor Sergeant Dani will turn into a pussy-licking zombie!"
 scene luthorcase17 with dissolve
-play sound "sounds/radiation02.mp3"
+play sound "images/sounds/radiation02.mp3"
 lu "Why don't you join us, [hero]? I'm sure you want some of THAT pussy too, don't you?"
 mc "Y...Yes, YES I WANT THAT SEXY PUSSY!"
 stop sound
@@ -174,21 +165,23 @@ lu "Then get your cock HARD, I want to see if the rumors are true..."
 scene luthorcase19 with dissolve
 if age >= 20:
     lu "I don't need you anymore, Dani, let me handle that MONSTERCOCK on my own... For STARTERS!"
-if age == 18 or age == 19:
+if age >= 13 and age <= 19:
     lu "I don't need you anymore, Dani, let me handle that teenage MONSTERCOCK on my own... For STARTERS!"
+if age <= 12:
+    lu "I don't need you anymore, Dani, let me handle that pre-teen MONSTERCOCK on my own... For STARTERS!"
 scene luthorcase20 with dissolve
 lu "Are you ready to handle MY PUSSY, [hero]?"
 mc "Of course, Sexy Luthor, anything for YOU!"
 lu "Then get on your knees and show me how you worship it."
 scene luthorcase21 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 lu "That's nice... You're a natural, despite your age... Let's see how expert your giant cock is now!"
 scene luthorcase22 with dissolve
 lu "Damn boy, I've never felt such a heavy piece of equipment..."
 scene luthorcase23 with dissolve
-play sound "sounds/womangroan.mp3"
+play sound "images/sounds/womangroan.mp3"
 lu "But Sexy Luthor is up to the challenge! I'm going to FUCK this dong into OBLIVION!"
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 window hide
 
 label LuthorCaseFuckx:
@@ -256,22 +249,22 @@ scene luthorcasefuckcum01 with dissolve
 hide luthorfuckcasevideo
 hide luthorfuckcasepussyvideo
 stop channel1
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 mc "And I'm gonna pump you FULL! RHAAA!"
 window hide
 with fastflash
 lu "A challenge, boy?"
 scene luthorcasefuckcum02 with dissolve
 stop channel1
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 lu "Here, challenge THAT!"
 window hide
 with fastflash
-play channel1 "sounds/splooge02.mp3"
+play channel1 "images/sounds/splooge02.mp3"
 mc "Oh FUCK, AAAH!"
 scene luthorcasefuckcum03 with dissolve
 stop sound
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 lu "You're BLOATING my insides with your MASSIVE pellets of young cum!"
 window hide
 with fastflash
@@ -281,11 +274,11 @@ scene luthorcasefuckcum04 with dissolve
 lu "I can't believe you're STILL spewing such FAT WADS!"
 window hide
 with fastflash
-mc "Your sexy pussy is making cum non-stop, AAH!"
+mc "Your sexy pussy is making me cum non-stop, AAH!"
 scene luthorcase25 with dissolve
 stop sound
 stop channel1
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 lu "Finally... You are true to your reputation, [hero]. What a cock... And it looks like it's still raring to go?"
 mc "Yeah, SEXY PUSSY. NEED MORE SEXY PUSSY!"
 lu "Well, I would love to hang around and have some fun all together, but I need to go... But why don't you two stay behind and get to know each other better?"
@@ -298,18 +291,18 @@ da "Up my ass? But... His cock is too big for that!"
 lu "Don't worry Dani, YOU will enjoy it too!"
 scene luthorcase28 with dissolve
 lu "Make her nice and wet [hero], she's going to need it..."
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 scene luthorcase29 with dissolve
-play sound "sounds/radiation02.mp3"
+play sound "images/sounds/radiation02.mp3"
 lu "And now I'll make sure that you'll be so taken by your lovemaking that you won't bother raising the alarm for a while..."
 stop sound
 lu "I think I'll take the key with me, just in case... Cheerio!"
 scene luthorcase30 with dissolve
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 da "Please fuck me in the ass, I NEED that HUGE COCK IN ME!"
 mc "Alright, I'm going to POUND you against the cell wall!"
 window hide
-play channel1 "sounds/danimassive.mp3"
+play channel1 "images/sounds/danimassive.mp3"
 show luthordanianalslowvideo with dissolve
 da "Your cock is so MASSIVE! It's the BIGGEST bulldick I ever had!"
 window hide
@@ -322,8 +315,10 @@ menu:
         $ danistudlinessx = True    
         if age >= 20:
             da "This young monster dong is so GOOD! Please fuck me senseless, fuck me till I cream all over your giant cunt-splitter!"
-        if age >= 18 and age <= 19:
+        if age >= 13 and age <= 19:
             da "This monster teenage dong is so GOOD! Please fuck me senseless, fuck me till I cream all over your giant cunt-splitter!"
+        if age <= 12:
+            da "This monster pre-teen dong is so GOOD! Please fuck me senseless, fuck me till I cream all over your giant cunt-splitter!"
         mc "Get ready for some HEAVY POUNDING, Dani!"   
         jump DaniAnalFastFuckx      
     "Stop fucking her (no change)":
@@ -337,7 +332,7 @@ window hide
 hide cum
 hide faster
 hide slower
-play channel1 "sounds/danimassive.mp3"
+play channel1 "images/sounds/danimassive.mp3"
 show luthordanianalslowvideo behind luthordanianalfastvideo
 $ renpy.pause(1.0, hard='True')
 hide luthordanianalfastvideo with dissolve
@@ -369,13 +364,13 @@ window hide
 hide cum
 hide faster
 hide slower
-play channel1 "sounds/danimassive.mp3"
+play channel1 "images/sounds/danimassive.mp3"
 show luthordanianalfastvideo behind luthordanianalslowvideo
 $ renpy.pause(1.0, hard='True')
 hide luthordanianalslowvideo with dissolve
 pause
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 pause
 if danistudlinessx:
     da "Oh my God, you're going so DEEP!"
@@ -413,8 +408,8 @@ scene danianalcum01 with dissolve
 hide luthordanianalslowvideo
 hide luthordanianalfastvideo
 stop channel1
-play channel1 "sounds/splooge02.mp3"
-play sound "sounds/moan03.mp3"
+play channel1 "images/sounds/splooge02.mp3"
+play sound "images/sounds/moan03.mp3"
 if danistudlinessx:
     da "I'm gonna CREAM all over that gigantic discharging DONG!"
 if danistudlinessx == False:
@@ -432,7 +427,7 @@ with fastflash
 mc "You want some more, here's some MORE, AAAH!"
 scene danianalcum03 with dissolve
 stop channel1
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 da "I'm just leaking your slimy scum out of my battered butthole... Uuuh..."
 mc "Yeah, sorry about that, got carried away a bit. After all, I'm a Super-Hero."
 

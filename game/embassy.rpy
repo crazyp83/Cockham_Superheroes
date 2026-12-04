@@ -10,7 +10,7 @@ mc "So. A tall wall, a Super-Hero with Super-Agility, that should do the trick."
 scene embassy06a with dissolve
 mc "Piece of cake!"
 scene embassy06c with dissolve
-play music "sounds/alarm.mp3"
+play music "images/sounds/alarm.mp3"
 mc "Uh oh, looks like they upgraded their alarm system since my last visit! Let's get out of here before they start shooting at me!"
 scene embassy05 with dissolve
 stop music
@@ -18,12 +18,12 @@ mc "I'm gonna need to find another way of getting inside this embassy. In anothe
 jump Main
 
 label SovietEmbassyNext:
-play music "sounds/nightsounds.mp3"
+play music "images/sounds/nightsounds.mp3"
 $ period = 1
 scene preride01 with fade
 mc "She should be coming out of that garage over there that you guys can't see anytime now..."
 scene preride02 with dissolve
-play sound "v042/carengine.mp3"
+play sound "images/v042/carengine.mp3"
 mc "And there she is! I recognize her green Dodge!"
 scene ride01 with dissolve
 stop sound
@@ -31,13 +31,13 @@ mc "I have to follow her, I've got to hail a cab pronto!"
 scene ride02 with dissolve
 cd "Yes, my friend? Where would you like to..."
 mc "Just follow that green Dodge!"
-play music "v042/carchase.mp3"
+play music "images/v042/carchase.mp3"
 scene ride03 with dissolve
 mc "We're going to lose her, drive faster!"
 cd "That is bery, bery wrong!"
 scene ride04 with dissolve
 mc "Just do it! I'll give you a generous tip at the end!"
-play sound "v042/screeching.mp3"
+play sound "images/v042/screeching.mp3"
 cd "Oooh, I don't like that, not one bit, my friend!"
 scene ride05 with dissolve
 mc "There, she turned into that street, stay at a safe distance but don't lose her!"
@@ -47,7 +47,7 @@ cd "That is the Soviet embassy, my friend."
 mc "Okay, just drive by the entrance real slow..."
 scene embassy02 with dissolve
 stop music
-play music "sounds/nightsounds.mp3"
+play music "images/sounds/nightsounds.mp3"
 mc "She's being let through like she knows the guards. Very suspicious. Let me off over there, please."
 scene embassy03 with dissolve
 cd "That will be forty-seven dollars, my friend. Plus your generous tip, thank you bery, bery much."
@@ -63,8 +63,8 @@ call screen usepower("useagility", "SovietwallNoAgility", "SovietwallAgility") w
 
 label SovietwallNoAgility:
 scene embassy06a with dissolve
-play sound "sounds/mangrunt01.mp3"
-mc "Damn it, I can't even reach the top of that wall. Let's start over again... Until the payer manages to hit the correct button."
+play sound "images/sounds/mangrunt01.mp3"
+mc "Damn it, I can't even reach the top of that wall. Let's start over again... Until the player manages to hit the correct button."
 scene embassy05 with dissolve
 stop sound
 mc "Come on, it can't be THAT hard!"
@@ -81,7 +81,7 @@ scene embassy08 with dissolve
 stop music
 mc "This place is creepy and I just missed them! They took the elevator, I'll check which floor they g..."
 scene embassy09 with dissolve
-play music "v042/russianballet.mp3"
+play music "images/v042/russianballet.mp3"
 mc "What the hell...?"
 scene embassy10 with dissolve
 mc "Where did these two... come from?"
@@ -107,7 +107,7 @@ if img_l:
 
 label BallerinaNoStrength:
 scene embassy15 with dissolve
-play sound "sounds/bonecrack.mp3"
+play sound "images/sounds/bonecrack.mp3"
 mc "I'm being squeezed to DEATH here! AAAHHhhhh...."
 if selected_power == "usemind":
     mc "I can't mind-control robots, this was a BAD CHOICE! And now I'm being squeezed to DEATH! AAAHHhhhh...."
@@ -128,7 +128,7 @@ if selected_power == "usemind":
     return
 scene embassy16 with dissolve
 $ usedstrength += 1
-play sound "sounds/mangrunt01.mp3"
+play sound "images/sounds/mangrunt01.mp3"
 mc "SUPER-STRENGTH IN ACTION!"
 scene embassy17 with dissolve
 mc "Oh, you want to fight, hey? Well, I'm prepared to take on BOTH OF YOU METAL FREAKS!"
@@ -136,21 +136,21 @@ call screen usepower("usecombat", "BallerinaNoCombat", "BallerinaCombat") with d
 
 label BallerinaNoCombat:
 scene embassy21 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 mc "...Yikes!"
 jump BallerinaCombatEnd
 
 label BallerinaCombat:
 $ usedcombat += 1
 scene embassy18 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 mc "You want some of that? Then eat my shoe!"
 scene embassy19 with dissolve
 mc "Oh, no you won't hit my soft baby skin face!"
 scene embassy20 with dissolve
 mc "Now, yield, big-titted ballerina Soviet robot! I have the upper h..."
 scene embassy21 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 mc "...Yikes!"
 label BallerinaCombatEnd:
 hide screen statscreenicon
@@ -158,7 +158,7 @@ hide screen questscreenicon
 hide screen calendar
 scene embassy22 with dissolve
 stop music
-play music "sounds/sexy02.mp3"
+play music "images/sounds/sexy02.mp3"
 mc "Uh oh... I'm in deep trouble now..."
 scene embassy23 with dissolve
 mc "Just let me go, I promise I won't come back ever again!"
@@ -167,7 +167,7 @@ mc "Oh God, she even has a realistic pussy, now I'm getting an erection..."
 scene embassy25 with dissolve
 mc "I see, you girls want to have some fun with my SUPERHERO COCK, hey? Then be my guest, I'll DESTROY your pussies and I'll finally be able to get through!"
 scene embassy26 with dissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 mc "* Damn, I'm kissing a mouthless metal robot. Feels pretty good actually... *"
 scene embassy27 with dissolve
 if age >= 20:
@@ -181,7 +181,7 @@ mc "* She's pinning my throat with her metal arse! *"
 scene embassy30 with dissolve
 mc "* While the other sex-crazed ballerina is about to ride my dong mercilessly! *"
 mc "* I think they're not just killer robots, they're SEX KILLER ROBOTS! * Gonna have to... survive this! *"
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 
 label RobotAssFuckSlow:
 window hide
@@ -196,7 +196,7 @@ $ renpy.pause(1.0, hard='True')
 hide robotassfuckfastvideo
 hide robotassfuckfrontslowvideo
 with dissolve
-play channel1 "sounds/wank.mp3"
+play channel1 "images/sounds/wank.mp3"
 mc "* Oh Fuck, she can take ssso many inches of my shaft inside her arse, it's amazing! *"
 window hide
 pause
@@ -238,7 +238,7 @@ $ renpy.pause(1.0, hard='True')
 hide robotassfuckslowvideo
 hide robotassfuckfrontfastvideo
 with dissolve
-play channel1 "sounds/wetmassage.mp3"
+play channel1 "images/sounds/wetmassage.mp3"
 show cum:
     xpos 1750 ypos 1020    
 show slower:
@@ -277,7 +277,7 @@ $ renpy.pause(1.0, hard='True')
 hide robotassfuckslowvideo
 hide robotassfuckfrontfastvideo
 with dissolve
-play channel1 "sounds/wank.mp3"
+play channel1 "images/sounds/wank.mp3"
 show cum:
     xpos 1750 ypos 1020    
 show faster:
@@ -316,7 +316,7 @@ $ renpy.pause(1.0, hard='True')
 hide robotassfuckfastvideo
 hide robotassfuckfrontslowvideo
 with dissolve
-play channel1 "sounds/wetmassage.mp3"
+play channel1 "images/sounds/wetmassage.mp3"
 show cum:
     xpos 1750 ypos 1020    
 show slower:
@@ -352,7 +352,7 @@ mc "* I'm starting to get dizzy... And my balls DEMAND release at the same time!
 scene robotcum01 with dissolve
 stop channel2
 stop channel1
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 mc "FU-UUUUCK!"
 window hide
 with fastflash
@@ -368,7 +368,7 @@ label RobotNoStud:
 scene robotcum03b with dissolve
 stop channel1
 mc " * Can't... Breathe... Pelvis... crushed! I'm gonna die!!! *"
-play sound "sounds/bonecrack.mp3"
+play sound "images/sounds/bonecrack.mp3"
 window hide
 show gameovericon:
     xpos 600 ypos 400
@@ -377,14 +377,14 @@ return
 
 label RobotStud:
 scene robotcum03a with dissolve
-play channel2 "sounds/splooge02.mp3"
+play channel2 "images/sounds/splooge02.mp3"
 mc "By FLOODING her insides, RHAAA!"
 window hide
 with fastflash
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 mc "Take that!"
 scene robotcum04 with dissolve
-play sound "sounds/effort01.mp3"
+play sound "images/sounds/effort01.mp3"
 mc "GGGG... Gotta cum some MORE!"
 window hide 
 with hpunch
@@ -392,27 +392,27 @@ mc "Gotta BLAST it out... And keep that other robot from choking me!"
 scene robotcum05 with dissolve
 stop channel2
 stop channel1
-play channel4 "sounds/boymoan05.mp3"
-play sound "sounds/splooge03.mp3"
+play channel4 "images/sounds/boymoan05.mp3"
+play sound "images/sounds/splooge03.mp3"
 mc "...NOW! RHAAAA!"
 window hide
 with vpunch
 mc "FUCK, YEAH, AAAAH!"
 stop channel4
 scene robotcum06 with dissolve
-play sound "sounds/glitch.mp3"
+play sound "images/sounds/glitch.mp3"
 mc "That's it, next robot to SUBDUE with my mighty PILLAR!"
 scene robotcum07 with dissolve
 mc "And my mighty MUSCLES! What are you gonna do? Who's your daddy now?"
 scene robotcum08 with dissolve
-play sound "sounds/bonecrack.mp3"
+play sound "images/sounds/bonecrack.mp3"
 mc "Since you don't seem to get the message and I don't have all day, I'm gonna get rid of you ONCE and FOR ALL!"
 scene robotcum09 with dissolve
 stop music
-play sound "sounds/glitch.mp3"
+play sound "images/sounds/glitch.mp3"
 mc "Finally, the coast is clear. I'm not even gonna bother putting my thong back on, I need to save the Black Widow from the clutches of these sex-crazed commies!"
 scene natalya01 with fade
-play music "sounds/coolmusic.mp3"
+play music "images/sounds/coolmusic.mp3"
 mc "Finally, here's the Black Widow. She seems alright, let's get her back to the compound..."
 scene natalya02 with dissolve
 bw "What are you doing here, [hero]???"
@@ -427,7 +427,7 @@ mc "I'm going to have to report this to Captain MILF. She won't be happy. Especi
 bw "Whatever. I do my job. You guys stay out of my PRIVATE LIFE! Or I QUIT! And you won't find a superheroine with Super-Combat skills like me anytime soon!"
 scene natalya05 with dissolve
 nt "And stop waving that... DISGUSTING THING in front of me! Get out of my embassy, you dirty American boy!"
-mc "Fine, I'll pick up my thong on the  way out, no need to escort me out of the building... Or I might end up fucking some more Russian robots to DEATH!"
+mc "Fine, I'll pick up my thong on the way out, no need to escort me out of the building... Or I might end up fucking some more Russian robots to DEATH!"
 show screen statscreenicon
 show screen questscreenicon
 show screen calendar

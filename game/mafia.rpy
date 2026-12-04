@@ -1,5 +1,5 @@
 label MafiaLair:
-play music "sounds/mafiamusic.mp3" fadein 1.0
+play music "images/sounds/mafiamusic.mp3" fadein 1.0
 scene mafiabase01 with fade
 if seenmafia == False:
     $ seenmafia = True
@@ -70,13 +70,13 @@ menu:
         mc "Bello? Does this mean I'm handsome?"
         ex "It sure does, bello."
         hide mafiasam with fastdissolve
-        mc "Then, yeah, I mean, si, it's all a misunderstanding. I ain't got no beef against the house."
+        mc "Then, yeah, I mean, sì, it's all a misunderstanding. I ain't got no beef against the house."
         hide mafiaexcella with fastdissolve
         ex "Bene. One day, you might become an associate, bello."
         show mafiagoon with fastdissolve
         gg "What? But he's a cafone! He don't even have a biscuit!"
         show mafiasam with dissolve
-        mb "- Chiudere il becco Gutsy, my wife is right. As always."
+        mb "- Chiudi il becco Gutsy, my wife is right. As always."
         show mafiaexcella with fastdissolve
         ex "Exactly, I'm ALWAYS right. Remember that Gutsy... Or I might have to break you."
         mc "* I think I need to learn their lingo if I want to infiltrate the Mafia. I don't understand a bloody word they're saying... *"
@@ -93,13 +93,13 @@ menu:
         mc "Bello? Does this mean I'm handsome?"
         ex "It sure does, bello."
         hide mafiasam with fastdissolve
-        mc "Then, yeah, I mean, si, it's all a misunderstanding. I ain't got no beef against the house."
+        mc "Then, yeah, I mean, sì, it's all a misunderstanding. I ain't got no beef against the house."
         hide mafiaexcella with fastdissolve
         ex "Bene. One day, you might become an associate, bello."
         show mafiagoon with fastdissolve
         gg "What? But he's a cafone! He don't even have a biscuit!"
         show mafiasam with dissolve
-        mb "- Chiudere il becco Gutsy, my wife is right. As always."
+        mb "- Chiudi il becco Gutsy, my wife is right. As always."
         show mafiaexcella with fastdissolve
         ex "Exactly, I'm ALWAYS right. Remember that Gutsy... Or I might have to break you."
         mc "* I think I need to learn their lingo if I want to infiltrate the Mafia. I don't understand a bloody word they're saying... *"
@@ -119,8 +119,8 @@ menu:
             hide mafiaexcella with fastdissolve
             ex "No warrant, no books, bello."
             hide mafiagoon with fastdissolve
-            gg "And arriverderci, buffone!"
-            mc " * Damn it, I need to find some other ways to see their books... Maybe Audit Girl would know... *"
+            gg "And arrivederci, buffone!"
+            mc "* Damn it, I need to find some other ways to see their books... Maybe Audit Girl would know... *"
             jump Main
         if withag:
             hide mafiagoon with fastdissolve
@@ -133,7 +133,7 @@ menu:
             show mafiagoon with fastdissolve
             gg "But boss, they're the bad guys!"
             hide mafiagoon with dissolve
-            mb "- Chiudere il becco Gutsy and GIVE THEM THE BOOKS!"
+            mb "- Chiudi il becco Gutsy and GIVE THEM THE BOOKS!"
             show mafiaexcella with fastdissolve
             ex "Maybe while Audit Girl is looking at our books, you might want to visit our back office, Bello?"
             hide mafiasam with fastdissolve
@@ -151,7 +151,7 @@ menu:
         jump MafiaOfficeSeduction
     "I'd like to talk to Excella about my \"employment\" prospects..." if mclevel02 and seenexcellalingerie and seenexcellaseduction:
         show mafiasam with dissolve
-        mb "- She did tell me you had shown great potential on your last visit. va bene. Go and speak with my wife, bambino."
+        mb "- She did tell me you had shown great potential on your last visit. Va bene. Go and speak with my wife, bambino."
         show mafiaexcella with fastdissolve
         ex "Follow me to the office, [hero]..."
         jump MafiaOfficeSeduction
@@ -183,14 +183,14 @@ show excella02
 with dissolve
 ex "It won't take a moment. Please sit in the comfy mafia chair over there while I get them. The safe is hidden behind that divider so you won't be able to see the code."
 if mcsenses >= 1:
-    mc "You're right not to trust me, I have Super-senses I'll have you know!"
+    mc "You're right not to trust me, I have Super-Senses I'll have you know!"
 if mcsenses == 0:
     mc "Fine, whatever. Let's see those documents then."
     
 hide screen calendar
 hide screen statscreenicon
 hide screen questscreenicon
-play music "sounds/sexy11.mp3"
+play music "images/sounds/sexy11.mp3"
 scene excellaoffice00 with dissolve
 mc "Wh... Why is she showing me her leg like that???"
 scene excellaoffice00b with dissolve
@@ -224,30 +224,30 @@ ex "Indeed you are... And this great big whopper needs some relief, I can tell..
 mc "Fuck, what an ass!"
 scene excellaoffice09 with dissolve
 ex "You ain't seen nothing yet, [hero]!"
-mc " * She's Super-Seducing me and there's nothing I can do about it, I'm just TOO HORNY! *"
+mc "* She's Super-Seducing me and there's nothing I can do about it, I'm just TOO HORNY! *"
 scene excellaoffice10 with dissolve
 if age >= 20:
     ex "Let me take good care of that monstercock... With my HUGE BREASTS!"
 if age >= 18 and age <= 19:
     ex "Let me take good care of that teenage monstercock... With my HUGE BREASTS!"
 scene excellaoffice11 with dissolve
-play sound "sounds/boymoan.mp3"
+play sound "images/sounds/boymoan.mp3"
 mc "Damn! Mamma Mia!"
 ex "Maybe I should squeeze my tits a little bit more around that shaft..."
 scene excellaoffice12 with dissolve
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 ex "And lick the abundant precum that is flowing from your throbbing cock..."
 scene excellaoffice13 with dissolve
 ex "There's so much of it, it seems like you're about to BURST!"
 mc "Oh God, oh God..."
 scene excellaoffice14 with dissolve
-play sound "sounds/boymoan04.mp3"
+play sound "images/sounds/boymoan04.mp3"
 ex "My tits were THAT enticing, [hero]?"
 scene excellaoffice15 with dissolve
 ex "You just couldn't hold back and now you're having a FULL-BLOWN ORGASM!"
 window hide
 with fastflash
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 mc "AAAAH, FUCK, I'm CU-UUU-MMM-IIING!!!"
 scene excellaoffice16 with dissolve
 mc "AAAH, what are you doing?"
@@ -255,14 +255,14 @@ ex "Do you agree that our books are CLEAN, [hero]?"
 mc "Yes, YES, I AGREE, LET ME CUM!!!"
 scene excellaoffice17 with dissolve
 ex "Good, now you can come! Come as MUCH AS YOU LIKE!"
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 window hide
 with hpunch
 ex "That's it, let it all out, let my sumptuous tits MILK YOU DRY!"
 scene excellaoffice18 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 ex "Wow, your balls were FULL TO THE BRIM it seems!"
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "No, I... usually come... That much..."
 ex "Impressive, young stallone... And tasty too... Let me get cleaned up and let's go back to the bar..."
 show screen calendar
@@ -296,7 +296,7 @@ if seenexcellaseduction == False:
 if seenexcellaseduction:
     ex "You're certainly already proven your studly worth... But I'd like to be reminded of how much of a young STALLONE you truly are..."
     mc "I will do my best. Again."
-play sound "sounds/sexy09.mp3"
+play sound "images/sounds/sexy09.mp3"
 scene excellatease00 with fade
 ex "I'm back... Follow me and let's see if you've got the BALLS for the job..."
 scene excellatease01 with dissolve
@@ -328,7 +328,7 @@ mc "Let me spread those asscheeks so I can..."
 ex "You're just... being too ROUGH! That is not good. Not good AT ALL!"
 stop music
 scene excellatease05b with dissolve
-play sound "sounds/slap.mp3"
+play sound "images/sounds/slap.mp3"
 ex "You're no seducer, you wouldn't last long in the Mafia!"
 ex "Now get out of my office and come back when you are TRULY ready to Super-Seduce ME!"
 show screen calendar
@@ -348,21 +348,21 @@ mc "Let me delicately expose that nice muff of yours..."
 scene excellatease06 with dissolve
 ex "Get that tongue right in there..."
 scene excellatease07 with dissolve
-play sound "sounds/moan02.mp3"
-ex "Mmh, si, just like that..."
+play sound "images/sounds/moan02.mp3"
+ex "Mmh, sì, just like that..."
 scene excellatease08 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 ex "Oooh!"
 scene excellatease08b with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 ex "Oooh!"
 mc "Now turn round, I'm not done toying with your horny snatch..."
 scene excellatease09 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 ex "You're... sticking a finger inside me!"
 mc "That's right..."
 scene excellatease10 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 mc "And now half my fist!"
 ex "AAAH!"
 window hide
@@ -370,10 +370,10 @@ scene excellateaselick with fastdissolve
 pause
 ex "You're going to make me..."
 scene excellatease11 with dissolve
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 ex "...CUM!!!!"
 scene excellatease12 with dissolve
-play sound "sounds/womancum02.mp3"
+play sound "images/sounds/womancum02.mp3"
 ex "AAAH!"
 scene excellatease13 with dissolve
 ex "You did well, I might consider a position for y..."
@@ -391,9 +391,9 @@ if seenexcellaseduction:
 scene excellatease17 with dissolve
 mc "This is going to be a tight fit but a big girl like you should be able to take it without too much complaining..."
 scene excellatease18 with dissolve
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 ex "You're talking like someone who is in total control of the situation, bambino! This is making me so horny, just do it!"
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 
 label ExcellaDeskFuckSlow:
 $ excelladeskfuckfast = False
@@ -430,9 +430,9 @@ with dissolve
 show harder:
     xpos 1700 ypos 700    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen excelladeskfuckslow()
 screen excelladeskfuckslow():
     modal True
@@ -477,9 +477,9 @@ window hide
 show harder:
     xpos 1700 ypos 700    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen excelladeskfuckfast()
 screen excelladeskfuckfast():
     modal True
@@ -525,9 +525,9 @@ hide excelladeskfuckharderpovslowvideo
 show harder:
     xpos 1700 ypos 700    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen excelladeskfuckslowpov()
 screen excelladeskfuckslowpov():
     modal True
@@ -573,9 +573,9 @@ window hide
 show harder:
     xpos 1700 ypos 700    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen excelladeskfuckfastpov()
 screen excelladeskfuckfastpov():
     modal True
@@ -606,7 +606,7 @@ show excelladeskfuckharderslowvideo behind excelladeskfuckharderpovslowvideo
 show excelladeskfuckharderslowvideo behind excelladeskfuckslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 hide excelladeskfuckharderfastvideo
 hide excelladeskfuckharderpovslowvideo
 hide excelladeskfuckslowvideo
@@ -623,9 +623,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen excelladeskfuckharderslow()
 screen excelladeskfuckharderslow():
     modal True
@@ -661,7 +661,7 @@ show excelladeskfuckharderfastvideo behind excelladeskfuckharderpovfastvideo
 show excelladeskfuckharderfastvideo behind excelladeskfuckfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 hide excelladeskfuckharderslowvideo
 hide excelladeskfuckharderpovfastvideo
 hide excelladeskfuckfastvideo
@@ -679,9 +679,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen excelladeskfuckharderfast()
 screen excelladeskfuckharderfast():
     modal True
@@ -717,7 +717,7 @@ show excelladeskfuckharderpovslowvideo behind excelladeskfuckharderpovfastvideo
 show excelladeskfuckharderpovslowvideo behind excelladeskfuckslowpovvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 hide excelladeskfuckharderslowvideo
 hide excelladeskfuckharderpovfastvideo
 hide excelladeskfuckslowpovvideo
@@ -734,9 +734,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen excelladeskfuckharderpovslow()
 screen excelladeskfuckharderpovslow():
     modal True
@@ -772,7 +772,7 @@ show excelladeskfuckharderpovfastvideo behind excelladeskfuckharderfastvideo
 show excelladeskfuckharderpovfastvideo behind excelladeskfuckfastpovvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 hide excelladeskfuckharderpovslowvideo
 hide excelladeskfuckharderfastvideo
 hide excelladeskfuckfastpovvideo
@@ -790,9 +790,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen excelladeskfuckharderpovfast()
 screen excelladeskfuckharderpovfast():
     modal True
@@ -827,8 +827,8 @@ ex "I want you to give me your young spunk! Can you do that for me, amico?"
 mc "Ooh yeah I can, I certainly..."
 scene excelladeskcum00 with dissolve
 stop channel1
-play channel1 "sounds/splooge02.mp3"
-play channel2 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/splooge02.mp3"
+play channel2 "images/sounds/boyorgasm01.mp3"
 mc "...CAAAAAAN!"
 window hide
 with fastflash
@@ -845,7 +845,7 @@ scene excelladeskcum02 with dissolve
 mc "Now DEEP INSIDE YOUR MAFIOSO FUCKHOLE! RHAAA!"
 window hide
 with fastflash
-play sound "sounds/womancum01.mp3"
+play sound "images/sounds/womancum01.mp3"
 ex "AAAH!"
 scene excelladeskcum03 with dissolve
 ex "You're pumping too much seed into my poor pussy!"
@@ -860,7 +860,7 @@ stop channel1
 mc "Alright, you asked for it, then you'll take my scum all over your chest and face, RHAAA!"
 window hide
 with fastflash
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 ex "Oh God, you're going to PLASTER me with your [age]-yo cream!"
 scene excelladeskcum05 with dissolve
 mc "Damn right I will! Take that!"
@@ -870,7 +870,7 @@ ex "Mamma Mia! So much young HOT SPUNK!"
 scene excelladeskcum06 with dissolve
 stop music
 stop channel2
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
      
 if mission07win and mission08 == False:
     scene excelladeskcum07 with dissolve
@@ -920,7 +920,7 @@ with fastdissolve
 ex "It involves SCREWING the Chinese Triad for GOOD! We leave tonight, they have a shipment of Chromium coming in and we're gonna steal it right from under their noses, capiche?"
 mc "Drugs are bad, m'kay. But I'd rather the Mafia had it than the Chinese Triad because I'm a mafioso now."
 window hide
-play sound "sounds/achievement.mp3"
+play sound "images/sounds/achievement.mp3"
 $ mission08 = True
 show mission08icon at poslocation
 $ renpy.pause(0.5, hard=True)
@@ -936,9 +936,9 @@ $ period = 1
 show screen calendar
 show screen statscreenicon
 show screen questscreenicon
-play music "sounds/mafiamusic.mp3"
+play music "images/sounds/mafiamusic.mp3"
 scene docks01 with fade
-play sound "v07/carpark.mp3"
+play sound "images/v07/carpark.mp3"
 $ renpy.pause(1.0, hard='True')
 scene docks02 with fastdissolve
 $ renpy.pause(2.0, hard='True')
@@ -950,9 +950,9 @@ scene docks08:
     xpos 0.0
     linear 6.0 xpos -0.1
 with fastdissolve
-play sound "v07/cardoor.mp3"
+play sound "images/v07/cardoor.mp3"
 ex "The deal will take place in this hangar. Let's get into position and ambush them."
-gg "I'll fill them with so many bullet holes, they'll look like asagio cheese!"
+gg "I'll fill them with so many bullet holes, they'll look like asiago cheese!"
 scene docks09 with dissolve
 ex "Gutsy, you go up there with the machine gun. I don't trust you in close combat."
 mc "And me?"
@@ -978,7 +978,7 @@ with fastdissolve
 aw "Let's check out the rest of the hangar before the seller arrives. I don't want any nasty surprises."
 mc "* I'm starting to wonder whether I'm not the one falling into a trap... *"
 scene docks43 with dissolve
-play sound "sounds/gunfire.mp3"
+play sound "images/sounds/gunfire.mp3"
 aj "We're being shot at from up there!"
 aw "You? TRAITOR!"
 mc "Uh oh, she's about to fire at me!"
@@ -997,14 +997,14 @@ if selected_power == "useagility":
     jump DocksMafiaAgility
 scene docks44 with dissolve
 $ usedstrength += 1
-play sound "sounds/gun.mp3"
+play sound "images/sounds/gun.mp3"
 mc "MASSIVE ROCK-HARD ABS FLEX!"
 jump DocksMafiaNext
 
 label DocksMafiaAgility:
 $ usedagility += 1
 scene docks45 with dissolve
-play sound "v07/matrixbullet.mp3"
+play sound "images/v07/matrixbullet.mp3"
 mc "SUPER-BULLET-DODGE!"
 jump DocksMafiaNext
 
@@ -1014,7 +1014,7 @@ scene docks46:
     xpos -0.01 ypos -0.01 zoom 1
     linear 6 xpos -0.05 ypos -0.05 zoom 1.05
 with dissolve
-play sound "sounds/gun.mp3"
+play sound "images/sounds/gun.mp3"
 mc "AAAH, I'm hit... Like, CRITICALLY!"
 scene blackscreen with fade
 show gameovericon:
@@ -1024,7 +1024,7 @@ return
 
 label DocksMafiaNext:
 scene docks47 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 mc "And now, take that, Ada!"
 scene docks48 with dissolve
 mc "And THIS!"
@@ -1038,8 +1038,8 @@ scene docks49:
     xpos 0.0
     linear 6.0 xpos -0.1
 with dissolve
-play sound "sounds/gunfire.mp3"
-play channel1 "v07/forklift.mp3"
+play sound "images/sounds/gunfire.mp3"
+play channel1 "images/v07/forklift.mp3"
 mc "Are you looking at me? Are YOU looking at me? You want some of that too?"
 ls "I... No, I 'm out of here!"
 mc "That's  what I thought."
@@ -1049,7 +1049,7 @@ aw "No!!! [hero], do something, you can't let her kill me in cold blood like thi
 menu:
     "Interfere to stop the killing (+1 Super-Hero)":
         scene docks51 with dissolve
-        play sound "sounds/panting.mp3"
+        play sound "images/sounds/panting.mp3"
         mc "Stop this, Excella! She needs to face the justice of the Justice League! Or the CCPD, or some randomly-assigned judge. But NOT LIKE THIS!"
         call Good
         stop channel1
@@ -1073,7 +1073,7 @@ with dissolve
 ex "Gutsy, secure the drug. And give a box to [hero] as a gift for entering the Famiglia..."
 window hide
 $ inventorydrugs = True
-play sound "sounds/achievement.mp3"
+play sound "images/sounds/achievement.mp3"
 show acquiredchromium at poslocation
 $ renpy.pause(0.5, hard='True')
 pause
@@ -1088,7 +1088,7 @@ if sparedada == False:
     ex "Let's get out of here and head back to the office. You and me, bambino... For your \"reward\"..."
 
 window hide
-play sound "sounds/winning.mp3"
+play sound "images/sounds/winning.mp3"
 show mission08icon at poslocation
 $ renpy.pause(0.5, hard='True')
 show winicon at poswin
@@ -1101,7 +1101,7 @@ label MafiaMissionReward:
 hide screen calendar
 hide screen statscreenicon
 hide screen questscreenicon
-play music "sounds/sexy09.mp3"
+play music "images/sounds/sexy09.mp3"
 scene mafiareward01 with fade
 if seenmafiareward:
     ex "You want some more of my fine Italian ass, don't you [name]?"
@@ -1122,12 +1122,12 @@ scene mafiareward03:
     xpos -0.01 ypos -0.01 zoom 1
     linear 6 xpos -0.05 ypos -0.05 zoom 1.05
 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 if seenmafiareward:
-    ex "Mmmh, I know you do... You're such a young handsome STALLIONE..."
+    ex "Mmmh, I know you do... You're such a young handsome STALLONE..."
     mc "Just show me that fine booty and I'll show you my SUPERHERO cock!"
 if seenmafiareward == False:
-    ex "Mmmmh, so am I...You're such a young handsome STALLIONE..."
+    ex "Mmmmh, so am I...You're such a young handsome STALLONE..."
     mc "Just show me that fine booty and I'll show you my SUPERHERO cock!"
 scene mafiareward04:
     subpixel True
@@ -1135,31 +1135,31 @@ scene mafiareward04:
     linear 6.0 xpos -0.1
 with dissolve
 if age >= 20:
-    ex "You MONSTER SUPERHERO cock? The one that will DESTROY my ass?"
+    ex "Your MONSTER SUPERHERO cock? The one that will DESTROY my ass?"
 if age >= 18 and age <= 19:
-    ex "You MONSTER TEENAGE SUPERHERO cock? The one that will DESTROY my ass?"
-play sound "sounds/moan04.ogg"
+    ex "Your MONSTER TEENAGE SUPERHERO cock? The one that will DESTROY my ass?"
+play sound "images/sounds/moan04.ogg"
 mc "That's right, Excella... Once it gets HARD from feeling that superb rump of yours..."
 scene mafiareward05 with dissolve
 mc "And to feel it, I need to remove that G-string..."
 scene mafiareward06 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 ex "OOOOH!"
 scene mafiareward07 with dissolve
-play sound "sounds/ripping.mp3"
+play sound "images/sounds/ripping.mp3"
 mc "...FORCEFULLY!"
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 ex "AAAH, you're such a BEAST!"
 scene mafiareward08 with dissolve
-play sound "sounds/slap.mp3"
+play sound "images/sounds/slap.mp3"
 ex "I can hear your giant horsedick SLAPPING against your hard pecs!"
-play sound "sounds/boymoan.mp3"
+play sound "images/sounds/boymoan.mp3"
 mc "Fuck yeah, I'm sssooo HARD!"
 scene mafiareward09 with dissolve
 mc "Let me check that your ass is nice and wet for my ANAL-DESTROYER!"
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 if seenmafiareward:
-    mc "Yeah, even more than last time. You're really looking forawrd toit, aren't you my little cock-slut?"
+    mc "Yeah, even more than last time. You're really looking forward to it, aren't you my little cock-slut?"
 if seenmafiareward == False:
     ex "Ooooh... Why did I let myself into offering such a reward..."
 scene mafiareward10 with dissolve
@@ -1180,7 +1180,7 @@ if seenmafiareward == False:
     mc "...Tsss... A mafiosa's word cannot be taken back. I'm going in no matter what!"
 ex "Oh God..."
 scene mafiareward12 with dissolve
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 if seenmafiareward:
     mc "You can take it. You took it last time, remember?"
 if seenmafiareward == False:
@@ -1190,14 +1190,14 @@ scene mafiareward13:
     xpos -0.01 ypos -0.01 zoom 1
     linear 6 xpos -0.05 ypos -0.05 zoom 1.05
 with dissolve
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 mc "And a few more inches..."
 scene mafiaassprestart:
     subpixel True
     xpos -0.01 ypos -0.01 zoom 1
     linear 6 xpos -0.05 ypos -0.05 zoom 1.05
 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 ex "I can't believe it fits!"
 scene mafiaassstart with dissolve
 if age >= 20:
@@ -1239,13 +1239,13 @@ $ renpy.pause(0.5, hard=True)
 hide mafiaassfastvideo
 hide mafiaasspovslowvideo
 with dissolve
-play channel2 "sounds/womansex02.mp3"
+play channel2 "images/sounds/womansex02.mp3"
 show harder:
     xpos 1700 ypos 700    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen mafiaassslow()
 screen mafiaassslow():
     modal True
@@ -1283,14 +1283,14 @@ $ renpy.pause(0.5, hard=True)
 hide mafiaassslowvideo
 hide mafiaasspovfastvideo
 with dissolve
-play channel2 "sounds/womansex03.mp3"
+play channel2 "images/sounds/womansex03.mp3"
 window hide
 show harder:
     xpos 1700 ypos 700    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen mafiaassfast()
 screen mafiaassfast():
     modal True
@@ -1311,7 +1311,7 @@ screen mafiaassfast():
         action Jump ("MafiaAssPOVFast")
 
 label MafiaAssPOVSlow:
-play channel2 "sounds/womansex02.mp3"
+play channel2 "images/sounds/womansex02.mp3"
 $ mafiaassfast = False
 window hide
 hide faster
@@ -1327,13 +1327,13 @@ $ renpy.pause(0.5, hard=True)
 hide mafiaassslowvideo
 hide mafiaasspovfastvideo
 with dissolve
-play channel2 "sounds/womansex02.mp3"
+play channel2 "images/sounds/womansex02.mp3"
 show harder:
     xpos 1700 ypos 700    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen mafiaassslowpov()
 screen mafiaassslowpov():
     modal True
@@ -1372,14 +1372,14 @@ $ renpy.pause(0.5, hard=True)
 hide mafiaasspovslowvideo
 hide mafiaassfastvideo
 with dissolve
-play channel2 "sounds/womansex03.mp3"
+play channel2 "images/sounds/womansex03.mp3"
 window hide
 show harder:
     xpos 1700 ypos 700    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen mafiaassfastpov()
 screen mafiaassfastpov():
     modal True
@@ -1429,7 +1429,7 @@ show mafiaassharderslowvideo behind mafiaassharderfastvideo
 show mafiaassharderslowvideo behind mafiaassharderpovslowvideo
 $ renpy.pause(0.5, hard=True)
 stop channel2
-play channel2 "v031/womansex08.mp3"
+play channel2 "images/v031/womansex08.mp3"
 hide mafiaassharderfastvideo
 hide mafiaassharderpovslowvideo
 with dissolve
@@ -1438,9 +1438,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen mafiaassharderslow()
 screen mafiaassharderslow():
     modal True
@@ -1486,9 +1486,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen mafiaassharderfast()
 screen mafiaassharderfast():
     modal True
@@ -1534,9 +1534,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen mafiaassharderpovslow()
 screen mafiaassharderpovslow():
     modal True
@@ -1583,9 +1583,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen mafiaassharderpovfast()
 screen mafiaassharderpovfast():
     modal True
@@ -1620,20 +1620,20 @@ hide pov
 hide sceneicon
 with dissolve
 ex "Are you going to BLAST THAT LOAD for me, bambino?"
-mc "Mamma Mia, si, SI..."
+mc "Mamma Mia, sì, SÌ..."
 stop channel2
-play channel2 "v031/boyorgasm02.mp3"
+play channel2 "images/v031/boyorgasm02.mp3"
 scene mafiahardcum01 with dissolve
-mc "...SI!!!!! AAAH!"
+mc "...SÌ!!!!! AAAH!"
 window hide
 with vpunch
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 ex "OOOH!"
 scene mafiahardcum02 with dissolve
 mc "RHAAAAAA!!!!"
 window hide
 with fastflash
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 ex "AAAH! SO DEEP!!!"
 scene mafiahardcum03:
     subpixel True
@@ -1641,17 +1641,17 @@ scene mafiahardcum03:
     linear 6 xpos -0.05 ypos -0.05 zoom 1.05
 with dissolve
 mc "Take THAT right up your backside!"
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 window hide
 with fastflash
-ex "SO MCUH YOUNG CUM!"
+ex "SO MUCH YOUNG CUM!"
 scene mafiahardcum04:
     subpixel True
     xpos -0.01 ypos -0.01 zoom 1
     linear 6 xpos -0.05 ypos -0.05 zoom 1.05
 with dissolve
 mc "And THAT!!!!"
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 window hide 
 with hpunch
 ex "Santissima Madonna!!!!"
@@ -1674,21 +1674,21 @@ if seenmafiareward == False:
 scene mafiahardcum07 with dissolve
 stop music
 stop channel1
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 if seenmafiareward:
     mc "And I think my job as Harem Master is done here."
-    play sound "sounds/moan03.mp3"
+    play sound "images/sounds/moan03.mp3"
     ex "And a job well done it is..."
 if seenmafiareward == False:
     mc "Never mind him. You're in my Harem now. For LIFE."
     $ excellaharem = True
     window hide
-    play sound "sounds/achievement.mp3"
+    play sound "images/sounds/achievement.mp3"
     show haremgirlexcella at posharem
     $ renpy.pause(0.5, hard='True')
     show haremgirltext at posharemtext
     pause            
-    play sound "sounds/moan03.mp3"
+    play sound "images/sounds/moan03.mp3"
     ex "Just like you're in the Famiglia... For LIFE."
 
 $ seenmafiareward = True

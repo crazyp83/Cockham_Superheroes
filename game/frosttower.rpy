@@ -2,6 +2,107 @@ label FrostTower:
 scene frostofficebackground
 show officefrost03
 with fade
+if mclevel03 and spokefrostlevel03 == False:
+    $ spokefrostlevel03 = True
+    ef "And what are you doing here exactly? I'm a very busy woman you know!"
+    mc "I came to inform you that I have now reached Super-Hero level THREE. It's like, the highest level I'm told, so I'm now super-powerful!"
+    hide officefrost03
+    show officefrost02
+    with fastdissolve 
+    if evilness <= 14:
+        ef "Oh yeah? And are you Level three in Mind Control?"
+        mc "Err, no. Not yet."
+        hide officefrost02
+        show officefrost01
+        with fastdissolve
+        ef "So I could, for example, still totally control your mind and make you do anything I want?"
+        mc "No, no, you couldn't! We have a, err, truce remember, you can't do that!"
+        hide officefrost01
+        show officefrost04
+        with fastdissolve
+        ef "The truce doesn't mean I can't check for myself how supposedly powerful you truly are. So..."
+        hide officefrost04
+        show officefrost02
+        with fastdissolve
+        play music "images/sounds/radiation02.mp3"
+        $ renpy.pause(1.0, hard='True')
+        ef "Let's see. You are going to follow me to my den, my obedient little SEX SLAVE!"
+        mc "Pff, as if a GOOD landboy like me could feel any sexual attraction for an old big-titted landlady like you!"
+        call screen usepower("useresistance", "Frost03Resistance", "Frost03NoResistance") with dissolve
+        label Frost03Resistance:
+        if mcresistance >= 3 and usedresistance >= 3:
+            mc "I... See, I don't feel a thing! Not even an inkling of fucking you, so there! My Super-Resistance apparently includes Super-Resisting sexual advances."
+            $ usedresistance += 1
+            stop music
+            hide officefrost02
+            show officefrost03
+            with fastdissolve
+            ef "Mmh, it appears you are indeed quite powerful. I will bear that in mind next time we meet. But for now, GET OUT OF MY OFFICE!"
+            jump Main
+        if mcresistance <= 2 or usedresistance <= 2:
+            mc "AAAAH, my Super-Resistance is not...high enough...or hasn't been used enough... I... I will do as you command, Master Frost."
+            stop music
+            hide officefrost02
+            show officefrost03
+            with fastdissolve
+            ef "Now that's better... I am actually feeling kind of horny. So you WILL satisfy me as if you were in MY HAREM! Get naked now and follow me to my SEX DEN!"
+            jump FrostFuckLevelTHREE
+        label Frost03NoResistance:
+            mc "I... I will do as you command, Master Frost."
+            stop music
+            hide officefrost02
+            show officefrost03
+            with fastdissolve
+            ef "Now that's better... I am actually feeling kind of horny. So you WILL satisfy me as if you were in MY HAREM! Get naked now and follow me to my SEX DEN!"
+            jump FrostFuckLevelTHREE
+    if evilness >= 15:
+        ef "Finally. All my hard work is paying off. It will soon be time for us to activate my ultimate DOMINATION PLAN."
+        mc "And what exactly is that plan Emma Frost?"
+        hide officefrost02
+        show officefrost04
+        with fastdissolve
+        ef "While you might SOUND evil, I cannot trust you on this until the plan is activated."
+        mc "If Super-Villains can't even trust each other, what is the underworld coming to?"
+        hide officefrost04
+        show officefrost01
+        with fastdissolve
+        ef "One way I could start trusting you is if you... FILLED MY SEXUAL NEEDS RIGHT NOW!"
+        mc "That I can definitely do my landlord lady!"
+        ef "I'll meet you in my SEX den. Be naked when I arrive."        
+        jump FrostFuckLevelTHREE
+    
+if mclevel03 and spokefrostlevel03:
+    ef "Ah, there you are again. With those massive Level Three muscles in full display..."
+    mc "Not all of them are in full display. Yet."
+    hide officefrost03
+    show officefrost01
+    with fastdissolve
+    ef "What is that supposed to mean?"
+    menu:
+        "It means I'm here to satisfy your sexual needs my Landlord!":
+            hide officefrost01
+            show officefrost02
+            with fastdissolve
+            ef "Is that so?... You're in luck then, because they need SATISFYING right NOW! So get naked and follow me to my den."
+            jump FrostFuckLevelTHREE
+        "Err, nothing, just doing some innocent chit-chat is all...":
+            hide officefrost01
+            show officefrost05
+            with fastdissolve
+            ef "So you came all the way here to WASTE MY TIME? Get out of my OFFICE NOW!"
+            jump Main
+        "I mean I want to know what the plan is so I can PUMP them up in preparation for it.":
+            hide officefrost01
+            show officefrost03
+            with fastdissolve
+            ef "What plan? There is no plan. Do you have a plan?"
+            mc "Hang on, I'm confused now, I thought you ha..."
+            hide officefrost03
+            show officefrost04
+            with fastdissolve
+            ef "There is no plan. Not even a concept of a plan. Except if you have one. But clearly you don't, so you came all the here for NOTHING..."
+            jump Main
+
 if  mission07win and spokefrostmission07 == False:
     $ spokefrostmission07 = True
     if laradagger:
@@ -58,7 +159,7 @@ if  mission06 and mission06end == False and mission06day >= 4 and mission06evil:
     show officefrost05
     with fastdissolve 
     ef "You FAILED your mission. You had THREE days and you managed to SCREW IT UP ANYWAY!"
-    play sound "sounds/losing.mp3"
+    play sound "images/sounds/losing.mp3"
     show missionicon06 at poslocation
     $ renpy.pause(0.5, hard='True')
     show failicon at poswin
@@ -114,7 +215,7 @@ if mission05end and quest06end and mission06 == False and frostfucked and evilne
     ef "And since I have some little spies embedded within the CCPD, I know the code to the Stallion's safe, where he hides his GOLD. They coaxed it out of some thug they arrested."
     ef "Without his gold, the Stallion will be OUT OF BUSINESS, and the Narrows will fall into my, I mean OUR, hands! You must steal this gold, but there is a time-limit, he changes the code every three days."
     window hide
-    play sound "sounds/achievement.mp3"
+    play sound "images/sounds/achievement.mp3"
     $ mission06evil = True
     $ mission06 = True
     show missionicon06 at poslocation
@@ -208,7 +309,7 @@ menu:
             show officefrost03
             with fastdissolve
             ef "Give it to me then! GIVE IT TO ME!"
-            play sound "sounds/radiation02.mp3"
+            play sound "images/sounds/radiation02.mp3"
             mc "I... would... if I had it."
             hide officefrost03
             show officefrost05
@@ -255,7 +356,7 @@ menu:
         with fastdissolve
         voice "frost/tower02"
         ef "None of YOUR business."
-        mc "Ah. touché."
+        mc "Ah. Touché."
         hide officefrost04
         show officefrost02
         with fastdissolve
@@ -364,7 +465,7 @@ menu:
             hide officefrost03
             show officefrost04
             with fastdissolve
-            ef "And I have a test suject for you to practice on, since you very naughtily let She-Hulk escape. I easily captured her through my Mind Control abilities."
+            ef "And I have a test subject for you to practice on, since you very naughtily let She-Hulk escape. I easily captured her through my Mind Control abilities."
             mc "I did that?"
             hide officefrost04
             show officefrost02
@@ -426,7 +527,7 @@ menu:
         jump Main
 
 label FrostTruth:
-play music "sounds/truth.mp3"
+play music "images/sounds/truth.mp3"
 $ frosttoldmc = True
 hide officefrost03
 show officefrost01
@@ -508,7 +609,7 @@ menu:
 
 label FrostResistanceTraining:
 $ frosttrainedresistance = True
-play music "sounds/underworld.mp3"
+play music "images/sounds/underworld.mp3"
 scene frosttrain01 with dissolve
 ef "Now [name], get naked. I would not want to burn or freeze your thong."
 mc "Naked? Is that really necessary?"
@@ -524,7 +625,7 @@ ef "I'm wondering... What part of your body needs the most to become Super-Resis
 scene frosttrain04 with dissolve
 mc "Well, I don't like to brag or anything, but obviously, my superior Alpha-Cock is the most imp..."
 scene frosttrain05 with dissolve
-play sound "sounds/magic.mp3"
+play sound "images/sounds/magic.mp3"
 ef "Then I'll freeze your cock!"
 mc "Why the hell are you doing that? It fucking HURTS! My cock, MY COCK, it's gonna fall off!"
 scene frosttrain06 with dissolve
@@ -532,36 +633,36 @@ ef "Not if you increase your blood pressure and make it HEAT UP with EXTREME VIG
 mc "And how the fuck do I do that?"
 scene frosttrain07 with dissolve
 ef "You must TENSE all your muscles and PUMP THE BLOOD FROM YOUR HEART INTO YOUR GROIN!"
-play sound "sounds/mangrunt01.mp3"
+play sound "images/sounds/mangrunt01.mp3"
 mc "AAAAH!!!"
 scene frosttrain08 with dissolve
 mc "AAAH, fuck, I'm getting there!"
 ef "Keep going, keep PUMPING THAT BLOOD!"
 scene frosttrain09 with dissolve
-play sound "sounds/brokenglass.mp3"
+play sound "images/sounds/brokenglass.mp3"
 mc "FUCK YEAH! I've Super-Resisted your vicious freezing attack! And now I'm ROCK-HARD TOO!"
 ef "I can see that... It seems to be SCALDING HOT."
 scene frosttrain10 with dissolve
-play music "sounds/thunder.mp3"
+play music "images/sounds/thunder.mp3"
 ef "I wonder how HOT it can get!"
 mc "Oh no, no no no, please!"
 scene frosttrain11 with dissolve
-play sound "sounds/magic.mp3"
+play sound "images/sounds/magic.mp3"
 mc "FUCK ME! She's got lightning bolts coming out of her eyes!"
 scene frosttrain12 with dissolve
 stop music
-play sound "sounds/magic.mp3"
+play sound "images/sounds/magic.mp3"
 ef "And you'd better do something about it, boy, or your cock will MELT like butter!"
 mc "My precious dong, it's red-hot, but not the kind of hotness I like!!!"
 scene frosttrain13 with dissolve
 ef "Let the heat escape, by chasing it away with MORE BLOOD AND HEAT!"
-play sound "sounds/mangrunt01.mp3"
+play sound "images/sounds/mangrunt01.mp3"
 mc "Right, I need to concentrate..."
 window hide
 with hpunch
 mc "LET THE HEAT FLOW!"
 scene frosttrain14 with dissolve
-play sound "sounds/boymoan04.mp3"
+play sound "images/sounds/boymoan04.mp3"
 mc "AAAAH!!! Get off me, RED-HOT EMBERS!"
 ef "Well done, they are turning blue, meaning you have Super-resisted the extreme heat from my lightning bolts..."
 scene frosttrain15 with dissolve
@@ -586,11 +687,11 @@ menu:
         call Good from _call_Good_3
         ef "I will make you pay for your DECEIT!"
         scene frosttrainend02 with dissolve
-        play sound "sounds/punch.mp3"
+        play sound "images/sounds/punch.mp3"
         mc "AAAH! I'm flying backwards!"
         scene frosttrainend03 with dissolve
         mc "Finally, I'm not flying backwards anymore thanks to that wall. By the way, thanks for the free training..."
-        ef "I wil NEVER train you again!"
+        ef "I will NEVER train you again!"
         $ frostnevertrain = True
         jump Main
         
@@ -598,7 +699,7 @@ label FrostControlTraining:
 hide screen calendar
 hide screen statscreenicon
 hide screen questscreenicon
-play music "sounds/underworld.mp3"
+play music "images/sounds/underworld.mp3"
 $ frosttrainedcontrol = True
 scene frostcontrol01 with fade
 ef "There she is. I have created an astral projection around her. She cannot see you, she is totally oblivious to her surroundings right now."
@@ -625,28 +726,28 @@ scene frostcontrol05 with dissolve
 mc "Yeah. Hang on. Control my mind, use Super-Strength, control her mind. Yep, ready now!"
 ef "NOW!"
 scene frostcontrol06 with dissolve
-play sound "sounds/hulkgrowl.mp3"
+play sound "images/sounds/hulkgrowl.mp3"
 mc "Uh- oh..."
 call screen usepower("usestrength", "FrostHulkNoStrength", "FrostHulkStrength") with dissolve
 label FrostHulkNoStrength:
 scene frostcontrol07 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 mc "FU-UUUCK! She head-butted me!"
 hu "AAAARRHH!"
 jump FrostControlTraining02
 label FrostHulkStrength:
 scene frostcontrol07 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 mc "FU-UUUCK! That did nothing against her superior strength, she still head-butted me!"
 hu "AAAARRHH!"
 label FrostControlTraining02:
 scene frostcontrol08 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 mc "Put the shield back on please, Landlord! She's gonna tear me apart!"
-play sound "sounds/hulkgrowl.mp3"
+play sound "images/sounds/hulkgrowl.mp3"
 ef "* grunt * Fine, but for ONLY THIS ONCE TIME!"
 scene frostcontrol09 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "I don't want to do this, I can't, this is too hard!"
 ef "Go back in there, you wimp! I will not tolerate your cowardice!"
 mc "Gee, maybe I should have stayed neutral. I would be less bloodied."
@@ -664,7 +765,7 @@ scene frostcontrol02 with dissolve
 ef "Interesting theory. It sure worked with Captain MILF when I turned into a monstrously-hung titan [age] years ago."
 scene frostcontrol12 with dissolve
 mc "And now, let's see how you react to THIS Super-Cock, She-Hulk!"
-play sound "sounds/hulkgrowl.mp3"
+play sound "images/sounds/hulkgrowl.mp3"
 mc "Oh, you're growling? You'll be MOANING soon when I'm CONTROLLING your mind! Remove the barrier Emma, I AM READY!"
 scene frostcontrol13 with dissolve
 hu "GRRRLLLL! RH????...."
@@ -672,11 +773,11 @@ mc "Yeah, yeah, that's right, now you're already subdued, aren't you?"
 ef "Project your tormented mind onto hers to CONTROL her now, [hero]!"
 mc "Alright..."
 scene frostcontrol14 with dissolve
-play channel1 "sounds/radiation02.mp3"
+play channel1 "images/sounds/radiation02.mp3"
 mc "AAAAH, it's... painful! MUST... FIGHT... THE PAIN!"
 ef "And the torment. Don't forget the torment. Project all your dark feelings inside her mind, may the villain Force be with you!"
 scene frostcontrol15 with dissolve
-play sound "sounds/effort01.mp3"
+play sound "images/sounds/effort01.mp3"
 mc "She's holding me tight... I need to resist while she's still confused about my cock!"
 call screen usepower("usestrength", "FrostHulkNoStrength02", "FrostHulkStrength02") with dissolve
 label FrostHulkNoStrength02:
@@ -686,14 +787,14 @@ $ usedstrength += 1
 scene frostcontrol16 with dissolve
 mc "And now... Transfer my TORMENT INTO HER MIND!"
 stop channel1
-play sound "sounds/magic.mp3"
+play sound "images/sounds/magic.mp3"
 call ControlPlus from _call_ControlPlus
 mc "It's working! I'm a Super-Villain mind controller!"
 scene frostcontrol17 with dissolve
 mc "And now PRAISE MY COCK, She-Hulk!"
 hu "AAARH! Ssso BIG, Master!"
 mc "Damn right it's big. And so are my balls and they demand some WORSHIP from your tongue!"
-play channel2 "sounds/lick01.ogg"
+play channel2 "images/sounds/lick01.ogg"
 scene frostcontrol18:
     subpixel True
     xpos 0.0
@@ -701,24 +802,24 @@ scene frostcontrol18:
 with dissolve
 $ renpy.pause(2.0, hard='True')
 ef "What the hell do you think you're doing?"
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 mc "Errr, AAAAH! I'm getting my balls licked by She-Hulk, why do you ask?"
 scene frostcontrol19 with dissolve
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 mc "Oh God, she's sticking a finger up my arse, I didn't ask her to do that!"
 ef "She's feeding on your emotions. POSITIVE emotions. You'd better get rid of them quickly, [name]!"
 scene frostcontrol20 with dissolve
 stop channel2
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 mc "Uuuuh, she's going to make me..."
 scene frostcontrol21 with dissolve
-play channel2 "sounds/boyorgasm01.mp3"
+play channel2 "images/sounds/boyorgasm01.mp3"
 mc "....COME, AAAAHHHHH!"
 window hide
 with fastflash
 ef "That's TOO MUCH positive emotions!"
 scene frostcontrol22 with dissolve
-play sound "sounds/hulkgrowl.mp3"
+play sound "images/sounds/hulkgrowl.mp3"
 mc "FUUU-UUUCK, she's grabbing my nuts!"
 window hide
 with hpunch
@@ -729,7 +830,7 @@ window hide
 with fastflash
 ef "That's more like it!"
 scene frostcontrol24 with dissolve
-mc "RHAA, thake that, She-Hulk!"
+mc "RHAA, take that, She-Hulk!"
 window hide
 with hpunch
 if age >= 20:
@@ -739,11 +840,11 @@ if age >= 18 and age <= 19:
 hu "UUUUH..."
 scene frostcontrol25 with dissolve
 stop channel2
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Phew! I almost got my nuts squashed into pancakes by her..."
 ef "That's because you used Mind Control to get your rocks off instead of using it to make your mind slave do EVIL things!"
 scene frostcontrol26 with dissolve
-mc "ALright, I get it now. I'm on the Super-Villain path and I should stick to it."
+mc "Alright, I get it now. I'm on the Super-Villain path and I should stick to it."
 scene frostcontrol27 with dissolve
 ef "Exactly. And with our combined forces, we shall RULE COCKHAM TOGETHER!"
 mc "And then do what exactly?"
@@ -777,7 +878,7 @@ if frostfucked:
     mc "Right, I'm ready. Ah, here she comes..."
 if frostfucked == False:
     mc "These shorts are indeed \"special\". My cock is totally hanging out. I guess it's for easy access. Ah, here she comes..."
-play music "sounds/sexy02.mp3" volume 0.75
+play music "images/sounds/sexy02.mp3" volume 0.75
 window hide
 show frostfuck03 blurred:
     zoom 1.1 xoffset 0 yoffset -1000
@@ -812,7 +913,7 @@ ef "Now that's better, I can feel it ENGORGING."
 mc "Ooh yeah! Fuck, that's a warm, WIDE mouth!"
 scene frostfuck09 with dissolve
 ef "It can get even WIDER and WARMER... If you FUCK MY MOUTH WITH IT!"
-play channel1 "v032/blow03.mp3"
+play channel1 "images/v032/blow03.mp3"
 
 label FrostBedSuckSlow:
 window hide
@@ -827,7 +928,7 @@ $ renpy.pause(1.0, hard='True')
 hide frostbedsuckfastvideo
 hide frostbedsuckpovslowvideo
 with dissolve
-play channel1 "v032/blow03.mp3"
+play channel1 "images/v032/blow03.mp3"
 $ frostbedsuckfast = False
 if frostbedsuckslow == False:
     mc "Damn, your mouth was really made for sucking HUGE COCKS!"
@@ -837,9 +938,9 @@ pause
 show nexticon:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen frostbedsuckslow()
 screen frostbedsuckslow():
     modal True
@@ -872,7 +973,7 @@ $ renpy.pause(1.0, hard='True')
 hide frostbedsuckslowvideo
 hide frostbedsuckpovfastvideo
 with dissolve
-play channel1 "sounds/blow02.mp3"
+play channel1 "images/sounds/blow02.mp3"
 $ frostbedsuckslow = False
 if frostbedsuckfast == False:
     mc "Let me pump my shaft in that warm throat even FASTER!"
@@ -882,9 +983,9 @@ pause
 show nexticon:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show pov:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen frostbedsuckfast()
 screen frostbedsuckfast():
     modal True
@@ -917,7 +1018,7 @@ $ renpy.pause(1.0, hard='True')
 hide frostbedsuckslowvideo
 hide frostbedsuckpovfastvideo
 with dissolve
-play channel1 "v032/blow03.mp3"
+play channel1 "images/v032/blow03.mp3"
 $ frostbedsuckfast = False
 if frostbedsuckslow == False:
     mc "Damn, your mouth was really made for sucking HUGE COCKS!"
@@ -927,9 +1028,9 @@ pause
 show nexticon:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show front:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen frostbedsuckpovslow()
 screen frostbedsuckpovslow():
     modal True
@@ -962,7 +1063,7 @@ $ renpy.pause(1.0, hard='True')
 hide frostbedsuckfastvideo
 hide frostbedsuckpovslowvideo
 with dissolve
-play channel1 "sounds/blow02.mp3"
+play channel1 "images/sounds/blow02.mp3"
 $ frostbedsuckslow = False
 if frostbedsuckfast == False:
     mc "Let me pump my shaft in that warm throat even FASTER!"
@@ -972,9 +1073,9 @@ pause
 show nexticon:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show front:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen frostbedsuckpovfast()
 screen frostbedsuckpovfast():
     modal True
@@ -1003,11 +1104,11 @@ hide front
 
 stop channel1
 scene frostpostsuck01 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 ef "Let me clean up your godly boyhood..."
 mc "Be my guest. I think you missed a spot."
 scene frostpostsuck02 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 ef "There?"
 mc "Yeah, oooh, that's better..."
 scene frostpostsuck03 with dissolve
@@ -1029,14 +1130,14 @@ if age >= 20:
 if age >= 18 and age <= 19:
     ef "Good, now come and make me WET. Make me DESIRE you. You and your giant TEENAGE BOYMEAT!"
 scene frostpostsuck06 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 ef "Mmh, I like my boys MUSCULAR and HUNG! And you are th..."
 scene frostpostsuck07 with dissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 ef "* kiss * You know how to NOT TALK to a woman..."
 scene frostpostsuck08 with dissolve
 mc "Let's get this pussy nice and wet for a MASSIVE INSERTION!"
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 ef "Oooh..."                                  
 
 label FrostRoomFuckSlow:
@@ -1046,12 +1147,12 @@ hide slower
 show frostbedfuckslowvideo behind frostbedfuckfastvideo
 $ renpy.pause(1.0, hard=True)
 hide frostbedfuckfastvideo with dissolve
-play channel1 "sounds/womansex03.mp3"
+play channel1 "images/sounds/womansex03.mp3"
 ef "I've never been stretched like this before in my life, you're a SEX GOD!"
 show cum:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500
+    xpos 1700 ypos 500
 call screen frostbefuckslow()
 screen frostbefuckslow():
     modal True
@@ -1073,12 +1174,12 @@ hide slower
 ef "Fuck me FASTER, I NEED to CUM!"
 show frostbedfuckfastvideo behind frostbedfuckslowvideo
 $ renpy.pause(1.0, hard=True)
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 hide frostbedfuckslowvideo with dissolve
 show cum:
     xpos 1750 ypos 1020   
 show slower:
-     xpos 50 ypos 500
+    xpos 50 ypos 500
 call screen frostbefuckfast()
 screen frostbefuckfast():
     modal True
@@ -1098,29 +1199,29 @@ hide cum
 hide slower
 hide faster
 ef "Oh, I'm cumming, just right there, just right... THERE... AAAH!"
-play sound "v032/womancum04.mp3"
+play sound "images/v032/womancum04.mp3"
 scene frostfuckcum01 with dissolve
 stop channel1
-play channel1 "sounds/splooge02.mp3"
-play channel2 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/splooge02.mp3"
+play channel2 "images/sounds/boyorgasm01.mp3"
 mc "So am I!"
 window hide
 with fastflash
 ef "Yes, give me your YOUNG CUM!"
 scene frostfuckcum02 with dissolve
-play sound "sounds/womancum01.mp3"
+play sound "images/sounds/womancum01.mp3"
 ef "AAAH, so DEEP!"
 window hide
 with hpunch
 mc "Fuck yeah, take that, CUM-SLUT!"
 scene frostfuckcum03 with dissolve
-play sound "sounds/womancum02.mp3"
+play sound "images/sounds/womancum02.mp3"
 ef "You're insulting me but I don't care, I just LOVE the feel of your massive shots filling me up!"
 window hide
 with fastflash
 mc "There's more for YOU, as DEEP as I can go! EIGHTEEN INCHES DEEP!"
 scene frostfuckcum04 with dissolve
-play sound "v032/womancum03.mp3"
+play sound "images/v032/womancum03.mp3"
 ef "AAAH!"
 window hide
 with hpunch
@@ -1129,7 +1230,7 @@ scene frostfuckcum05 with dissolve
 mc "That's right! I'm gonna make you pregnant and you're going to be MINE!"
 window hide
 with fastflash
-play sound "v032/womancum04.mp3"
+play sound "images/v032/womancum04.mp3"
 ef "Dear Lord, you're a CUM-MACHINE! AAAH!"
 scene frostfuckcum06 with dissolve
 ef "gggg....So...Gggg-oood!"
@@ -1139,7 +1240,7 @@ mc "Here's the last of my monster load, RHAAA!"
 stop channel2
 stop channel1
 scene frostfuckcum07 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 if frostfucked:
     mc "Wow, I totally impregnated you. Again."
     ef "And I totally will take an abortion pill to stop my pregnancy. Again."
@@ -1148,12 +1249,12 @@ if frostfucked:
         scene frostpreanal01 with dissolve
         ef "But since you've been such a VILLAINOUS Super-hero, I'm offering you my ASS as a SEX REWARD!"
         mc "Alright!"
-        play sound "sounds/slurp.mp3"
+        play sound "images/sounds/slurp.mp3"
         ef "After I finish cleaning myself up. I don't like being dirty at all."
         jump EmmaSexAss
     if hulkescaped and hulkescapedfrost == False:
         menu:
-            "Stay with her and help SHe-Hulk escape (+1 Hero)":
+            "Stay with her and help She-Hulk escape (+1 Hero)":
                 jump HulkEscape
             "Go back home":
                 pass
@@ -1169,7 +1270,7 @@ if frostfucked == False:
         scene frostpreanal01 with dissolve
         ef "Certainly not. But since you've been such a VILLAINOUS Super-hero, I'm offering you my ASS as a SEX REWARD!"
         mc "Alright!"
-        play sound "sounds/slurp.mp3"
+        play sound "images/sounds/slurp.mp3"
         ef "After I finish cleaning myself up. I don't like being dirty at all."
         jump EmmaSexAss
     ef "Certainly not! Now go back to your compound, I need to get cleaned up. STUD LANDBOY."
@@ -1180,7 +1281,7 @@ show screen questscreenicon
 jump Main
 
 label EmmaSexAss:
-play music "sounds/sexy13.mp3" volume 0.5
+play music "images/sounds/sexy13.mp3" volume 0.5
 scene frostpreanal02 with dissolve
 ef "First, I want you to show me how NASTY you can be, boy! By giving me a RIMJOB!"
 mc "I've done it before and I'll gladly do it again. If ANAL SEX follows, obviously."
@@ -1195,27 +1296,27 @@ with dissolve
 mc "It does look... appetizing."
 ef "Of course it is, I keep it squeaky clean!"
 scene frostpreanal05 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 ef "Mmh, yeah. Stick that tongue in there and WIGGLE IT!"
 window hide
-play channel1 "sounds/lick02.mp3"
+play channel1 "images/sounds/lick02.mp3"
 show frostrimjobvideo
 $ renpy.pause(1.0, hard='True')
 pause
 stop channel1
 scene frostpreanal06 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 ef "Mmmh, you did very well, my young trainee..."
 scene frostpreanal07 with dissolve
 mc "Then it's time to move on to the MAIN COURSE. My [age]yo SUPER-COCK in your SUPER-TIGHT ASS!"
 scene frostpreanal08 with dissolve
 mc "First, let's stick the head in..."
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 ef "Slowly please..."
 mc "And the rest should follow..."
 scene frostpreanal09 with dissolve
 mc "...Like so..."
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 ef "AAAH!"
 scene frostpreanal10 with dissolve
 mc "And now we're ready for ANAL DESTRUCTION!"
@@ -1228,7 +1329,7 @@ show frostanalslowvideo behind frostanalfastvideo
 show frostanalslowvideo behind frostanalbackslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide frostanalfastvideo
 hide frostanalbackslowvideo
 hide cum
@@ -1243,9 +1344,9 @@ if frostanalslow == False:
 show cum:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show backicon:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen frostanalslow()
 screen frostanalslow():
     modal True
@@ -1272,7 +1373,7 @@ show frostanalfastvideo behind frostanalslowvideo
 show frostanalfastvideo behind frostanalbackfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide frostanalbackfastvideo
 hide frostanalslowvideo
 hide cum
@@ -1288,9 +1389,9 @@ window hide
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show backicon:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen frostanalfast()
 screen frostanalfast():
     modal True
@@ -1317,7 +1418,7 @@ show frostanalbackslowvideo behind frostanalslowvideo
 show frostanalbackslowvideo behind frostanalbackfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide frostanalbackfastvideo
 hide frostanalslowvideo
 hide cum
@@ -1332,9 +1433,9 @@ if frostanalslow == False:
 show cum:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show sceneicon:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen frostanalbackfuckslow()
 screen frostanalbackfuckslow():
     modal True
@@ -1361,7 +1462,7 @@ show frostanalbackfastvideo behind frostanalfastvideo
 show frostanalbackfastvideo behind frostanalbackslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide frostanalfastvideo
 hide frostanalbackslowvideo
 hide cum
@@ -1376,9 +1477,9 @@ window hide
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show sceneicon:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen frostanalbackfuckfast()
 screen frostanalbackfuckfast():
     modal True
@@ -1406,8 +1507,8 @@ hide slower
 hide backicon
 ef "Come on, I can't take much more of this, BLOW YOUR NUTSAUCE IN MY ASS!"
 mc "I could be Super-Villain and carry on but since you're my landlord, I'll..."
-play channel2 "v031/boyorgasm02.mp3"
-play channel1 "sounds/splooge02.mp3"
+play channel2 "images/v031/boyorgasm02.mp3"
+play channel1 "images/sounds/splooge02.mp3"
 scene frostanalcum01 with dissolve
 mc "...give you what you want, RHAAA!!!"
 window hide
@@ -1419,7 +1520,7 @@ window hide
 with hpunch
 mc "RIGHT UP YOUR INTESTINES!"
 scene frostanalcum03 with dissolve
-play sound "sounds/womancum01.mp3"
+play sound "images/sounds/womancum01.mp3"
 ef "AAAH, you're so fucking DEEP!!!!"
 window hide
 with fastflash
@@ -1432,11 +1533,11 @@ scene frostanalcum04:
     zoom 1
     ease 8 xpos -0.05 ypos -0.05 zoom 1.05
 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 ef "I'm so full... so fulll... Uuuuh..."
 window hide
 with vpunch
-mc "Oooh god, cumming so MUCH!!!!"
+mc "Oooh God, cumming so MUCH!!!!"
 scene frostanalcum05 with dissolve
 mc "Hold on, I've got a few more MONSTERSHOTS TO UNLOAD! GGGUUUU!!!!"
 window hide
@@ -1452,7 +1553,7 @@ scene frostanalcum06:
     xpos 0.0
     linear 4.0 xpos -0.1        
 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 ef "Uuh... there's so much cum pouring out of my gaping ass..."
 mc "Yeah, I ain't doing a rimjob anymore, that's for sure..."
 stop sound
@@ -1479,11 +1580,11 @@ pause
 scene hulkpreescape02 with dissolve
 mc "I was only half-sleeping. And she's still fast asleep. Time to find She-Hulk and make her leave this dreadful place!"
 scene hulkescape01 with fade
-mc "Are there she is. How I am going to get her out of her mental cage?"
+mc "Ah, there she is. How am I going to get her out of her mental cage?"
 if mcmind >= 1:
     mc "I know, I'll use my Super-Mind Control abilities to lure her out!"
 if mcmind == 0:
-    mc "Without any Mind Control Super-Powers, it's hopeless. I should go home and loo for a way of acquiring Mind Control..."
+    mc "Without any Mind Control Super-Powers, it's hopeless. I should go home and look for a way of acquiring Mind Control..."
     jump Main
     
 label HulkEscapeConcentrate:
@@ -1501,9 +1602,9 @@ $ usedmind += 1
 scene hulkescape04 with dissolve
 mc "She seems to be responding a bit. Come closer... Touch the screen, see what's on the other side..."
 scene hulkescape05 with dissolve
-mc "Curiosity got the best of her, But now she seems confused..."
+mc "Curiosity got the best of her, but now she seems confused..."
 scene hulkescape06 with dissolve
-play sound "sounds/hulkgrowl.mp3"
+play sound "images/sounds/hulkgrowl.mp3"
 mc "...And ANGRY! Shit!"
 scene hulkescape07 with dissolve
 mc "Hey, let me go She-Hulk, it's ME!"
@@ -1535,7 +1636,7 @@ label HulkJacuzziSex02:
 hide screen calendar
 hide screen statscreenicon
 hide screen questscreenicon
-play music "sounds/sexy10.mp3"
+play music "images/sounds/sexy10.mp3"
 scene hulkjacuzzi02 with dissolve
 mc "The water is warm and I'm getting hotter by the minute..."
 scene hulkjacuzzi03 with dissolve
@@ -1543,10 +1644,10 @@ hu "BIG COCK... NEED TO SEE IT!"
 mc "Well come and get it then, She-Hulk..."
 scene hulkjacuzzi04 with dissolve
 hu "Me can't wait."
-play sound "sounds/ripping.mp3"
+play sound "images/sounds/ripping.mp3"
 mc "Yet another speedo to the garbage chute..."
 scene hulkjacuzzi05 with dissolve
-play sound "sounds/wow.mp3"
+play sound "images/sounds/wow.mp3"
 if hulkjacuzzifucked == False:
     hu "It's even BIGGER than I remember it!"
     mc "Yep, grew bigger in the meantime. Superhero Level TWO now! And Cock Size level two TOO!"
@@ -1554,13 +1655,13 @@ if hulkjacuzzifucked:
     hu "So, so BIG!"
     mc "That's right, Superhero Level TWO and Cock Size level two TOO!"
 scene hulkjacuzzi06 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 mc "Fuck yeah..."
 scene hulkjacuzzi07 with dissolve
 hu "ME gonna make you blow your NUT with my MOUTH in no time!"
 mc "Oh, be my gu..."
 stop channel1
-play channel1 "sounds/blow02.mp3"
+play channel1 "images/sounds/blow02.mp3"
 
 label HulkJacuzziBlowSlow:
 $ hulkjacuzziblowfast = False
@@ -1598,9 +1699,9 @@ if hulkjacuzziblowslow == False and hulkjacuzzistart == False:
 show harder:
     xpos 1700 ypos 700    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen hulkjacuzziblowslow()
 screen hulkjacuzziblowslow():
     modal True
@@ -1646,9 +1747,9 @@ window hide
 show harder:
     xpos 1700 ypos 700    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen hulkjacuzziblowfast()
 screen hulkjacuzziblowfast():
     modal True
@@ -1692,9 +1793,9 @@ hide hulkjacuzziblowharderpovslowvideo
 show harder:
     xpos 1700 ypos 700    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen hulkjacuzziblowslowpov()
 screen hulkjacuzziblowslowpov():
     modal True
@@ -1741,9 +1842,9 @@ window hide
 show harder:
     xpos 1700 ypos 700    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen hulkjacuzziblowfastpov()
 screen hulkjacuzziblowfastpov():
     modal True
@@ -1774,7 +1875,7 @@ show hulkjacuzziblowharderslowvideo behind hulkjacuzziblowharderpovslowvideo
 show hulkjacuzziblowharderslowvideo behind hulkjacuzziblowslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/blow01.mp3"
+play channel1 "images/sounds/blow01.mp3"
 hide hulkjacuzziblowharderfastvideo
 hide hulkjacuzziblowharderpovslowvideo
 hide hulkjacuzziblowslowvideo
@@ -1791,9 +1892,9 @@ show nexticon:
 show softer:
     xpos 1700 ypos 300    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen hulkjacuzziblowharderslow()
 screen hulkjacuzziblowharderslow():
     modal True
@@ -1829,7 +1930,7 @@ show hulkjacuzziblowharderfastvideo behind hulkjacuzziblowharderpovfastvideo
 show hulkjacuzziblowharderfastvideo behind hulkjacuzziblowfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/blow01.mp3"
+play channel1 "images/sounds/blow01.mp3"
 hide hulkjacuzziblowharderslowvideo
 hide hulkjacuzziblowharderpovfastvideo
 hide hulkjacuzziblowfastvideo
@@ -1847,9 +1948,9 @@ show nexticon:
 show softer:
     xpos 1700 ypos 300    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen hulkjacuzziblowharderfast()
 screen hulkjacuzziblowharderfast():
     modal True
@@ -1885,7 +1986,7 @@ show hulkjacuzziblowharderpovslowvideo behind hulkjacuzziblowharderpovfastvideo
 show hulkjacuzziblowharderpovslowvideo behind hulkjacuzziblowslowpovvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/blow01.mp3"
+play channel1 "images/sounds/blow01.mp3"
 hide hulkjacuzziblowharderslowvideo
 hide hulkjacuzziblowharderpovfastvideo
 hide hulkjacuzziblowslowpovvideo
@@ -1902,9 +2003,9 @@ show nexticon:
 show softer:
     xpos 1700 ypos 300    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen hulkjacuzziblowharderpovslow()
 screen hulkjacuzziblowharderpovslow():
     modal True
@@ -1940,7 +2041,7 @@ show hulkjacuzziblowharderpovfastvideo behind hulkjacuzziblowharderfastvideo
 show hulkjacuzziblowharderpovfastvideo behind hulkjacuzziblowfastpovvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/blow01.mp3"
+play channel1 "images/sounds/blow01.mp3"
 hide hulkjacuzziblowharderpovslowvideo
 hide hulkjacuzziblowharderfastvideo
 hide hulkjacuzziblowfastpovvideo
@@ -1958,9 +2059,9 @@ show nexticon:
 show softer:
     xpos 1700 ypos 300    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen hulkjacuzziblowharderpovfast()
 screen hulkjacuzziblowharderpovfast():
     modal True
@@ -1994,27 +2095,27 @@ hide nexticon
 mc "Oh, it's sso good, I..."
 scene hulkjacuzzi08 with dissolve
 stop channel1
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 hu "I don't want you to cum just yet!"
 window hide
 with hpunch
 mc "Oh God, but..."
 scene hulkjacuzzi09 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 mc "Aaaah... I'm leaking pre-cum like crazy..."
 hu "Then it's time for you to FUCK ME!"
 scene hulkjacuzzi10 with dissolve
 mc "You don't need to ask me twice! I'm gonna POUND you missionary-style, cos that is my MISSION!"
 scene hulkjacuzzi11 with dissolve
-play sound "sounds/wow.mp3"
+play sound "images/sounds/wow.mp3"
 if hulkjacuzzifucked == False:
-    hu "I've never been manhadled before! I usually just crush anyone that gets near me..."
+    hu "I've never been manhandled before! I usually just crush anyone that gets near me..."
     mc "There's a first for everything, even for She-Hulk! Now turn around, I want to play with that sweet pussy a bit!"
 if hulkjacuzzifucked:
     hu "You're MAN-handling me again! This is making me feel so HORNY!"
     mc "Then we're BOTH horny as hell! Now turn around, I want to play with that sweet pussy a bit!"
 scene hulkjacuzzi12 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 hu "Oooh! Your fingers..."
 if age >= 20:
     mc "Yeah, get nice and wet for me... I can't wait to plunge my giant shaft inside that nice DEEP pussy of yours!"
@@ -2026,7 +2127,7 @@ hu "Huuu! Fuck me please!"
 scene hulkjacuzzi14 with dissolve
 mc "That's what I'm about to do!"
 hu "Your cock is so BIG! Even for me..."
-play channel1 "sounds/womansex05.mp3"
+play channel1 "images/sounds/womansex05.mp3"
 
 label HulkJacuzziFuckSlow:
 $ hulkjacuzzifuckfast = False
@@ -2066,9 +2167,9 @@ if hulkjacuzzifuckslow == False and hulkjacuzzifuckstart == False:
 show harder:
     xpos 1700 ypos 700    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen hulkjacuzzifuckslow()
 screen hulkjacuzzifuckslow():
     modal True
@@ -2113,9 +2214,9 @@ window hide
 show harder:
     xpos 1700 ypos 700    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen hulkjacuzzifuckfast()
 screen hulkjacuzzifuckfast():
     modal True
@@ -2159,9 +2260,9 @@ hide hulkjacuzzifuckharderpovslowvideo
 show harder:
     xpos 1700 ypos 700    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen hulkjacuzzifuckslowpov()
 screen hulkjacuzzifuckslowpov():
     modal True
@@ -2207,9 +2308,9 @@ window hide
 show harder:
     xpos 1700 ypos 700    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen hulkjacuzzifuckfastpov()
 screen hulkjacuzzifuckfastpov():
     modal True
@@ -2243,7 +2344,7 @@ show hulkjacuzzifuckharderslowvideo behind hulkjacuzzifuckharderpovslowvideo
 show hulkjacuzzifuckharderslowvideo behind hulkjacuzzifuckslowvideo
 pause 1.0
 stop channel1
-play channel1 "v031/womansex08.mp3"
+play channel1 "images/v031/womansex08.mp3"
 hide hulkjacuzzifuckharderfastvideo
 hide hulkjacuzzifuckharderpovslowvideo
 hide hulkjacuzzifuckslowvideo
@@ -2260,9 +2361,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen hulkjacuzzifuckharderslow()
 screen hulkjacuzzifuckharderslow():
     modal True
@@ -2301,7 +2402,7 @@ show hulkjacuzzifuckharderfastvideo behind hulkjacuzzifuckharderpovfastvideo
 show hulkjacuzzifuckharderfastvideo behind hulkjacuzzifuckfastvideo
 pause 1.0
 stop channel1
-play channel1 "v031/womansex08.mp3"
+play channel1 "images/v031/womansex08.mp3"
 hide hulkjacuzzifuckharderslowvideo
 hide hulkjacuzzifuckharderpovfastvideo
 hide hulkjacuzzifuckfastvideo
@@ -2319,9 +2420,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen hulkjacuzzifuckharderfast()
 screen hulkjacuzzifuckharderfast():
     modal True
@@ -2360,7 +2461,7 @@ show hulkjacuzzifuckharderpovslowvideo behind hulkjacuzzifuckharderpovfastvideo
 show hulkjacuzzifuckharderpovslowvideo behind hulkjacuzzifuckslowpovvideo
 pause 1.0
 stop channel1
-play channel1 "v031/womansex08.mp3"
+play channel1 "images/v031/womansex08.mp3"
 hide hulkjacuzzifuckharderslowvideo
 hide hulkjacuzzifuckharderpovfastvideo
 hide hulkjacuzzifuckslowpovvideo
@@ -2377,9 +2478,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen hulkjacuzzifuckharderpovslow()
 screen hulkjacuzzifuckharderpovslow():
     modal True
@@ -2418,7 +2519,7 @@ show hulkjacuzzifuckharderpovfastvideo behind hulkjacuzzifuckharderfastvideo
 show hulkjacuzzifuckharderpovfastvideo behind hulkjacuzzifuckfastpovvideo
 pause 1.0
 stop channel1
-play channel1 "v031/womansex08.mp3"
+play channel1 "images/v031/womansex08.mp3"
 hide hulkjacuzzifuckharderpovslowvideo
 hide hulkjacuzzifuckharderfastvideo
 hide hulkjacuzzifuckfastpovvideo
@@ -2436,9 +2537,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen hulkjacuzzifuckharderpovfast()
 screen hulkjacuzzifuckharderpovfast():
     modal True
@@ -2471,8 +2572,8 @@ hide sceneicon
 hide cum
 mc "I don't think I can last much longer without..."
 stop channel1
-play channel1 "v031/boyorgasm02.mp3"
-play channel2 "sounds/splooge02.mp3"
+play channel1 "images/v031/boyorgasm02.mp3"
+play channel2 "images/sounds/splooge02.mp3"
 scene hulkjacuzzicum01 with dissolve
 mc "...BLOWING MY NUT! AAAH!"
 window hide
@@ -2482,16 +2583,16 @@ scene hulkjacuzzicum02 with dissolve
 mc "Here it comes! RHAAA!"
 window hide
 with fastflash
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 hu "I'm feeling it! Feeling every MONSTER SHOT OF YOUR CREAM!!!"
 scene hulkjacuzzicum03 with dissolve
 mc "Well, get ready for MORE!!!"
 window hide
 with vpunch
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 hu "ME WANT MORE! MUCH MORE!"
 scene hulkjacuzzicum04 with dissolve
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 mc "I'm delivering my baby-making ball-batter directly into your womb!"
 window hide
 with fastflash
@@ -2529,7 +2630,7 @@ stop channel1
 if hulkjacuzzifucked == False:
     mc "It shall be done!"
     window hide
-    play sound "sounds/achievement.mp3"
+    play sound "images/sounds/achievement.mp3"
     show haremgirlhulk at posharem
     $ renpy.pause(0.5, hard='True')
     show haremgirltext at posharemtext
@@ -2539,13 +2640,534 @@ if hulkjacuzzifucked == False:
     hu "Me agree!"
     $ hulkjacuzzifucked = True
 stop music
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Phew! That was a MEGA-ORGASM FROM YOURS TRULY..."
 if age >= 20:
     hu "You such a STALLION!"
 if age >= 18 and age <= 19:
     hu "You such a TEENAGE STALLION!"
 "She-Hulk will now be available for repeat sex on the compound roster with Lara's room icon during the day."
+show screen calendar
+show screen statscreenicon
+show screen questscreenicon
+jump Main
+
+label FrostFuckLevelTHREE:
+hide screen calendar
+hide screen statscreenicon
+hide screen questscreenicon
+play music "images/sounds/underworld.mp3"
+scene frostfemdom01:
+    subpixel True
+    xpos 0.0
+    linear 6.0 xpos -0.1
+with dissolve
+ef "Now, what shall I do with a naughty boy like you?..."
+if evilness >= 15:
+    mc "Err, some naughty things I suppose?"
+if evilness <= 14:
+    mc "Whatever you choose, I shall be as naughty as you command."
+scene frostfemdom02 with dissolve
+if frostevilthong:
+    ef "Why don't you start by putting on this EVIL cockcloak I designed..."
+if frostevilthong == False:
+    ef "First, we have to replace that stupid superhero thong of yours. Let's try something better. Something more EVIL!"
+scene frostfemdom03 with dissolve
+if frostevilthong:
+    mc "I still feel stupid in this outfit. Like it might not be appropriate for public appearances..."
+    ef "Oh, because your previous outfit was fine you reckon?"
+    mc "Err..."
+if frostevilthong == False:
+    mc "Err, it doesn't appear to be long enough at the...seams."
+    ef "I see that. You have grown much BIGGER than I anticipated!"
+stop music
+play music "images/sounds/sexy14.mp3" volume 0.5
+scene frostfemdom04 with dissolve
+ef "It doesn't matter that you are too big. Right now, you're not BIG ENOUGH for what I have planned!"
+scene frostfemdom05 with dissolve
+play sound "images/sounds/boymoan.mp3" volume 0.8
+if frostevilthong:
+    ef "So just get that pussy-destroyer HARD for me!"
+if frostevilthong == False:
+    ef "So get that pussy-destroyer HARD for your MASTER!"
+scene frostfemdom06 with dissolve
+ef "Mmh, yeah, you like my warm mouth on your glans don't you?"
+play sound "images/sounds/boymoan02.mp3"
+mc "I...."
+ef "You do. Your monster is awakening!"
+$ frostevilthong = True
+scene frostfemdom07 with dissolve
+play sound "images/sounds/wow.mp3" volume 0.75
+ef "Right on cue! All it needed was some slow and sensuous oral encouragement..."
+
+scene frostfemdomblowanimstart with dissolve
+ef "And now that you are absolutely ROCK-HARD for me, a sensuous blowjob will definitely KEEP you that way..."
+play channel1 "images/sounds/blow02.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
+
+label FrostFemdomBlowSlowNew:
+hide slower
+hide faster
+hide nexticon
+hide sceneicon
+hide pov
+scene frostfemdomblowanimslowvideo with fastdissolve
+$ renpy.pause(1.0, hard='True')
+show faster:
+    xpos 50 ypos 500
+show pov:
+    xpos 1700 ypos 500
+call screen frostfemdomblowslownew()
+screen frostfemdomblowslownew():
+    modal True
+    button:
+        xpos 50
+        ypos 500
+        xysize(200, 60)        
+        action Jump ("FrostFemdomBlowFastNew")
+    button:
+        xpos 1700
+        ypos 500
+        xysize(120, 60)        
+        action Jump ("FrostFemdomBlowPOVSlowNew")
+
+label FrostFemdomBlowFastNew:
+hide slower
+hide faster
+hide nexticon
+hide sceneicon
+hide pov
+scene frostfemdomblowanimfastvideo with fastdissolve
+$ renpy.pause(1.0, hard='True')
+show slower:
+    xpos 50 ypos 500
+show nexticon:
+    xpos 1750 ypos 1020
+show pov:
+    xpos 1700 ypos 500
+call screen frostfemdomblowfastnew()
+screen frostfemdomblowfastnew():
+    modal True
+    button:
+        xpos 50
+        ypos 500
+        xysize(200, 60)        
+        action Jump ("FrostFemdomBlowSlowNew")
+    button:
+        xpos 1700
+        ypos 500
+        xysize(120, 60)        
+        action Jump ("FrostFemdomBlowPOVFastNew")
+    button:
+        xpos 1750
+        ypos 1020
+        xysize(150, 60)        
+        action Jump ("FrostFemdomBlowEndNew")
+
+label FrostFemdomBlowPOVSlowNew:
+hide slower
+hide faster
+hide nexticon
+hide sceneicon
+hide pov
+scene frostfemdomblowanimpovslowvideo with fastdissolve
+$ renpy.pause(1.0, hard='True')
+show faster:
+    xpos 50 ypos 500
+show sceneicon:
+    xpos 1700 ypos 500
+call screen frostfemdomblowslowpovnew()
+screen frostfemdomblowslowpovnew():
+    modal True
+    button:
+        xpos 50
+        ypos 500
+        xysize(200, 60)        
+        action Jump ("FrostFemdomBlowPOVFastNew")
+    button:
+        xpos 1700
+        ypos 500
+        xysize(150, 60)        
+        action Jump ("FrostFemdomBlowSlowNew")
+
+label FrostFemdomBlowPOVFastNew:
+hide slower
+hide faster
+hide nexticon
+hide sceneicon
+hide pov
+scene frostfemdomblowanimpovfastvideo with fastdissolve
+$ renpy.pause(1.0, hard='True')
+show slower:
+    xpos 50 ypos 500
+show nexticon:
+    xpos 1750 ypos 1020
+show sceneicon:
+    xpos 1700 ypos 500
+call screen frostfemdomblowfastpovnew()
+screen frostfemdomblowfastpovnew():
+    modal True
+    button:
+        xpos 50
+        ypos 500
+        xysize(200, 60)        
+        action Jump ("FrostFemdomBlowPOVSlowNew")
+    button:
+        xpos 1700
+        ypos 500
+        xysize(150, 60)        
+        action Jump ("FrostFemdomBlowFastNew")
+    button:
+        xpos 1750
+        ypos 1020
+        xysize(150, 60)        
+        action Jump ("FrostFemdomBlowEndNew")
+
+label FrostFemdomBlowEndNew:
+hide nexticon
+hide pov
+hide sceneicon
+hide faster
+hide slower
+stop channel1
+stop channel2
+scene frostfemdom07 with dissolve
+play sound "images/sounds/boymoan03.mp3" volume 0.75
+ef "But I wouldn't want to make you come that early... Especially if you are enjoying it so much..."
+mc "What... What do you mean?"
+ef "This is a FEMDOM scene for your information. So get on your knees and start worshipping my feet!"
+scene frostfemdom08 with dissolve
+ef "My feet are beautiful aren't they? Just like the rest of me...."
+mc "Y...Yes they are."
+scene frostfemdom09:
+    subpixel True
+    xpos -0.01 ypos -0.01 zoom 1
+    linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+with dissolve
+if evilness >= 15:
+    ef "So go on and start licking them."
+    mc "I suppose. After all, I am an evil naughty boy."
+if evilness <= 14:
+    ef "So go on and start licking them. I COMMAND you!"
+scene frostfemdom10 with dissolve
+play sound "images/sounds/lick01.ogg"
+ef "Yeah, just like that."
+play sound "images/sounds/lick03.mp3"
+ef "I bet that's making you super-horny... Your cock is twitching like cr..."
+scene frostfemdom11 with dissolve
+play sound "images/sounds/boymoan.mp3" volume 0.75
+ef "...CRAZY! Look at you, you filthy boy, spurting from just licking my BEAUTIFUL ARCHES!"
+window hide
+with fastflash
+play sound "images/sounds/boymoan02.mp3"
+ef "Stop enjoying yourself and get back to LICKING!"
+scene frostfemdom12:
+    subpixel True
+    xpos -0.01 ypos -0.01 zoom 1
+    linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+with dissolve
+mc "I can't... HOLD IT..."
+play sound "images/sounds/boymoan03.mp3" volume 0.5
+window hide
+with fastflash
+ef "STOP CUMMING! I didn't give you permission for that!"
+scene frostfemdom13 with dissolve
+play sound "images/sounds/panting.mp3"
+if evilness >= 15:
+    ef "Are you done? How pathetic of a Super-Villain are you if you can't control yourself?"
+if evilness <= 14:
+    ef "Are you done? Super-Heroes are just so pathetic and weak."
+ef "As a punishment for staining my feet with your filthy spunk, your DUTY is to clean the mess you made! With your TONGUE!"
+mc "What? Bu..."
+ef "No ifs or buts, get that useless mouth of yours to work!"
+scene frostfemdom14 with dissolve
+play sound "images/sounds/slurp.mp3"
+ef "Keep going, there's still plenty of it, even if it was just a small premature load that you misfired."
+scene frostfemdom15:
+    subpixel True
+    xpos 0.0
+    linear 6.0 xpos -0.1
+with dissolve
+ef "That was not ENOUGH PUNISHMENT. I need to make sure this won't happen again. Get on your back and lean your ass high up against the side fo my bed."
+scene frostfemdom16 with dissolve
+mc "Lik...Like that?"
+ef "Yes, that's pretty good. Your disgustingly massive dong is right in your face."
+scene frostfemdom17 with dissolve
+play sound "images/sounds/boymoan02.mp3"
+mc "Why are you holding my precious ball like that? What are you going to do????"
+ef "I'm gonna..."
+scene frostfemdom18 with dissolve
+ef "...PUNISH YOU!"
+play sound "images/v032/ouch.mp3" volume 0.3
+mc "Aaaah..."
+scene frostfemdom17 with dissolve
+ef " And I'm gonna do this over and over again until I stop."
+window hide
+play channel1 "images/v032/ouch.mp3" volume 0.3
+scene frostpunish
+pause
+stop channel1
+
+scene frostfemdom19:
+    subpixel True
+    xpos -0.01 ypos -0.01 zoom 1
+    linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+with dissolve
+ef "I so enjoyed SQUEEZING your fat nutsack. The feeling of having so much EVIL POWER is enthralling!"
+if evilness >= 15:
+    mc "But I'm a super-villain too! It's not nice to be doing that to one of your peers."
+    ef "Not nice? That's why I'm a SUPER-VILLAIN! Now shut up and come and FUCK ME SENSELESS!"
+if evilness <= 14:
+    mc "Your power is... mesmerizing Master Frost."
+    ef "I'm glad we are seeing eye-to-balls on that point. Now come and FUCK ME SENSELESS!"
+
+scene frostfemdom20 with dissolve
+ef "I want it ROUGH. Like if you were RAPING me!"
+scene frostfemdom21 with dissolve
+mc "I'm pretty sure it will be rough. Considering the huge size of my truncheon and the tiny size of your fuckhole."
+ef "It WILL fit, just stick it in already!"
+scene frostfemdom22 with dissolve
+play sound "images/sounds/moan01.mp3" volume 0.8
+mc "I'm having trouble fitting it in. A Level Three Super-Stud dong isn't as convenient as I imagined."
+ef "That's what the dev said."
+scene frostfemdomfuckanimstart with dissolve
+play sound "images/sounds/whoosh.mp3"
+mc "Ah, there, that's better."
+play sound "images/sounds/moan05.mp3" volume 0.5
+ef "And now start PLOWING!"
+
+label FrostFemdomFuckSlowNew:
+$ frostfemdomfuckfastnew = False
+hide slower
+hide faster
+hide nexticon
+hide sceneicon
+hide pov
+play channel1 "images/sounds/womansex02.mp3"
+scene frostfemdomfuckanimslowvideo with fastdissolve
+$ renpy.pause(1.0, hard='True')
+show faster:
+    xpos 50 ypos 500
+show pov:
+    xpos 1700 ypos 500
+call screen frostfemdomfuckslownew()
+screen frostfemdomfuckslownew():
+    modal True
+    button:
+        xpos 50
+        ypos 500
+        xysize(200, 60)        
+        action Jump ("FrostFemdomFuckFastNew")
+    button:
+        xpos 1700
+        ypos 500
+        xysize(120, 60)        
+        action Jump ("FrostFemdomFuckPOVSlowNew")
+
+label FrostFemdomFuckFastNew:
+hide slower
+hide faster
+hide nexticon
+hide sceneicon
+hide pov
+if frostfemdomfuckfastnew == False:
+    ef "I said ROUGH! I want it ROUGH! FASTER!"
+    $ frostfemdomfuckfastnew = True
+play channel1 "images/sounds/womansex04.mp3" volume 0.75
+scene frostfemdomfuckanimfastvideo with fastdissolve
+$ renpy.pause(1.0, hard='True')
+show slower:
+    xpos 50 ypos 500
+show nexticon:
+    xpos 1750 ypos 1020
+show pov:
+    xpos 1700 ypos 500
+call screen frostfemdomfuckfastnew()
+screen frostfemdomfuckfastnew():
+    modal True
+    button:
+        xpos 50
+        ypos 500
+        xysize(200, 60)        
+        action Jump ("FrostFemdomFuckSlowNew")
+    button:
+        xpos 1700
+        ypos 500
+        xysize(120, 60)        
+        action Jump ("FrostFemdomFuckPOVFastNew")
+    button:
+        xpos 1750
+        ypos 1020
+        xysize(150, 60)        
+        action Jump ("FrostFemdomFuckEndNew")
+
+label FrostFemdomFuckPOVSlowNew:
+$ frostfemdomfuckfastnew = False
+hide slower
+hide faster
+hide nexticon
+hide sceneicon
+hide pov
+play channel1 "images/sounds/womansex02.mp3"
+scene frostfemdomfuckanimpovslowvideo with fastdissolve
+$ renpy.pause(1.0, hard='True')
+show faster:
+    xpos 50 ypos 500
+show sceneicon:
+    xpos 1700 ypos 500
+call screen frostfemdomfuckslowpovnew()
+screen frostfemdomfuckslowpovnew():
+    modal True
+    button:
+        xpos 50
+        ypos 500
+        xysize(200, 60)        
+        action Jump ("FrostFemdomFuckPOVFastNew")
+    button:
+        xpos 1700
+        ypos 500
+        xysize(150, 60)        
+        action Jump ("FrostFemdomFuckSlowNew")
+
+label FrostFemdomFuckPOVFastNew:
+hide slower
+hide faster
+hide nexticon
+hide sceneicon
+hide pov
+if frostfemdomfuckfastnew == False:
+    ef "I said ROUGH! I want it ROUGH! FASTER!"
+    $ frostfemdomfuckfastnew = True
+play channel1 "images/sounds/womansex04.mp3" volume 0.75
+scene frostfemdomfuckanimpovfastvideo with fastdissolve
+$ renpy.pause(1.0, hard='True')
+show slower:
+    xpos 50 ypos 500
+show nexticon:
+    xpos 1750 ypos 1020
+show sceneicon:
+    xpos 1700 ypos 500
+call screen frostfemdomfuckfastpovnew()
+screen frostfemdomfuckfastpovnew():
+    modal True
+    button:
+        xpos 50
+        ypos 500
+        xysize(200, 60)        
+        action Jump ("FrostFemdomFuckPOVSlowNew")
+    button:
+        xpos 1700
+        ypos 500
+        xysize(150, 60)        
+        action Jump ("FrostFemdomFuckFastNew")
+    button:
+        xpos 1750
+        ypos 1020
+        xysize(150, 60)        
+        action Jump ("FrostFemdomFuckEndNew")
+
+label FrostFemdomFuckEndNew:
+hide nexticon
+hide pov
+hide sceneicon
+hide faster
+hide slower
+mc "I....I'm..."
+ef "You're gonna blow? Don't hold back this time, I want a PROPER LEVEL THREE MEGALOAD INSIDE OF ME, YOU HEAR ME!"
+stop channel1
+stop channel2
+play channel1 "images/v031/boyorgasm02.mp3" volume 0.5
+scene frostfemdomfuckcum01:
+    subpixel True
+    xpos -0.01 ypos -0.01 zoom 1
+    linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+with dissolve
+play channel2 "images/sounds/womancum01.mp3" volume 0.6
+if age >= 20:
+    ef "YES, give me that SWEET CUM!"
+if age >= 18 and age <= 19:
+    ef "YES, give me that SWEET TEENAGE CUM!"
+window hide
+with fastflash
+play sound "images/sounds/splooge02.mp3" volume 0.75
+mc "Damn, now I'm really CUMMMING!!!"
+scene frostfemdomfuckcum02 with dissolve
+stop channel2
+play sound "images/sounds/moan04.ogg" volume 0.75
+mc "FUCK YEAH, AAAH!"
+window hide
+with fastflash
+mc "Take that, you villainous whore, RHAAAA!"
+scene frostfemdomfuckcum03 with dissolve
+play sound "images/sounds/splooge01.mp3" volume 0.8
+ef "Pull out, I'm getting too bloated!!!"
+window hide
+with hpunch
+play sound "images/sounds/moan03.mp3" volume 0.75
+mc "I can't, I'm... AAAAH!!! STUCK!!!"
+scene frostfemdomfuckcum04:
+    subpixel True
+    xpos -0.01 ypos -0.01 zoom 1
+    linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+with dissolve
+ef "Damn it, PULL OUT! This is turning into MALEDOM and I don't like it!"
+window hide
+with fastflash
+play sound "images/sounds/mangrunt01.mp3" volume 0.8
+mc "Alright, Super-Strength in ACTION!!!"
+scene frostfemdomfuckcum05:
+    subpixel True
+    xpos -0.01 ypos -0.01 zoom 1
+    linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+with dissolve
+stop channel2
+play sound "images/v041/plop.mp3" 
+ef "Oooh, it feel so good..."
+window hide
+with vpunch
+play sound "images/sounds/moan01.mp3" volume 0.8
+ef "And yet so empty inside me at the same time..."
+play channel1 "images/sounds/boyorgasm01.mp3" volume 0.8
+scene frostfemdomfuckcum06:
+    subpixel True
+    xpos -0.01 ypos -0.01 zoom 1
+    linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+with dissolve
+mc "Still BLOWING BIG TIME!!!"
+window hide
+with fastflash
+play sound "images/sounds/moan02.mp3"
+ef "What? But you filled me up with so much cum already???"
+scene frostfemdomfuckcum07 with dissolve
+ef "Hey! Watch where you aim that thing! You going to stain my perfect makeup!"
+window hide
+with fastflash
+mc "Sorry, can't think straight... AAAHHH!!!!"
+scene frostfemdomfuckcum08:
+    subpixel True
+    xpos 0.0
+    linear 6.0 xpos -0.1
+with dissolve
+stop channel1
+play sound "images/sounds/panting.mp3"
+ef "Finally, the deluge is over... That'll do for this session. I got what I wanted. Now get out of MY FACE!"
+stop music
+if frostthreeevilness == False:
+    mc "I'm not quite sure what to make of this femdom session..."
+    menu:
+        "It makes me distate her pure evilness (+1 Super-Hero)":
+            mc "* She used me. Like a cheap and weak Super-Hero... *"
+            call Good
+            $ frostthreeevilness = True
+            pause
+            pass
+        "I have become an evil sidekick and I enjoyed it (+1 Super-Villain)":
+            call Evil
+            $ frostthreeevilness = True
+            pause
+
+$ renpy.end_replay()
+
 show screen calendar
 show screen statscreenicon
 show screen questscreenicon

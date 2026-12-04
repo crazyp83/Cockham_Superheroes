@@ -1,5 +1,5 @@
 label HarleyPlace:
-play music "sounds/dark.mp3"
+play music "images/sounds/dark.mp3"
 if period == 1:
     scene harleyplace01night with fade
     mc "Oh, it's empty. Harley Quiff is probably raping someone somewhere. But since I'm not concerned about petty crime, I don't care and I'll go home to sleep soundly..."
@@ -53,7 +53,7 @@ voice "harley/lair08"
 hq "I'll powder myself for ya, puddin'... Don't go anywhere!"
 
 stop music
-play music "sounds/sexy04.mp3"
+play music "images/sounds/sexy04.mp3"
 scene harleyplace02 with fade
 mc "Where is she?..."
 window hide
@@ -118,12 +118,12 @@ mc "I'm not supposed to get aroused by a Super-Villainess!..."
 voice "harley/lair15"
 hq "Give me a softie, I dare ya!"
 mc "No! I must resis..."
-play sound "sounds/buzz.mp3"
+play sound "images/sounds/buzz.mp3"
 scene harleyelectric with hpunch
 mc "What the hell, what is this?"
 voice "harley/lair16"
 hq "This thing is just ELECTRIC! Y'know, [hero]? I always thought there was a spark between us..."
-play sound "sounds/buzz.mp3"
+play sound "images/sounds/buzz.mp3"
 scene harleyelectric with hpunch
 mc "Hey, you crazy bitch, stop this, I don't have Super-Resistance to electric shock yet!"
 voice "harley/lair17"
@@ -141,7 +141,7 @@ hide harleybikini06
 show harleybikini07
 with fastdissolve
 voice "harley/lair19b"
-hq "I’m kidding! Jeez! That’s not what they really said."
+hq "I'm kidding! Jeez! That's not what they really said."
 hide harleybikini07
 show harleybikini08
 with fastdissolve
@@ -158,7 +158,7 @@ mc "A sign of what?"
 voice "harley/lair23"
 hq "A sign you're ready to stick your superhero pud in my ASS!"
 stop music
-play channel2 "sounds/crazytrain.mp3"
+play channel2 "images/sounds/crazytrain.mp3"
 voice "harley/lair24"
 hq "Let's start slow and then bring up the pace to INSANE speeds!"
 jump HarleyBikiniFuckb
@@ -168,14 +168,14 @@ voice "harley/lair25"
 hq "First stop! Choo-choo! All sane people disembark!"
 label HarleyBikiniFuckb:
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 scene harleysidebackground blurred
 show harleysidevideo 
 with dissolve
 show zoomicon:
-     xpos 50 ypos 500
+    xpos 50 ypos 500
 show faster:
-     xpos 1700 ypos 500
+    xpos 1700 ypos 500
 call screen harleysidescreen()
 screen harleysidescreen():
     modal True
@@ -195,14 +195,14 @@ voice "harley/lair25"
 hq "First stop! Choo-choo! All sane people disembark!"
 label HarleyBikiniFuckZoomb:
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 scene harleyassbackground blurred at harleyassbackgroundpos01
 show harleyassvideo 
 with dissolve
 show sceneicon:
-     xpos 50 ypos 500
+    xpos 50 ypos 500
 show faster:
-     xpos 1700 ypos 500
+    xpos 1700 ypos 500
 call screen harleyassscreen()
 screen harleyassscreen():
     modal True
@@ -222,16 +222,16 @@ voice "harley/lair26"
 hq "All aboard, ha ha ha, this is the express train to CRAZYTOWN!"
 label HarleyBikiniFuckFastb:
 stop channel1
-play channel1 "sounds/womansex03.mp3"
+play channel1 "images/sounds/womansex03.mp3"
 scene harleysidebackground blurred
 show harleysidefastvideo 
 with dissolve
 show nexticon:
     xpos 1700 ypos 1020    
 show zoomicon:
-     xpos 50 ypos 500
+    xpos 50 ypos 500
 show insanelyfast:
-     xpos 1600 ypos 500
+    xpos 1600 ypos 500
 call screen harleysidefastscreen()
 screen harleysidefastscreen():
     modal True
@@ -256,16 +256,16 @@ voice "harley/lair26"
 hq "All aboard, ha ha ha, this is the express train to CRAZYTOWN!"
 label HarleyBikiniFuckZoomFastb:
 stop channel1
-play channel1 "sounds/womansex03.mp3"
+play channel1 "images/sounds/womansex03.mp3"
 scene harleyassbackground blurred at harleyassbackgroundpos02
 show harleyassfastvideo 
 with dissolve
 show nexticon:
     xpos 1700 ypos 1020    
 show sceneicon:
-     xpos 50 ypos 500
+    xpos 50 ypos 500
 show insanelyfast:
-     xpos 1600 ypos 500
+    xpos 1600 ypos 500
 call screen harleyassfastscreen()
 screen harleyassfastscreen():
     modal True
@@ -290,16 +290,16 @@ voice "harley/lair27"
 hq "Don't you move Puddin', I'm going off the rails on the crazy train!"
 label HarleyBikiniFuckFasterb:
 stop channel1
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 scene harleysidebackground blurred
 show harleysideveryvideo 
 with dissolve
 show nexticon:
     xpos 1700 ypos 1020    
 show zoomicon:
-     xpos 50 ypos 500
+    xpos 50 ypos 500
 show slower:
-     xpos 1700 ypos 500
+    xpos 1700 ypos 500
 call screen harleysideveryscreen()
 screen harleysideveryscreen():
     modal True
@@ -324,16 +324,16 @@ voice "harley/lair27"
 hq "Don't you move Puddin', I'm going off the rails on the crazy train!"
 label HarleyBikiniFuckZoomFasterb:
 stop channel1
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 scene harleyassbackground blurred at harleyassbackgroundpos03
 show harleyassveryvideo 
 with dissolve
 show nexticon:
     xpos 1700 ypos 1020    
 show sceneicon:
-     xpos 50 ypos 500
+    xpos 50 ypos 500
 show slower:
-     xpos 1700 ypos 500
+    xpos 1700 ypos 500
 call screen harleyassveryscreen()
 screen harleyassveryscreen():
     modal True
@@ -365,14 +365,14 @@ stop channel2
 scene harleyassbackground blurred
 show harleybikinicum01
 with dissolve
-play sound "sounds/splooge02.mp3"
-play channel1 "sounds/boyorgasm01.mp3"
+play sound "images/sounds/splooge02.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 mc "DAMN, FUCK, AAAHHHHH!"
 window hide
 with fastflash
 voice "harley/lair30"
 hq "You gotta listen to my words, fuck ME, YEAH!"
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 hide harleybikinicum01
 show harleybikinicum02
 with fastdissolve
@@ -389,7 +389,7 @@ show harleybikinicum01
 with fastdissolve
 voice "harley/lair34"
 hq "Not enough, I want MORE!"
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 hide harleybikinicum01
 show harleybikinicum02
 with fastdissolve
@@ -402,7 +402,7 @@ mc "AAAH!"
 hide harleybikinicum01
 show harleybikinicum02
 with fastdissolve
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 voice "harley/lair36"
 hq "and even MORE!"
 window hide
@@ -417,7 +417,7 @@ hq "You're getting there Puddin'!"
 scene harleyassbackground blurred
 show harleybikinicum04
 with dissolve
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 voice "harley/lair39"
 hq "Mama gonna paint this office with cum!"
 window hide
@@ -426,10 +426,10 @@ mc "Godam, I can't..."
 scene harleycumbackground
 show harleybikinicum05
 with dissolve
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 voice "harley/lair40"
 hq "Sure you can, and even if you can't, you WILL! HA HA HA!"
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 scene harleysidebackground blurred
 show harleybikinicum06
 with dissolve
@@ -437,18 +437,18 @@ voice "harley/lair41"
 hq "Oooh, I can feel it, I hear the voices in my vagina! Isn't that just CRAZY?"
 window hide
 with fastflash
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 mc "You're... DRAINING MY NUTS!"
 window hide
 with fastflash
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 voice "harley/lair42"
 hq "That's the idea, silly!"
 mc "I can't come THAT much!"
 voice "harley/lair43"
 hq "Too late, you JUST DID! And it's POURING cum out of my backhole!" 
 stop channel1
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 scene harleycumbackground
 show harleybikinicum07
 with dissolve

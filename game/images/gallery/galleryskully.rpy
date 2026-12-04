@@ -1,6 +1,6 @@
 label SkullyGallery:
 stop channel3
-play channel3 "sounds/sexfiles.mp3"
+play channel3 "images/sounds/sexfiles.mp3"
 scene skullybackground
 show skullymaingallery at gallerypos01 with moveinleft
 call screen galleryskully()
@@ -22,14 +22,14 @@ screen galleryskully():
             xysize(300, 60)
             action [Hide ("galleryskully"), Jump ("SkullyGalleryAnim")]
     
-    if renpy.seen_image("alienship01"):
+    if renpy.seen_image("alienship01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/skullygallery01.png" xpos 400 ypos 100
             hover "gallery/skullygallery01.png"
             action Jump ("SkullyGallery01")
     text "{font=Gui/Heroes Legend.ttf}Impregnation Sex{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext01
-    if renpy.seen_image("alienship01") == False:
+    if renpy.seen_image("alienship01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 400 ypos 100
@@ -47,7 +47,7 @@ call screen galleryskully()
 
 label SkullyGalleryAnim:
 stop channel3
-play channel3 "sounds/sexy09.mp3"
+play channel3 "images/sounds/sexy09.mp3"
 call screen screenanimskully()
 screen screenanimskully():
     modal True
@@ -68,8 +68,7 @@ screen screenanimskully():
     text "{font=Gui/Heroes Legend.ttf}34D-24-35{/font}" color "#FF0000" size 25 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosMeasurements
     text "{font=Gui/Heroes Legend.ttf}Sexual Kinks{/font}" color "#FF0000" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosKink
     text "{font=Gui/Heroes Legend.ttf}Muscle Sex{/font}" color "#FF0000" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosKink01
-    text "{font=Gui/Heroes Legend.ttf}Dangerous Sex{/font}" color "#FF0000" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosKink02
-    text "{font=Gui/Heroes Legend.ttf}Lesbian Sex{/font}" color "#FF0000" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosKink03
+    text "{font=Gui/Heroes Legend.ttf}Cum Showers{/font}" color "#FF0000" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosKink02
     add "gallery/skullyanim01.png" xpos 1100 ypos 800
     button:
         xpos 1100
@@ -82,17 +81,17 @@ screen screenanimskully():
         ypos 800
         xysize(100, 100)        
         action [SetVariable ("animcount", 2), Show ("screenanimskully")]
-            
+
 label SkullyGallery01:
 stop channel3
 stop music
 stop channel2
 scene alienship01 with fade
-play music "sounds/underworld.mp3"
+play music "images/sounds/underworld.mp3"
 ba "This earthling looks different from the other ones..."
 pa "Yes, his dangling tube looks MUCH bigger than the rest of them. I wonder why that is?"
 scene alienship02 with dissolve
-play sound "sounds/yawn.mp3"
+play sound "images/sounds/yawn.mp3"
 pa "Oh, look, he's waking up."
 ba "I can't wait to probe HIS backhole."
 scene alienship03 with dissolve
@@ -105,10 +104,10 @@ scene alienship04 with dissolve
 pa "She's over there, getting ready to become our 384th earthling test subject for the Interplanetary Impregnation Program that we have undertaken. It's so exciting!"
 mc "Hey, take that thing out of her ass!"
 scene alienship05 with dissolve
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 ba "Why would we do that? It's the only way to repopulate our dying galaxy. And you're NEXT, strange earthling."
 scene alienship06 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 mc "What are you talking about? You can't impregnate people up their asses!"
 ba "What? How come?"
 scene alienship07 with dissolve
@@ -143,20 +142,20 @@ mc "It's not my fault I'm hung like a horse. It's either my cock in your pussy o
 sk "Why don't you use your superpowers to get us out of here?"
 scene alienship13 with dissolve
 mc "We're in deep trouble. And in deep space and I can't fly."
-sk " * sigh *"
+sk "* sigh *"
 mc "Don't worry, I'll try and be gentle."
 sk "How can you be gentle with that humongous cock of yours?"
 mc "Errr... Let me carry you so we can show them how to make babies."
 scene alienship14 with dissolve
 pa "What are you doing with that female alien?"
 mc "Hey! YOU'RE the aliens here! And I'm just carrying her over there... So we can better show you how babies are REALLY made in a NORMAL world."
-ba "Pff, this eathling thinks he's normal when his species has been rated 5 out of 5 on the Intergalatic Freakiness Scale..."
+ba "Pff, this earthling thinks he's normal when his species has been rated 5 out of 5 on the Intergalactic Freakiness Scale..."
 scene alienship15 with dissolve
 mc "Well, I'm level 1 on the Marvels Superpowers Scale for Super-Studliness and I'll prove it to you!"
 scene alienship16 with dissolve
 ba "I very much doubt your hard tube will fit inside her fronth..."
 scene alienship17 with dissolve
-play sound "sounds/gasp.mp3"
+play sound "images/sounds/gasp.mp3"
 pa "Oh, wow, it DID fit! I have never seen something stranger in my 7000 Earth years of life scouring the galaxy for our Interplanetary Impregnation Program..."
 mc "And now, WATCH. As I stick it even further up her fronthole..."
 window hide
@@ -167,7 +166,7 @@ hide faster
 hide slower
 show gillianfuckslowvideo behind gillianfuckfastvideo
 $ renpy.pause(1.0, hard='True')
-play channel2 "sounds/womansex01.mp3"
+play channel2 "images/sounds/womansex01.mp3"
 hide gillianfuckfastvideo with dissolve
 mc "There you go, see how far it goes?"
 ba "Earthling female frontholes are so DEEP!"
@@ -199,7 +198,7 @@ $ renpy.pause(1.0, hard='True')
 pa "This is incredible. Stick your hard tube up her frontchute FASTER!"
 window hide
 stop channel2
-play channel2 "sounds/womansex02.mp3"
+play channel2 "images/sounds/womansex02.mp3"
 hide gillianfuckslowvideo with dissolve
 show cum:
     xpos 1750 ypos 1020    
@@ -230,11 +229,11 @@ scene gillianfuckcum01 with dissolve
 hide gillianfuckslowvideo
 hide gillianfuckfastvideo
 stop channel2
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 mc "...NOW!"
 window hide
 with hpunch   
-play sound "sounds/womancum02.mp3"
+play sound "images/sounds/womancum02.mp3"
 sk "AAAAAAAAH!!!!"
 scene gillianfuckcum02 with dissolve
 pa "He's BLASTING that sperm liquid right up her fronthole!  I need to see this!"
@@ -242,41 +241,41 @@ window hide
 with fastflash
 ba "Me too, let's get closer!"
 scene gillianfuckcum03 with dissolve
-play sound "sounds/womancum01.mp3"
-play channel2 "sounds/splooge02.mp3"
+play sound "images/sounds/womancum01.mp3"
+play channel2 "images/sounds/splooge02.mp3"
 mc "RHAAAA!"
 window hide
 with fastflash
-play sound "sounds/gasp.mp3"
+play sound "images/sounds/gasp.mp3"
 ba "By the Galactic Black Hole, the sperm is being forced out of her fronthole with such force!"
 with hpunch
 pa "I have never seen such a lewd display in the whole galaxy!"
 scene gillianfuckcum04 with dissolve
 stop channel2
-play channel2 "sounds/lick03.mp3"
-play sound "sounds/boymoan04.mp3"
+play channel2 "images/sounds/lick03.mp3"
+play sound "images/sounds/boymoan04.mp3"
 mc "STILL PUMPING MY SEED, AAAH!"
 window hide
 with fastflash
 stop channel2
 ba "It tastes... DELICIOUS! My antennas are tingling!"
 scene gillianfuckcum05 with dissolve
-play channel1 "sounds/splooge01.mp3"
-play sound "sounds/lick02.mp3"
+play channel1 "images/sounds/splooge01.mp3"
+play sound "images/sounds/lick02.mp3"
 pa "You're right, this taste... It is simply out of this Galaxy!!!!"
 stop channel1
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 ba "We need to collect MORE of this wonderful earthling \"Sperm\"!"
 scene gillianfuckcum06 with dissolve
-play channel2 "sounds/lick01.ogg"
+play channel2 "images/sounds/lick01.ogg"
 mc "Oh God, they're... licking my spunk from all over my shaft with their tongues..."
 sk "Never mind them, just kiss me for this amazing FUCK!"
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 mc "Fuck yeah, Super-Studliness in action right there!"
 scene gillianfuckcum07 with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 ba "What is this \"Super-Studliness\" that he speaks of?"
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 pa "I don't know but the more I swallow his viscous sperm, the more I feel the urge to have him IMPREGNATE ME!"
 ba "Me too, I just want him to stick his hard tube up my backhole and give me Intergalactic babies!"
 scene gillianfuckcum08 with dissolve
@@ -314,7 +313,7 @@ show alien02fuckslowvideo behind alien02fuckzoomslowvideo
 show alien02fuckslowvideo behind alien02fuckfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide alien02fuckzoomslowvideo
 hide alien02fuckfastvideo
 with dissolve
@@ -348,7 +347,7 @@ show alien02fuckfastvideo behind alien02fuckslowvideo
 show alien02fuckfastvideo behind alien02fuckzoomfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide alien02fuckzoomfastvideo
 hide alien02fuckslowvideo
 with dissolve
@@ -391,7 +390,7 @@ show alien02fuckzoomslowvideo behind alien02fuckslowvideo
 show alien02fuckzoomslowvideo behind alien02fuckzoomfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide alien02fuckzoomfastvideo
 hide alien02fuckslowvideo
 with dissolve
@@ -425,7 +424,7 @@ show alien02fuckzoomfastvideo behind alien02fuckzoomslowvideo
 show alien02fuckzoomfastvideo behind alien02fuckfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide alien02fuckzoomslowvideo
 hide alien02fuckfastvideo
 with dissolve
@@ -466,14 +465,14 @@ hide sceneicon
 ba "His balls are tightening... I think he's about to FLOOD your backhole, Xelala!"
 stop channel1
 scene alienfuckcum01 with dissolve
-play channel1 "sounds/boyorgasm01.mp3"
-play channel2 "sounds/splooge01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
+play channel2 "images/sounds/splooge01.mp3"
 mc "FUCK, AAAAH!"
 window hide
 with hpunch
 ba "There he goes! This earthling is really DIFFERENT from the other ones!"
 scene alienfuckcum02 with dissolve
-play sound "sounds/womancum01.mp3"
+play sound "images/sounds/womancum01.mp3"
 pa "I'm... feeling all tingly in my antennae, AAAH"
 window hide
 with fastflash
@@ -483,7 +482,7 @@ window hide
 with fastflash
 ba "There's so much of this \"sperm\" liquid and it's so TASTY!"
 scene alienfuckcum04 with dissolve
-play sound "sounds/womancum02.mp3"
+play sound "images/sounds/womancum02.mp3"
 pa "I can feel it, my eggs are being DROWNED in his sex liquid!"
 window hide
 with hpunch
@@ -511,7 +510,7 @@ show alien01fuckslowvideo behind alien01fuckzoomslowvideo
 show alien01fuckslowvideo behind alien01fuckfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide alien01fuckzoomslowvideo
 hide alien01fuckfastvideo
 with dissolve
@@ -545,7 +544,7 @@ show alien01fuckfastvideo behind alien01fuckslowvideo
 show alien01fuckfastvideo behind alien01fuckzoomfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide alien01fuckzoomfastvideo
 hide alien01fuckslowvideo
 with dissolve
@@ -588,7 +587,7 @@ show alien01fuckzoomslowvideo behind alien01fuckslowvideo
 show alien01fuckzoomslowvideo behind alien01fuckzoomfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide alien01fuckzoomfastvideo
 hide alien01fuckslowvideo
 with dissolve
@@ -621,7 +620,7 @@ show alien01fuckzoomfastvideo behind alien01fuckzoomslowvideo
 show alien01fuckzoomfastvideo behind alien01fuckfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide alien01fuckzoomslowvideo
 hide alien01fuckfastvideo
 with dissolve
@@ -664,7 +663,7 @@ pa "Looks like he's going to UNLEASH his sperm inside you, Xela!"
 ba "I hope he has enough left to IMPREGNATE ME!"
 scene alien01fuckcum01 with dissolve
 stop channel1
-play channel1 "sounds/splooge02.mp3"
+play channel1 "images/sounds/splooge02.mp3"
 mc "Don't worry, I STILL have plenty of cum left to fill you up, AAAH!"
 window hide
 with fastflash
@@ -677,36 +676,36 @@ scene alien01fuckcum03 with dissolve
 stop channel1
 pa "That's it, give it to her good, ALL THE WAY IN!"
 scene alien01fuckcum04 with dissolve
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 ba "AAAH! It's so DEEP!"
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 window hide
 with hpunch
 mc "FFF-UUUCK!"
 scene alien01fuckcum03 with dissolve
 pa "And again! HARDER!"
 scene alien01fuckcum04 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 ba "OOOH!"
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 window hide
 with hpunch
-play channel1 "sounds/womancum01.mp3"
+play channel1 "images/sounds/womancum01.mp3"
 pa "Keep Going, earthling STUD, FILL HER UP!"
 scene alien01fuckcum03 with dissolve
 $ renpy.pause(0.5, hard='True')
 scene alien01fuckcum04 with dissolve
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 $ renpy.pause(1.0, hard='True')
 scene alien01fuckcum03 with dissolve
 $ renpy.pause(0.5, hard='True')
 scene alien01fuckcum04 with dissolve
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 $ renpy.pause(1.0, hard='True')
 mc "Oh God, that's it, I've emptied my balls for you girls..."
 stop channel1
 scene alien01fuckcum05 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 ba "He totally anal-impregnated me for sure..."
 scene postaliens01 with dissolve
 mc "Are you going to send me back to the gallery? Please don't..."
@@ -715,7 +714,7 @@ scene postaliens03 with dissolve
 ba "Please look at the small light right here."
 mc "What light?"
 window hide
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 with fastflash
 stop channel3
 stop channel1

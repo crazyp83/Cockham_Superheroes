@@ -28,7 +28,7 @@ mc "Not quite sure why I came here since the Black Widow is not around. Nice bed
 jump MCRoomNight
 
 label BWRoomNightWidow:
-play channel1 "sounds/sexy04.mp3"
+play channel1 "images/sounds/sexy04.mp3"
 scene widowroomnight with fade
 show widowroom01 at centerleft with moveinright
 voice "widow/room01"
@@ -302,17 +302,23 @@ label BWMasturbationPre:
 hide screen statscreenicon
 hide screen questscreenicon
 hide screen calendar
-play channel1 "sounds/sexy03.mp3"
+play channel1 "images/sounds/sexy03.mp3"
 scene widowbed01 with fade
 voice "widow/room30"
 bw "There you are... I was waiting for you. Waiting to TEASE you... So just sit back and enjoy the show, [name]. And NO TOUCHING! Not even yourself..."
+if mclevel03:
+    mc "Hey! I'm your harem Master may I remind you!"
+    if age >= 19:
+        bw "So what? I can still tease you... I need to STRETCH my pussy a LOT remember? Now that your cock is a full TWENTY inches long..."
+    if age >= 18 and age <= 19:
+        bw "So what? I can still tease you... I need to STRETCH my pussy a LOT remember? Now that your cock is a full TWENTY teenage inches long..."
 jump BWMasturbationPost
 label BWMasturbation:
 hide screen statscreenicon
 hide screen questscreenicon
 hide screen calendar
 $ sawbmasturbation = True
-play channel1 "sounds/sexy03.mp3"
+play channel1 "images/sounds/sexy03.mp3"
 scene widowbed01 with fade
 voice "widow/room31"
 bw "Just sit back and enjoy the show, [name]. And NO TOUCHING! Not even yourself..."
@@ -346,11 +352,11 @@ mc "Well, what a coincidence, I happen to hav..."
 voice "widow/room38"
 bw "Not YOUR cock!"
 scene widowbed07 with dissolve
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 voice "widow/room39"
 bw "First, my expert fingers..."
 scene widowbed08 with dissolve
-play music "sounds/moan02.mp3"
+play music "images/sounds/moan02.mp3"
 voice "widow/room40"
 bw "... stretching it delicately... Oooh!"
 scene widowbed07 with dissolve
@@ -371,6 +377,14 @@ bw "Mmh, that was a nice little foreplay..."
 mc "Before my HUGE COCK?"
 voice "widow/room42"
 bw "NO, you're NOT GETTING ANY TONIGHT!"
+if mclevel03:
+    mc "I'm starting to think you're not playing the harem sex slave role you're supposed to be playing..."
+    scene widowbed09 with dissolve
+    bw "I am in your harem, that's right. But you're TOO BIG! I already told you so. Are you thick or something?"
+    scene widowbed10 with dissolve
+    bw "That's why I need to play with this BIG, LONG, thing..."
+    jump BlackWidowMastNext
+
 if widowpoolassfuck == False:
     mc "But..."
 if widowpoolassfuck:
@@ -393,20 +407,21 @@ if widowpoolassfuck == False:
 if widowpoolassfuck:
     voice "widow/room48"
     bw "Right now, the BEST thing is this BIG, LONG, thing which I can play with anytime I want..."
+label BlackWidowMastNext:
 scene widowbed11 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 mc "My cock is bigger and REAL! Warm to the touch, not like some fake plastic dildo..."
 voice "widow/room49"
 bw "I KNOW your perfect boymeat is MUCH BIGGER than my dildo, but..."
 scene widowbed12 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 voice "widow/room50"
 bw "This one fits in my mouth just so PERFECTLY!"
 scene widowbed13 with dissolve
 stop sound
 if age >= 20:
     voice "widow/room51a"
-    bw "And surely, I first need to stretch my pussy to be able to accomodate your MONSTER shaft in the future, no?"
+    bw "And surely, I first need to stretch my pussy to be able to accommodate your MONSTER shaft in the future, no?"
 if age >= 18 and age <= 19:
     voice "widow/room51b"
     bw "And surely, I first need to stretch my pussy to be able to accommodate your MONSTER teenage shaft in the future, no?"
@@ -417,18 +432,18 @@ scene widowbed14 with dissolve
 voice "widow/room53"
 bw "....AAAAH... Stick this..."
 scene widowbed15 with dissolve
-play sound "sounds/womancum01.mp3"
+play sound "images/sounds/womancum01.mp3"
 voice "widow/room54"
 bw "...OOOH, it's good! ...dildo as deep as it..."
 scene widowbed16 with dissolve
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 voice "widow/room55"
 bw "AAAAH! ... WILL GO!"
 scene widowbed15 with dissolve
 voice "widow/room56"
 bw "I'm sure you could stick quite a few MORE INCHES of YOUR ALPHA-COCK, couldn't you?"
 scene widowbed16 with dissolve
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 if age >= 20:
     mc "Oh yeah, PLENTY of THICK inches!"
 if age >= 18 and age <= 19:
@@ -437,26 +452,26 @@ scene widowbed15 with dissolve
 voice "widow/room57"
 bw "That's good to know, young STALLION. But right now, all I need is..."
 scene widowbed16 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 voice "widow/room58"
 bw "... to get me off with this d..."
 scene widowbed17 with dissolve
-play channel2 "sounds/splooge02.mp3"
+play channel2 "images/sounds/splooge02.mp3"
 voice "widow/room59"
 bw "Aaah, I'm cummmmmmiiingggg!"
 window hide
 scene widowbed17 with fastflash
-play sound "sounds/womancum01.mp3"
+play sound "images/sounds/womancum01.mp3"
 voice "widow/room60"
 bw "YES, yes, YEEEEESSS!"
 stop channel2
 scene widowbed18 with dissolve
 stop channel1
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 mc "I could have done that to your pussy..."
 scene widowbed19 with dissolve
 voice "widow/room61"
-bw "But you didn't. MY DILDO dit the job. Just as WELL. That's why, I didn't NEED you... And now I can go to sleep. WITHOUT YOU."
+bw "But you didn't. MY DILDO did the job. Just as WELL. That's why, I didn't NEED you... And now I can go to sleep. WITHOUT YOU."
 mc "That's not fair, I have a MASSIVE ERECTION!"
 voice "widow/room62"
 bw "I'm sure you know how to TAKE CARE of it ON YOUR OWN! Goodnight, [name]!"
@@ -469,11 +484,13 @@ label BWRoomNightBedLevel02:
 hide screen statscreenicon
 hide screen questscreenicon
 hide screen calendar
-play music "sounds/sexy09.mp3"
+play music "images/sounds/sexy09.mp3"
 scene widowbed21 with fade
 if widowharem:
     bw "It's you, daddy... I was waiting for you..."
     mc "As a good little harem cock-slut should..."
+    if mclevel03:
+        mc "And you're not going to just TEASE me this time, right?"
 if widowharem == False:
     bw "It's you... I was waiting for you..."
 if toldwidowbed and widowharem == False:
@@ -481,7 +498,31 @@ if toldwidowbed and widowharem == False:
 if toldwidowbed == False and widowharem == False:
     mc "Really? You're not going to just TEASE me this time?"
 scene widowbed22 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
+if mclevel03:
+    bw "I totally will. You are too big. I hate to repeat myself but who the hell carries a TWENTY INCHES fuckstick around?"
+    scene widowbed23 with dissolve
+    mc "Err... I do?"
+    play sound "images/sounds/moan04.ogg"
+    bw "OOOOh! And that is TOO BIG, [hero]..."
+    scene widowbed24:
+        subpixel True
+        xpos 0.0
+        linear 3.0 xpos -0.1
+    with dissolve
+    bw "I really got myself off..."
+    mc "I didn't."
+    scene widowbed25 with dissolve
+    if age >= 20:
+        bw "Oh but you will. Eventually. When I managed to stretch my tiny little hole enough for your monsterocock."
+    if age >= 18 and age <= 19:
+        bw "Oh but you will. Eventually. When I managed to stretch my tiny little hole enough for your teenage monsterocock."    
+    scene widowbed26 with dissolve
+    bw "You believe me don't you?"
+    mc "I don't know if I should. After all, we are real close to v1.0 and the dev wants to move on."
+    bw "Right now, you're the one who should be moving on..."
+    jump Main
+
 if toldwidowbed or widowharem:
     bw "I'm prepping my holes again... For your COCK!"
 if toldwidowbed == False and helpedwidow:
@@ -492,7 +533,7 @@ if toldwidowbed == False and mission05win:
     $ toldwidowbed = True
 mc "Alright!"
 scene widowbed23 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 if widowharem:
     bw "My fingers are good, but I'm sure Daddy's cock will be even BETTER!"
     mc "Damn right, it will! I told you so since the beginning of the game but you wouldn't listen."
@@ -515,7 +556,7 @@ if widowharem == False:
 scene widowbed26 with dissolve
 bw "Mmh, I see that... Your enormous fuckrod is ssoo tempting... Bring it over here."
 scene widowbed27 with dissolve
-play sound "sounds/wow.mp3"
+play sound "images/sounds/wow.mp3"
 bw "Look at this MASSIVE piece of boymeat. It looks so yummy..."
 scene widowbed28 with dissolve
 if widowharem:
@@ -524,7 +565,7 @@ if widowharem == False:
     bw "I'm gonna have to taste it first, hope you don't mind [name]?"
 mc "Not at all, we have all evening for our lo-oove-mak..."
 scene widowbed29 with dissolve
-play sound "sounds/boymoan.mp3"
+play sound "images/sounds/boymoan.mp3"
 mc "...Oooh!"
 
 label WidowBlowShortSlow:
@@ -542,7 +583,7 @@ show widowblowshortslowvideo behind widowblowshortpovslowvideo
 show widowblowshortslowvideo behind widowblowhardslowvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "v032/blow03.mp3"
+play channel1 "images/v032/blow03.mp3"
 hide widowblowshortfastvideo
 hide widowblowshortpovslowvideo
 hide widowblowhardslowvideo
@@ -555,9 +596,9 @@ pause
 show harder:
     xpos 1700 ypos 700    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen widowblowshortslow()
 screen widowblowshortslow():
     modal True
@@ -591,7 +632,7 @@ show widowblowshortfastvideo behind widowblowshortpovfastvideo
 show widowblowshortfastvideo behind widowblowhardfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "v032/blow03.mp3"
+play channel1 "images/v032/blow03.mp3"
 hide widowblowshortslowvideo
 hide widowblowshortpovfastvideo
 hide widowblowhardfastvideo
@@ -603,9 +644,9 @@ window hide
 show harder:
     xpos 1700 ypos 700    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen widowblowshortfast()
 screen widowblowshortfast():
     modal True
@@ -639,7 +680,7 @@ show widowblowshortpovslowvideo behind widowblowshortpovfastvideo
 show widowblowshortpovslowvideo behind widowblowhardpovslowvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "v032/blow03.mp3"
+play channel1 "images/v032/blow03.mp3"
 hide widowblowshortslowvideo
 hide widowblowshortpovfastvideo
 hide widowblowhardpovslowvideo
@@ -653,9 +694,9 @@ pause
 show harder:
     xpos 1700 ypos 700    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sideicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen widowblowshortpovslow()
 screen widowblowshortpovslow():
     modal True
@@ -689,7 +730,7 @@ show widowblowshortpovfastvideo behind widowblowshortfastvideo
 show widowblowshortpovfastvideo behind widowblowhardpovfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "v032/blow03.mp3"
+play channel1 "images/v032/blow03.mp3"
 hide widowblowshortpovslowvideo
 hide widowblowshortfastvideo
 hide widowblowhardpovfastvideo
@@ -701,9 +742,9 @@ window hide
 show harder:
     xpos 1700 ypos 700    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sideicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen widowblowshortpovfast()
 screen widowblowshortpovfast():
     modal True
@@ -739,7 +780,7 @@ show widowblowhardslowvideo behind widowblowhardpovslowvideo
 show widowblowhardslowvideo behind widowblowshortslowvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/blow01.mp3"
+play channel1 "images/sounds/blow01.mp3"
 hide widowblowhardfastvideo
 hide widowblowhardpovslowvideo
 hide widowblowshortslowvideo
@@ -749,9 +790,9 @@ show nexticon:
 show softer:
     xpos 1700 ypos 300    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen widowblowhardslow()
 screen widowblowhardslow():
     modal True
@@ -792,7 +833,7 @@ show widowblowhardfastvideo behind widowblowhardpovfastvideo
 show widowblowhardfastvideo behind widowblowshortfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/blow01.mp3"
+play channel1 "images/sounds/blow01.mp3"
 hide widowblowhardslowvideo
 hide widowblowhardpovfastvideo
 hide widowblowshortfastvideo
@@ -803,9 +844,9 @@ show nexticon:
 show softer:
     xpos 1700 ypos 300    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen widowblowhardfast()
 screen widowblowhardfast():
     modal True
@@ -846,7 +887,7 @@ show widowblowhardpovslowvideo behind widowblowhardpovfastvideo
 show widowblowhardpovslowvideo behind widowblowshortpovslowvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/blow01.mp3"
+play channel1 "images/sounds/blow01.mp3"
 hide widowblowhardslowvideo
 hide widowblowhardpovfastvideo
 hide widowblowshortpovslowvideo
@@ -856,9 +897,9 @@ show nexticon:
 show softer:
     xpos 1700 ypos 300    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sideicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen widowblowhardpovslow()
 screen widowblowhardpovslow():
     modal True
@@ -899,7 +940,7 @@ show widowblowhardpovfastvideo behind widowblowhardfastvideo
 show widowblowhardpovfastvideo behind widowblowshortpovfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/blow01.mp3"
+play channel1 "images/sounds/blow01.mp3"
 hide widowblowhardpovslowvideo
 hide widowblowhardfastvideo
 hide widowblowshortpovfastvideo
@@ -910,9 +951,9 @@ show nexticon:
 show softer:
     xpos 1700 ypos 300    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sideicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen widowblowhardpovfast()
 screen widowblowhardpovfast():
     modal True
@@ -953,11 +994,11 @@ if widowharem == False:
     bw "MMmh, it looks like it was GOOD for you [name]... You're leaking pre-cum like a faucet."
 mc "Gggg..."
 scene widowbed31 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 bw "Let me clean up your knob by slurping up as much of that salty pre-spunk as I can..."
 mc "Oh God..."
 scene widowbed32 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 bw "Oops, there's still some MORE. There's so MUCH of it!"
 mc "Yeah, now I'm squeaky clean."
 stop sound
@@ -969,11 +1010,11 @@ if widowharem == False:
     bw "I reckon it's time for you to show ME some good time. Some tender love first, if you're capable of it that is..."
     mc "Yeah, I can be romantic when I want, I'll prove it to you!"
 scene widowbed34 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 bw "Yes, just like that..."
 bw "Now kiss me while you play with my muff..."
 scene widowbed35 with dissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 if widowharem:
     bw "MMmmh, daddy is kissing his little slut so well... Now she's feeling real NAUGHTY!"
 if widowharem == False:
@@ -984,19 +1025,19 @@ bw "I want you to do a RIMJOB on me."
 mc "Asshole licking it is then!"
 scene widowbed37 with dissolve
 bw "I can't wait for you to stick that tongue and wiggle it around in there."
-mc "Sure, I can do that. It does look, reasonably clean."
+mc "Sure, I can do that. It does look reasonably clean."
 scene widowbed38 with dissolve
-play channel1 "sounds/moan03.mp3"
-play sound "sounds/lick03.mp3"
+play channel1 "images/sounds/moan03.mp3"
+play sound "images/sounds/lick03.mp3"
 bw "Mmmh, really get in there [name]!"
-play channel2 "sounds/lick01.ogg"
+play channel2 "images/sounds/lick01.ogg"
 scene widowbed39:
     subpixel True
     xpos 0.0
     linear 3.0 xpos -0.1
 with dissolve
 bw "Yes, you're doing good..."
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 bw "AAAH, you made me cum with your naughty tongue..."                                                      
 stop channel1
 stop channel2
@@ -1010,10 +1051,10 @@ scene widowbedpreanal01 with dissolve
 mc "Now open that rosebud nice and easy for me, Natasha."
 bw "I'll... try. But you're just so HUGE!"
 scene widowbedpreanal02 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 bw "AAAH, it's stretching my tight ass so WIDE!"
 scene widowbedpreanal03 with dissolve
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 bw "I... I think I'm ready for some ANAL POUNDING!"
 window hide
 
@@ -1030,7 +1071,7 @@ $ renpy.pause(1.0, hard='True')
 hide widowbedanalfastvideo
 hide widowbedanalpovslowvideo
 with dissolve
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 $ widowbedanalfast = False
 if widowbedanalslow == False:
     if widowharem:
@@ -1043,9 +1084,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen widowbedanalslow()
 screen widowbedanalslow():
     modal True
@@ -1078,7 +1119,7 @@ $ renpy.pause(1.0, hard='True')
 hide widowbedanalslowvideo
 hide widowbedanalpovfastvideo
 with dissolve
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 $ widowbedanalslow = False
 if widowbedanalfast == False:
     mc "POUND that dick with your ass even FASTER now, Natasha!"
@@ -1088,9 +1129,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show pov:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen widowbedanalfast()
 screen widowbedanalfast():
     modal True
@@ -1123,7 +1164,7 @@ $ renpy.pause(1.0, hard='True')
 hide widowbedanalslowvideo
 hide widowbedanalpovfastvideo
 with dissolve
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 $ widowbedanalfast = False
 if widowbedanalslow == False:
     if widowharem:
@@ -1136,9 +1177,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show front:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen widowbedanalpovslow()
 screen widowbedanalpovslow():
     modal True
@@ -1171,7 +1212,7 @@ $ renpy.pause(1.0, hard='True')
 hide widowbedanalfastvideo
 hide widowbedanalpovslowvideo
 with dissolve
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 $ widowbedanalslow = False
 if widowbedanalfast == False:
     mc "POUND that dick with your ass even FASTER now, Natasha!"
@@ -1181,9 +1222,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show front:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen widowbedanalpovfast()
 screen widowbedanalpovfast():
     modal True
@@ -1213,19 +1254,19 @@ mc "I'm about to blow... BIG TIME!"
 stop channel1
 scene widowbedanalcum01 with dissolve
 mc "Like right NOW! RHAAA!"
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 window hide
 with fastflash
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 bw "I can feel it, you're flooding my ass with your hot spunk, I'm coming too, AAAH!"
 scene widowbedanalcum02 with dissolve
 mc "Get down on that cock, I want to cream your guts, RHAAA!"
 window hide
 with hpunch
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 bw "I've never been impaled on such a MONSTER [age]yo cock!"
 scene widowbedanalcum03 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 bw "How can you still be cumming after dumping one MASSIVE load already???"
 window hide
 with fastflash
@@ -1240,12 +1281,12 @@ with fastflash
 bw "I can feel it SPLASHING against my skin, it's RED-HOT, you must be so HORNY!"
 scene widowbedanalcum05 with dissolve
 stop channel1
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 if widowharem:
     bw "Daddy, you gave me a MASSIVE cum enema..."
 if widowharem == False:
     bw "You gave me a MASSIVE cum enema..."
-mc "I can see that. It's POURING out of your gaping ass. It's going to get messy on you bedsheets tonight."
+mc "I can see that. It's POURING out of your gaping ass. It's going to get messy on your bedsheets tonight."
 scene widowbedanalcum06 with dissolve
 mc "Time for me to go cos I sure ain't cleaning this up."
 if widowharem:
@@ -1263,7 +1304,7 @@ hide screen calendar
 hide screen statscreenicon
 hide screen questscreenicon
 stop music
-play music "sounds/sexy09.mp3"
+play music "images/sounds/sexy09.mp3"
 scene widownatalya01:
     zoom 0.5
 with fade
@@ -1280,7 +1321,7 @@ nt "There. What are you going to do now to thank me for showing you the right pa
 scene widownatalya04 with dissolve
 bw "I..."
 scene widownatalya05 with dissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 nt "Don't say a word. Just kiss me, Natasha..."
 scene widownatalya06 with dissolve
 nt "Now I will implant the bugging device you know where."
@@ -1289,12 +1330,12 @@ nt "I bet you are. You have been DEPRAVED by Western decadence!"
 scene widownatalya07 with dissolve
 nt "But I will show you the way of Soviet PURITY!"
 scene widownatalya08 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 nt "With a iron FIST if need be!"
 scene widownatalya09 with dissolve
 nt "Normally, you shouldn't be enjoying this AT ALL... We'll see if you have been well-trained..."
-play channel1 "sounds/wetmassage.mp3"
-play channel2 "sounds/moan02.mp3"
+play channel1 "images/sounds/wetmassage.mp3"
+play channel2 "images/sounds/moan02.mp3"
 window hide
 
 label NatalyaFistSlow:  
@@ -1305,7 +1346,7 @@ show natalyafistslowvideo behind natalyafistfastvideo
 pause 1.0
 hide natalyafistfastvideo with dissolve
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show nexticon:
     xpos 1750 ypos 1020       
 call screen natalyafistslow()
@@ -1331,7 +1372,7 @@ nt "What if I fisted you a bit faster? I wonder what would happen then..."
 window hide
 hide natalyafistslowvideo with dissolve
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show nexticon:
     xpos 1750 ypos 1020    
 call screen natalyafistfast()
@@ -1363,10 +1404,10 @@ hide nexticon
 show natalyafistharderslowvideo behind natalyafistharderfastvideo
 pause 1.0
 hide natalyafistharderfastvideo with dissolve
-play sound "sounds/womangroan.mp3"
+play sound "images/sounds/womangroan.mp3"
 bw "AAAH, it's so DEEP!"
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show nexticon:
     xpos 1750 ypos 1020       
 call screen natalyafistharderslow()
@@ -1388,13 +1429,13 @@ hide slower
 hide faster
 hide nexticon
 show natalyafistharderfastvideo behind natalyafistharderslowvideo
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 nt "You want it even FASTER, don't you, Natasha?"
 bw "No... I..."
 window hide
 hide natalyafistharderslowvideo with dissolve
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show nexticon:
     xpos 1750 ypos 1020    
 call screen natalyafistharderfast()
@@ -1420,14 +1461,14 @@ nt "I think... I placed it in the right spot..."
 stop channel1
 stop channel2
 scene natalyafistcum01 with dissolve
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 nt "Oh yeah, most definitely!"
 scene natalyafistcum02:
     subpixel True
     xpos 0.0
     linear 3.0 xpos -0.1        
 with dissolve
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 pause
 nt "Look at all that filthy anal cream. We should invent a word for it. Like santorum or something."
 mc "* I think it's time to intervene... *"
@@ -1451,7 +1492,7 @@ scene widownatalya15:
     zoom 1
     ease 10 xpos -0.05 ypos -0.05 zoom 1.05
 with dissolve
-play sound "sounds/dream.mp3"
+play sound "images/sounds/dream.mp3"
 show mcsoviethero01:
     xpos 0.02 ypos 0.02
 with dissolve
@@ -1491,7 +1532,7 @@ if evilness >= 13:
     mc "Then we are at an impasse, Agent Natalya..."
     nt "I think not!"
 
-play music "sounds/radiation02.mp3"
+play music "images/sounds/radiation02.mp3"
 show spiral:
     subpixel True
     rotate 0 xanchor 0.285 yanchor 0.375    
@@ -1531,14 +1572,14 @@ if img_l:
     call screen usepower(img_l, "HypnoNoCombat", l2_l) with dissolve
 
 label HypnoNoCombat:
-mc "* You're too slow, player! Let's try this again..."
+mc "* You're too slow, player! Let's try this again... *"
 jump HypnoResistance
 
 label HypnoCombat:
 $ usedresistance += 1
 if selected_power == "usemind":
     $ usedmind += 1
-    play music "sounds/radiation02.mp3"    
+    play music "images/sounds/radiation02.mp3"    
     scene widownatalya20 with dissolve
     mc "YOU submit to my will!"
     stop music
@@ -1546,10 +1587,10 @@ if selected_power == "usemind":
 if selected_power == "usecombat":
     $ usedcombat += 1
     scene widownatalya21 with dissolve
-    play sound "sounds/punch.mp3"
+    play sound "images/sounds/punch.mp3"
     mc "Take THAT, filthy commie spy!"
     scene widownatalya22 with dissolve
-    play sound "sounds/femalegrunt01.mp3"
+    play sound "images/sounds/femalegrunt01.mp3"
     mc "Are you going to be a good little girl and SUBMIT, Natalya?"
     nt "I... Fine, I SUBMIT, please let me go, you're hurting me!"
 
@@ -1562,21 +1603,21 @@ if evilness <= 12:
     mc "The tables have turned... And to make sure you understand what I mean when I say I'm an All-American Super-Hero, I'll show you what makes me such a SUPER-HERO!" 
 if evilness >= 13:
     mc "The tables have turned... And to make sure you understand what our agreement is all about, I'll show you what makes me such a powerful secret SUPER-VILLAIN!" 
-play music "sounds/sexy09.mp3"
+play music "images/sounds/sexy09.mp3"
 scene natalyapreblow01 with dissolve
-play sound "sounds/wow.mp3"
+play sound "images/sounds/wow.mp3"
 nt "I've never seen a Soviet cock THIS big!"
 mc "That's right. THIS is a REAL SUPERHERO COCK!"
 scene natalyapreblow02 with dissolve
-play sound "sounds/slap.mp3"
+play sound "images/sounds/slap.mp3"
 mc "One that carries a heavy punch!"
 scene natalyapreblow03 with dissolve
-play sound "sounds/slap.mp3"
+play sound "images/sounds/slap.mp3"
 mc "For those who DISOBEY me!"
 scene natalyapreblow04 with dissolve
 mc "So get going and get SUCKING!"
 bw "Yes MASTER!"
-play channel2 "sounds/wank.mp3"
+play channel2 "images/sounds/wank.mp3"
 
 label NatalyaBlowSlow:
 $ natalyablowfast = False
@@ -1585,7 +1626,7 @@ show natalyablowslowvideo behind natalyablowfastvideo
 show natalyablowslowvideo behind natalyablowpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/lick01.ogg"
+play channel1 "images/sounds/lick01.ogg"
 hide natalyablowfastvideo
 hide natalyablowpovslowvideo
 hide nexticon
@@ -1600,9 +1641,9 @@ if natalyablowslow == False:
 show nexticon:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show pov:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen natalyablowslow()
 screen natalyablowslow():
     modal True
@@ -1629,7 +1670,7 @@ show natalyablowfastvideo behind natalyablowslowvideo
 show natalyablowfastvideo behind natalyablowpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/lick03.mp3"
+play channel1 "images/sounds/lick03.mp3"
 hide natalyablowpovfastvideo
 hide natalyablowslowvideo
 hide nexticon
@@ -1645,9 +1686,9 @@ window hide
 show nexticon:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show pov:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen natalyablowfast()
 screen natalyablowfast():
     modal True
@@ -1674,7 +1715,7 @@ show natalyablowpovslowvideo behind natalyablowslowvideo
 show natalyablowpovslowvideo behind natalyablowpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/lick01.ogg"
+play channel1 "images/sounds/lick01.ogg"
 hide natalyablowpovfastvideo
 hide natalyablowslowvideo
 hide nexticon
@@ -1689,9 +1730,9 @@ if natalyablowslow == False:
 show nexticon:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show closer:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen natalyablowpovfuckslow()
 screen natalyablowpovfuckslow():
     modal True
@@ -1718,7 +1759,7 @@ show natalyablowpovfastvideo behind natalyablowfastvideo
 show natalyablowpovfastvideo behind natalyablowpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/lick03.mp3"
+play channel1 "images/sounds/lick03.mp3"
 hide natalyablowfastvideo
 hide natalyablowpovslowvideo
 hide nexticon
@@ -1733,9 +1774,9 @@ window hide
 show nexticon:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show closer:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen natalyablowpovfuckfast()
 screen natalyablowpovfuckfast():
     modal True
@@ -1774,7 +1815,7 @@ scene natalyapostblow01:
     ease 10 xpos -0.05 ypos 0.0 zoom 1.05
 with dissolve
 mc "So time for your big mouths to OPEN WIDE!"
-play channel2 "sounds/wank.mp3"
+play channel2 "images/sounds/wank.mp3"
 
 label NatalyaSwitchBlowSlow:
 $ natalyaswitchfast = False
@@ -1783,7 +1824,7 @@ show natalyaswitchslowvideo behind natalyaswitchfastvideo
 show natalyaswitchslowvideo behind natalyaswitchcloserslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/lick01.ogg"
+play channel1 "images/sounds/lick01.ogg"
 hide natalyaswitchfastvideo
 hide natalyaswitchcloserslowvideo
 hide nexticon
@@ -1798,9 +1839,9 @@ if natalyaswitchslow == False:
 show nexticon:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show closer:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen natalyaswitchslow()
 screen natalyaswitchslow():
     modal True
@@ -1827,7 +1868,7 @@ show natalyaswitchfastvideo behind natalyaswitchslowvideo
 show natalyaswitchfastvideo behind natalyaswitchcloserfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/lick03.mp3"
+play channel1 "images/sounds/lick03.mp3"
 hide natalyaswitchcloserfastvideo
 hide natalyaswitchslowvideo
 hide nexticon
@@ -1843,9 +1884,9 @@ window hide
 show nexticon:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show closer:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen natalyaswitchfast()
 screen natalyaswitchfast():
     modal True
@@ -1872,7 +1913,7 @@ show natalyaswitchcloserslowvideo behind natalyaswitchslowvideo
 show natalyaswitchcloserslowvideo behind natalyaswitchcloserfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/lick01.ogg"
+play channel1 "images/sounds/lick01.ogg"
 hide natalyaswitchcloserfastvideo
 hide natalyaswitchslowvideo
 hide nexticon
@@ -1887,9 +1928,9 @@ if natalyaswitchslow == False:
 show nexticon:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show pov:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen natalyaswitchcloserfuckslow()
 screen natalyaswitchcloserfuckslow():
     modal True
@@ -1916,7 +1957,7 @@ show natalyaswitchcloserfastvideo behind natalyaswitchfastvideo
 show natalyaswitchcloserfastvideo behind natalyaswitchcloserslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/lick03.mp3"
+play channel1 "images/sounds/lick03.mp3"
 hide natalyaswitchfastvideo
 hide natalyaswitchcloserslowvideo
 hide nexticon
@@ -1931,9 +1972,9 @@ window hide
 show nexticon:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show pov:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen natalyaswitchcloserfuckfast()
 screen natalyaswitchcloserfuckfast():
     modal True
@@ -1959,7 +2000,7 @@ stop channel2
 scene natalyapostblow02 with dissolve
 mc "Nice, you did a good enough job. Now turn round and offer your womanhoods to my CUNT-DESTROYER!"
 bw "Who should go first?"
-mc "Agent Natalya. She needs to be PUNISHED what what she's done!"
+mc "Agent Natalya. She needs to be PUNISHED for what she's done!"
 scene natalyaprefuck01 with dissolve
 mc "And PUNISHED she will be!"
 scene natalyaprefuck02 with dissolve
@@ -1969,7 +2010,7 @@ if age >= 18 and age <= 19:
     nt "Your Western teenage monstercock... It's just TOO BIG!"
 mc "Or maybe it's your tiny Commie pussy that's TOO TIGHT! Let's find out..."
 scene natalyaprefuck03 with dissolve
-play sound "sounds/womancum01.mp3"
+play sound "images/sounds/womancum01.mp3"
 nt "AAAH!"
 mc "I guess you're right. It's my American cock that's just HUMONGOUS. Your pussy is just fine."
 bw "He's going to DESTROY you, Natalya, get ready for it... I'm sorry, but I can't help you, he's just too... MANLY!"
@@ -1981,7 +2022,7 @@ show natalyafuckslowvideo behind natalyafuckfastvideo
 show natalyafuckslowvideo behind natalyafuckpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide natalyafuckfastvideo
 hide natalyafuckpovslowvideo
 hide nexticon
@@ -1997,9 +2038,9 @@ if natalyafuckslow == False:
 show nexticon:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show pov:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen natalyafuckslow()
 screen natalyafuckslow():
     modal True
@@ -2026,7 +2067,7 @@ show natalyafuckfastvideo behind natalyafuckslowvideo
 show natalyafuckfastvideo behind natalyafuckpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "v031/womansex07.mp3"
+play channel1 "images/v031/womansex07.mp3"
 hide natalyafuckpovfastvideo
 hide natalyafuckslowvideo
 hide nexticon
@@ -2043,9 +2084,9 @@ window hide
 show nexticon:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show pov:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen natalyafuckfast()
 screen natalyafuckfast():
     modal True
@@ -2072,7 +2113,7 @@ show natalyafuckpovslowvideo behind natalyafuckslowvideo
 show natalyafuckpovslowvideo behind natalyafuckpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide natalyafuckpovfastvideo
 hide natalyafuckslowvideo
 hide nexticon
@@ -2088,9 +2129,9 @@ if natalyafuckslow == False:
 show nexticon:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show sceneicon:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen natalyafuckpovfuckslow()
 screen natalyafuckpovfuckslow():
     modal True
@@ -2117,7 +2158,7 @@ show natalyafuckpovfastvideo behind natalyafuckfastvideo
 show natalyafuckpovfastvideo behind natalyafuckpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "v031/womansex07.mp3"
+play channel1 "images/v031/womansex07.mp3"
 hide natalyafuckfastvideo
 hide natalyafuckpovslowvideo
 hide nexticon
@@ -2133,9 +2174,9 @@ window hide
 show nexticon:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show sceneicon:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen natalyafuckpovfuckfast()
 screen natalyafuckpovfuckfast():
     modal True
@@ -2162,30 +2203,30 @@ hide faster
 hide slower
 hide pov
 bw "Are you about to give her your nutload, [hero]?"
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Fuck yeah, close..."
 scene natalyafuckcum01 with dissolve
 stop channel1
 stop channel2
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 mc "CLOSER, RHAAA!"
 window hide
 with fastflash
 nt "I'm being stuffed by a giant Western cock! AAAH!"
 scene natalyafuckcum02 with dissolve
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 mc "That's right, and now I'm going to fill you up like an AMERICAN GAS-GUZZLER!"
 window hide
 with vpunch
 mc "FUCK YEAH!!!!"
 scene natalyafuckcum03 with dissolve
-play sound "sounds/splooge03.mp3"
+play sound "images/sounds/splooge03.mp3"
 bw "Go on, [hero], fill her tight Russian fuckhole with your super-hero cream, show her what she's been missing!"
 window hide
 with fastflash
 nt "TOO MUCH! AAAH!!!"
 scene natalyafuckcum04 with dissolve
-mc "Never ENOUGH for a All-American SUPER-STUD!!!"
+mc "Never ENOUGH for an All-American SUPER-STUD!!!"
 window hide
 with hpunch
 bw "COVER HER WITH YOUR CREAM!"
@@ -2210,7 +2251,7 @@ scene natalyafuckcum08 with dissolve
 mc "SO HARD in fact that I'm just going to need to POUND that nice pussy of yours HARD and FAST!"
 bw "Oooh, I'm going to get punished too for being such a naughty commie spy then?"
 scene natalyafuckcum09 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 mc "Yes! And I'll turn you into my personal obedient harem cock-slut!"
 bw "AAAH, I can't wait Daddy!"
 
@@ -2220,7 +2261,7 @@ show natalyawidowfuckslowvideo behind natalyawidowfuckfastvideo
 show natalyawidowfuckslowvideo behind natalyawidowfuckfastervideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide natalyawidowfuckfastvideo
 hide natalyawidowfuckfastervideo
 hide nexticon
@@ -2232,7 +2273,7 @@ with dissolve
 mc "So you want to become my harem slave, Natasha?"
 bw "Ooh, yes daddy! But fuck me some more first... Aaah..."
 show faster:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 call screen natalyawidowfuckslow()
 screen natalyawidowfuckslow():
     modal True
@@ -2248,7 +2289,7 @@ show natalyawidowfuckfastvideo behind natalyawidowfuckslowvideo
 show natalyawidowfuckfastvideo behind natalyawidowfuckfastervideo
 pause 1.0
 stop channel1
-play channel1 "v031/womansex08.mp3"
+play channel1 "images/v031/womansex08.mp3"
 hide natalyawidowfuckfastervideo
 hide natalyawidowfuckslowvideo
 hide nexticon
@@ -2262,9 +2303,9 @@ window hide
 show nexticon:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show slower:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen natalyawidowfuckfast()
 screen natalyawidowfuckfast():
     modal True
@@ -2290,7 +2331,7 @@ show natalyawidowfuckfastervideo behind natalyawidowfuckfastvideo
 show natalyawidowfuckfastervideo behind natalyawidowfuckslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 hide natalyawidowfuckfastvideo
 hide natalyawidowfuckslowvideo
 hide nexticon
@@ -2303,7 +2344,7 @@ window hide
 show nexticon:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen natalyawidowfuckfaster()
 screen natalyawidowfuckfaster():
     modal True
@@ -2330,24 +2371,24 @@ bw "Yes daddy, give your little Russian cock-whore a baby!"
 scene widownatalyafuckcum01 with dissolve
 stop channel1
 stop channel2
-play channel1 "sounds/boyorgasm01.mp3"
-play channel2 "sounds/splooge02.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
+play channel2 "images/sounds/splooge02.mp3"
 mc "THERE YOU GO THEN!!!"
 window hide
 with fastflash
 bw "I can feel it Daddy, I can feel your fertile seed inside my poor little slut pussy!!!"
 scene widownatalyafuckcum02 with dissolve
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 mc "HERE, YOU'LL FEEL IT EVEN BETTER, RHAAA!"
 window hide
 with vpunch
-play sound "sounds/womancum02.mp3"
+play sound "images/sounds/womancum02.mp3"
 bw "AAAAH!"
 scene widownatalyafuckcum03 with dissolve
 mc "COMING SO MUCH, RHAAA!"
 window hide
 with fastflash
-nt "Her... stomach is distending from the super-heroic amount of come you're dumping inside her!"
+nt "Her... stomach is distending from the super-heroic amount of cum you're dumping inside her!"
 scene widownatalyafuckcum04:
     subpixel True
     xpos 0.0
@@ -2360,26 +2401,26 @@ bw "Uuuh.... HE'S STILL PUMPING ME FULL!"
 nt "Pull out, I beg you [hero], I'll do anything you want but don't destroy her womb like that!"
 scene widownatalyafuckcum05 with dissolve
 stop channel2
-play sound "sounds/femalegrunt01.mp3"
+play sound "images/sounds/femalegrunt01.mp3"
 bw "I can do it myself, AAAAH!"
 window hide
 with vpunch
 nt "Well done, you're plastering him with his own cum, that will teach him a lesson!"
 scene widownatalyafuckcum06 with dissolve
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 mc "I'm not done yet, I'll keep showering you with even MORE scum than you pump out, Natasha!"
 window hide
 with fastflash
-play sound "sounds/splat.ogg"
+play sound "images/sounds/splat.ogg"
 bw "UUUUH! NEED... TO.... BEAT... HIM!"
 scene widownatalyafuckcum07 with dissolve
 stop channel1
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Came... so much... Did I win?..."
 scene widownatalyafuckcum08 with dissolve
 nt "I have to admit you... caked her in GALLONS of cum. We are defeated. And the Black Widow is now yours to dispose of as you wish..."
 window hide
-play sound "sounds/achievement.mp3"
+play sound "images/sounds/achievement.mp3"
 show haremgirlwidow at posharem
 $ renpy.pause(0.5, hard='True')
 show haremgirltext at posharemtext

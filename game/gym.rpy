@@ -1,6 +1,58 @@
 label CompoundGym:
 stop music
-play music "sounds/gymmusic.mp3"
+play music "images/sounds/gymmusic.mp3"
+if mclevel03:
+    scene compoundgymlevel03base with fade
+    call screen gymcompoundlevel03()
+    screen gymcompoundlevel03():
+        modal True    
+        add "icons/returnicon.png"
+        button:
+            xpos 1730
+            ypos 1020
+            xysize(145, 40)        
+            action Jump ("MainTime")
+        imagebutton:
+            focus_mask True
+            idle "icons/statsiconscreenidle.png"
+            hover "icons/statsiconscreenhover.png"
+            action ui.callsinnewcontext("Statscreen")
+        imagebutton:
+            focus_mask True
+            idle "icons/questsiconscreenidle.png"
+            hover "icons/questsiconscreenhover.png"
+            action ui.callsinnewcontext("Questscreen")
+        if (period == 0 and d10locday == 7) or (period == 1 and (d10locnight == 9 or d10locnight == 10)):
+            imagebutton:
+                focus_mask True
+                idle "v081/gymwidowlevelthreeidle.png"
+                hover "v081/gymwidowlevelthreehover.png"
+                action Jump ("GymWidowLevel03")
+        if (period == 0 and (d10locday == 5 or d10locday == 6)) or (period == 1 and (d10locnight == 5 or d10locnight == 6)) and weekimpregnatemilf <= 9:
+            imagebutton:
+                focus_mask True
+                idle "v081/gymmilflevelthreeidle.png"
+                hover "v081/gymmilflevelthreehover.png"
+                action Jump ("GymMILFLevel03")
+        if (period == 0 and d10locday >= 9) or (period == 1 and d10locnight <= 2):
+            imagebutton:
+                focus_mask True
+                idle "v081/gympowerlevelthreeidle.png"
+                hover "v081/gympowerlevelthreehover.png"
+                action Jump ("GymPower")        
+        if (period == 0 and d10locday <= 8) or (period == 1 and d10locnight >= 3):
+            imagebutton:
+                focus_mask True
+                idle "v081/gymcurllevelthreeidle.png"
+                hover "v081/gymcurllevelthreehover.png"
+                action Jump ("GymMCLift03")
+        if period == 0 and d10locday <= 3:
+            imagebutton:
+                focus_mask True
+                idle "v081/gymauditlevelthreeidle.png"
+                hover "v081/gymauditlevelthreehover.png"
+                action Jump ("GymAuditGirl01")
+
 if period == 1 and (d10locnight == 5 or d10locnight == 6) and mcsenses >= 1 and mcagility >= 1 and mcseduction >= 2 and mcstrength >= 2 and (mccombat >= 2 or mcmind >= 1) and seenstroheimwonder and supergirltraining and (seenmilfgymendlevel01 == False or not mclevel02) and sawharley:
     jump GymMILFEndLevel1
 if (period == 0 and d10locday <= 3):
@@ -137,6 +189,7 @@ label GymAuditGirl01:
 hide screen calendar
 hide screen statscreenicon
 hide screen questscreenicon
+$ seengym = True
 scene auditgirlgym01 with dissolve
 if seenauditgym or seenauditgym02:
     mc "Hey Kayla, how is your new gym regimen going?"
@@ -153,7 +206,7 @@ if seenauditgym:
     mc "You're still going for pushups? I thought you gave up on that."
     ag "Just a few. Before I do situps like you taught me too."
 if seenauditgym == False:
-    mc "How about you show me where you're up too in your routine, I might be able to help. After all, I am a gym BUFF."
+    mc "How about you show me where you're up to in your routine, I might be able to help. After all, I am a gym BUFF."
     ag "I suppose so..."
 scene auditgirlgym04 with dissolve
 if seenauditgym:
@@ -169,11 +222,16 @@ if seenauditgym == False:
     ag "I find it tough to do push-ups."
     mc "Really? I can do them with just one hand."
 scene auditgirlgym06 with dissolve
-if seenauditgym:
+if seenauditgym and mclevel03 == False:
     if age >= 20:
         mc "Damn right I am. Biggest muscle stud in town!"
     if age >= 18 and age <= 19:
         mc "Damn right I am. Biggest muscle stud in town! And I'm still just a teenager."
+if seenauditgym and mclevel03:
+    if age >= 20:
+        mc "Damn right I am. Biggest LEVEL THREE muscle stud in town!"
+    if age >= 18 and age <= 19:
+        mc "Damn right I am. Biggest LEVEL THREE muscle stud in town! And I'm still just a teenager."
 if seenauditgym == False:
     ag "My huge dangling tits always get in the way and they are also so damn heavy."
     mc "It's true that they must weigh you down quite a bit. Do some push-ups so I can more clearly see what the issue is."
@@ -183,7 +241,7 @@ if seenauditgym:
 if seenauditgym == False:
     ag "I'll try..."
 stop music
-play music "sounds/sexy10.mp3"
+play music "images/sounds/sexy10.mp3"
 window hide
 show auditpushupvideo with fastdissolve
 pause
@@ -203,6 +261,14 @@ if seenauditgym:
 if seenauditgym == False:
     mc "Mmmh, I see, your massive jugs are definitely in the way."
     ag "They're just TOO BIG! I can't reach the floor..."
+if mclevel03 and agstink <= 6:
+    mc "Fine, I'll leave you to it. Gotta pump my massive level three muscles anyway..."
+    jump Main
+if mclevel03 and agstink >= 7:
+    mc "Yeah, and they are quite sweaty. So sweaty actually I can smell the foul stench from here> It's time for your weekly cleaning session!"
+    ag "uh oh..."
+    jump AuditJacuzziLevel03
+    
 scene auditgirlgym08 with dissolve
 if seenauditgym:
     mc "So you're ready to do crunches now? I'll get the sit-up bench."
@@ -212,7 +278,7 @@ if seenauditgym == False:
     ag "Wow, I wish I had abs like these... But I'll never get them, I'm just too FLABBY!"
 scene auditgirlgym09 with dissolve
 if seenauditgym:
-    mc "...take your top off? Well, I'm here and I am reminding you that is is ESSENTIAL that you remove your constraining top."
+    mc "...take your top off? Well, I'm here and I am reminding you that it is ESSENTIAL that you remove your constraining top."
 if seenauditgym == False:
     $ seenauditgym = True    
     mc "Nonsense, if you do enough of them, you'll get there. And I know where the sit-up bench is stored, I'll go and get it."
@@ -247,13 +313,13 @@ ag "And... how do you plan on doing that?"
 mc "With my expert tongue obviously."
 ag "I just knew you were going to say something like that..."
 scene auditgirlgym15 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 ag "This is... so lewd. And so nice at the same time, your tongue is tickling my big fat boobs!"
 scene auditgirlgym16 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 mc "That's it, enjoy my soft tongue, Kayla..."
 scene auditgirlgym17 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 mc "Now I see some sweat on your stomach, need to clean that too..."
 ag "Oooh..."
 scene auditgirlgym18 with dissolve
@@ -263,34 +329,34 @@ scene auditgirlgym19 with dissolve
 mc "That's right, and it looks like you're leaking quite a bit, aren't you? You're getting aroused by all this..."
 ag "No! I... It was just your ton..."
 scene auditgirlgym20 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 ag "...Oooooh, you're getting very naughty, [name]!"
 scene auditgirlgym21 with dissolve
 mc "But it looks like you like it, don't you?"
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 ag "Aah, your fingers are rubbing against my clit!"
 scene auditgirlgym22:
     subpixel True
     xpos -0.1
     linear 3.0 xpos 0.0
 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 mc "You're getting REALLY wet down there."
 scene auditgirlgym23 with dissolve
 mc "Actually, SO WET that I'm going to need to CLEAN that wet muff..."
-ag "But... What is someone comes in right now?"
+ag "But... What if someone comes in right now?"
 mc "Well, you're the one who's naked, not me..."
 scene auditgirlgym24 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 ag "This is so... naughty! AAAH!"
 scene auditgirlgym25 with dissolve
-play channel1 "sounds/moan01.mp3"
-play sound "sounds/lick02.mp3"
+play channel1 "images/sounds/moan01.mp3"
+play sound "images/sounds/lick02.mp3"
 ag "Uhh... Oooh!"
 scene auditgirlgym26 with dissolve
-play channel1 "sounds/womancum01.mp3"
-play sound "sounds/splooge01.mp3"
-mc "Nice. You came. I had my muff lunch. I thin we're done here."
+play channel1 "images/sounds/womancum01.mp3"
+play sound "images/sounds/splooge01.mp3"
+mc "Nice. You came. I had my muff lunch. I think we're done here."
 stop channel1
 ag "But... You're going to leave me like that?"
 mc "I strongly suggest you pull your clothes back on before you leave, Kayla..."
@@ -305,6 +371,7 @@ label GymAuditGirl02:
 hide screen calendar
 hide screen statscreenicon
 hide screen questscreenicon
+$ seengym = True
 scene auditstretch01 with dissolve
 if seenauditgym or seenauditgym02:
     mc "Hey Kayla, how is your new gym regimen going?"
@@ -321,7 +388,7 @@ if seenauditgym02:
     mc "You're still just stretching?"
     ag "Yes, at least I can do that."
 if seenauditgym02 == False:
-    mc "How about you show me where you're up too in your routine, I might be able to help. After all, I am a gym BUFF."
+    mc "How about you show me where you're up to in your routine, I might be able to help. After all, I am a gym BUFF."
     ag "I suppose so..."
 scene auditstretch04 with dissolve
 ag "Why are you looking at me like that?"
@@ -344,7 +411,7 @@ ag "Yes I know. You're... so BIG. Everywhere... I'm big everywhere too, but it's
 scene auditstretch08 with dissolve
 if seenauditgym02:
     mc "I want you to do this exercise again."
-    ag "* sigh* Bt we already tried and it didn't work."
+    ag "* sigh * But we already tried and it didn't work."
     mc "It didn't work because YOU didn't give it all you've got."
 if seenauditgym02 == False:
     mc "You see that pull-up bar? That's what you should be using. Wonder Woman uses it and she's damn fit."
@@ -360,13 +427,13 @@ scene auditstretch11 with dissolve
 ag "Don't go away please!"
 mc "I have to. You need to do it without my help."
 scene auditstretch12 with dissolve
-play sound "sounds/womangroan.mp3"
+play sound "images/sounds/womangroan.mp3"
 ag "It's too hard... I'm just too FAT and FLABBY!"
 scene auditstretch13 with dissolve
 if seenauditgym02:
     ag "Oh no! Just like last time. My tits are just too FAT... And now they're exposed..."
 if seenauditgym02 == False:
-    ag "Oh no! MY top stretched too much and now my dirty tits are exposed. This is so embarrassing..."    
+    ag "Oh no! My top stretched too much and now my dirty tits are exposed. This is so embarrassing..."    
 scene auditstretch14 with dissolve
 ag "Please help me down, [name]..."
 mc "Hang on a minute, I need to check something..."
@@ -377,7 +444,7 @@ ag "The problem is that I'm hanging from that pull-up bar with my flabby boobs h
 scene auditstretch16 with dissolve
 mc "Na. That's definitely NOT a problem."
 scene auditstretch17 with dissolve
-play sound "sounds/womancum02.mp3"
+play sound "images/sounds/womancum02.mp3"
 mc "THIS is your problem. You've carrying too much titmilk around in those giant funbags of yours. It weighs you down."
 ag "Oooh..."
 scene auditstretch18 with dissolve
@@ -388,9 +455,9 @@ scene auditstretch19 with dissolve
 mc "Some people have accused the dev of not being able to do squishy milkjugs. So I'm here to prove them wrong."
 ag "Uuuh! You're SQUISHING my boobs!"
 scene auditstretch20 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 mc "That's the idea. They seem perfectly soft and bouncy, no issue there. And there's even more titmilk splurting out when I dig my fingers into them."
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 ag "...Oooooh, you're getting very naughty, [name]!"
 scene auditstretch21 with dissolve
 mc "Well, you have a clean bill of health from me and the dev. Good luck with your exercises, Kayla!"
@@ -436,11 +503,11 @@ scene auditstretch24 with dissolve
 mc "Now take your top off for me, Kayla..."
 ag "But... I... What if somebod..."
 scene auditstretch25 with dissolve
-play sound "sounds/ripping.mp3"
+play sound "images/sounds/ripping.mp3"
 ag "My poor shorts!..."
 mc "That's the thrill of it! I'm sure you'll appreciate this as an opportunity to boost your CONFIDENCE!"
 scene auditstretch26 with dissolve
-play sound "sounds/ripping.mp3"
+play sound "images/sounds/ripping.mp3"
 mc "And in solidarity with your plight, my hardening rod is ripping my thong apart!"
 ag "That's so dirty!"
 scene auditstretch27:
@@ -454,14 +521,14 @@ mc "Yes?"
 ag "It's not fair! Your cock is making me so wet! And... dirty..."
 scene auditstretch28 with dissolve
 mc "Then it's time for you to open up that dirty snatch REAL WIDE for me!"
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 ag "Uuuhh... Please be careful, you're so HUGE..."
 scene auditstretch29:
     subpixel True
     xpos 0.0
     linear 6.0 xpos -0.1
 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 if age>= 20:
     ag "AAAH, you're so BIG! But your giant boymeat feels so GOOD inside me!"
 if age >= 18 and age <= 19:
@@ -469,9 +536,9 @@ if age >= 18 and age <= 19:
 mc "So, will you be a GOOD girl and join my harem?"
 ag "I... Just FUCK ME PLEASE!"
 scene auditgirlpregymfuck01 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 mc "I'll take this as a YES!"
-play sound "sounds/womancum02.mp3"
+play sound "images/sounds/womancum02.mp3"
 $ auditassslow = True
 window hide
 
@@ -497,7 +564,7 @@ hide auditgymfuckveryfastvideo
 with dissolve
 stop sound
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 with dissolve
 show assview:
      xpos 50 ypos 500
@@ -538,7 +605,7 @@ hide auditgymassfastvideo
 hide auditgymassveryfastvideo
 with dissolve
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 show sceneicon:
      xpos 50 ypos 500
 show faster:
@@ -575,7 +642,7 @@ hide auditgymfuckslowvideo
 hide auditgymfuckveryfastvideo
 with dissolve
 stop channel1
-play channel1 "sounds/womansex03.mp3"
+play channel1 "images/sounds/womansex03.mp3"
 show assview:
      xpos 50 ypos 500
 show slower:
@@ -619,7 +686,7 @@ hide auditgymfuckfastvideo
 hide auditgymfuckveryfastvideo
 with dissolve
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 show sceneicon:
      xpos 50 ypos 500
 show slower:
@@ -665,7 +732,7 @@ hide auditgymfuckfastvideo
 hide auditgymfuckslowvideo
 with dissolve
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 show nexticon:
     xpos 1700 ypos 1020    
 show assview:
@@ -711,7 +778,7 @@ hide auditgymassfastvideo
 hide auditgymassslowvideo
 with dissolve
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 show nexticon:
     xpos 1700 ypos 1020    
 show sceneicon:
@@ -747,7 +814,7 @@ mc "Fuck... Getting close to blowing big time..."
 ag "DO IT! I want to be your fat booty harem cum dumpster girl!"
 scene auditgymfuckcum01 with dissolve
 stop channel1
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 mc "Will you? RHAAA!"
 window hide
 with fastflash
@@ -757,13 +824,13 @@ scene auditgymfuckcum02:
     xpos -0.01 ypos -0.01 zoom 1
     linear 6 xpos -0.05 ypos -0.05 zoom 1.05
 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 mc "Then I'll FILL YOU UP, AAAH!"
 window hide
 with vpunch
 ag "Oh God, Y...YES!!!"
 scene auditgymfuckcum03 with dissolve
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 mc "CUMMING SO MUCH!!!"
 window hide
 with fastflash
@@ -772,10 +839,10 @@ scene auditgymfuckcum04 with dissolve
 ag "AAAH!!!"
 window hide
 with hpunch
-mc "You're making me BLAST so much, I Don't know if I can h..."
+mc "You're making me BLAST so much, I don't know if I can h..."
 scene auditgymfuckcum05 with dissolve
 stop sound
-play sound "sounds/splooge03.mp3"
+play sound "images/sounds/splooge03.mp3"
 mc "...HOLD OFF, AAAH! FUCK, YEAH!!!"
 window hide
 with fastflash
@@ -796,14 +863,14 @@ if age >= 18 and age <= 19:
 
 scene auditgymfuckcum07 with dissolve
 stop channel1
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Damn it, Kayla, you made me cum... so much..."
 ag "How are we going to clean this mess? Anyone could walk in..."
 
 scene auditgymfuckcum08 with dissolve
 mc "Well, that's YOUR problem. You're in my harem now, remember?"
 window hide
-play sound "sounds/achievement.mp3"
+play sound "images/sounds/achievement.mp3"
 show haremgirlaudit at posharem
 $ renpy.pause(0.5, hard='True')
 show haremgirltext at posharemtext
@@ -882,7 +949,7 @@ menu:
                     with fastdissolve
                     sm "What? You mean... Kr... Kryp..."
                     mc "Yeah, KRYPTONITE."
-                    call Evil from _call_Evil_12
+                    call Evil
                     hide gymsuperman03
                     show gymsuperman02
                     with fastdissolve
@@ -896,7 +963,7 @@ menu:
                     with fastdissolve
                     sm "Lois? I... Fine, I agree."
                     mc "This is a win-win situation for both of us."
-                    call Good from _call_Good_10
+                    call Good
                     jump GymStrengthTraining
                 "Err... Cos you're a nice super-hero?":
                     hide gymsuperman01
@@ -954,16 +1021,16 @@ scene gymwidowbackground
 show gymsuperman06
 with dissolve
 sm "Take this bar of iridium and try and bend it."
-mc "Alright, no problemo! WIth my huge muscles, it will be a piece of cake. I'll even do it in front of the mirror cos I like admiring my own body for some reason."
+mc "Alright, no problemo! With my huge muscles, it will be a piece of cake. I'll even do it in front of the mirror cos I like admiring my own body for some reason."
 scene supermanstrengthtraining01 with fade
 mc "On three. A one, a two, a..."
 scene supermanstrengthtraining02 with fastdissolve
-play sound "sounds/mangrunt01.mp3"
+play sound "images/sounds/mangrunt01.mp3"
 sm "I don't see it moving one bit."
 scene supermanstrengthtraining01 with dissolve
 mc "I was just testing its resistance. Now, watch. On a one, on a two, on a thr..."
 scene supermanstrengthtraining02 with fastdissolve
-play sound "sounds/mangrunt01.mp3"
+play sound "images/sounds/mangrunt01.mp3"
 sm "Nope, still nothing."
 scene supermanstrengthtraining01 with dissolve
 mc "Damn it! Ok, tell me how to do it then."
@@ -982,12 +1049,12 @@ mc "Alright, I'll try..."
 $ renpy.pause(1.0, hard='True')
 mc "Focus. Focus..."
 scene supermanstrengthtraining06 with dissolve
-play sound "sounds/mcworkout.mp3"
+play sound "images/sounds/mcworkout.mp3"
 sm "Keep going, keep FOCUSING!"
 scene supermanstrengthtraining07 with dissolve
-play sound "sounds/mangrunt01.mp3"
+play sound "images/sounds/mangrunt01.mp3"
 sm "You did it, well done!"
-call StrengthPlus from _call_StrengthPlus
+call StrengthPlus
 scene supermanstrengthtraining08 with dissolve
 mc "FUCK YEAH! I'm da man, I'm DA MAN!"
 sm "And I'm still SUPERMAN!"
@@ -1015,7 +1082,7 @@ $ seengym = True
 scene milfgymprerun01 with fade
 mc "* Carol is running on the treadmill. Let's get closer... *"
 window hide
-play channel1 "sounds/treadmill.mp3"
+play channel1 "images/sounds/treadmill.mp3"
 label GymMILFScene:
 hide closer
 hide nexticon
@@ -1240,7 +1307,7 @@ menu:
         show milfgym04 at centerleft
         with fastdissolve
         cm "I suppose you're right. There is a store downtown that has exclusive rights to sell superhero costumes... Whether they have HER size..."
-        play sound "sounds/skill.mp3"
+        play sound "images/sounds/skill.mp3"
         show auditquestcostumeprogress01 at poslocation
         $ renpy.pause(0.5, hard='True')
         mc "Great, I'll take her there then!"
@@ -1271,7 +1338,7 @@ menu:
         cm "Remember to really PUSH yourself so you can grow even BIGGER! Goodnight, [name]."
         scene gymmcliftvideo with dissolve
         pause
-        mc "Fuck yeah! Lifting Over three tons of weights! A few more reps..."
+        mc "Fuck yeah! Lifting over three tons of weights! A few more reps..."
         window hide
         pause
         $ d3rollgymworkout = renpy.random.randint(1, 3)
@@ -1515,7 +1582,7 @@ menu:
 label GymWonder:
 $ seengym = True
 stop music
-play music "sounds/wwomanmusic01.mp3"
+play music "images/sounds/wwomanmusic01.mp3"
 scene wondergymvideo with fade
 pause
 mc "* Damn, her abs and biceps are tightening up on each push... Nice. *"
@@ -1580,7 +1647,7 @@ menu:
         show wondergym05 at centerleft
         with fastdissolve
         ww "I will show you..."
-        play sound "sounds/wonderspin.mp3"
+        play sound "images/sounds/wonderspin.mp3"
         hide wondergym05
         show wondergym06 at centerleft
         with dissolve
@@ -1695,22 +1762,22 @@ if nowhip == False:
     ww "Wonder Woman ALWAYS WINS!"
     
 scene wonderfight03 with dissolve
-play music "sounds/wwomanmusic02.mp3"
+play music "images/sounds/wwomanmusic02.mp3"
 $ renpy.pause(1, hard=True)
 mc "What the???"
 scene wonderfight04 with dissolve
 ww "Amazonian STRIKE!"
 if nowhip == False:
     scene wonderfight05 with dissolve
-    play sound "v03/whip.mp3"
+    play sound "images/v03/whip.mp3"
     ww "Missed! You can't use a whip like Wonder Woman can!"
 scene wonderfight06 with dissolve
-play sound "v03/whip.mp3"
+play sound "images/v03/whip.mp3"
 ww "And now you are already at the mercy of my LASSO OF TRUTH!"
 mc "Hey, what the hell, untie me, Wonder Woman!"
 scene wonderfight07 with dissolve
 stop music
-play music "sounds/infiltrate.mp3"
+play music "images/sounds/infiltrate.mp3"
 ww "Not before Wonder Woman asks you a few questions... Which you will have to answer TRUTHFULLY!"
 mc "Err... I don't like that. I don't like that at all..."
 scene wonderfight08 with dissolve
@@ -1740,14 +1807,14 @@ if evilness >= 13:
     
 scene wonderfight10 with dissolve
 stop music
-play music "sounds/sexy04.mp3"
-play sound "sounds/lick03.mp3"
+play music "images/sounds/sexy04.mp3"
+play sound "images/sounds/lick03.mp3"
 ww "Wonder Woman wants a GOOD, CLEAN PUSSY-LICKING TRIM DOWN THERE!"
 scene wonderfight11 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 ww "Mmmh, yeah, just like this... Keep going, [name]..."
 scene wonderfight12 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 ww "AAAH! You made Wonder Woman cum!... Mmmh,that's a good boy."
 mc "Can you untie me now please?"
 if evilness >= 13:
@@ -1763,17 +1830,17 @@ if evilness <= 12:
 label WonderFight02:
 scene wonderfight14 with dissolve
 ww "And now, kiss my hand, like a loyal and inferior male subject in my home island would do... Considering I'm a Princess."
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 scene wonderfight14 with dissolve
 if evilness >= 13:
     scene wonderfight18 with dissolve
-    ww "You are free to go. After Woman Woman once again PROVED her superiority over mere male mortals."
+    ww "You are free to go. After Wonder Woman once again PROVED her superiority over mere male mortals."
     scene wonderfight19 with dissolve
     mc "* She's turning her back to me, time to STRIKE! *"
     stop music
-    play music "v03/fightmusic.mp3"
+    play music "images/v03/fightmusic.mp3"
     scene wonderfight21 with dissolve
-    play sound "sounds/punch.mp3"
+    play sound "images/sounds/punch.mp3"
     ww "You thought Wonder Woman had not sensed your evil intent?"
     mc "Ouch! Not in my cock!"
     scene wonderfight22 with dissolve
@@ -1784,20 +1851,20 @@ if evilness >= 13:
     
 if evilness <= 12:
     scene wonderfight18 with dissolve
-    ww "After Woman Woman once again PROVED her superiority over mere male mortals, you may rise again and get prepared for your training."
+    ww "After Wonder Woman once again PROVED her superiority over mere male mortals, you may rise again and get prepared for your training."
     mc "Gee, thank you, oh Mighty and Gracious Highness Princess Diana..."
     jump WonderFight03
 
 label WonderFight03:
 stop music
-play music "v03/fightmusic.mp3"
+play music "images/v03/fightmusic.mp3"
 scene wonderfight20 with dissolve
 ww "We shall train without equipment. In pure hand-to-hand Amazonian COMBAT!"
 label WonderFight03b:
 scene wonderfight02b with dissolve
 mc "Fine by me! This time, I'll prove my worth! HEEE-YAH!"
 scene wonderfight21 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 ww "You need to be FASTER and more Super-Agile if you plan to beat Wonder Woman!"
 mc "Ouch! Not in my cock!"
 label WonderFight04:
@@ -1810,7 +1877,7 @@ call screen usepower("usecombat", "WonderNoCombat", "WonderCombat") with dissolv
 
 label WonderNoCombat:
 scene wonderfight21 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 ww "You want some MORE of this? I can do this ALL DAY!"
 mc "Ouch! Not in my cock! AGAIN!"
 jump WonderFight04
@@ -1818,11 +1885,11 @@ jump WonderFight04
 label WonderCombat:
 scene wonderfight24 with dissolve
 $ usedcombat += 1
-play sound "sounds/slap.mp3"
+play sound "images/sounds/slap.mp3"
 mc "Not my dong again!"
 ww "Still not fast enough for Wonder Woman! FOCUS, if you want to have any hope of beating me!"
 scene wonderfight25 with dissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 mc "AAAH!"
 ww "Wonder is easily disposing of her opponent!"
 mc "* But I sense some weakness in her move... *"
@@ -1833,23 +1900,23 @@ scene wonderfight27 with dissolve
 mc "And now my Super-Strength in action, Princess Diana!"
 ww "Let me down!"
 stop music
-play music "sounds/sexy13.mp3"
+play music "images/sounds/sexy13.mp3"
 scene wonderfight28 with dissolve
 mc "I don't think so, I have the upper hand and I intend to KEEP IT! Speaking of upper hand..."
 scene wonderfight29 with dissolve
 mc "Take THAT hand up your poontang!"
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 ww "WHHHAAAA!!!!"
 scene wonderfight28 with dissolve
 mc "Sorry, I didn't hear. You were saying?"
 scene wonderfight29 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 ww "UUUUH..."
 scene wonderfight30 with dissolve
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 mc "I'm enjoying this. And I think your pussy is too..."
 window hide
-play music [ "sounds/moan04.ogg", "<silence 1.0>"]
+play music [ "images/sounds/moan04.ogg", "<silence 1.0>"]
 scene wonderfightfistfuck
 $ renpy.pause(3.0, hard='True')
 pause
@@ -1862,18 +1929,18 @@ ww "No!!! I... I can't fight you anymore... I..."
 mc "You will submit and recognize that I am BETTER than you at Super-Combat Wonder Woman?"
 ww "No! I... can't... MUST... FIGHT... * sigh *"
 scene wonderpreanal01 with dissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 if age >= 20:
-    mc "Don't fight it! Feel how HEAVY and powerful my fucktool is... THIS is going to enter you backdoor!"
+    mc "Don't fight it! Feel how HEAVY and powerful my fucktool is... THIS is going to enter your backdoor!"
 if age >= 18 and age <= 19:
     mc "Don't fight it! Feel how HEAVY and powerful my teenage fucktool is... THIS is going to enter you backdoor!"
 ww "* sob * I deserve it, I am just a woman and must satisfy a man's sexual desires to the best of my ability."
 scene wonderpreanal02 with dissolve
-play sound "sounds/moan04.ogg"
-mc "You go that right, Wonder Woman!"
+play sound "images/sounds/moan04.ogg"
+mc "You got that right, Wonder Woman!"
 ww "It's so BIG... Tooo big... My poor ass..."
 mc "Too late to back down, here we go!"
-play channel2 "sounds/womansex01.mp3"
+play channel2 "images/sounds/womansex01.mp3"
 
 label WonderAnalSlow:
 window hide
@@ -1890,7 +1957,7 @@ $ renpy.pause(1.0, hard='True')
 hide wonderanalfastvideo
 hide wonderanalfrontslowvideo
 with dissolve
-play channel2 "sounds/womansex01.mp3"
+play channel2 "images/sounds/womansex01.mp3"
 $ wonderanalfast = False
 if wonderanalslow == False:
     ww "My ass is yours, [hero]! Pound it like the filthy underserving hole it is!"
@@ -1937,7 +2004,7 @@ hide wonderanalslowvideo
 hide wonderanalfrontfastvideo
 hide wonderanalhardvideo
 with dissolve
-play channel2 "sounds/womansex04.mp3"
+play channel2 "images/sounds/womansex04.mp3"
 pause
 window hide
 show harder:
@@ -1980,7 +2047,7 @@ $ renpy.pause(1.0, hard='True')
 hide wonderanalslowvideo
 hide wonderanalfrontfastvideo
 with dissolve
-play channel2 "sounds/womansex01.mp3"
+play channel2 "images/sounds/womansex01.mp3"
 $ wonderanalfast = False
 if wonderanalslow == False:
     ww "My ass is yours, [hero]! Pound it like the filthy underserving hole it is!"
@@ -2027,7 +2094,7 @@ hide wonderanalfastvideo
 hide wonderanalfrontslowvideo
 hide wonderanalfronthardvideo
 with dissolve
-play channel2 "sounds/womansex04.mp3"
+play channel2 "images/sounds/womansex04.mp3"
 pause
 window hide
 show harder:
@@ -2073,7 +2140,7 @@ $ renpy.pause(1.0, hard='True')
 hide wonderanalfastvideo
 hide wonderanalfronthardvideo
 with dissolve
-play channel2 "sounds/womansex05.mp3"
+play channel2 "images/sounds/womansex05.mp3"
 pause
 window hide
 show cum:
@@ -2119,7 +2186,7 @@ $ renpy.pause(1.0, hard='True')
 hide wonderanalfastvideo
 hide wonderanalhardvideo
 with dissolve
-play channel2 "sounds/womansex05.mp3"
+play channel2 "images/sounds/womansex05.mp3"
 pause
 window hide
 show cum:
@@ -2162,8 +2229,8 @@ if age >= 18 and age <= 19:
     ww "AAAH, your teenage monster cock is DESTROYING MY ANAL HOLE!"
 scene wonderfightcum01 with dissolve
 stop channel2
-play channel2 "sounds/splooge02.mp3"
-play sound "sounds/boyorgasm01.mp3"
+play channel2 "images/sounds/splooge02.mp3"
+play sound "images/sounds/boyorgasm01.mp3"
 mc "Not totally yet, I'll destroy it NOW, WITH MY CUM! RHAAA!"
 window hide
 with hpunch
@@ -2188,7 +2255,7 @@ window hide
 with hpunch
 ww "Sssooo much cum! It's flying EVERYWHERE!"
 scene wonderfightcum05 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 ww "I'm totally soaked in your cum. I belong to you now... * sigh *"
 if evilness >= 13:
     mc "Now before you go, you're going to keep quiet and not say ANYTHING to Captain MILF, you hear me? If you disobey, I'll brutally anal-rape you AGAIN!"
@@ -2199,7 +2266,7 @@ if evilness <= 12:
     mc "Well, you're the future mother of my offspring, so that's alright."
     ww "Y...Yes, [name] , I'm just your breeding wife now. * sob *"
     mc "Ok, let's not push it, I was only trying to get better at Super-Combat, not humiliate you, Wonder Woman..."
-    call CombatPlus from _call_CombatPlus_1
+    call CombatPlus
     mc "Ah, there you go, I got my point, so I'll unbound you and we can both forget about this little incident, which YOU started by challenging ME."
     ww "It was my mistake, Master. I am sorry."
     jump Main
@@ -2207,7 +2274,7 @@ if evilness <= 12:
 label GymWonderAgility:
 $ seenwonderagility = True
 stop music
-play channel1 "sounds/sexy09.mp3"
+play channel1 "images/sounds/sexy09.mp3"
 scene wonderstretch00 with dissolve
 ww "Let me start by concentrating my power into my muscles for MAXIMUM agility..."
 mc "Oh, so that's how superpowers work then."
@@ -2222,7 +2289,7 @@ mc "I see..."
 ww "What do you see?"
 mc "Well, it was a figure of speech. But I see now."
 scene wonderstretch04 with dissolve
-mc " * And I like what I see... Her tits are spilling out of her top as she stretches... * "
+mc " * And I like what I see... Her tits are spilling out of her top as she stretches... *"
 scene wonderstretch05 with dissolve
 mc " * If only there was a camera underneath her that would allow me to get a better view. Like you guys are enjoying. *"
 ww "Keep holding my foot, I'm going to bend it now."
@@ -2230,7 +2297,7 @@ scene wonderstretch06 with dissolve
 mc " * I'm getting a better view now... * "
 ww "And... Let go."
 scene wonderstretch07 with dissolve
-play sound "sounds/womangroan.mp3"
+play sound "images/sounds/womangroan.mp3"
 mc "I'll stretch a bit too..."
 ww "That's a good idea, [name]."
 scene wonderstretch08 with dissolve
@@ -2289,12 +2356,12 @@ hide nexticon
 hide faster
 hide slower
 stop channel2
-play channel2 "sounds/blow02.mp3"
+play channel2 "images/sounds/blow02.mp3"
 show wonderblowslowvideo behind wonderblowfastvideo
 $ renpy.pause(1.0, hard=True)
 hide wonderblowfastvideo with dissolve
 stop channel2
-play channel2 "sounds/blow02.mp3"
+play channel2 "images/sounds/blow02.mp3"
 show nexticon:
     xpos 1700 ypos 1020     
 show faster:
@@ -2318,7 +2385,7 @@ hide nexticon
 hide faster
 hide slower
 stop channel2
-play channel2 "sounds/blow01.mp3"
+play channel2 "images/sounds/blow01.mp3"
 show wonderblowfastvideo behind wonderblowslowvideo
 $ renpy.pause(1.0, hard=True)
 hide wonderblowslowvideo with dissolve
@@ -2349,7 +2416,7 @@ stop channel2
 scene wonderblowcum01 with dissolve
 hide wonderblowslowvideo
 hide wonderblowfastvideo
-play channel2 "sounds/splooge02.mp3"
+play channel2 "images/sounds/splooge02.mp3"
 mc "FUCK, RHAAA!"
 window hide
 with fastflash
@@ -2369,17 +2436,17 @@ with fastflash
 ww "Mmmmbbbmmmm!!!!"
 scene wonderblowcum04 with dissolve
 stop channel2
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 mc "You're too full? Then I'll dump the rest of my load on your hot bod, RHAAA!"
 window hide
 with fastflash
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 ww "You're cumming like a STALLION!"
 scene wonderblowcum05 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Damn, that was INTENSE. And I displayed some true HERO Super-Agility!"
 if mcagility == 0:
-    call AgilityPlus from _call_AgilityPlus_1
+    call AgilityPlus
     mc "FUCK YEAH!"
 ww "That was NOT meant to happen... You fucked my throat and I'm full of your semen!"
 mc "Yeah, sure, but it was tasty, right?"
@@ -2392,19 +2459,19 @@ hide screen statscreenicon
 hide screen questscreenicon
 hide screen calendar
 $ seenwonderbeast = True
-play channel1 "sounds/sexy01.mp3"
+play channel1 "images/sounds/sexy01.mp3"
 scene wondergymbeast01 with dissolve
 mc "Alright. Get ready to witness some BEASTLY muscles, Diana!"
 ww "Oh oh, come closer then and flex next to MY muscles."
 scene wondergymbeast02 with dissolve
 ww "Are you ready for MAXIMUM BICEPS FLEX?"
 mc "Yeah, I'm ready, Diana!"
-play sound "sounds/womangroan.mp3"
+play sound "images/sounds/womangroan.mp3"
 scene wondergymbeast03 with dissolve
 ww "See how my biceps are BULGING [name]?"
 mc "I can see... But mine are bulging EVEN MORE!"
 scene wondergymbeast04 with dissolve
-ww "But can you MAINTAIN then that way for long?"
+ww "But can you MAINTAIN them that way for long?"
 mc "Of course, as long as I want."
 if period == 0:
     scene wondergymbeast05 with dissolve
@@ -2413,7 +2480,7 @@ if period == 1:
 ww "Are you sure about that, [hero]?"
 mc "Wh... What are you doing, Wonder Woman?"
 scene wondergymbeast06 with dissolve
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 ww "All the blood seems to be flowing somewhere else right now..."
 mc "That's cheating... You're teasing my cock into a hardon!"
 ww "I think you need to take that thong off before you rip it apart, don't you think?"
@@ -2428,7 +2495,7 @@ if age >= 20:
 if age >= 18 and age <= 19:
     mc "Fifteen inches of prime teenage boymeat for you, Wonder Woman!"
 ww "Wonder Woman's biceps will handle this BEAST!"
-play channel2 "sounds/boymoan04.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 window hide
 
 label GymWonderBeast:
@@ -2490,7 +2557,7 @@ ww "...more than you can handle [hero]?"
 window hide
 $ renpy.pause(1.5, hard=True)
 stop channel2
-play sound "sounds/boyorgasm01.mp3"
+play sound "images/sounds/boyorgasm01.mp3"
 scene gymwonderbeastcum01 with dissolve
 hide gymbeastvideo
 hide gymbeastpovvideo
@@ -2537,7 +2604,7 @@ ww "I can feel the final GIANT SPURTS erupting...!"
 stop sound
 stop channel1
 scene gymwonderbeastcum06 with dissolve
-play sound "sounds/wwomanmusic02.mp3"
+play sound "images/sounds/wwomanmusic02.mp3"
 ww "And finally, the BEAST IS DEFEATED BY WONDER WOMAN..."
 mc "Oooh... I don't even have the strength to train anymore, which is why I came here in the first place..."
 stop sound
@@ -2548,7 +2615,7 @@ jump Main
 
 label GymWonderLevel02:
 stop music
-play music "sounds/relax.mp3"
+play music "images/sounds/relax.mp3"
 scene wonderyoga01 with dissolve
 ww "Shush, [name]. I need to concentrate."
 mc "Alright, I'll just watch."
@@ -2562,7 +2629,7 @@ window hide
 show wonderyogaflex
 pause
 scene wonderyoga04 with dissolve
-play sound "sounds/femalegrunt01.mp3"
+play sound "images/sounds/femalegrunt01.mp3"
 $ renpy.pause(1.0, hard=True)
 scene wonderyoga05 with dissolve
 mc "* This exercise ball doesn't stand a chance in hell against Wonder Woman. *"
@@ -2570,7 +2637,7 @@ mc "* This exercise ball doesn't stand a chance in hell against Wonder Woman. *"
 scene wonderyoga06 with dissolve
 $ renpy.pause(1.0, hard=True)
 scene wonderyoga07 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 mc "She seems to be enjoying herself. A LOT!"
 scene wonderyoga08 with dissolve
 stop sound
@@ -2751,7 +2818,7 @@ hide screen calendar
 
 window hide
 stop music
-play music "sounds/gymmusic.mp3"
+play music "images/sounds/gymmusic.mp3"
 
 label WonderSquat: 
 hide mccurlicon
@@ -2823,58 +2890,58 @@ ww "I see. Some muscles might need a bit more TENSING."
 scene wonderyoga10 with dissolve
 ww "Like this one for example..."
 scene wonderyoga11 with dissolve
-play sound "sounds/bonecrack.mp3"
+play sound "images/sounds/bonecrack.mp3"
 mc "I'm tensing, I'm tensing! You can stop now!"
 scene wonderyoga10 with dissolve
 ww "Alright, just..."
 scene wonderyoga11 with dissolve
-play sound "sounds/bonecrack.mp3"
+play sound "images/sounds/bonecrack.mp3"
 ww"...one MORE time!"
 scene wonderyoga12 with dissolve
 ww "Now concentrate intensely. InTENSEly, get it?"
 mc "No, I don't get it. Was that supposed to be funny?"
 scene wonderyoga13 with dissolve
-play channel1 "v031/radiation01.mp3"
+play channel1 "images/v031/radiation01.mp3"
 ww "And RELEASE that stored-up muscle energy around you through the power of your mind."
 scene wonderyoga14 with dissolve
 ww "Now that the Super-Energy is floating in the ether, you should experience enhanced Super-Senses."
 scene wonderyoga15 with dissolve
 mc "I can... hear voices... A girl... flying above the compound... It's Powergirl!"
-play sound "sounds/nightsounds.mp3"
+play sound "images/sounds/nightsounds.mp3"
 scene wonderyoga16 with dissolve
-pg "* Are you talking to me [name]? Where are you? I can hear you but I can't see you. Are you Super-Sensing me?*"
+pg "* Are you talking to me [name]? Where are you? I can hear you but I can't see you. Are you Super-Sensing me? *"
 if mcsenses == 1:
-    call SensesPlus from _call_SensesPlus_2
+    call SensesPlus
 scene wonderyoga17 with dissolve
 stop sound
 ww "It worked, but now I need to DE-tense you quickly, or the side effects will be..."
 scene wonderyoga18 with dissolve
-play sound "sounds/ripping.mp3"
+play sound "images/sounds/ripping.mp3"
 ww "...THIS, what I FEARED!"
 stop channel1
 scene wonderyoga19 with dissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 if age >= 20:
     ww "You've RIPPED your thong to pieces! And now your cock is SUPER-TENSE!"
 if age >= 18 and age <= 19:
     ww "You've RIPPED your thong to pieces! And now your teen cock is SUPER-TENSE!"
 scene wonderyoga20 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "FUCK, I'm SSSOOO HARD! Please do something about it, Princess Diana of...errr. Themys... something!"
 ww "THEMYSCIRA! Alright, I suppose I put you in this predicament, so Wonder Woman will come to your RESCUE!"
 stop music
-play music "sounds/sexy03.mp3"
+play music "images/sounds/sexy03.mp3"
 scene wonderyoga21 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 ww "First, she will use her Super-Mouth to prep your cum-laden MONSTERBALLS for their upcoming release..."
 scene wonderyoga22 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 ww "Then the arm-thick root of your shaft..."
 scene wonderyoga23 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 mc "Oh God... Keep going!"
 scene wonderyoga24 with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 if age >= 20:
     ww "Now stand still and let my mouth take care of your aching hardon..."
 if age >= 18 and age <= 19:
@@ -2896,7 +2963,7 @@ show wonderblowshortslowvideo behind wonderblowshortpovslowvideo
 show wonderblowshortslowvideo behind wonderblowhardslowvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "v032/blow03.mp3"
+play channel1 "images/v032/blow03.mp3"
 hide wonderblowshortfastvideo
 hide wonderblowshortpovslowvideo
 hide wonderblowhardslowvideo
@@ -2945,7 +3012,7 @@ show wonderblowshortfastvideo behind wonderblowshortpovfastvideo
 show wonderblowshortfastvideo behind wonderblowhardfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "v032/blow03.mp3"
+play channel1 "images/v032/blow03.mp3"
 hide wonderblowshortslowvideo
 hide wonderblowshortpovfastvideo
 hide wonderblowhardfastvideo
@@ -2993,7 +3060,7 @@ show wonderblowshortpovslowvideo behind wonderblowshortpovfastvideo
 show wonderblowshortpovslowvideo behind wonderblowhardpovslowvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "v032/blow03.mp3"
+play channel1 "images/v032/blow03.mp3"
 hide wonderblowshortslowvideo
 hide wonderblowshortpovfastvideo
 hide wonderblowhardpovslowvideo
@@ -3043,7 +3110,7 @@ show wonderblowshortpovfastvideo behind wonderblowshortfastvideo
 show wonderblowshortpovfastvideo behind wonderblowhardpovfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "v032/blow03.mp3"
+play channel1 "images/v032/blow03.mp3"
 hide wonderblowshortpovslowvideo
 hide wonderblowshortfastvideo
 hide wonderblowhardpovfastvideo
@@ -3093,7 +3160,7 @@ show wonderblowhardslowvideo behind wonderblowhardpovslowvideo
 show wonderblowhardslowvideo behind wonderblowshortslowvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/blow01.mp3"
+play channel1 "images/sounds/blow01.mp3"
 hide wonderblowhardfastvideo
 hide wonderblowhardpovslowvideo
 hide wonderblowshortslowvideo
@@ -3146,7 +3213,7 @@ show wonderblowhardfastvideo behind wonderblowhardpovfastvideo
 show wonderblowhardfastvideo behind wonderblowshortfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/blow01.mp3"
+play channel1 "images/sounds/blow01.mp3"
 hide wonderblowhardslowvideo
 hide wonderblowhardpovfastvideo
 hide wonderblowshortfastvideo
@@ -3200,7 +3267,7 @@ show wonderblowhardpovslowvideo behind wonderblowhardpovfastvideo
 show wonderblowhardpovslowvideo behind wonderblowshortpovslowvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/blow01.mp3"
+play channel1 "images/sounds/blow01.mp3"
 hide wonderblowhardslowvideo
 hide wonderblowhardpovfastvideo
 hide wonderblowshortpovslowvideo
@@ -3253,7 +3320,7 @@ show wonderblowhardpovfastvideo behind wonderblowhardfastvideo
 show wonderblowhardpovfastvideo behind wonderblowshortpovfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/blow01.mp3"
+play channel1 "images/sounds/blow01.mp3"
 hide wonderblowhardpovslowvideo
 hide wonderblowhardfastvideo
 hide wonderblowshortpovfastvideo
@@ -3301,21 +3368,21 @@ hide pov
 hide sceneicon
 stop channel1
 mc "That's it, I can feel my cum boiling, it's surging through my shaft, sssooo goood..."
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 scene wonderblowhardcum01 with dissolve
 mc "...IT'S CO-O-MING!"
-play sound "v032/gulp.mp3"
+play sound "images/v032/gulp.mp3"
 window hide
 with fastflash
 mc "... BIG TIME, AAAH!"
 scene wonderblowhardcum02 with dissolve
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 ww "Mmmmgggg!"
 window hide
 with hpunch
 mc "Your mouth... It's SUCKING the cum out of my dong!"
 scene wonderblowhardcum03 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 ww "I need to BREATHE! But you, don't you dare stop SPEWING that nasty load!"
 window hide
 with fastflash
@@ -3327,7 +3394,7 @@ with vpunch
 mc "I am! RHAAA!"
 scene wonderblowhardcum05 with dissolve
 stop channel1
-play sound "sounds/boymoan.mp3"
+play sound "images/sounds/boymoan.mp3"
 ww "Once again, Wonder Woman has tamed your wild beast. Sort of."
 show screen statscreenicon
 show screen questscreenicon
@@ -3345,7 +3412,7 @@ if period == 0:
     scene gymwidowhit02 with dissolve
 if period == 1:
     scene gymwidowhit02night with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 $ renpy.pause(1.0, hard='True')
 if period == 0:
     scene gymwidowhit01 with dissolve
@@ -3356,9 +3423,9 @@ if period == 0:
     scene gymwidowhit03 with dissolve
 if period == 1:
     scene gymwidowhit03night with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 $ renpy.pause(1.0, hard='True')
-mc " * cough *"
+mc "* cough *"
 
 label GymWidowDialogues:
 stop music
@@ -3417,7 +3484,7 @@ menu:
         show gymwidow04 at centerleft
         with fastdissolve
         bw "Well, what do you think about what you saw?"
-        mc "You can beat the crap out of a punching bag is the the conclusion I can reach."
+        mc "You can beat the crap out of a punching bag is the conclusion I can reach."
         hide gymwidow04
         show gymwidow03 at centerleft
         with fastdissolve
@@ -3426,7 +3493,7 @@ menu:
         jump Main
 
 label WidowPunchingBall:
-play music "sounds/gymmusic.mp3"
+play music "images/sounds/gymmusic.mp3"
 scene widowgymspar01 with fade
 bw "Put on some gloves and let's PUNCH!"
 if period == 0:
@@ -3439,7 +3506,7 @@ if period == 0:
     scene widowgymspar03 with dissolve
 if period ==1:
     scene widowgymspar03night with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 bw "Punch back if you can!"
 if mccombat == 0:
     call screen usepower("usestrength", "WidowGymNoStrength", "WidowGymStrength") with dissolve
@@ -3447,7 +3514,7 @@ if mccombat == 1:
     call screen usepower("usecombat", "WidowGymNoStrength", "WidowGymStrength") with dissolve
 
 label WidowGymStrength:
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 if period == 0:
     scene widowgymspar04 with dissolve
 if period ==1:
@@ -3459,7 +3526,7 @@ if period == 0:
 if period ==1:
     scene widowgymspar05night with dissolve
 bw "...EXCEPT EXACTLY WHERE I WANTED YOU TO BE!"
-play sound "sounds/whoosh.mp3"
+play sound "images/sounds/whoosh.mp3"
 if period == 0:
     scene widowgymspar06 with dissolve
 if period ==1:
@@ -3469,7 +3536,7 @@ scene widowgymspar07 with dissolve
 bw "You didn't see that coming [hero]? Your superpowers are no match for MY Super-Combat abilities!"
 mc "Hey, get off me, the punching bag is..."
 scene widowgymspar08 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 bw "..swinging back right AT YOU!"
 scene widowgymspar09a with dissolve
 bw "I hope you learnt a valuable lesson [name]..."
@@ -3485,7 +3552,7 @@ bw "But for now... You can get back to your room and reflect on your mistakes...
 jump Main
 
 label WidowGymNoStrength:
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 if period == 0:
     scene widowgymspar10 with dissolve
 if period == 1:
@@ -3495,19 +3562,19 @@ if period == 0:
     scene widowgymspar12 with dissolve
 if period == 1:
     scene widowgymspar12night with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 bw "Nice punch, but take that now!"
 if period == 0:
     scene widowgymspar11 with dissolve
 if period == 1:
     scene widowgymspar11night with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 mc "I'm not done!"
 if period == 0:
     scene widowgymspar12 with dissolve
 if period == 1:
     scene widowgymspar12night with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 bw "Keep it up a while longer..."
 
 stop music
@@ -3546,13 +3613,13 @@ if combattraining >= 2:
 
 label CombatTraining:
 stop music
-play sound "sounds/barfight.mp3"
+play sound "images/sounds/barfight.mp3"
 scene wrestling01 with fade
 mc "I'm ready, Black Widow!"
 scene wrestling02 with dissolve
 bw "So am I!"
 mc "I'll show you how a REAL MAN fights! Against a girl."
-play sound "sounds/fight.mp3"
+play sound "images/sounds/fight.mp3"
 window hide
 show fightsign:
     xpos 0.42
@@ -3561,15 +3628,15 @@ $ renpy.pause(1, hard=True)
 scene wrestling03 with dissolve
 bw "You think you're stronger than me in Super-Combat just because you have bigger muscles? Let's see how you cope with my SPECIAL attack!"
 scene wrestling04 with dissolve
-play sound "sounds/whoosh.mp3"
+play sound "images/sounds/whoosh.mp3"
 mc "Hey! What are you doing?"
 bw "You can't catch me? I thought you were a TRUE warrior!"
 scene wrestling05 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 mc "Ouch! From the back, that's not fair!"
 bw "There are NO RULES in SUPER-COMBAT!"
 scene wrestling06 with dissolve
-play sound "sounds/bonecrack.mp3"
+play sound "images/sounds/bonecrack.mp3"
 bw "And now you are at my mercy!"
 mc "Please! You're going to break my back!"
 scene wrestling07 with dissolve
@@ -3580,51 +3647,51 @@ bw "Oh, you think so? You think you can beat the Black Widow, do you?"
 mc "Err... I'll try at least, let me go and I'll show you!"
 bw "Fine... I won't break your neck. This time."
 scene wrestling01 with fade
-play sound "sounds/barfight.mp3"
+play sound "images/sounds/barfight.mp3"
 mc "I've studied your tactics, this time, you won't get me!"
 scene wrestling02 with dissolve
 bw "Is that so? Let's see..."
-play sound "sounds/fight.mp3"
+play sound "images/sounds/fight.mp3"
 window hide
 show fightsign:
     xpos 0.42
     ypos 0.45    
 $ renpy.pause(1, hard=True)
 scene wrestling10 with dissolve
-play sound "sounds/whoosh.mp3"
+play sound "images/sounds/whoosh.mp3"
 mc "You're... levitating now?"
 bw "No, I'm CONCENTRATING!...MY PUNCHING POWER!"
 scene wrestling11 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 mc "I saw it coming, I'm blocking your mighty punch!"
 bw "It was just a distracting punch..."
 scene wrestling12 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 bw "...for THIS!"
 mc "OU-OU-CH! My dick!"
 scene wrestling13 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "That was BELOW THE BELT!"
 bw "I told you there are no rules in Super-Combat!"
 mc "Now you've made me Super-Angry!"
 bw "Oh yeah? Well, I..."
 scene wrestling14 with dissolve
-play sound "sounds/whoosh.mp3"
+play sound "images/sounds/whoosh.mp3"
 mc "So angry I might break YOUR neck this time!"
 bw "What? No, I... Let me down, I yield!"
 scene wrestling15 with dissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 mc "Admit I'm the strongest here, Black Widow!"
 bw "Oh yeah, you're so strong! I'm so in awe at your amazing Super-Com..."        
 scene wrestling16 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 bw "You're too easily distracted, [name]!"
 scene wrestling17 with dissolve
 bw "Now I hold you in a tight leglock. What are you going to do?"
 mc "AAAH! Err, yield?"
 bw "NO! FOCUS all your RAGE and POWER! It's the only way to defeat your ENEMIES!" 
 scene wrestling18 with dissolve
-play sound "sounds/mangrunt01.mp3"
+play sound "images/sounds/mangrunt01.mp3"
 mc "RHAAA!"
 bw "That's good! Your muscles... They're getting BIGGER and STRONGER!"
 scene wrestling19 with dissolve
@@ -3642,42 +3709,42 @@ if age >= 20:
 if age >= 18 and age <= 19:
     bw "Now I truly am in AWE of your MONSTER TEENAGE MUSCLE BODY!"
 if mccombat == 0:
-    call CombatPlus from _call_CombatPlus_2
+    call CombatPlus
     mc "FUCK YEAH!"
 bw "I think we're done for the evening... I'm going back to my room to play with my... little \"friend\"."
 jump Main
 
 label CombatTrainingNaked:
 stop music
-play sound "sounds/barfight.mp3"
+play sound "images/sounds/barfight.mp3"
 scene wrestling40 with fade
 mc "Why are we naked exactly? Apart from the fact that the dev is a pervert."
 scene wrestling41 with dissolve
 bw "You are too easily distracted by... womanly bits. It's the only way to teach you to FOCUS!"
 mc "I buy it, it makes total sense."
 bw "So be ready. TO FIGHT!"
-play sound "sounds/fight.mp3"
+play sound "images/sounds/fight.mp3"
 window hide
 show fightsign:
     xpos 0.42
     ypos 0.45    
 $ renpy.pause(1, hard=True)
 scene wrestling42 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 bw "Take that for starters!"
 mc "Hey!"
 scene wrestling43 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 bw "And THIS!"
 mc "Watch out for my groin! It's super-important to me!"
 scene wrestling44 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 bw "The Black Widow's aim is always SPOT ON."
 scene wrestling45 with dissolve
 mc "That's it, now you've made my cock ANGRY!"
 bw "Ooh, I'm so scared. NOT!"
 scene wrestling46 with dissolve
-play sound "sounds/gasp.mp3"
+play sound "images/sounds/gasp.mp3"
 mc "You will be soon, Black Widow..."
 scene wrestling47 with dissolve
 bw "What do you think you're doing?"
@@ -3687,54 +3754,54 @@ mc "And I'm fondling your tits while I'm at it!"
 scene wrestling49 with dissolve
 bw "You're just a filthy PERVERT! But that will be your downfall..."
 scene wrestling50 with dissolve
-play sound "sounds/whoosh.mp3"
+play sound "images/sounds/whoosh.mp3"
 bw "For your strength is no match to the Black Widow's Super-Agility and Super-Combat stats!"
 mc "How on...?"
-play channel1 "sounds/sexy10.mp3"
+play channel1 "images/sounds/sexy10.mp3"
 scene wrestling57 with dissolve
 bw "Now you are at MY mercy. And so is your COCK!"
 scene wrestling58 with dissolve
-play sound "sounds/boymoan04.mp3"
+play sound "images/sounds/boymoan04.mp3"
 bw "Oooh, you want to cum so badly, don't you? But my GRIP on your spermtube won't let you reach that pleasure spot... Just yet."
 mc "Please Natasha, this is excrutiating!"
 scene wrestling57 with dissolve
 bw "I'll make you come when I DECIDE!"
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 mc "Decide quickly then!"
 scene wrestling59 with dissolve
 bw "I'll let you come... Just a LITTLE!"
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 scene wrestling58 with dissolve
 bw "But not a full-blown orgasm..."
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 mc "That is so cruel!"
 scene wrestling57 with dissolve
 bw "I'm teaching you SELF-CONTROL, [name]. You should be grateful. It is an essential part of Super-Combat."
 mc "Alright, I got it, I got it, I am self-controlling, I swear! Just let me come!"
 scene wrestling59 with dissolve
-play sound "sounds/boymoan04.mp3"
+play sound "images/sounds/boymoan04.mp3"
 bw "Are you really though... I wonder. Let's see... Come just a little and then... STOP!"
 scene wrestling57 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 if age >= 20:
     bw "Maybe you are after all, I'm not even gripping THAT tightly around your engorged monsterdong and you've stopped SPEWING."
 if age >= 18 and age <= 19:
     bw "Maybe you are after all, I'm not even gripping THAT tightly around your engorged teenage monsterdong and you've stopped SPEWING."
 mc "So, do I get a rew..."
 scene wrestling59 with dissolve
-play music "sounds/boyorgasm01.mp3"
+play music "images/sounds/boyorgasm01.mp3"
 bw "Now COME! BLAST THAT HOT SAUCE!"
 window hide
 with fastflash
 mc "AAAH!"
 scene wrestling60 with dissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 bw "Oooh, look at you... You're coming all over yourself now, that's so FILTHY!"
 window hide
 with fastflash
 mc "Oh GOD..."
 scene wrestling61 with dissolve
-play sound "sounds/wow.mp3"
+play sound "images/sounds/wow.mp3"
 bw "You really NEEDED to come, didn't you?"
 window hide
 with fastflash
@@ -3745,13 +3812,13 @@ if age >= 18 and age <= 19:
 scene wrestling62 with dissolve
 stop music
 bw "You've BLASTED so MUCH cum! It's all over yourself..."
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Ggg..."
 scene wrestling63 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 bw "I'll help you clean it up... It's so TASTY!"
 scene wrestling64 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 bw "I gather I got MOST of it... Mmmh... * slurp * Goodnight, [name]!"
 stop channel1
 jump Main
@@ -3812,9 +3879,9 @@ if (period == 0 and d10locday == 7) or (period == 1 and d10locnight == 9):
     if age >= 18 and age <= 19:
         bw "Stop bragging and kiss me, TEENAGE STUD!"
     scene gymmcpostliftwidow05 with dissolve
-    play sound "sounds/kiss.mp3"
+    play sound "images/sounds/kiss.mp3"
     bw "Let's see if you're a good kisser..."
-    play sound "sounds/kiss.mp3"
+    play sound "images/sounds/kiss.mp3"
     if period == 0:
         scene gymmcpostliftwidow06 with dissolve
     if period == 1:
@@ -3846,7 +3913,7 @@ if (period == 0 and d10locday == 6) or (period == 1 and d10locnight == 5):
         scene gymmcmilf05 with dissolve
     if period == 1:
         scene gymmcmilf05night with dissolve
-    play music "sounds/kiss.mp3"
+    play music "images/sounds/kiss.mp3"
     mc "Yeah, kiss those huge boulders, Captain MILF!"
     stop music
     if age >= 20:
@@ -3855,7 +3922,7 @@ if (period == 0 and d10locday == 6) or (period == 1 and d10locnight == 5):
         cm "Please hold me and let me FEEL the POWER of your young muscled teenage body!"
     scene gymmcmilf06 with dissolve
     cm "Mmmh, yes... Kiss my neck please..."
-    play sound "sounds/kiss.mp3"
+    play sound "images/sounds/kiss.mp3"
     scene gymmcmilf07 with dissolve
     mc "There's no one else around, Carol..."
     cm "So you were thinking we could do something NAUGHTY? Not today, sweetie, I have a lot of work to do..."
@@ -3885,7 +3952,7 @@ label GymMCCurlThong:
 scene gymmcprecurl02 with dissolve
 mc "That's it. Ready to RUMBLE!"
 window hide
-play channel2 "sounds/effort01.mp3"
+play channel2 "images/sounds/effort01.mp3"
 show gymmccurlvideo with dissolve
 pause
 mc "Fuck yeah! Chest-pressing over 20 TONS! A few more reps..."
@@ -3898,7 +3965,7 @@ scene gymmcpostcurl01:
     linear 3.0 xpos -0.1
 with dissolve
 $ renpy.pause(1.0, hard='True')
-mc "Wow, look at those damn MASSIVE biceps! Need to pose and admire my hot muscled body like a total narcisssist pronto!"
+mc "Wow, look at those damn MASSIVE biceps! Need to pose and admire my hot muscled body like a total narcissist pronto!"
 $ d3rollgymworkout = renpy.random.randint(1, 3)
 if d3rollgymworkout == 1:
     scene gymmcpost04 with dissolve
@@ -3915,7 +3982,7 @@ if d3rollgymworkout == 3:
     mc "But no one around to admire them but me... * sigh *"
 
 if period == 1 and (d10locnight == 5 or d10locnight == 6):
-    play music "sounds/sexy03.mp3"
+    play music "images/sounds/sexy03.mp3"
     scene gymmcmilflevel01 with dissolve
     cm "Ooh, my landboy is getting so BIG!" 
     mc "Err, Captain MILF?"
@@ -3937,26 +4004,26 @@ if period == 1 and (d10locnight == 5 or d10locnight == 6):
     scene gymmcmilflevel08 with dissolve
     mc "Please Carol, you can't leave me like this, my cock... It's getting HARD!"
     scene gymmcmilflevel09 with dissolve
-    play sound "sounds/ripping.mp3"
+    play sound "images/sounds/ripping.mp3"
     if age >= 20:
-        cm "Oh dear, I can see that, it's getting so BIG too! You've got take it out of your thong or you'll RIP it apart! Bring that giant fuckstick over here, I want to FEEL it!"
+        cm "Oh dear, I can see that, it's getting so BIG too! You've got to take it out of your thong or you'll RIP it apart! Bring that giant fuckstick over here, I want to FEEL it!"
     if age >= 18 and age <= 19:
-        cm "Oh dear, I can see that, it's getting so BIG too! You've got take it out of your thong or you'll RIP it apart! Bring that giant teen fuckstick over here, I want to FEEL it!"
+        cm "Oh dear, I can see that, it's getting so BIG too! You've got to take it out of your thong or you'll RIP it apart! Bring that giant teen fuckstick over here, I want to FEEL it!"
     scene gymmcmilflevel10 with dissolve
     cm "It's so BIG... You keep GROWING and GROWING, like a true SEX Superhero!"
     mc "Please let me take your bottom off now Carol, I'm dying to CUM inside you again!"
     cm "Right here, where everyone could see us if they walked in? I... can't allow this, my dear boy. But stick it between my legs and pretend you're fucking my wet snatch..."
     scene gymmcmilflevel11 with dissolve
-    play sound "sounds/moan01.mp3"
+    play sound "images/sounds/moan01.mp3"
     mc "At least help me get your top off..."
     cm "Fine, just this once..."
     scene gymmcmilflevel12 with dissolve
     mc "You have the best titties of the whole League, Captain MILF!"
     cm "What a charmer you are! Are you ready now? You'll see, the feel of the lycra rubbing against your hard dong will send ELECTRIC shockwaves down your shaft all the way to your balls!"
-    play channel2 "sounds/wetmassage.mp3"
+    play channel2 "images/sounds/wetmassage.mp3"
 
     label MilfGymWankSlow:
-    play channel1 "sounds/moan02.mp3"
+    play channel1 "images/sounds/moan02.mp3"
     $ milfwankgymtalkfast = False
     window hide
     hide nexticon
@@ -3997,7 +4064,7 @@ if period == 1 and (d10locnight == 5 or d10locnight == 6):
             action Jump ("MilfGymWankFrontSlow")
 
     label MilfGymWankFast:
-    play channel1 "sounds/moan03.mp3"
+    play channel1 "images/sounds/moan03.mp3"
     $ milfwankgymtalkslow = False
     window hide
     hide nexticon
@@ -4042,7 +4109,7 @@ if period == 1 and (d10locnight == 5 or d10locnight == 6):
             action Jump ("MilfGymWankFrontFast")
 
     label MilfGymWankFrontSlow:
-    play channel1 "sounds/moan02.mp3"
+    play channel1 "images/sounds/moan02.mp3"
     $ milfwankgymtalkfast = False
     window hide
     hide nexticon
@@ -4088,7 +4155,7 @@ if period == 1 and (d10locnight == 5 or d10locnight == 6):
             action Jump ("MilfGymWankSlow")
 
     label MilfGymWankFrontFast:
-    play channel1 "sounds/moan03.mp3"
+    play channel1 "images/sounds/moan03.mp3"
     $ milfwankgymtalkslow = False
     window hide
     hide nexticon
@@ -4141,7 +4208,7 @@ if period == 1 and (d10locnight == 5 or d10locnight == 6):
     stop channel1
     mc "Why don't you grab it with your hands and slowly wank me off, Carol? You know you want to..."
     cm "Oooh, you're such a naughty landboy... But you're right, I can't help myself, I want to just hold this beautiful piece of boymeat in my hands!"
-    play sound "sounds/moan01.mp3"
+    play sound "images/sounds/moan01.mp3"
     scene milfwankhold01:
         subpixel True
         xpos 0.0
@@ -4149,10 +4216,10 @@ if period == 1 and (d10locnight == 5 or d10locnight == 6):
     with dissolve
     cm "Sssoo huge.. So STURDY..."
     stop channel2
-    play channel2 "sounds/wank.mp3"
+    play channel2 "images/sounds/wank.mp3"
     
     label MilfGymHandjobSlow:
-    play channel1 "sounds/womansex06.mp3"
+    play channel1 "images/sounds/womansex06.mp3"
     $ milfhjgymtalkfast = False
     window hide
     hide cum
@@ -4190,7 +4257,7 @@ if period == 1 and (d10locnight == 5 or d10locnight == 6):
             action Jump ("MilfGymHandjobFrontSlow")
 
     label MilfGymHandjobFast:
-    play channel1 "sounds/womansex02.mp3"
+    play channel1 "images/sounds/womansex02.mp3"
     $ milfhjgymtalkslow = False
     window hide
     hide cum
@@ -4234,7 +4301,7 @@ if period == 1 and (d10locnight == 5 or d10locnight == 6):
             action Jump ("MilfGymHandjobFrontFast")
 
     label MilfGymHandjobFrontSlow:
-    play channel1 "sounds/womansex06.mp3"
+    play channel1 "images/sounds/womansex06.mp3"
     $ milfhjgymtalkfast = False
     window hide
     hide cum
@@ -4276,7 +4343,7 @@ if period == 1 and (d10locnight == 5 or d10locnight == 6):
             action Jump ("MilfGymHandjobSlow")
 
     label MilfGymHandjobFrontFast:
-    play channel1 "sounds/womansex02.mp3"
+    play channel1 "images/sounds/womansex02.mp3"
     $ milfhjgymtalkslow = False
     window hide
     hide cum
@@ -4327,23 +4394,23 @@ if period == 1 and (d10locnight == 5 or d10locnight == 6):
     hide sceneicon
     mc "I'm gonna come, Carol!"
     scene milfholdcum01 with dissolve
-    play sound "sounds/boyorgasm01.mp3"
+    play sound "images/sounds/boyorgasm01.mp3"
     stop channel2
     cm "No, I'm coming, not YOU, AAAH!"
     window hide
     with fastflash
     cm "I've got so much pent-up cum to discharge, I wanna cum and cum and cum!"
     scene milfholdcum02 with dissolve
-    play sound "sounds/boymoan05.mp3"
+    play sound "images/sounds/boymoan05.mp3"
     mc "Ooooh, AAAAH!"
     window hide
     with hpunch
     stop channel1
-    play sound "sounds/moan02.mp3"
+    play sound "images/sounds/moan02.mp3"
     cm "Mmmh, look at how much MY cock is spewing, it's flying just EVERYWHERE!"
     scene milfholdcum03 with dissolve
     stop channel2
-    play channel2 "v031/boyorgasm02.mp3"
+    play channel2 "images/v031/boyorgasm02.mp3"
     cm "Sssooo, ssooo much CUM! I want to keep BLASTING! I NEED to, you hear me, [name]?"
     window hide
     with fastflash
@@ -4363,10 +4430,10 @@ if period == 1 and (d10locnight == 5 or d10locnight == 6):
     window hide
     with vpunch
     mc "Ggggg..."
-    cm "I seem to be have drained myself GOOD. * wink *"
+    cm "I seem to have drained myself GOOD. * wink *"
     scene milfholdcum07 with dissolve
     stop channel2
-    play sound "sounds/panting.mp3"
+    play sound "images/sounds/panting.mp3"
     cm "I came so MUCH, I guess I'm gonna need to ask Consuela to come and clean the gym again..."
     mc "* pant * I didn't even know we had a cleaning lady..."
     show screen calendar
@@ -4384,10 +4451,10 @@ if (period == 0 and d10locday == 7) or (period == 1 and (d10locnight == 9 or d10
     bw "Why don't you flex your abs for me? I'd like to check something..."
     mc "Alright! No problem, I'll turn them into a solid eight-pack armor plate for you!"
     scene gymmcpostcurlwidow04 with dissolve
-    play sound "sounds/mangrunt01.mp3"
+    play sound "images/sounds/mangrunt01.mp3"
     mc "See? Nothing can..."
     scene gymmcpostcurlwidow05 with dissolve
-    play sound "sounds/punch.mp3"
+    play sound "images/sounds/punch.mp3"
     bw "TAKE THAT!"
     mc "Didn't feel a thing!"
     if period == 0:
@@ -4397,25 +4464,25 @@ if (period == 0 and d10locday == 7) or (period == 1 and (d10locnight == 9 or d10
     bw "Impressive I must say."
     mc "I told you, I'm just a solid wall of MUSCL... "
     scene gymmcpostcurlwidow07 with dissolve
-    play sound "sounds/punch.mp3"
+    play sound "images/sounds/punch.mp3"
     bw "What about THERE? Not so confident anymore are we?"
     if age >= 20:
         mc "Ouch! My fragile monster cock!"
     if age >= 18 and age <= 19:
         mc "Ouch! My fragile teen monster cock!"
     scene gymmcpostcurlwidow08 with dissolve
-    play sound "sounds/panting.mp3"
+    play sound "images/sounds/panting.mp3"
     bw "As I expected, your cock remains your weak point. It will ALWAYS BE men's weakest point. Enjoy your life as the INFERIOR sex, [name]!"
     mc "Damn... Ever since I'm grown bigger, that kind of shit just keeps happening to me..."
     if seengymwidowlevel02 == False:
         $ seengymwidowlevel02 = True
         menu:
             "I'm starting to really hate her constant cock-teasing and ball-busting... (+1 Super-Villain)":
-                call Evil from _call_Evil_13
+                call Evil
                 pause
                 pass
             "She's just trying to help me. In her own way. (+1 Super-Hero)":
-                call Good from _call_Good_11
+                call Good
                 pass        
     stop channel1
 show screen calendar
@@ -4424,7 +4491,7 @@ show screen questscreenicon
 jump Main
 
 label GymMCCurlNude:
-play channel2 "sounds/effort01.mp3"
+play channel2 "images/sounds/effort01.mp3"
 scene gymmccurlsoft01 with dissolve
 show gymmccurlsoftvideo
 window hide
@@ -4435,7 +4502,7 @@ $ renpy.pause(1.0, hard='True')
 show gymmccurlgettingvideo with fastdissolve
 $ renpy.pause(1.7, hard='True')
 scene gymmccurlerect
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 mc "...PUMPING EVERYWHERE! So fucking hard, gonna continue like this!"
 window hide
 show gymmccurlhardvideo
@@ -4443,12 +4510,12 @@ pause
 if period == 1:
     stop channel2
     stop music
-    play music "sounds/sexy07.mp3"
+    play music "images/sounds/sexy07.mp3"
     scene mccurlpower01 with dissolve
     pg "I catch you AGAIN, [name]... Doing DIRTY things in the gym..."
     mc "Err, Powergirl?"
     scene mccurlpower02 with dissolve  
-    play sound "sounds/wow.mp3"
+    play sound "images/sounds/wow.mp3"
     pg "And this time, your erection and your muscles truly are ENORMOUS!"
     mc "Err, it's just that..."
     pg "... You can't help youself getting HARD when you train your HUGE MUSCLES?"
@@ -4489,7 +4556,7 @@ show gymmclifterectingvideo
 $ renpy.pause(1.9, hard='True')
 hide gymmcliftnudevideo
 show gymmcnudeerect
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 mc "Goddamn it, gonna continue like that!"
 window hide
 show gymmclifthardvideo
@@ -4498,7 +4565,7 @@ pause
 stop channel2
 if period == 1:
     stop music
-    play music "sounds/sexy07.mp3"
+    play music "images/sounds/sexy07.mp3"
     scene gymmcpowerprelift01 with dissolve
     pg "What are you doing [name]???"
     mc "Err, Powergirl?"
@@ -4541,7 +4608,7 @@ mc "Wh, what do you have in mind, Kara?"
 pg "Well, you're DROOLING pre-cum all over your chest... I think you need some relief, don't you?"
 mc "Yeah, I do! Fuck yeah!"
 pg "Then try and KEEP that pose for as long as you can..."
-play channel1 "sounds/wank.mp3"
+play channel1 "images/sounds/wank.mp3"
 scene gymmcpower02video with dissolve
 pause
 mc" Oh God, you're going to make me cum..."
@@ -4550,7 +4617,7 @@ window hide
 pause
 mc "I don't think I can cont..."
 scene gympowercum01 with dissolve
-play sound "sounds/boyorgasm01.mp3"
+play sound "images/sounds/boyorgasm01.mp3"
 stop channel1
 mc "...AAAAH!"
 window hide
@@ -4573,7 +4640,7 @@ with fastflash
 mc "AAAH, STILL BLASTING!"
 scene gympowercum05 with dissolve
 stop sound
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 pg "Finally... You DID have a LOT of young cum that needed to be released didn't you?"
 mc "Ggg..."
 pg "Next time, try and FOCUS and keep that bar up a bit longer... * wink * I'm off to bed!"
@@ -4590,7 +4657,7 @@ mc "Shit, I'm losing my grip..."
 pg "Already? This is embarrassing..."
 mc "It's not my fault, I didn't press the button in time, but I AM Super-Strong!"
 scene gymmcpowerlose02 with dissolve
-play sound "sounds/clank.mp3"
+play sound "images/sounds/clank.mp3"
 pg "Well, get your act together, [name]. Until then, you can take care of that blood flow to your cock on your own..."
 mc "But... Kara..."
 stop music
@@ -4599,41 +4666,41 @@ jump Main
 label GymCurlPowerNude:
 scene mccurlpower05 with dissolve    
 pg "So if I grind my tight ass against your giant dangling boulders like this, you won't get distracted?"
-play sound "sounds/effort01.mp3"
+play sound "images/sounds/effort01.mp3"
 mc "Ggg... No... I'm still pumping... iron..."
 scene mccurlpower06 with dissolve    
 pg "What if I squeeze your balls like this with my knee? A TRUE superhero can ignore the pain."
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 mc "I... don't feel... a thing... * puff * I... can keep on... going..."
 scene mccurlpower07 with dissolve    
 pg "But can a superhero ignore the warm sensation of his landlady's daughter's soft mouth on his cum factories?"
 mc "Wh... what?"
 scene mccurlpower08 with dissolve    
-play sound "sounds/lick03.mp3"
-mc "Oh God... Still going though, you won't stop  me from doing my reps, Kara!"
+play sound "images/sounds/lick03.mp3"
+mc "Oh God... Still going though, you won't stop me from doing my reps, Kara!"
 scene mccurlpower07 with dissolve    
 pg "Maybe not yet... But what if I really get to work on your other sensitive testicle?"
 window hide
 show mccurlballsuckvideo with dissolve
-play channel2 "sounds/boymoan.mp3"
-play channel1 "sounds/lick01.ogg"
+play channel2 "images/sounds/boymoan.mp3"
+play channel1 "images/sounds/lick01.ogg"
 pause
 pg " *gglll * Looks like you're about to get distracted, [name]..."
 stop channel1
 stop channel2
 scene mccurlballcum01 with dissolve
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 mc "Uuuh..."
 window hide
 with fastflash
 pg "Mmh, that's right, you're spurting a little bit already. How naughty of you!"
 scene mccurlballcum02 with dissolve
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 pg "My ball-sucking was that good, hey? You couldn't help but spew big fat ropes of young spunk all over yourself!"
 window hide
 with hpunch
 mc "Oh God, that was... too much..."
-play sound "sounds/boymoan.mp3"
+play sound "images/sounds/boymoan.mp3"
 scene mccurlballcum03 with dissolve
 pg "But you're still ssooo HARD! That was just a little premature ejaculation, you still have a LOT of pent-up baby sauce left over in those fat balls for your landlady's daughter, haven't you?"
 scene mccurlballcum04 with dissolve
@@ -4643,8 +4710,8 @@ scene mccurlballcum05 with dissolve
 pg "I've trapped your giant pole between my soft boobies, you have a problem with that?"
 mc "Err... I guess not."
 pg "Then keep going, curl those super-heavy dumbbells, do as many reps as you can before your dong can't take it anymore!"
-play channel1 "sounds/boymoan02.mp3"
-play channel2 "sounds/wetmassage.mp3"
+play channel1 "images/sounds/boymoan02.mp3"
+play channel2 "images/sounds/wetmassage.mp3"
 scene gymbackgroundnight
 show mccurltitslowvideo
 with dissolve
@@ -4827,14 +4894,14 @@ pg "Look at you, you're ready to burst aren't you? Your ENORMOUS fuckstick is co
 mc "Uh... Aahh... Kara..."
 stop channel1
 scene mccurltitcum01 with dissolve
-play sound "sounds/boymoan04.mp3"
+play sound "images/sounds/boymoan04.mp3"
 mc "AAAAH!"
 window hide
 with hpunch
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 pg "There you go, [name]! Cum for your landlady's daughter!"
 scene mccurltitcum02 with dissolve
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 pg "Give me the BIGGEST cumshots you can and keep curling these MASSIVE weights!"
 window hide
 with fastflash
@@ -4861,7 +4928,7 @@ scene mccurltitcum06 with dissolve
 stop music
 stop channel1
 stop channel2
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 pg "Once again, Powergirl drained the POWER out of her mother's landboy! * giggles *"
 mc "I... need to go to sleep."
 pg "Yes, you do, you need to get your power back. For tomorrow. You might get drained AGAIN by your landlady's daughter! Goodnight, [name]!"
@@ -4878,7 +4945,7 @@ pause
 mc "Damn, she's not letting up. That's already over 100 reps she's done."
 scene gympowerliftpost01 with dissolve
 pg "I'm almost done, [name]. If you wanted to use the bench press..."
-mc "I'm good, Kara. Just watching your awesome Super-Strenth in action."
+mc "I'm good, Kara. Just watching your awesome Super-Strength in action."
 pg "Oh, you enjoy watching MUSCLE GIRLS, do you? Especially when it's your LANDLADY's DAUGHTER?"
 mc "Yeah... You're so hot, Kara."
 pg "Then let me do a few more reps for you..."
@@ -4889,6 +4956,10 @@ if period == 0:
     pg "That's it, I'm done for today. I DO feel like my muscles have GROWN afer this workout. What d'you reckon, [name]?"
 if period == 1:
     pg "That's it, I'm done for tonight. I DO feel like my muscles have GROWN afer this workout. What d'you reckon, [name]?"
+if mclevel03:
+    mc "I'd look if the dev had come up with a scene for you on Level three. But he hasn't yet."
+    pg "Too bad, I guess you'll just have to leave while I FLEX my HUGE MUSCLES in the mirror then."
+    jump Main
 mc "Let's have a look then..."
 if mclevel02 == False:
     scene gympowerliftpost02 with dissolve
@@ -4906,7 +4977,7 @@ if mclevel02 == False:
     pg "I thought you were into MUSCLE GIRLS?"
     mc "Yes, but from AFAR, from FAR FAR AWAY!"
     scene gympowerliftpost05 with dissolve
-    play sound "sounds/thud.mp3"
+    play sound "images/sounds/thud.mp3"
     pg "Fine, I'll let you down. I'll continue flexing my body in front of the mirror. And you can go FAR, FAR AWAY!"
     mc "I guess my bedroom qualifies..."
 if mclevel02:
@@ -4951,7 +5022,7 @@ if mclevel02:
     scene gympowerliftpost11 with dissolve
     pg "Fine [name], I'll let you down..."
     scene gympowerliftpost12 with dissolve
-    play sound "sounds/punch.mp3"
+    play sound "images/sounds/punch.mp3"
     mc "Hey, I'm not a bag of potatoes!"
     pg "I don't need you anymore anyway. My muscles are already SO STRONG!"
     if period == 0:
@@ -5088,7 +5159,7 @@ cm "Maybe I am... Let's see how YOU fare in the muscle department now that your 
 scene gymmilfnew08 with dissolve
 mc "Alright, I've been practising my routine after watching a movie with a new young Austrian muscled actor in it. It was a rubbish B-flick but I learnt a few things about..."
 scene gymmilfnew09 with dissolve
-play sound "sounds/mangrunt01.mp3"
+play sound "images/sounds/mangrunt01.mp3"
 mc "...MUSCLE FLEXING!"
 cm "Mmmh, they really are getting VERY BIG, [name]! Captain MILF has a big announcement for you, come closer my dear landboy..."
 scene gymmilfnew10 with dissolve
@@ -5106,7 +5177,7 @@ scene wrestlingnew01 with fade
 if lostwidowwrestling == False:
     mc "* This time, I'm wearing my re-inforced kevlar thong. I won't let her kick me in the nuts! *"
 if lostwidowwrestling:
-    mc "* I had my re-inforced kevlar thong re-worked! This time, it will even resist the pressure from my Super-Hard cock*"
+    mc "* I had my re-inforced kevlar thong re-worked! This time, it will even resist the pressure from my Super-Hard cock! *"
 scene wrestlingnew02 with dissolve
 if lostwidowwrestling == False:
     bw "I see you're wearing a new outfit... Is that because I scare you?"
@@ -5114,7 +5185,7 @@ if lostwidowwrestling == False:
 if lostwidowwrestling:
     bw "Still wearing your kevlar thong. As if it would make any difference to the outcome of the fight..."
     mc "At laest, you can't CHEAT by kicking me in the nuts!"
-play music "sounds/sexy04.mp3"
+play music "images/sounds/sexy04.mp3"
 scene wrestlingnew03 with dissolve
 if lostwidowwrestling == False:
     bw "I'm wearing a new outfit too. It's all the latest rage in Cockham. Do you like it?"
@@ -5156,7 +5227,7 @@ mc "* Oh God, my enlarging dong has no space to grow... It hurts! But I can't ch
   
 label WidowGymNewResistance:
 stop music
-play music "v03/fightmusic.mp3"
+play music "images/v03/fightmusic.mp3"
 if usedresistancewidowgym == False:
     $ usedresistance += 1
     $ usedresistancewidowgym = True
@@ -5168,59 +5239,59 @@ scene wrestlingnew12:
     linear 3.0 xpos -0.1
 with dissolve
 bw "I see. You have toughened up a bit. You might be a worthy opponent for once!"
-play sound "sounds/fight.mp3"
+play sound "images/sounds/fight.mp3"
 window hide
 show fightsign:
     xpos 0.42
     ypos 0.45    
 $ renpy.pause(1, hard=True)
 scene wrestlingnew13 with dissolve
-play sound "sounds/whoosh.mp3"
+play sound "images/sounds/whoosh.mp3"
 mc "* Damn! She moved away too fast *"
 bw "You're looking for me? Look up then!"
 scene wrestlingnew14 with dissolve
 mc "* Where did she go now??? *"
 bw "Behind you!"
 scene wrestlingnew15 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 bw "Right on your back now!"
 mc "What the???"
 scene wrestlingnew16 with dissolve
 bw "And now for the final..."
 scene wrestlingnew17 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 mc "NOT YET!"
 scene wrestlingnew18 with dissolve
 bw "Hey!!!"
 mc "You're taking flying lessons, Natasha? Be careful not to CRASH!"
 scene wrestlingnew19 with dissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 bw "Don't you worry about me. The Black Widow always lands on her two feet. Like this."
 scene wrestlingnew20 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 bw "Let me finish where I left off!"
 scene wrestlingnew21 with dissolve
-play sound "sounds/mangrunt01.mp3"
+play sound "images/sounds/mangrunt01.mp3"
 bw "You're trying to escape from the Black Widow's grip, [hero]? Wishful thinking!"
 mc "I'm not yielding, I know I can do it! I'll NEVER yield!"
 scene wrestlingnew22 with dissolve
-play sound "sounds/wank.mp3"
+play sound "images/sounds/wank.mp3"
 bw "What if I squeezed your fat balls a little? Would that change your mind?"
 mc "NO-O-O-O! I mean, YES, my mind has totally CHANGED! I YIELD!"
 bw "I thought so... Men are just ssoo attached to their little jewels, aren't they?"
 mc "Please stop fondling them, I'm getting..."
 scene wrestlingnew23 with dissolve
-play sound "v041/metalbreak.mp3"
+play sound "images/v041/metalbreak.mp3"
 mc "...HARD! AAAH, it HURTS!"
 scene wrestlingnew24 with dissolve
 stop music
-play music "sounds/sexy04.mp3"
+play music "images/sounds/sexy04.mp3"
 if age >= 20:
     bw "Ooooh! Look what decided to join the party? A giant rock-hard dong!"
 if age >= 18 and age <= 19:
     bw "Ooooh! Look what decided to join the party? A giant rock-hard teenage dong!"
 scene wrestlingnew25 with dissolve
-play sound "sounds/boymoan.mp3"
+play sound "images/sounds/boymoan.mp3"
 bw "It seems to be awfully HORNY! Look at all that cum splatter flying everywhere when I slightly tug on it!"
 mc "Gggg..."
 scene wrestlingnew26 with dissolve
@@ -5228,32 +5299,32 @@ bw "And now it's just LEAKING pre-spunk all the way down the trembling shaft... 
 mc "Y...YES, LET ME CUM!"
 bw "Where would be the enjoyment in that?"
 scene wrestlingnew27 with dissolve
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 if age >= 20:
     bw "It's much more fun to watch that horny cock trying to spew its load..."
 if age >= 18 and age <= 19:
     bw "It's much more fun to watch that horny teen cock trying to spew its load..."
 scene wrestlingnew28 with dissolve
-play sound "sounds/boyorgasm01.mp3"
+play sound "images/sounds/boyorgasm01.mp3"
 bw "...but just not getting there because my hand is pressing so TIGHTLY against its spermtube..."
 mc "Uuuuh... You're TEASING me so much!"
 scene wrestlingnew29  with dissolve
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 bw "But you LIKE to be teased. I can tell. That young horsedick of yours is just so HARD!"
 window hide
 with fastflash
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Aaah..."
 bw "It doesn't look like you can hold off much longer. Your balls are getting BLOATED!"
 scene wrestlingnew30 with dissolve
-play sound "v031/boyorgasm02.mp3"
+play sound "images/v031/boyorgasm02.mp3"
 mc "I can't... I... NEED TO COME!"
 bw "Sure, we all have \"needs\". But we don't always get what we want, now do we? Especially after LOSING a fight against the Black Widow!"
 window hide
 with fastflash
 mc "Please, I beg you, let me RELIEVE MYSELF!"
 scene wrestlingnew31 with dissolve
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 if age >= 20:
     bw "Why would I do that when I'm having so much FUN? Watching your great big cum-cannon contorting itself and {i}trying{/i} to let loose HUGE WADS OF PENT-UP CUM?"
 if age >= 18 and age <= 19:
@@ -5262,25 +5333,25 @@ window hide
 with fastflash
 mc "I'll do anything for you if you let my balls unload!"
 scene wrestlingnew32 with dissolve
-play sound "sounds/boymoan04.mp3"
+play sound "images/sounds/boymoan04.mp3"
 bw "Anything? First, I want you to RECOGNIZE the Black Widow's SUPERIOR skills in Super-Combat..."
 mc "I do, I do! You're the best at Super-Combat! Nobody can beat you!"
 bw "Then, I want you to..."
 scene wrestlingnew33 with dissolve
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 bw "...BLAST THE BIGGEST LOAD OF SPUNK EVER!"
 window hide
 with hpunch
 mc "AAAAH!"
 scene wrestlingnew34 with dissolve
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 bw "And..."
 scene wrestlingnew35 with dissolve
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 bw "...AGAIN! Give me all that sweet young cream!"
 window hide
 with vpunch
-play sound "sounds/boyorgasm01.mp3"
+play sound "images/sounds/boyorgasm01.mp3"
 mc "UUUH! TOO STRONG!"
 scene wrestlingnew36 with dissolve
 bw "Not too strong for the Black Widow's mouth! Feed me your seed!"
@@ -5288,24 +5359,24 @@ window hide
 with fastflash
 mc "Oh God!"
 scene wrestlingnew37 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 bw "* swallow * Yeah, so tasty..."
 window hide 
 with fastflash
 bw "KEEP CUMMING FOR ME, I'm not DONE with you!"
 scene wrestlingnew38 with dissolve
-play sound "sounds/blow01.mp3"
+play sound "images/sounds/blow01.mp3"
 mc "You're draining me, AAAH!"
 window hide
 with hpunch
 bw " * slurp * Mmmggg..."
 scene wrestlingnew39 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "UUUH, my balls hurt so much..."
 bw "That's the price you pay for LOSING to me, [name]..."
 scene wrestlingnew40 with dissolve
 bw "But here's your reward for being a good boy and cumming SO MUCH for the Black Widow..."
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 bw "Your own tasty SPUNK!"
 mc "Gggg..."
 bw "Now off you go. Don't ever think you can BEAT the Black Widow in SUPER-COMBAT again!"
@@ -5315,3 +5386,535 @@ show screen statscreenicon
 show screen questscreenicon
 stop music
 jump Main
+
+label GymMCLift03:
+hide screen calendar
+hide screen statscreenicon
+hide screen questscreenicon
+$ seengym = True
+scene gymmccurl03start with fade
+mc "I see Superman was here before, he left his own barbells on the bench-press. But I can do it, I can be as STRONG as Superman!"
+if (period == 0 and d10locday <= 4) or (period == 1 and (d10locnight == 3 or d10locnight == 4 or d10locnight == 7)):
+    menu:
+        "Train with thong on":
+            jump GymMCThongLevel03
+        "Go commando and train naked":
+            mc "And since no one is around, I'll go COMMANDO and train NAKED!"
+            jump GymMCLevel03Nude
+
+label GymMCThongLevel03:
+scene mcgymcurllevel03start with dissolve
+if age >= 20:
+    mc "That's it. Massive muscles ready to RUMBLE!"
+if age >= 18 and age <= 19:
+    mc "That's it. Massive teen muscles ready to RUMBLE!"
+window hide
+play channel2 "images/sounds/effort01.mp3"
+show mcgymcurllevel03video
+pause
+mc "Fuck yeah! I'm acing it. A few more reps..."
+window hide
+pause
+stop channel2
+scene mcgymcurllevel03start
+play sound "images/sounds/panting.mp3"
+mc "Gotta go and admire myself in the mirror..."
+scene mclevel03postgym01:
+    subpixel True
+    xpos -0.01 ypos -0.01 zoom 1
+    linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+with dissolve
+$ renpy.pause(1.0, hard='True')
+mc "Look at that PERFECT superhero body... I'm da MAN!"
+scene mclevel03postgym02 with dissolve
+mc "Grrr! Nobody will stand in my way to the TOP!"
+
+if (period == 0 and (d10locday == 5 or d10locday == 6)) or (period == 1 and (d10locnight == 5 or d10locnight == 6)) and  weekimpregnatemilf <= 9:
+    label MILFGymDreams:
+    play music "images/sounds/sexy03.mp3"
+    scene mclevel03postgymcmilf01:
+        subpixel True
+        xpos -0.01 ypos -0.01 zoom 1
+        linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+    with dissolve
+    mc "Can't beat THOSE muscles!"
+    cm "Ooh my, you sure are getting real BIG!" 
+    scene mclevel03postgymcmilf02 with dissolve
+    cm "I can feel every HARD ridge of your muscles..." 
+    mc "Err, Captain MILF?"
+    cm "Fancy posing with me like when you were Super-Hero Level 2? I bet it could be even MORE steamy now that you're level THREE!"
+    scene mclevel03postgymcmilf03 with dissolve
+    cm "Yes, we are ready to FLY! Even if I'll stay on the ground because I am scared of heights."
+    scene mclevel03postgymcmilf04:
+        subpixel True
+        xpos -0.01 ypos -0.01 zoom 1
+        linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+    with dissolve
+    mc "Fearsome superheroes pose number two!"
+    cm "Well, at least fearsome to Super-Villains. We are the GOOD guys, remember?"
+    mc "Right, right..."
+    scene mclevel03postgymcmilf05 with dissolve
+    cm "You wouldn't want to hurt the innocents now would you? You could crush anyone with THESE muscles..."
+    scene mclevel03postgymcmilf06 with dissolve
+    cm "You could... tell me to do anything you wanted. I would have to submit to such MANLINESS..."
+    scene mclevel03postgymcmilf07:
+        subpixel True
+        xpos -0.01 ypos -0.01 zoom 1
+        linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+    with dissolve
+    mc "Err, what are you doing, Carol?"
+    cm "Oh sorry, I thought I heard you order me to get topless..."
+    scene mclevel03postgymcmilf08 with dissolve
+    cm "I thought you simply wanted to see my big sweaty MILF tits after a heavy workout."
+    mc "Err, I mean, yeah, sure, why not."
+    show aiicon:
+        xpos 50 ypos 500
+    show nexticon:
+        xpos 1750 ypos 1020
+    call screen aimilfboob()
+    screen aimilfboob():
+        modal True
+        button:
+            xpos 50
+            ypos 500
+            xysize(200, 60)        
+            action Jump ("AImilfgymlevelboob")
+        button:
+            xpos 1750
+            ypos 1020
+            xysize(150, 60)        
+            action Jump ("AImilfgymlevelboobNext")
+    
+    label AImilfgymlevelboob:    
+    show AImilfgymlevelboobvideo
+    pause
+    hide AImilfgymlevelboobvideo
+    label AImilfgymlevelboobNext:
+    scene mclevel03postgymcmilf09 with dissolve
+    if age >= 20:
+        cm "So you could then imagine how it would feel to have your gigantic cock stuck between these mounds..."
+    if age >= 18 and age <= 19:
+        cm "So you could then imagine how it would feel to have your gigantic teenage cock stuck between these mounds..."
+
+    scene mclevel03postgymcmilf10 with dissolve
+    mc "Oh yeah, I'm totally imagining it right now..."
+    scene mclevel03postgymcmilf11 with dissolve
+    cm "And then my ample titflesh being wrapped around your hard pole..."
+    mc "Oh, damn, if only..."
+    scene mclevel03postgymcmilf10 with dissolve
+    cm "Just imagine it..."
+    play channel2 "images/sounds/wetmassage.mp3"
+    scene mclevel03postgymcmilfboob
+    pause
+    cm "And then feel the pressure of your orgasm building up until you BLAST your seed all over them..."
+    show aiicon:
+        xpos 50 ypos 500
+    show nexticon:
+        xpos 1750 ypos 1020
+    call screen aimilfboobcum()
+    screen aimilfboobcum():
+        modal True
+        button:
+            xpos 50
+            ypos 500
+            xysize(200, 60)        
+            action Jump ("AImilfgymlevelboobcum")
+        button:
+            xpos 1750
+            ypos 1020
+            xysize(150, 60)        
+            action Jump ("AImilfgymlevelboobcumNext")
+    
+    label AImilfgymlevelboobcum: 
+    play sound "images/sounds/boyorgasm01.mp3"
+    show mclevel03postgymcmilf12 behind AImilfgymlevelboobcumvideo
+    show AImilfgymlevelboobcumvideo
+    mc "FUCK, I can artificially and intelligently image this in my mind..."
+    window hide   
+    pause
+    
+    label AImilfgymlevelboobcumNext:
+    scene mclevel03postgymcmilf12 with dissolve
+    play sound "images/sounds/boymoan04.mp3"
+    mc "Oh God, I'm really blasting... In my mind at least..."
+    scene mclevel03postgymcmilf13:
+        subpixel True
+        xpos -0.01 ypos -0.01 zoom 1
+        linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+    with dissolve
+    play sound "images/sounds/slurp.mp3"
+    cm "And I'm really licking your slimy scum. Still in your mind that is."
+    stop music
+
+    $ renpy.end_replay()
+    
+    jump Main
+
+if (period == 0 and d10locday == 7) or (period == 1 and (d10locnight == 9 or d10locnight == 10)):
+    label ReplayWidowNewGym:
+    scene mclevel03postgymwidow01 with dissolve
+    bw "Not bad. For a Level Three Super-hero..."
+    scene mclevel03postgymwidow02:
+        subpixel True
+        xoffset 0 yoffset -1400 
+        linear 8.0 xoffset -50 yoffset 0
+    with dissolve
+    bw "But I've seen bigger muscles. At some other gym."
+    mc "What? You go to another gym???"
+
+    scene mclevel03postgymwidow03 with dissolve
+    bw "Sure, when I want to meet some real MUSCLE STUDS."
+    mc "Hey, I'm a MUSCLE STUD! I'm the ULTIMATE MUSCLE STUD!"
+    bw "You didn't even get HARD while training."
+    
+    if period == 0:
+        scene mclevel03postgymwidow04 with dissolve
+    if period == 1:
+        scene mclevel03postgymwidow04night with dissolve
+    bw "A real muscle stud would show his appreciation for such a PERFECT body such as mine and get HARD."
+
+    scene mclevel03postgymwidow05 with dissolve
+    mc "I..."
+    bw "A REAL muscle stud would simply RIP his thong off with the sheer power of his cock!"
+    
+    scene mclevel03postgymwidow06:
+        subpixel True
+        xpos -0.01 ypos -0.01 zoom 1
+        linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+    with dissolve
+    play sound "images/sounds/ripping.mp3"
+    mc "AAAH! I AM A REAL MUSCLE STUD THEN!!!"
+    play sound "images/sounds/wow.mp3"
+    bw "Wow, you are indeed. That thing has just become so MASSIVE!"
+    scene mclevel03postgymwidow07 with dissolve
+    bw "But that cock of yours is now so big that I'm afraid it is completely useless. Way too big to fit anywhere."
+    mc "What? What do you mean?"
+    
+    scene mcgymwidowwankstart with dissolve
+    bw "There is simply no way I would let you get anywhere near me with that thing."
+    mc "Hey, but I'm your HAREM MASTER may I remind you!"
+    bw "I know. Which I why I'm jerking off your mammoth cock without even first kicking you in the nuts."
+
+    play channel1 "images/sounds/boymoan02.mp3"
+    play channel2 "images/sounds/wank.mp3"
+
+    label GymLevelThreeWidowWankSlowNew:
+    $ mcgymwidowwankfastnew = False
+    hide slower
+    hide faster
+    hide nexticon
+    hide sceneicon
+    hide closer
+    scene mcgymwidowwanksceneslowvideo with fastdissolve
+    $ renpy.pause(1.0, hard='True')
+    show faster:
+        xpos 50 ypos 500
+    show closer:
+        xpos 1700 ypos 500
+    call screen mcgymwidowwankslownew()
+    screen mcgymwidowwankslownew():
+        modal True
+        button:
+            xpos 50
+            ypos 500
+            xysize(200, 60)        
+            action Jump ("GymLevelThreeWidowWankFastNew")
+        button:
+            xpos 1700
+            ypos 500
+            xysize(120, 60)        
+            action Jump ("GymLevelThreeWidowWankPOVSlowNew")
+
+    label GymLevelThreeWidowWankFastNew:
+    hide slower
+    hide faster
+    hide nexticon
+    hide sceneicon
+    hide closer
+    if mcgymwidowwankfastnew == False:
+        bw "It looks like this Level Three mega-cock needs some faster encouragement..."
+        $ mcgymwidowwankfastnew = True
+    scene mcgymwidowwankscenefastvideo with fastdissolve
+    $ renpy.pause(1.0, hard='True')
+    show slower:
+        xpos 50 ypos 500
+    show nexticon:
+        xpos 1750 ypos 1020
+    show closer:
+        xpos 1700 ypos 500
+    call screen mcgymwidowwankfastnew()
+    screen mcgymwidowwankfastnew():
+        modal True
+        button:
+            xpos 50
+            ypos 500
+            xysize(200, 60)        
+            action Jump ("GymLevelThreeWidowWankSlowNew")
+        button:
+            xpos 1700
+            ypos 500
+            xysize(120, 60)        
+            action Jump ("GymLevelThreeWidowWankPOVFastNew")
+        button:
+            xpos 1750
+            ypos 1020
+            xysize(150, 60)        
+            action Jump ("GymLevelThreeWidowWankEndNew")
+
+    label GymLevelThreeWidowWankPOVSlowNew:
+    $ mcgymwidowwankfastnew = False
+    hide slower
+    hide faster
+    hide nexticon
+    hide sceneicon
+    hide closer
+    scene mcgymwidowwankcloseslowvideo with fastdissolve
+    $ renpy.pause(1.0, hard='True')
+    show faster:
+        xpos 50 ypos 500
+    show sceneicon:
+        xpos 1700 ypos 500
+    call screen mcgymwidowwankslowpovnew()
+    screen mcgymwidowwankslowpovnew():
+        modal True
+        button:
+            xpos 50
+            ypos 500
+            xysize(200, 60)        
+            action Jump ("GymLevelThreeWidowWankPOVFastNew")
+        button:
+            xpos 1700
+            ypos 500
+            xysize(150, 60)        
+            action Jump ("GymLevelThreeWidowWankSlowNew")
+
+    label GymLevelThreeWidowWankPOVFastNew:
+    hide slower
+    hide faster
+    hide nexticon
+    hide sceneicon
+    hide closer
+    if mcgymwidowwankfastnew == False:
+        bw "It looks like this Level Three mega-cock needs some faster encouragement..."
+        $ mcgymwidowwankfastnew = True
+    scene mcgymwidowwankclosefastvideo with fastdissolve
+    $ renpy.pause(1.0, hard='True')
+    show slower:
+        xpos 50 ypos 500
+    show nexticon:
+        xpos 1750 ypos 1020
+    show sceneicon:
+        xpos 1700 ypos 500
+    call screen mcgymwidowwankfastpovnew()
+    screen mcgymwidowwankfastpovnew():
+        modal True
+        button:
+            xpos 50
+            ypos 500
+            xysize(200, 60)        
+            action Jump ("GymLevelThreeWidowWankPOVSlowNew")
+        button:
+            xpos 1700
+            ypos 500
+            xysize(150, 60)        
+            action Jump ("GymLevelThreeWidowWankFastNew")
+        button:
+            xpos 1750
+            ypos 1020
+            xysize(150, 60)        
+            action Jump ("GymLevelThreeWidowWankEndNew")
+
+    label GymLevelThreeWidowWankEndNew:
+    hide nexticon
+    hide closer
+    hide sceneicon
+    hide faster
+    hide slower
+    bw "Is this insanely large appendage going to become even MORE USELESS and dump its mighty load [name]?"
+    mc "I...Y..."
+
+    scene mclevel03postgymwidowcum01 with dissolve
+    mc "Please don't stop, please don't stop, I'm so near..."
+    bw "So near what?"
+    play channel1 "images/v031/boyorgasm02.mp3"    
+    mc "I... Uh..."
+    scene mclevel03postgymwidowcum02 with dissolve
+    play channel1 "images/v031/boyorgasm02.mp3"
+    mc "AAAH! I'm cumming!!!!"
+    window hide
+    with hpunch
+    bw "That's so nasty! Wasting perfectly fertile sperm like that!"
+    scene mclevel03postgymwidowcum03:
+        subpixel True
+        xpos -0.01 ypos -0.01 zoom 1
+        linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+    with dissolve
+    mc "But you're the one who made me... AAHHH!.. DO IT!"
+    window hide
+    with fastflash
+    bw "So now you're blaming me for your lack of restraint?"
+ 
+    scene mclevel03postgymwidowcum04 with dissolve
+    mc "RHAAA!!!"
+    window hide
+    with vpunch
+    bw "I'm not responsible for that useless cum missile exploding before reaching target..."
+    scene mclevel03postgymwidowcum05:
+        subpixel True
+        xpos 0.0
+        linear 6.0 xpos -0.1
+    with dissolve
+    bw "You're just spewing and spewing, like you don't care at all about how completely pointless this all is."
+    window hide
+    with fastflash
+    bw "How do you expect to defeat enemies if you come that much so easily?"
+    scene mclevel03postgymwidowcum06 with dissolve
+    stop channel1
+    play sound "images/sounds/panting.mp3"
+    mc "Uh...Uh..."
+    bw "As I thought, this thing came so much, it's totally useless now. Goodbye [name]!"
+
+    $ renpy.end_replay()
+    
+    jump Main
+
+
+scene mclevel03postgym03 with dissolve
+mc "Too bad there's no one around to admire my hot bod but me... * sigh *"
+stop music
+jump Main
+
+label GymMCLevel03Nude:
+scene mcgymcurllevel03nudestart with dissolve
+if age >= 20:
+    mc "That's it. Massive muscles ready to RUMBLE!"
+if age >= 18 and age <= 19:
+    mc "That's it. Massive teen muscles ready to RUMBLE!"
+window hide
+play channel2 "images/sounds/effort01.mp3"
+show mcgymcurllevel03nudevideo
+pause
+mc "I guess I could..."
+window hide
+stop channel2
+show mcgymcurltransitvideo
+$ renpy.pause(1.6, hard='True')
+play channel2 "images/sounds/effort01.mp3"
+hide mcgymcurltransitvideo
+show mcgymcurllevel03hardvideo
+pause
+play sound "images/sounds/panting.mp3"
+mc "Damn it, that was a good workout..."
+scene mclevel03postgymhard01:
+    subpixel True
+    xpos -0.01 ypos -0.01 zoom 1
+    linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+with dissolve
+mc "So ROCK-HARD and so massive... But nobody around to relieve my hard-on."
+stop music
+show screen calendar
+show screen statscreenicon
+show screen questscreenicon
+jump Main
+
+label GymWidowLevel03:
+hide screen calendar
+hide screen statscreenicon
+hide screen questscreenicon
+play music "images/sounds/sexy01.mp3" volume 0.5
+scene compoundgymlevel03widow01 with dissolve
+bw "Oh, it's you. Disrupting my gym training as you so often do."
+scene compoundgymlevel03widow02 with dissolve
+if gymwidowlevelthreetease:
+    menu:
+        "As your Harem Master, I have to make sure you remain in tip-top condition.":
+            jump GymWidowLevelThreeTease
+        "I challenge you in Super-Combat. You AND She-hulk." if wonlevelthreefight == False:
+            scene compoundgymlevel03widow06
+            if wonlevelthreefight == False and lostlevelthreefight == False:
+                bw "Did you hit your head recently? We are sssoo going to kick your ass."
+            if wonlevelthreefight == False and lostlevelthreefight:
+                bw "Did you hit your head recently? We are sssoo going to kick your ass. Again."
+            jump WrestlingLevelThree
+        "I demand my SEX due as the ULTIMATE Super-Combat Superhero." if wonlevelthreefight:
+            scene compoundgymlevel03widow03
+            bw "I... I suppose I will go and fetch Jessica, Harem Master."
+            mc "Good. I'll be waiting in the fighting ring for you two."            
+            jump GymHaremThreesomeLevelThree
+
+label GymWidowLevelThreeTease:
+$ gymwidowlevelthreetease = True
+bw "Oh yeah? So you're not here to just ogle my sumptuous body?"
+scene compoundgymlevel03widow03:
+    subpixel True
+    xpos -0.01 ypos -0.01 zoom 1
+    linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+with dissolve
+mc "Err..."
+scene compoundgymlevel03widow04 with dissolve
+bw "I think you're just hoping for my top to slide above my nipples so you can get a good look at my big round firm tits."    
+mc "What? No, I would never do... err... such a thing."
+scene compoundgymlevel03widow05 with dissolve
+bw "So my tits aren't good enough for you now?"
+mc "It's not fair, I can never win an argument with you. It's always a lose-lose situation, no matter what I say!"
+scene compoundgymlevel03widow06 with dissolve
+bw "That's right. I earnt the top KGB Medal from Colonel Pewtin for my grades in Mental Manipulation. And don't you ever forget THAT."
+stop music
+show screen calendar
+show screen statscreenicon
+show screen questscreenicon
+jump Main
+
+label GymMILFLevel03:
+hide screen calendar
+hide screen statscreenicon
+hide screen questscreenicon
+play music "images/sounds/sexy03.mp3" volume 0.5
+scene compoundgymlevel03milf01 with dissolve
+cm "Hi sweetie. You want to talk to me or you want to watch me lift these EXTRA-heavy dumbbells?"
+mc "They don't look that heavy to be honest Carol. It says \"20 Kgs\" on each of them."
+scene compoundgymlevel03milf02 with dissolve
+cm "Ah yes, but these are in Kryptograms. Which is equal to a gigagram right here on earth."
+mc "Err, so that's a lot or not?"
+scene compoundgymlevel03milfanimclothesstart with dissolve
+cm "It's so many grams, nobody can even count that high. Just watch how my muscles strain when I lift them."
+show compoundgymlevel03milfanimclothesvideo with fastdissolve
+pause
+call screen usepower("usesenses", "Compoundgymlevel03milfNoNude", "Compoundgymlevel03milfNude") with dissolve
+
+label Compoundgymlevel03milfNude:
+window hide
+hide compoundgymlevel03milfanimclothesvideo
+show compoundgymlevel03milfanimnudevideo
+with fastdissolve
+pause
+
+label Compoundgymlevel03milfNoNude:
+cm "Are you seeing this [name]?"
+mc "Seeing what?"
+scene compoundgymlevel03milf04 with dissolve
+cm "Seeing my muscles GROW. I can FEEL them."
+mc "I'm not noticing anything yet. But then again, I am used to my much larger MEGA-MUSCLES."
+scene compoundgymlevel03milf05 with dissolve
+cm "Oh yeah, but shurely, you can't deny these are MEGA FEMALE MUSCLES right?"
+mc "Damn Carol! Ok, yeah, I admit it. You've grown. Suddenly since the last picture I saw of you."
+scene compoundgymlevel03milf06:
+    subpixel True
+    xpos -0.01 ypos -0.01 zoom 1
+    linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+with dissolve
+play sound "images/sounds/femalegrunt01.mp3" volume 0.5
+cm "And now?"
+mc "Even BIGGER! That bicep is MASSIVE!"
+scene compoundgymlevel03milf07 with dissolve
+cm "Unfortunately, it makes me tired real quick. I can't keep it up yet... I have to practice some more my Super-Muscles superpower."
+mc "What? Super-Muscles? I had never heard of it. I reckon I'm already Level 3 in it in any case, so I don't need to train."
+stop music
+show screen calendar
+show screen statscreenicon
+show screen questscreenicon
+jump Main
+
+
+
+

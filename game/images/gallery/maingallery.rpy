@@ -7,12 +7,7 @@ stop sound
 jump MainGallery01
 
 label MainGallery01a:
-hide supergirlmaingallery
-hide ivymaingallery
-hide danimaingallery
-hide cleomaingallery
-hide natalyamaingallery
-hide catwomanmaingallery
+hide meramaingallery
 with moveoutleft
 
 label MainGallery01b:
@@ -25,7 +20,7 @@ hide luthormaingallery
 with moveoutright
 
 label MainGallery01:
-play channel3 "sounds/sexy07.mp3"
+play channel3 "images/sounds/sexy07.mp3"
 scene naughtygallery
 show auditmaingallery at gallerypos01
 show milfmaingallery at gallerypos02
@@ -47,7 +42,7 @@ screen gallerymain():
         xpos 5
         ypos 500
         xysize(25, 40)        
-        action [Hide ("gallerymain01"), Hide ("gallerymain"), Jump ("MainGallery05a")]
+        action [Hide ("gallerymain01"), Hide ("gallerymain"), Jump ("MainGallery06a")]
     button:
         xpos 35
         ypos 100
@@ -117,7 +112,7 @@ stop channel2
 stop music
 stop channel3
 stop sound
-play channel3 "sounds/underworld.mp3"
+play channel3 "images/sounds/underworld.mp3"
 show wangmaingallery at gallerypos01
 show keenmaingallery at gallerypos02
 show frostmaingallery at gallerypos03
@@ -207,7 +202,7 @@ stop channel2
 stop music
 stop channel3
 stop sound
-play channel3 "sounds/coolmusic.mp3"
+play channel3 "images/sounds/coolmusic.mp3"
 scene naughtygallery
 show sawyermaingallery at gallerypos01
 show sophiamaingallery at gallerypos02
@@ -294,7 +289,7 @@ stop channel2
 stop music
 stop channel3
 stop sound
-play channel3 "sounds/coolmusic.mp3"
+play channel3 "images/sounds/coolmusic.mp3"
 scene naughtygallery
 show katemaingallery at gallerypos01
 show skullymaingallery at gallerypos02
@@ -367,12 +362,7 @@ hide scarletmaingallery
 with moveoutleft
 
 label MainGallery05b:
-hide auditmaingallery
-hide milfmaingallery
-hide laramaingallery
-hide powermaingallery
-hide widowmaingallery
-hide wondermaingallery
+hide meramaingallery
 with moveoutright
 
 label MainGallery05:
@@ -381,7 +371,7 @@ stop channel2
 stop music
 stop channel3
 stop sound
-play channel3 "sounds/coolmusic.mp3"
+play channel3 "images/sounds/coolmusic.mp3"
 scene naughtygallery
 show supergirlmaingallery at gallerypos01
 show ivymaingallery at gallerypos02
@@ -442,7 +432,64 @@ screen gallerymain05():
         xpos 1890
         ypos 500
         xysize(25, 40)        
-        action [Hide ("gallerymain04"), Jump ("MainGallery01a")]
+        action [Hide ("gallerymain05"), Jump ("MainGallery06a")]
+
+label MainGallery06a:
+hide supergirlmaingallery
+hide ivymaingallery
+hide danimaingallery
+hide natalyamaingallery
+hide cleomaingallery
+hide catwomanmaingallery
+with moveoutleft
+
+label MainGallery06b:
+hide auditmaingallery
+hide milfmaingallery
+hide laramaingallery
+hide powermaingallery
+hide widowmaingallery
+hide wondermaingallery
+with moveoutright
+
+label MainGallery06:
+stop channel1
+stop channel2
+stop music
+stop channel3
+stop sound
+play channel3 "images/sounds/coolmusic.mp3"
+scene naughtygallery
+show meramaingallery at gallerypos01
+show leftarrow at galleryposleftarrow
+show rightarrow at galleryposrightarrow
+with dissolve
+
+call screen gallerymain06()
+screen gallerymain06():
+    modal True
+    add "icons/returnicon.png"
+    text "{font=Gui/Heroes Legend.ttf}Extra Others{/font}" color "#FF0000" size 50 outlines [(3, "#fff4", 0, 0), (3, "#fff8", 0, 0),  (2, "#fffc", 0, 0)] at gallerytoptext
+    button:
+        xpos 5
+        ypos 500
+        xysize(25, 40)        
+        action [Hide ("gallerymain06"), Jump ("MainGallery05b")]
+    button:
+        xpos 35
+        ypos 100
+        xysize(308, 900)      
+        action [renpy.music.stop, Hide ("gallerymain06"), Jump ("MeraGallery")]
+    button:
+        xpos 1730
+        ypos 1020
+        xysize(145, 40)        
+        action [Hide ("gallerymain"), Jump ("LeaveMainGallery")]
+    button:
+        xpos 1890
+        ypos 500
+        xysize(25, 40)        
+        action [Hide ("gallerymain06"), Jump ("MainGallery01a")]
         
 label LeaveMainGallery:
 stop channel3

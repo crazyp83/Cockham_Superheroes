@@ -1,6 +1,6 @@
 label OfficeCCPD:
 stop music
-play music "sounds/ccpdoffice.mp3"
+play music "images/sounds/ccpdoffice.mp3"
 scene ccpd01
 show ccpd01back
 with fade
@@ -18,9 +18,9 @@ if mission05end and quest06end and mission06 == False and period == 0 and evilne
     show sawyer04 at centerleft
     with fastdissolve
     cs01 "Whatever. The Stallion is hiding his gold in a locked vault. But the CCPD now knows the code to open it."
-    cs01 "It is time to put him OUT OF BUSINESS FOR GOOD! Since his gang of thugs are mainly involved in sex crimes, YOU are to be the superhero speaheading this delicate mission."
+    cs01 "It is time to put him OUT OF BUSINESS FOR GOOD! Since his gang of thugs are mainly involved in sex crimes, YOU are to be the superhero spearheading this delicate mission."
     window hide
-    play sound "sounds/achievement.mp3"
+    play sound "images/sounds/achievement.mp3"
     $ mission06good = True
     $ mission06 = True
     show missionicon06 at poslocation
@@ -99,7 +99,7 @@ if mission01 and mission01end == False and mission01day == 3  and period == 1:
     show sawyer02 at centerleft
     with fastdissolve
     cs01 "It's TOO LATE. Mrs Porker is gone. And you have FAILED YOUR FIRST MISSION."
-    play sound "sounds/losing.mp3"
+    play sound "images/sounds/losing.mp3"
     show missionicon01 at poslocation
     $ renpy.pause(0.5, hard='True')
     show failicon at poswin
@@ -126,7 +126,7 @@ if mission01 and mission01end == False and mission01day >= 4:
     show sawyer03 at centerleft
     with fastdissolve
     cs01 "Go back home. You FAILED that mission. And because of your incompetence, I now have the difficult duty of liaising with the Bureau f95 Mods to clean up YOUR MESS."
-    play sound "sounds/losing.mp3"
+    play sound "images/sounds/losing.mp3"
     show missionicon01 at poslocation
     $ renpy.pause(0.5, hard='True')
     show failicon at poswin
@@ -166,8 +166,8 @@ if mission04 and mission04end and mission04debrief == False and toldmilfmission0
     hide sawyer02
     show sawyer04 at centerleft
     with fastdissolve
-    cs01 "That's what I would have liked to find out from you. She's recovering in hospital right now. Fortunately, no further patients have been admitted. Therefore, I consider this case CLOSED. Unexplainably.."
-    play sound "sounds/winning.mp3"
+    cs01 "That's what I would have liked to find out from you. She's recovering in hospital right now. Fortunately, no further patients have been admitted. Therefore, I consider this case CLOSED. Unexplicably..."
+    play sound "images/sounds/winning.mp3"
     show missionicon04 at poslocation
     $ renpy.pause(0.5, hard='True')
     show winicon at poswin
@@ -201,8 +201,8 @@ if mission04 and mission04end and mission04debrief == False and toldmilfmission0
     hide sawyer02
     show sawyer04 at centerleft
     with fastdissolve
-    cs01 "I didn't accuse you of anything, [hero]... Anyway, she's recovering in hospital right now. And no further patients have been admitted. Therefore, I consider this case CLOSED. Unexplainably.."
-    play sound "sounds/winning.mp3"
+    cs01 "I didn't accuse you of anything, [hero]... Anyway, she's recovering in hospital right now. And no further patients have been admitted. Therefore, I consider this case CLOSED. Unexplicably..."
+    play sound "images/sounds/winning.mp3"
     show missionicon04 at poslocation
     $ renpy.pause(0.5, hard='True')
     show winicon at poswin
@@ -236,7 +236,7 @@ if  mission06 and mission06end == False and mission06good and mission06day >= 4:
     show sawyer04 at centerleft
     with fastdissolve
     cs01 "What DIDN'T you do is the correct question. And the answer is NOTHING! The Stallion still rules the Narrows and we are back to SQUARE ONE because of your INCOMPETENCE!"
-    play sound "sounds/losing.mp3"
+    play sound "images/sounds/losing.mp3"
     show missionicon06 at poslocation
     $ renpy.pause(0.5, hard='True')
     show failicon at poswin
@@ -259,7 +259,7 @@ if  mission06 and mission06end == False and mission06good:
 if mission06end and mission06win and mission06good and toldmission06good == False:
     $ toldmission06good = True
     show sawyereyeblink at centerleft with dissolve
-    cs01 "Ah, there you are. THe HERO who unthroned the Stallion!"
+    cs01 "Ah, there you are. The HERO who unthroned the Stallion!"
     call Good from _call_Good_12
     mc "I did it with my SUPER-COCK. Please tell the media about that crucial detail."
     hide sawyereyeblink
@@ -377,7 +377,7 @@ menu:
         show sawyereyeblink at centerleft
         with fastdissolve                
         cs01 "Maybe you underestimate him then. He's very useful to the CCPD."
-        mc " * Damn it. This is almost non-sexual NTR. Almost. *"
+        mc "* Damn it. This is almost non-sexual NTR. Almost. *"
         jump CCPDDialogue
     "What can you tell me about Harley Quiff?":
         hide sawyereyeblink
@@ -444,7 +444,7 @@ stop music
 scene sophiaoffice08 with dissolve
 cs01 "Just sit here, I won't take long."
 scene sawyerstrip01 with fade
-play music "sounds/sexy03.mp3"
+play music "images/sounds/sexy03.mp3"
 mc "* Oooh, she's getting undressed behind that curtain. Pity I can't see through it properly. *"
 if mcsenses >= 1:
     call screen usepower("usesenses", "CopCurtainb", "CopCurtainNakedb") with dissolve
@@ -496,12 +496,12 @@ scene sawyerprefoot02 with dissolve
 cs02 "Since... you deserve a PUNISHMENT for the crime of \"Misuse of Superpowers\"!"
 mc "Uh oh..."
 cs02 "Get on your knees and lick my feet!"
-play channel1 "sounds/sexy03.mp3"
+play channel1 "images/sounds/sexy03.mp3"
 scene sawyerprefoot03 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 cs02 "A bit higher now. While I tame that hard BEAST of yours..."
 scene sawyerprefoot04 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 cs02 "That's good... You like my fishnet stockings, don't you, naughty boy?"
 mc "Yes, Captain Sawyer."
 if age >= 20:
@@ -509,7 +509,7 @@ if age >= 20:
 if age >= 18 or age <= 19:
     cs02 "It's time to take the edge off your donkey-dick then. Lie against the sofa on the floor and let my FEET work that giant teeenage meat!"
 show sawyerfootslowstart
-play channel2 "sounds/wank.mp3"
+play channel2 "images/sounds/wank.mp3"
 scene sawyerfootslowvideo with dissolve
 window hide
 $ renpy.pause(3.0, hard='True')
@@ -531,7 +531,7 @@ with dissolve
 cs02 "Ooh yeah, you're real close, you're spattering pre-cum all over the pl..."
 scene sawyerfootcum02 with dissolve
 stop channel2
-play channel2 "sounds/boyorgasm01.mp3"
+play channel2 "images/sounds/boyorgasm01.mp3"
 mc "AAAAH!"
 window hide
 with fastflash
@@ -547,7 +547,7 @@ cs02 "YES IT IS! This is what happens when you MISUSE YOUR SUPERPOWERS!"
 stop channel1
 stop channel2
 scene sawyerfootcum04 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Aaah... I came too much..."
 cs02 "And now you're TIRED and USELESS. So much for that so-called Super-Studliness Captain MILF warned me about. My FEET defeated YOUR superpower!"
 scene sawyerfootcum05 with dissolve
@@ -563,7 +563,7 @@ hide screen statscreenicon
 hide screen questscreenicon
 scene sophiaoffice08 with fade
 cs01 "You know the drill. Sit here and wait for me as I change into my PUNISHMENT outfit!"
-play channel1 "sounds/sexy03.mp3"
+play channel1 "images/sounds/sexy03.mp3"
 scene sawyerstrip02b with dissolve
 mc "She's teasing me... Into being a very naughty boy!"
 scene sawyerstrip06b with dissolve
@@ -573,10 +573,10 @@ cs02 "THIS THING... should be INSIDE your thong and not sticking out ROCK-HARD l
 mc "Uh oh... What's the sentence, Officer?"
 cs02 "You are condemned to... getting down on your knees and licking my feet!"
 scene sawyerprefoot03 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 cs02 "A bit higher now. While I tame that hard BEAST of yours..."
 scene sawyerprefoot04 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 cs02 "That's good... You like my fishnet stockings, don't you, naughty boy?"
 mc "Yes, Captain Sawyer."
 if age >= 20:
@@ -584,7 +584,7 @@ if age >= 20:
 if age >= 18 and age <= 19:
     cs02 "It's time to take the edge off your donkey-dick then. Lie against the sofa on the floor and let my FEET work that giant teeenage meat!"
 show sawyerfootslowstart
-play channel2 "sounds/wank.mp3"
+play channel2 "images/sounds/wank.mp3"
 scene sawyerfootslowvideo with dissolve
 window hide
 $ renpy.pause(3.0, hard='True')
@@ -606,7 +606,7 @@ with dissolve
 cs02 "Ooh yeah, you're real close, you're spattering pre-cum all over the pl..."
 scene sawyerfootcum02 with dissolve
 stop channel2
-play channel2 "sounds/boyorgasm01.mp3"
+play channel2 "images/sounds/boyorgasm01.mp3"
 mc "AAAAH!"
 window hide
 with fastflash
@@ -622,7 +622,7 @@ cs02 "YES IT IS! This is what happens when you MISUSE YOUR SUPERPOWERS!"
 stop channel1
 stop channel2
 scene sawyerfootcum04 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Aaah... I came too much..."
 cs02 "My FEET have once again defeated YOUR superhero boycock!"
 scene sawyerfootcum05 with dissolve
@@ -637,7 +637,7 @@ hide screen calendar
 hide screen statscreenicon
 hide screen questscreenicon
 stop music
-play music "sounds/sexy02.mp3"
+play music "images/sounds/sexy02.mp3"
 scene sawyerprelick01 with fade
 cs01 "I suppose you want me to help you get a hardon?"
 mc "That would help. Sexual intercourse is best with a HARD dick."
@@ -667,7 +667,7 @@ pause
 mc "Yeah, I know that."
 cs01 "And I see that your cock is now ROCK-HARD."
 scene sawyerprelick05 with dissolve
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 cs01 "I can feel it pushing against my back... It's so amazingly HUGE!"
 if age >= 20:
     mc "Yep, eighteen inches of SUPER-HERO COCK right there for you, Captain Sawyer..."
@@ -679,7 +679,7 @@ cs01 "You simply can't concentrate on the job with a hardon THAT MASSIVE, can yo
 mc "It's true, you need to..."
 scene sawyerprelick07 with dissolve
 cs01 "I'm gonna hold this monster tight while I slowly lick the whole shaft to a mighty explosion!"
-play channel1 "sounds/lick01.ogg"
+play channel1 "images/sounds/lick01.ogg"
 label SawyerLickSlow:
 window hide
 $ sawyerlickfast = False
@@ -843,11 +843,11 @@ hide sceneicon
 hide pov
 mc "Oh God, oh..."
 scene sawyerlickcum01 with dissolve
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 cs01 "You're leaking pre-slime like a faucet! That means you're about to bust your nut!"
 scene sawyerlickcum02 with dissolve
 stop channel1
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 mc "AAAH!"
 window hide
 with hpunch
@@ -872,17 +872,17 @@ with hpunch
 mc "AAAH, AAAAH!"
 scene sawyerlickcum05 with dissolve
 stop channel1
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 cs01 "Mmmh, it's so thick and chunky. And there's so much of it..."
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 cs01 "I've defeated your mighty cock once ag..."
 scene sawyerprefuck01 with dissolve
-play sound "sounds/gasp.mp3"
+play sound "images/sounds/gasp.mp3"
 mc "No you haven't! I'm only just STARTING to have fun!"
 cs01 "What? You're... LIFTING ME UP WITH YOUR COCK???"
 mc "That's right, and I'm going to pound your pussy against the wall now!"
 scene sawyerprefuck02 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 mc "So let me help you get these panties down..."
 scene sawyerprefuck03 with dissolve
 cs01 "You're so... ROUGH. You're gonna fuck my poor pussy while I'm still CAKED in your cum?"
@@ -894,7 +894,7 @@ cs01 "Fine, get on with it, just FUCK M..."
 hide sawyerprefuck04
 show sawyerprefuck05
 with fastdissolve
-play sound "sounds/spanking.mp3"
+play sound "images/sounds/spanking.mp3"
 mc "Shut up and let me do the talking!"
 hide sawyerprefuck05
 show sawyerprefuck04
@@ -903,7 +903,7 @@ cs01 "Ouch! Why did you do that..."
 hide sawyerprefuck04
 show sawyerprefuck05
 with fastdissolve
-play sound "sounds/spanking.mp3"
+play sound "images/sounds/spanking.mp3"
 cs01 "AAAH! I'm at your service!"
 scene sawyerprefuck06 with dissolve
 mc "Good, now let's start the FUCKING!"
@@ -920,7 +920,7 @@ show sawyerwallslowvideo behind sawyerwallpovslowvideo
 show sawyerwallslowvideo behind sawyerwallfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex05.mp3"
+play channel1 "images/sounds/womansex05.mp3"
 hide sawyerwallfastvideo
 hide sawyerwallpovslowvideo
 show sawyerfuckbackground at sawyerstreetbackground behind sawyerwallslowvideo
@@ -959,7 +959,7 @@ show sawyerwallpovslowvideo behind sawyerwallpovfastvideo
 show sawyerwallpovslowvideo behind sawyerfuckbackground
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex05.mp3"
+play channel1 "images/sounds/womansex05.mp3"
 hide sawyerfuckbackground
 hide sawyerwallslowvideo
 hide sawyerwallpovfastvideo
@@ -1001,7 +1001,7 @@ show sawyerwallfastvideo behind sawyerwallpovfastvideo
 show sawyerwallfastvideo behind sawyerwallslowvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 hide sawyerwallslowvideo
 hide sawyerwallpovfastvideo
 show sawyerfuckbackground at sawyerstreetbackgroundb behind sawyerwallfastvideo
@@ -1047,7 +1047,7 @@ show sawyerwallpovfastvideo behind sawyerwallpovslowvideo
 show sawyerwallpovfastvideo behind sawyerfuckbackground
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 hide sawyerfuckbackground
 hide sawyerwallfastvideo
 hide sawyerwallpovslowvideo
@@ -1083,55 +1083,55 @@ hide faster
 hide slower
 hide sceneicon
 hide pov
-cs01 "You're TEARING my pussy apart, please just me give your seed, I WANT IT!"
+cs01 "You're TEARING my pussy apart, please just give me your seed, I WANT IT!"
 stop channel1
 scene wallsawyercum01 with dissolve
-play channel1 "v031/boyorgasm02.mp3"
-play channel2 "sounds/splooge02.mp3"
+play channel1 "images/v031/boyorgasm02.mp3"
+play channel2 "images/sounds/splooge02.mp3"
 mc "Fuck, OH, here it comes!"
 window hide
 with fastflash
 cs01 "I can take your load, I can tak..."
 scene wallsawyercum02 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 cs01 "...AAAAH, I'm cumming!"
 window hide
 with hpunch
 mc "I'm gonna FLOOD your insides Maggie, RHAAA!"
 scene wallsawyercum03 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 cs01 "You're pumping so much cum, I can't believe it!"
 window hide
 with hpunch
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 cs01 "Show me what a STUD you are, pull it out and douse my back with your mighty spunk!"
 scene wallsawyercum04 with dissolve
 stop channel2
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 mc "AAAAH, FUCK!"
 window hide
 with fastflash
 cs01 "That's it, EMPTY YOUR BALLS ON ME, AAAH!" 
 scene wallsawyercum05 with dissolve
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 cs01 "Oh my God, you're just a CUM MACHINE!"
 window hide
 with hpunch
-play sound "sounds/splat.ogg"
+play sound "images/sounds/splat.ogg"
 mc "Y...YES, RHAAA! A little bit more..."
 scene wallsawyercum06 with dissolve
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 cs01 "STILL?"
 window hide
 with fastflash
 mc "Fuck yeah, AAAH!"
 scene wallsawyercum07 with dissolve
 stop channel1
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Phew..."
 cs01 "You've made such a mess... I'm gonna have to call Sergeant Dani to help me clean all this nasty [age]yo spunk..."
 mc "Oooh, can I watch?"
-cs01 "NO! Go back to your compound and be READY to be be a superhero at last!"
+cs01 "NO! Go back to your compound and be READY to be a superhero at last!"
 show screen calendar
 show screen statscreenicon
 show screen questscreenicon
@@ -1144,7 +1144,7 @@ mc "Captain MILF told me I shouldn't be concerned with such petty crime or I'd d
 hide sawyereyeblink
 show sawyer04 at centerleft
 with fastdissolve
-cs01 "I understand, But the Bureau f95, the Cockham branch of the FBI, has specifically requested your help on the matter."
+cs01 "I understand, but the Bureau f95, the Cockham branch of the FBI, has specifically requested your help on the matter."
 hide sawyer04
 show sawyer05 at centerleft
 with fastdissolve
@@ -1160,7 +1160,7 @@ with fastdissolve
 cs01 "That's the name they give to their elite team. When they show up, things can turn ugly real quick. So, do you accept?"
 mc "I suppose I could make an exception. If it's for the Bureau f95. So this is a mission, right? With a time-limit?"
 window hide
-play sound "sounds/achievement.mp3"
+play sound "images/sounds/achievement.mp3"
 $ mission01 = True
 show missionicon01 at poslocation
 $ renpy.pause(0.5, hard=True)
@@ -1211,7 +1211,7 @@ mc "What? Doesn't anybody trust me in this town?"
 cs01 "Apparently not. Let me get dressed for outdoors duties and let's go. Just sit here, I won't take long."
 
 scene sawyerstrip01 with fade
-play music "sounds/sexy03.mp3"
+play music "images/sounds/sexy03.mp3"
 mc "* Oooh, she's getting undressed behind that curtain. Pity I can't see through it properly. *"
 if mcsenses >= 1:
     call screen usepower("usesenses", "CopCurtain", "CopCurtainNaked") with dissolve
@@ -1232,7 +1232,7 @@ scene sawyerstripend with dissolve
 cs02 "So, are you ready for your first assignment, [hero]?"
 mc "Sure, Captain Sawyer. The Cockham League of Justice will prevail!"
 scene sawyerprefoot00 with dissolve
-play sound "sounds/dispatch.mp3"
+play sound "images/sounds/dispatch.mp3"
 cs02 "Tell Mrs Porker we are good to go."
 jump Mision01Alley
 
@@ -1256,19 +1256,19 @@ scene sawyerprefoot01 with dissolve
 mc "Err... Sorry, I couldn't help it... Your body... It's so HOT!"
 cs02 "Is that so? Well, we can't go out with your giant cock sticking out like that for all to see. So I'm cancelling the mission for today."
 scene sawyerprefoot00 with dissolve
-play sound "sounds/dispatch.mp3"
+play sound "images/sounds/dispatch.mp3"
 cs02 "Chief Sawyer here. Tell Mrs Porker to come back tomorrow with apologies from the CCPD."
 scene sawyerprefoot02 with dissolve
 stop sound
 cs02 "As for you... you deserve a PUNISHMENT for the crime of \"Misuse of Superpowers\"!"
 mc "Uh oh..."
 cs02 "Get on your knees and lick my feet!"
-play channel1 "sounds/sexy03.mp3"
+play channel1 "images/sounds/sexy03.mp3"
 scene sawyerprefoot03 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 cs02 "A bit higher now. While I tame that hard BEAST of yours..."
 scene sawyerprefoot04 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 cs02 "That's good... You like my fishnet stockings, don't you, naughty boy?"
 mc "Yes, Captain Sawyer."
 if age >= 20:
@@ -1276,7 +1276,7 @@ if age >= 20:
 if age >= 18 and age <= 19:
     cs02 "It's time to take the edge off your donkey-dick then. Lie against the sofa on the floor and let my FEET work that giant teeenage meat!"
 show sawyerfootslowstart
-play channel2 "sounds/wank.mp3"
+play channel2 "images/sounds/wank.mp3"
 scene sawyerfootslowvideo with dissolve
 window hide
 $ renpy.pause(3.0, hard='True')
@@ -1298,7 +1298,7 @@ with dissolve
 cs02 "Ooh yeah, you're real close, you're spattering pre-cum all over the pl..."
 scene sawyerfootcum02 with dissolve
 stop channel2
-play channel2 "sounds/boyorgasm01.mp3"
+play channel2 "images/sounds/boyorgasm01.mp3"
 mc "AAAAH!"
 window hide
 with fastflash
@@ -1314,7 +1314,7 @@ cs02 "YES IT IS! This is what happens when you MISUSE YOUR SUPERPOWERS!"
 stop channel1
 stop channel2
 scene sawyerfootcum04 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Aaah... I came too much..."
 cs02 "And now you're TIRED and USELESS. So much for that so-called Super-Studliness Captain MILF warned me about. My FEET defeated YOUR superpower!"
 scene sawyerfootcum05 with dissolve
@@ -1324,7 +1324,7 @@ cs02 "GET OUT OF MY OFFICE!"
 jump Main
 
 label Mision01Alley:
-play music "sounds/covertmusic.mp3"
+play music "images/sounds/covertmusic.mp3"
 scene prealley01 with fade
 so "It was right here... I remember it vividly."
 cs02 "I'll go and look for clues in the neighborhood while you try and figure out what happened."
@@ -1344,7 +1344,7 @@ so "Uuuh... He pushed two thick fingers between my moist pussylips..."
 scene prealley06 with dissolve
 so "...And then he wriggled them around..."
 scene prealley07 with dissolve
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 so "Aaah..."
 scene prealley08 with dissolve
 cs02 "What the hell are you doing?"
@@ -1360,7 +1360,7 @@ cs02 "A notice was posted by the gang led by Samson Goldcock and states that thi
 mc "Oh yeah, that guy, he's in my blue folder. Then I shall confront him. Where does he live do you know?"
 cs02 "Yes, the CCPD is aware of his current whereabouts. In a warehouse in Golden Row."
 window hide
-play sound "sounds/skill.mp3"
+play sound "images/sounds/skill.mp3"
 show locationstallion at poslocation
 $ renpy.pause(0.5, hard=True)
 $ locstallion = True
@@ -1374,7 +1374,7 @@ stop music
 
 label Stallion01:
 scene stallionbase01 with fade
-play music "sounds/stallionmusic.mp3"
+play music "images/sounds/stallionmusic.mp3"
 show blackwigglevideo with moveinright
 pause
 mc "Hey, stop that, I need to interrogate Samson Goldcock!"
@@ -1439,7 +1439,7 @@ so " *sigh* "
 scene sophiaoffice07 with dissolve
 cs01 "I suppose it can be done. Hopefully, they'll be there again, like they were on both previous occasions. Let's head there straight away to set this up."
 
-play channel1 "sounds/suspense.mp3"
+play channel1 "images/sounds/suspense.mp3"
 scene alley01:
     subpixel True
     xpos 0.0
@@ -1484,7 +1484,7 @@ if mccombat >= 1:
 
 label SophiaNoAgility:
 scene alley10 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 cw "Miaow!"
 so "It's Catwoman!"
 scene alley12 with dissolve
@@ -1492,14 +1492,14 @@ mc "I've got that one now, he won't escape this time!"
 scene alley11 with dissolve
 so "Yeah, thanks to Catwoman..."
 scene alley13 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 so "Look at that cat ninja kick, she's just AMAZING!"
 scene alley17 with dissolve
 mc "And now I have them both! The Cockham League of Justice has prevailed!"
 so "Again, thanks to Catwoman... She got both thugs while you just watched."
 cs02 "I'll take it from here, you have successfully completed this mission. Thanks entirely to Catwoman."
 window hide
-play sound "sounds/winning.mp3"
+play sound "images/sounds/winning.mp3"
 show missionicon01 at poslocation
 $ renpy.pause(0.5, hard='True')
 show winicon at poswin
@@ -1512,7 +1512,7 @@ if maybecombat:
 if maybecombat == False:
     $ usedagility += 1
 scene alley15 with dissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 mc "Got you!"
 call Good from _call_Good_13
 $ mission01dream = 1
@@ -1522,15 +1522,15 @@ if mcagility >= 1:
 if mccombat >= 1:
     so "You're sssoo combative, Mister [hero]! But what about the other big bad thug?"
 scene alley16 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 cw "Miaow!"
 so "It's Catwoman!"
 scene alley17 with dissolve
 mc "Thanks to ME, the Cockham League of Justice has prevailed!"
-so "And Catwoman, she got one the thugs actually."
+so "And Catwoman, she got one of the thugs actually."
 cs02 "I'll take it from here, you have successfully completed this mission."
 window hide
-play sound "sounds/winning.mp3"
+play sound "images/sounds/winning.mp3"
 show missionicon01 at poslocation
 $ renpy.pause(0.5, hard='True')
 show winicon at poswin
@@ -1585,7 +1585,7 @@ $ usedseduction += 1
 hide screen calendar
 hide screen statscreenicon
 hide screen questscreenicon
-play channel1 "sounds/sexy02.mp3"
+play channel1 "images/sounds/sexy02.mp3"
 mc "You can call me [name]... Sophia."
 so "Ooh, well thank you then... [name]."
 scene sophiaprefuck02 with dissolve
@@ -1600,27 +1600,27 @@ so "One of the thugs pulled his great big cock and started slapping my arse with
 scene sophiaprefuck06 with dissolve
 mc "I see, did he leave a bruise on it?"
 scene sophiaprefuck07 with fastdissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 so "AAh, y.. yes, but his dong was not as HEAVY and POWERFUL as yours... [name]..."
 scene sophiaprefuck06 with dissolve
 mc "So I won't slap you TOO hard then."
 scene sophiaprefuck07 with fastdissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 $ renpy.pause(0.8, hard='True')
 scene sophiaprefuck06 with fastdissolve
 $ renpy.pause(0.5, hard='True')
 scene sophiaprefuck07 with fastdissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 $ renpy.pause(0.8, hard='True')
 scene sophiaprefuck06 with fastdissolve
 $ renpy.pause(0.5, hard='True')
 scene sophiaprefuck07 with fastdissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 $ renpy.pause(0.8, hard='True')
 scene sophiaprefuck06 with fastdissolve
 $ renpy.pause(0.5, hard='True')
 scene sophiaprefuck07 with fastdissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 $ renpy.pause(0.8, hard='True')
 so "Mmmh, the sound of your fat donkey-dick slapping against my slutty buttocks is making me so wet..."
 if age >= 20:
@@ -1630,11 +1630,11 @@ if age >= 18 and age <=19:
 scene sophiaprefuck08 with fastdissolve
 mc "Let's see if it will fit first... Your pussy looks VERY tight."
 so "That's because it's never been STRETCHED by my pindick hubby... Just PUSH IT IN, I can take it, Officer [hero]!"
-play sound "sounds/whoosh.mp3"
+play sound "images/sounds/whoosh.mp3"
 scene sophiaprefuck09 with fastdissolve
 mc "Damn, your pussy really wanted that dick..."
 so "Yes it did, Mister Officer [hero]... Now fuck me nice and slow with your giant boycock."
-play channel2 "sounds/womansex01.mp3"
+play channel2 "images/sounds/womansex01.mp3"
 show sophiaslowvideo with dissolve
 window hide
 $ renpy.pause(3.0, hard='True')
@@ -1651,7 +1651,7 @@ if age >= 20:
 if age >= 18 and age <= 19:
     so "Please POUND ME WITH YOUR FIFTEEN INCHES OF TEENAGE MONSTER MEAT!"
 stop channel2
-play channel2 "sounds/pounding.ogg"
+play channel2 "images/sounds/pounding.ogg"
 show sophiafastvideo with dissolve
 pause
 so "Are you going to pump my pussy full of yummy cum? Like that thug did...?"
@@ -1659,11 +1659,11 @@ mc "I'm gonna WHITEWASH his load with mine, Mrs Porker!"
 $ renpy.pause(2.0, hard='True')
 stop channel2
 scene sophiafuckcum01 with dissolve
-play music "sounds/splooge02.mp3"
+play music "images/sounds/splooge02.mp3"
 mc "AAAH, here it comes!"
 window hide
 with fastflash
-play sound "sounds/womancum01.mp3"
+play sound "images/sounds/womancum01.mp3"
 so "Oooh, your monster shots are making me cum too!"
 scene sophiafuckcum02 with dissolve
 so "You're cumming so much!"
@@ -1676,9 +1676,9 @@ window hide
 with fastflash
 so "Oooh, Mister [hero], I'm BLOATED with your scalding cream!"
 stop music
-play music "sounds/boyorgasm01.mp3"
+play music "images/sounds/boyorgasm01.mp3"
 scene sophiafuckcum04 with dissolve
-mc "Then I'l come the rest all over your back, RHOAR!"
+mc "Then I'll come the rest all over your back, RHOAR!"
 window hide
 with fastflash
 so "AAAH!... Your shots are so HOT and POWERFUL, [name]!"
@@ -1695,7 +1695,7 @@ with fastflash
 so "So ssooo much young cum!"
 stop music
 scene sophiafuckcum06 with fade
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 so "You... came more than my husband in ALL our years of marriage... Oooh, how am I going to explain all that smelly spunk on me when I get home?"
 stop channel1
 scene sophiafuckcum07 with dissolve
@@ -1724,7 +1724,7 @@ show screen questscreenicon
 jump Main
     
 label Mission02:
-play music "sounds/ccpdoffice.mp3"
+play music "images/sounds/ccpdoffice.mp3"
 scene ccpd01
 show ccpd01back
 with fade
@@ -1739,7 +1739,7 @@ mc "Well, she's gonna escape anyway, so what's the point?"
 hide sawyer04
 show sawyer02 at midright
 with fastdissolve
-cs01 "Not THIS time. We have built a special telephatic wave-proof cell to stop her from using her Super-Seduction powers."
+cs01 "Not THIS time. We have built a special telepathic wave-proof cell to stop her from using her Super-Seduction powers."
 hide sawyer02
 show sawyer03 at midright
 with fastdissolve
@@ -1770,7 +1770,7 @@ window hide
 hide sawyer04 with moveoutright
 $ mission02 = True
 window hide
-play sound "sounds/achievement.mp3"
+play sound "images/sounds/achievement.mp3"
 show missionicon02 at poslocation
 $ renpy.pause(0.5, hard=True)
 show textmission02 at posmissiontext
@@ -1780,7 +1780,7 @@ show dani03 at left
 with fastdissolve
 da "I guess it's just you and me against Sexy Luthor now, [hero]. Come, I'll take you to her special cell."
 stop music
-play music "sounds/covertmusic.mp3"
+play music "images/sounds/covertmusic.mp3"
 hide screen calendar
 hide screen statscreenicon
 hide screen questscreenicon
@@ -1820,7 +1820,7 @@ scene luthorcase09:
     xpos 0.0
     linear 4.0 xpos -0.1
 with dissolve
-play sound "sounds/radiation02.mp3"
+play sound "images/sounds/radiation02.mp3"
 lu "Dani, why don't you share that lovely pizza with me?..."
 da "What? Oh, thanks for offering, I'm starving!"
 mc "It's a ruse, GET OUT OF THERE RIGHT NOW!"
@@ -1830,7 +1830,7 @@ lu "I think we would be more comfortable WITHOUT clothes, don't you agree, Dani?
 da "Y...Yes, I agree. Let me take my skirt off. And my shirt."
 mc "Uh oh, full lesbian seduction ahead..."
 stop music
-play music "sounds/sexy04.mp3"
+play music "images/sounds/sexy04.mp3"
 scene luthorcase11 with dissolve
 lu "Now, Dani. I have something that I would like you to taste for me... Something much TASTIER than that pizza..."
 da "What is it?"
@@ -1842,8 +1842,8 @@ lu "Too bad, your loss... Dani here is going to really ENJOY herself, I can guar
 scene luthorcase13 with dissolve
 lu "You'll see, Dani, it's the tastiest pussy in town!"
 mc "Damn, what should I do? Except watch obviously... And think later."
-play channel1 "sounds/lick01.ogg"
-play channel2 "sounds/moan02.mp3"
+play channel1 "images/sounds/lick01.ogg"
+play channel2 "images/sounds/moan02.mp3"
 scene luthorlickcasevideo with dissolve
 pause
 mc "Make her cum with your tongue, Dani! She might get tired..."
@@ -1852,14 +1852,14 @@ scene luthorcasepostlick01 with dissolve
 lu "Right there, just right... th..."
 scene luthorcasepostlick02 with dissolve
 stop channel1
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 lu "AAAH, I'm CUMMING!"
 window hide
 with fastflash
 mc "Great, you did it, Dani!"
 scene luthorcasepostlick03 with dissolve
 stop channel2
-play sound "sounds/womancum01.mp3"
+play sound "images/sounds/womancum01.mp3"
 lu "UUUUUHH!!!!"
 window hide
 with fastflash
@@ -1871,12 +1871,12 @@ mc "I can't let you do that!"
 lu "Oh well, I guess you'll just have to enter my cell and try and stop me then..."
 mc "Damn you, Sexy Luthor, DAMN YOUR EVIL GENIUS!"
 scene luthorcase15 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 lu "Oh yeah, keep going, lick my cunt until you PASS OUT!"
 scene luthorcase16 with dissolve
 mc "That's it, I have to intervene or poor Sergeant Dani will turn into a pussy-licking zombie!"
 scene luthorcase17 with dissolve
-play sound "sounds/radiation02.mp3"
+play sound "images/sounds/radiation02.mp3"
 lu "Why don't you join us, [hero]? I'm sure you want some of THAT pussy too, don't you?"
 mc "Y...Yes, YES I WANT THAT SEXY PUSSY!"
 stop sound
@@ -1892,14 +1892,14 @@ lu "Are you ready to handle MY PUSSY, [hero]?"
 mc "Of course, Sexy Luthor, anything for YOU!"
 lu "Then get on your knees and show me how you worship it."
 scene luthorcase21 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 lu "That's nice... You're a natural, despite your age... Let's see how expert your giant cock is now!"
 scene luthorcase22 with dissolve
 lu "Damn boy, I've never felt such a heavy piece of equipment..."
 scene luthorcase23 with dissolve
-play sound "sounds/womangroan.mp3"
+play sound "images/sounds/womangroan.mp3"
 lu "But Sexy Luthor is up to the challenge! I'm going to FUCK this dong into OBLIVION!"
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 window hide
 
 label LuthorCaseFuck:
@@ -1967,22 +1967,22 @@ scene luthorcasefuckcum01 with dissolve
 hide luthorfuckcasevideo
 hide luthorfuckcasepussyvideo
 stop channel1
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 mc "And I'm gonna pump you FULL! RHAAA!"
 window hide
 with fastflash
 lu "A challenge, boy?"
 scene luthorcasefuckcum02 with dissolve
 stop channel1
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 lu "Here, challenge THAT!"
 window hide
 with fastflash
-play channel1 "sounds/splooge02.mp3"
+play channel1 "images/sounds/splooge02.mp3"
 mc "Oh FUCK, AAAH!"
 scene luthorcasefuckcum03 with dissolve
 stop sound
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 lu "You're BLOATING my insides with your MASSIVE pellets of young cum!"
 window hide
 with fastflash
@@ -1992,11 +1992,11 @@ scene luthorcasefuckcum04 with dissolve
 lu "I can't believe you're STILL spewing such FAT WADS!"
 window hide
 with fastflash
-mc "Your sexy pussy is making cum non-stop, AAH!"
+mc "Your sexy pussy is making me cum non-stop, AAH!"
 scene luthorcase25 with dissolve
 stop sound
 stop channel1
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 lu "Finally... You are true to your reputation, [hero]. What a cock... And it looks like it's still raring to go?"
 mc "Yeah, SEXY PUSSY. NEED MORE SEXY PUSSY!"
 lu "Well, I would love to hang around and have some fun all together, but I need to go... But why don't you two stay behind and get to know each other better?"
@@ -2009,18 +2009,18 @@ da "Up my ass? But... His cock is too big for that!"
 lu "Don't worry Dani, YOU will enjoy it too!"
 scene luthorcase28 with dissolve
 lu "Make her nice and wet [hero], she's going to need it..."
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 scene luthorcase29 with dissolve
-play sound "sounds/radiation02.mp3"
+play sound "images/sounds/radiation02.mp3"
 lu "And now I'll make sure that you'll be so taken by your lovemaking that you won't bother raising the alarm for a while..."
 stop sound
 lu "I think I'll take the key with me, just in case... Cheerio!"
 scene luthorcase30 with dissolve
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 da "Please fuck me in the ass, I NEED that HUGE COCK IN ME!"
 mc "Alright, I'm going to POUND you against the cell wall!"
 window hide
-play channel1 "sounds/danimassive.mp3"
+play channel1 "images/sounds/danimassive.mp3"
 scene luthordanianalslowvideo with dissolve
 da "Your cock is so MASSIVE! It's the BIGGEST bulldick I ever had!"
 window hide
@@ -2050,7 +2050,7 @@ window hide
 hide cum
 hide faster
 hide slower
-play channel1 "sounds/danimassive.mp3"
+play channel1 "images/sounds/danimassive.mp3"
 show luthordanianalslowvideo behind luthordanianalfastvideo
 $ renpy.pause(1.0, hard='True')
 hide luthordanianalfastvideo with dissolve
@@ -2082,13 +2082,13 @@ window hide
 hide cum
 hide faster
 hide slower
-play channel1 "sounds/danimassive.mp3"
+play channel1 "images/sounds/danimassive.mp3"
 show luthordanianalfastvideo behind luthordanianalslowvideo
 $ renpy.pause(1.0, hard='True')
 hide luthordanianalslowvideo with dissolve
 pause
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 pause
 if danistudliness:
     da "Oh my God, you're going so DEEP!"
@@ -2124,8 +2124,8 @@ if danistudliness == False:
     da "Are you finally going to cum? Please do it quickly!"
 scene danianalcum01 with dissolve
 stop channel1
-play channel1 "sounds/splooge02.mp3"
-play sound "sounds/moan03.mp3"
+play channel1 "images/sounds/splooge02.mp3"
+play sound "images/sounds/moan03.mp3"
 if danistudliness:
     da "I'm gonna CREAM all over that gigantic discharging DONG!"
 if danistudliness == False:
@@ -2143,7 +2143,7 @@ with fastflash
 mc "You want some more, here's some MORE, AAAH!"
 scene danianalcum03 with dissolve
 stop channel1
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 da "I'm just leaking your slimy scum out of my battered butthole... Uuuh..."
 mc "Yeah, sorry about that, got carried away a bit. After all, I'm a Super-Hero."
 stop music
@@ -2159,11 +2159,11 @@ if danistudliness:
     da "Ah, there it is!"
     mc "Oh, cool, open the door then and radio in that she escaped."
     scene luthorcase33 with dissolve
-    play sound "sounds/dispatch.mp3"
+    play sound "images/sounds/dispatch.mp3"
     mc "In the meantime, I'm going to take these handcuffs with me. I need them to fill up my inventory..."
     window hide
     $ inventoryhandcuffs = True
-    play sound "sounds/achievement.mp3"
+    play sound "images/sounds/achievement.mp3"
     show acquiredhandcuffs at poslocation
     $ renpy.pause(0.5, hard='True')
     pause    
@@ -2182,11 +2182,11 @@ if danistudliness == False:
     da "Ah, there it is!"
     mc "Oh, cool, open the door then and radio in that she escaped."
     scene luthorcase33 with dissolve
-    play sound "sounds/dispatch.mp3"
+    play sound "images/sounds/dispatch.mp3"
     mc "In the meantime, I'm going to take these handcuffs with me. I need them to fill up my inventory..."
     window hide
     $ inventoryhandcuffs = True
-    play sound "sounds/achievement.mp3"
+    play sound "images/sounds/achievement.mp3"
     show acquiredhandcuffs at poslocation
     $ renpy.pause(0.5, hard='True')
     pause
@@ -2203,7 +2203,7 @@ stop music
 show screen calendar
 show screen statscreenicon
 show screen questscreenicon
-play music "sounds/ccpdoffice.mp3"
+play music "images/sounds/ccpdoffice.mp3"
 scene ccpd01
 show ccpd01back
 with fade
@@ -2218,7 +2218,7 @@ if mission02fail:
     show sawyer04 at midright
     with fastdissolve
     cs01 "Next time, I'll make sure the League sends us a PROPER Superhero, one who doesn't get seduced so easily. You are dismissed!"
-    play sound "sounds/losing.mp3"
+    play sound "images/sounds/losing.mp3"
     show missionicon02 at poslocation
     $ renpy.pause(0.5, hard='True')
     show failicon at poswin
@@ -2239,7 +2239,7 @@ if mission02fail:
 if mission02win:
     cs01 "It was a close call, but we managed to catch Sexy Luthor before she could escape from CCPD grounds and she's being transferred to Arkham as we speak."
     window hide
-    play sound "sounds/winning.mp3"
+    play sound "images/sounds/winning.mp3"
     show missionicon02 at poslocation
     $ renpy.pause(0.5, hard='True')
     show winicon at poswin
@@ -2267,7 +2267,7 @@ if mission02win:
     jump Main
 
 label PorkherBeat:
-play music "sounds/covertmusic.mp3"
+play music "images/sounds/covertmusic.mp3"
 if lpspeakhq01 and locquiff == False:
     jump LollyCat
 if lpspeakhq01 == False:
@@ -2304,7 +2304,7 @@ if mcagility >= 1:
 
 label CatNoAgility:
 scene beatporkhercat02 with dissolve
-play sound "sounds/meow.mp3"
+play sound "images/sounds/meow.mp3"
 mc "Oh no, I'm gonna fall..."
 scene beatporkher02
 show lolly06
@@ -2328,12 +2328,12 @@ lo "Hey, mister boy. You might want to come back around here when you have bette
 mc "Yep. Definitely bait. But a hint to come back here when my agility is higher cos there's more to her pussy than meets the eye."
 scene beatporkher04 with dissolve
 cs02 "Well, we've wasted enough time here with your NON-Superpowers. And there's no criminal activity going on in these parts as far as I can tell. Let's head back."
-mc "Sure, you to the CCPD. And me to the my compound."
+mc "Sure, you to the CCPD. And me to my compound."
 jump Main
 
 label CatAgility:
 scene beatporkhercat03 with dissolve
-play sound "sounds/meow.mp3"
+play sound "images/sounds/meow.mp3"
 mc "I got you!"
 lo "Bring him down, bring him down! Leave my pussy alone!"
 scene beatporkher02
@@ -2343,7 +2343,7 @@ lo "Come here, Sylvester. Let me hold you in my arms."
 hide lollycat01
 show lollycat02
 with fastdissolve
-play sound "sounds/meow.mp3"
+play sound "images/sounds/meow.mp3"
 lo "I LOVE stroking my soft pussy."
 mc "Yeah, okay. I think your parents need to..."
 hide lollycat02
@@ -2379,7 +2379,7 @@ show lolly05
 with fastdissolve
 lo "She went in that old warehouse building over there. I can hear her scream at night when she's practicing her clown routine."
 window hide
-play sound "sounds/skill.mp3"
+play sound "images/sounds/skill.mp3"
 show locationquiff at poslocation
 $ renpy.pause(1.0, hard=True)
 $ locquiff = True
@@ -2426,7 +2426,7 @@ mc "I CHOSE this area. And I'm the superhero here!"
 cs02 " * snickers * Yeah, well, we've just wasted valuable police time. So I'm going back to the office and I'll drop you off at the seaport."
 jump Main
 label BarrBeat:
-play music "sounds/covertmusic.mp3"
+play music "images/sounds/covertmusic.mp3"
 scene beatbarr00 with dissolve 
 if seenbeatbarr == False:
     jump SeenBeatBarrNo
@@ -2463,7 +2463,7 @@ cs02 "* sigh * OK, this is a waste of time. Let's go back to the CCPD. And you t
 jump Main
 
 label CockhamBeat:
-play music "sounds/covertmusic.mp3"
+play music "images/sounds/covertmusic.mp3"
 scene beatoldcockham01 with dissolve
 cs02 "We're in the inner city area of Old Cockham. A high crime area. Be on the lookout."
 mc "All I see are chrome-colored people playing basketball, Captain Sawyer."
@@ -2487,7 +2487,7 @@ stop music
 scene ccpd01
 show ccpd01back
 with fade
-play music "sounds/ccpdoffice.mp3"
+play music "images/sounds/ccpdoffice.mp3"
 
 show sawyereyeblink at centerleft with dissolve
 cs01 "Ah, I'm glad you came, [hero]. We have a strange case on our hands."
@@ -2520,7 +2520,7 @@ with fastdissolve
 cs01 "Unfortunately, since they can't help us, I have no idea where to begin my investigation. That's why I'm putting YOU in charge of this delicate mission."
 $ mission04 = True
 window hide
-play sound "sounds/achievement.mp3"
+play sound "images/sounds/achievement.mp3"
 show missionicon04 at poslocation
 $ renpy.pause(0.5, hard=True)
 show textmission04 at posmissiontext
@@ -2544,10 +2544,10 @@ cs01 "You will be paired with Agent Skully."
 window hide
 show sawyer06 at midright with move
 mc "The S-X Files? What do they deal with?"
-play sound "sounds/sexfiles.mp3"
+play sound "images/sounds/sexfiles.mp3"
 window hide
 show skully03 at farleft with moveinleft
-sk "USPs. Unexplained Sexual Phenomenae."
+sk "USPs. Unexplained Sexual Phenomena."
 mc "Oh. And you're Agent Skully?"
 hide skully03
 show skully01 at farleft
@@ -2641,7 +2641,7 @@ mc "It's not my theory, it's a drunken hobo theory."
 sk "* sigh *"
 
 scene prealien01 with fade
-play music "sounds/suspense.mp3"
+play music "images/sounds/suspense.mp3"
 mc "Ah, the drunken hobo is here. Again."
 scene prealien02 with dissolve
 sk "I'm starting to think we're wasting our time..."
@@ -2651,11 +2651,11 @@ hb "You again? And who's the pretty lady with you this time?"
 sk "Special Agent Skully. You have apparently some information concerning... aliens doing... stuff to people's..."
 mc "...Asses. Right?"
 scene prealien04 with dissolve
-play channel2 "sounds/spaceship.mp3"
+play channel2 "images/sounds/spaceship.mp3"
 hb "Yeah! They come, they take people, and then..."
 mc "Hang on, what's that noise?"
 scene prealien05 with dissolve
-play channel1 "sounds/radiation02.mp3"
+play channel1 "images/sounds/radiation02.mp3"
 mc "Hey! What the hell???"
 hb "I told you! They're coming! Watch out for your BUTTS!"
             
@@ -2663,11 +2663,11 @@ stop channel1
 stop music
 stop channel2
 scene alienship01 with fade
-play music "sounds/underworld.mp3"
+play music "images/sounds/underworld.mp3"
 ba "This earthling looks different from the other ones..."
 pa "Yes, his dangling tube looks MUCH bigger than the rest of them. I wonder why that is?"
 scene alienship02 with dissolve
-play sound "sounds/yawn.mp3"
+play sound "images/sounds/yawn.mp3"
 pa "Oh, look, he's waking up."
 ba "I can't wait to probe HIS backhole."
 scene alienship03 with dissolve
@@ -2680,10 +2680,10 @@ scene alienship04 with dissolve
 pa "She's over there, getting ready to become our 384th earthling test subject for the Interplanetary Impregnation Program that we have undertaken. It's so exciting!"
 mc "Hey, take that thing out of her ass!"
 scene alienship05 with dissolve
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 ba "Why would we do that? It's the only way to repopulate our dying galaxy. And you're NEXT, strange earthling."
 scene alienship06 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 mc "What are you talking about? You can't impregnate people up their asses!"
 ba "What? How come?"
 scene alienship07 with dissolve
@@ -2718,20 +2718,20 @@ mc "It's not my fault I'm hung like a horse. It's either my cock in your pussy o
 sk "Why don't you use your superpowers to get us out of here?"
 scene alienship13 with dissolve
 mc "We're in deep trouble. And in deep space and I can't fly."
-sk " * sigh *"
+sk "* sigh *"
 mc "Don't worry, I'll try and be gentle."
 sk "How can you be gentle with that humongous cock of yours?"
 mc "Errr... Let me carry you so we can show them how to make babies."
 scene alienship14 with dissolve
 pa "What are you doing with that female alien?"
 mc "Hey! YOU'RE the aliens here! And I'm just carrying her over there... So we can better show you how babies are REALLY made in a NORMAL world."
-ba "Pff, this eathling thinks he's normal when his species has been rated 5 out of 5 on the Intergalatic Freakiness Scale..."
+ba "Pff, this earthling thinks he's normal when his species has been rated 5 out of 5 on the Intergalactic Freakiness Scale..."
 scene alienship15 with dissolve
 mc "Well, I'm level 1 on the Marvels Superpowers Scale for Super-Studliness and I'll prove it to you!"
 scene alienship16 with dissolve
 ba "I very much doubt your hard tube will fit inside her fronth..."
 scene alienship17 with dissolve
-play sound "sounds/gasp.mp3"
+play sound "images/sounds/gasp.mp3"
 pa "Oh, wow, it DID fit! I have never seen something stranger in my 7000 Earth years of life scouring the galaxy for our Interplanetary Impregnation Program..."
 mc "And now, WATCH. As I stick it even further up her fronthole..."
 call screen usepower("usestud", "SkullyNoStud", "SkullyStud") with dissolve
@@ -2746,7 +2746,7 @@ hide faster
 hide slower
 show gillianfuckslowvideo behind gillianfuckfastvideo
 $ renpy.pause(1.0, hard='True')
-play channel2 "sounds/womansex01.mp3"
+play channel2 "images/sounds/womansex01.mp3"
 hide gillianfuckfastvideo with dissolve
 mc "There you go, see how far it goes?"
 ba "Earthling female frontholes are so DEEP!"
@@ -2778,7 +2778,7 @@ $ renpy.pause(1.0, hard='True')
 pa "This is incredible. Stick your hard tube up her frontchute FASTER!"
 window hide
 stop channel2
-play channel2 "sounds/womansex02.mp3"
+play channel2 "images/sounds/womansex02.mp3"
 hide gillianfuckslowvideo with dissolve
 show cum:
     xpos 1750 ypos 1020    
@@ -2809,53 +2809,53 @@ scene gillianfuckcum01 with dissolve
 hide gillianfuckslowvideo
 hide gillianfuckfastvideo
 stop channel2
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 mc "...NOW!"
 window hide
 with hpunch   
-play sound "sounds/womancum02.mp3"
+play sound "images/sounds/womancum02.mp3"
 sk "AAAAAAAAH!!!!"
 scene gillianfuckcum02 with dissolve
-pa "He's BLASTING that sperm liquid right up her fronthole!  I need to see this!"
+pa "He's BLASTING that sperm liquid right up her fronthole! I need to see this!"
 window hide
 with fastflash
 ba "Me too, let's get closer!"
 scene gillianfuckcum03 with dissolve
-play sound "sounds/womancum01.mp3"
-play channel2 "sounds/splooge02.mp3"
+play sound "images/sounds/womancum01.mp3"
+play channel2 "images/sounds/splooge02.mp3"
 mc "RHAAAA!"
 window hide
 with fastflash
-play sound "sounds/gasp.mp3"
+play sound "images/sounds/gasp.mp3"
 ba "By the Galactic Black Hole, the sperm is being forced out of her fronthole with such force!"
 with hpunch
 pa "I have never seen such a lewd display in the whole galaxy!"
 scene gillianfuckcum04 with dissolve
 stop channel2
-play channel2 "sounds/lick03.mp3"
-play sound "sounds/boymoan04.mp3"
+play channel2 "images/sounds/lick03.mp3"
+play sound "images/sounds/boymoan04.mp3"
 mc "STILL PUMPING MY SEED, AAAH!"
 window hide
 with fastflash
 stop channel2
 ba "It tastes... DELICIOUS! My antennas are tingling!"
 scene gillianfuckcum05 with dissolve
-play channel1 "sounds/splooge01.mp3"
-play sound "sounds/lick02.mp3"
+play channel1 "images/sounds/splooge01.mp3"
+play sound "images/sounds/lick02.mp3"
 pa "You're right, this taste... It is simply out of this Galaxy!!!!"
 stop channel1
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 ba "We need to collect MORE of this wonderful earthling \"Sperm\"!"
 scene gillianfuckcum06 with dissolve
-play channel2 "sounds/lick01.ogg"
+play channel2 "images/sounds/lick01.ogg"
 mc "Oh God, they're... licking my spunk from all over my shaft with their tongues..."
 sk "Never mind them, just kiss me for this amazing FUCK!"
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 mc "Fuck yeah, Super-Studliness in action right there!"
 scene gillianfuckcum07 with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 ba "What is this \"Super-Studliness\" that he speaks of?"
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 pa "I don't know but the more I swallow his viscous sperm, the more I feel the urge to have him IMPREGNATE ME!"
 ba "Me too, I just want him to stick his hard tube up my backhole and give me Intergalactic babies!"
 scene gillianfuckcum08 with dissolve
@@ -2893,7 +2893,7 @@ show alien02fuckslowvideo behind alien02fuckzoomslowvideo
 show alien02fuckslowvideo behind alien02fuckfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide alien02fuckzoomslowvideo
 hide alien02fuckfastvideo
 with dissolve
@@ -2927,7 +2927,7 @@ show alien02fuckfastvideo behind alien02fuckslowvideo
 show alien02fuckfastvideo behind alien02fuckzoomfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide alien02fuckzoomfastvideo
 hide alien02fuckslowvideo
 with dissolve
@@ -2969,7 +2969,7 @@ show alien02fuckzoomslowvideo behind alien02fuckslowvideo
 show alien02fuckzoomslowvideo behind alien02fuckzoomfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide alien02fuckzoomfastvideo
 hide alien02fuckslowvideo
 with dissolve
@@ -3003,7 +3003,7 @@ show alien02fuckzoomfastvideo behind alien02fuckzoomslowvideo
 show alien02fuckzoomfastvideo behind alien02fuckfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide alien02fuckzoomslowvideo
 hide alien02fuckfastvideo
 with dissolve
@@ -3044,14 +3044,14 @@ hide sceneicon
 ba "His balls are tightening... I think he's about to FLOOD your backhole, Xelala!"
 stop channel1
 scene alienfuckcum01 with dissolve
-play channel1 "sounds/boyorgasm01.mp3"
-play channel2 "sounds/splooge01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
+play channel2 "images/sounds/splooge01.mp3"
 mc "FUCK, AAAAH!"
 window hide
 with hpunch
 ba "There he goes! This earthling is really DIFFERENT from the other ones!"
 scene alienfuckcum02 with dissolve
-play sound "sounds/womancum01.mp3"
+play sound "images/sounds/womancum01.mp3"
 pa "I'm... feeling all tingly in my antennae, AAAH"
 window hide
 with fastflash
@@ -3061,7 +3061,7 @@ window hide
 with fastflash
 ba "There's so much of this \"sperm\" liquid and it's so TASTY!"
 scene alienfuckcum04 with dissolve
-play sound "sounds/womancum02.mp3"
+play sound "images/sounds/womancum02.mp3"
 pa "I can feel it, my eggs are being DROWNED in his sex liquid!"
 window hide
 with hpunch
@@ -3089,7 +3089,7 @@ show alien01fuckslowvideo behind alien01fuckzoomslowvideo
 show alien01fuckslowvideo behind alien01fuckfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide alien01fuckzoomslowvideo
 hide alien01fuckfastvideo
 with dissolve
@@ -3123,7 +3123,7 @@ show alien01fuckfastvideo behind alien01fuckslowvideo
 show alien01fuckfastvideo behind alien01fuckzoomfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide alien01fuckzoomfastvideo
 hide alien01fuckslowvideo
 with dissolve
@@ -3166,7 +3166,7 @@ show alien01fuckzoomslowvideo behind alien01fuckslowvideo
 show alien01fuckzoomslowvideo behind alien01fuckzoomfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide alien01fuckzoomfastvideo
 hide alien01fuckslowvideo
 with dissolve
@@ -3199,7 +3199,7 @@ show alien01fuckzoomfastvideo behind alien01fuckzoomslowvideo
 show alien01fuckzoomfastvideo behind alien01fuckfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide alien01fuckzoomslowvideo
 hide alien01fuckfastvideo
 with dissolve
@@ -3242,7 +3242,7 @@ pa "Looks like he's going to UNLEASH his sperm inside you, Xela!"
 ba "I hope he has enough left to IMPREGNATE ME!"
 scene alien01fuckcum01 with dissolve
 stop channel1
-play channel1 "sounds/splooge02.mp3"
+play channel1 "images/sounds/splooge02.mp3"
 mc "Don't worry, I STILL have plenty of cum left to fill you up, AAAH!"
 window hide
 with fastflash
@@ -3255,36 +3255,36 @@ scene alien01fuckcum03 with dissolve
 stop channel1
 pa "That's it, give it to her good, ALL THE WAY IN!"
 scene alien01fuckcum04 with dissolve
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 ba "AAAH! It's so DEEP!"
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 window hide
 with hpunch
 mc "FFF-UUUCK!"
 scene alien01fuckcum03 with dissolve
 pa "And again! HARDER!"
 scene alien01fuckcum04 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 ba "OOOH!"
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 window hide
 with hpunch
-play channel1 "sounds/womancum01.mp3"
+play channel1 "images/sounds/womancum01.mp3"
 pa "Keep Going, earthling STUD, FILL HER UP!"
 scene alien01fuckcum03 with dissolve
 $ renpy.pause(0.5, hard='True')
 scene alien01fuckcum04 with dissolve
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 $ renpy.pause(1.0, hard='True')
 scene alien01fuckcum03 with dissolve
 $ renpy.pause(0.5, hard='True')
 scene alien01fuckcum04 with dissolve
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 $ renpy.pause(1.0, hard='True')
 mc "Oh God, that's it, I've emptied my balls for you girls..."
 stop channel1
 scene alien01fuckcum05 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 ba "He totally anal-impregnated me for sure..."
 pa "That's great, we'll both have INTERGALACTIC BABIES! We can go back to Xelaria and tell everyone the mission was a success!"
 mc "And I can go back to the CCPD and tell them I've completed MY mission too! All thanks to my SUPERHERO cock!"
@@ -3299,7 +3299,7 @@ mc "Yuck, it's a testicle! What the hell am I supposed to do with that???"
 ba "Returning it to its owner would be the polite thing to do. His name was... Adolf... Hitler, if I remember correctly. Strange little fellow, with a weird accent."
 window hide
 $ inventoryhitlerball = True
-play sound "sounds/achievement.mp3"
+play sound "images/sounds/achievement.mp3"
 show acquiredhitlerball at poslocation
 $ renpy.pause(0.5, hard='True')
 pause
@@ -3309,7 +3309,7 @@ scene postaliens03 with dissolve
 ba "Please look at the small light right here."
 mc "What light?"
 window hide
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 with fastflash
 $ mission04end = True
 stop music
@@ -3325,7 +3325,7 @@ so "No! I woke up one morning like that. With my breasts GONE!"
 scene sophiaoffice12 with dissolve
 cs01 "It appears someone is STEALING titflesh from women around Cockham. Mrs Porker here is only the most recent victim of this dreadful SEX CRIME."
 window hide
-play sound "sounds/achievement.mp3"
+play sound "images/sounds/achievement.mp3"
 $ quest05 = True
 show questicon05 at poslocation
 $ renpy.pause(0.5, hard=True)
