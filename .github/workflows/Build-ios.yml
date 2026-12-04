@@ -136,10 +136,10 @@ jobs:
             echo "renios did not write AppIcon ios-icon-1024.png" >&2
             exit 1
           fi
-          python3 - "$ICON1024" << 'PY'
+          python3 - "$ICON1024" "$GITHUB_WORKSPACE/ios-icon.png" << 'PY'
           import sys
           from PIL import Image, ImageChops
-          source = Image.open("ios-icon.png").convert("RGB").resize((64, 64))
+          source = Image.open(sys.argv[2]).convert("RGB").resize((64, 64))
           generated = Image.open(sys.argv[1]).convert("RGB")
           if generated.size != (1024, 1024):
               raise SystemExit(f"generated app icon is {generated.size}, expected 1024x1024")
