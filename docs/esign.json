@@ -13,7 +13,7 @@
       "versionDescription": "The first iOS build replaces this entry with the real IPA size and download link.",
       "localizedDescription": "Cockham Superheroes for iPhone. Download the IPA from this source, sign it in eSign with your own certificate, and install it. The app is landscape and needs iOS 13 or later.",
       "downloadURL": "https://github.com/crazyp83/Cockham_Superheroes/releases/latest/download/Cockham.ipa",
-      "iconURL": "https://raw.githubusercontent.com/crazyp83/Cockham_Superheroes/main/docs/icon.png",
+      "iconURL": "https://raw.githubusercontent.com/crazyp83/Cockham_Superheroes/main/ios-icon.png",
       "tintColor": "c8102e",
       "size": 0
     }
