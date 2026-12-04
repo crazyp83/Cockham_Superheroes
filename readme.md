@@ -28,4 +28,38 @@ Troubleshooting
 •  Missing Content or Scenes: Ensure you have the latest version of the game. Some content may require specific choices or stats.
 •  Support: Visit the developer’s Patreon page or official itch.io page for additional support and resources.
 
-This “Read Me” provides everything you need to get started with Cockham Superheroes. Enjoy the game responsibly! 
+This “Read Me” provides everything you need to get started with Cockham Superheroes. Enjoy the game responsibly!
+
+iOS with eSign
+The iPhone build is an unsigned IPA. eSign downloads it, signs it with your certificate, and installs it. Finished IPAs are attached to GitHub Releases.
+
+The PC build is about 2.8 GB. GitHub Release files have to be under 2 GB, so the iPhone package re-encodes the short video loops that were saved at a very high bitrate. They keep the same pixel size. The pictures stay full size unless that is still not enough. The files in this repository are not changed.
+
+Run a build
+A build starts when you push to main, when you push a tag that starts with v, or when you start it yourself. Pushes that only change this readme or the docs folder do not start one.
+
+To start it yourself: on GitHub open Actions, open "Build Ren'Py iOS App", and choose Run workflow.
+
+The job runs on a Mac. When it finishes, open the Releases page. The release name looks like Cockham Superheroes 0.7.12, and the file is Cockham.ipa. The version comes from the game's 0.7 plus the Actions run number.
+
+The workflow signs in with the token GitHub Actions already provides. If creating the release fails with a permissions error, open Settings, then Actions, then General, and set Workflow permissions to "Read and write permissions".
+
+Add the source in eSign
+After this file is on main, add this source in eSign once:
+
+https://raw.githubusercontent.com/crazyp83/Cockham_Superheroes/main/docs/esign.json
+
+1. Open eSign and go to the App Store tab.
+2. Tap App Source, then the + button.
+3. Paste the address above and add it.
+4. Download Cockham Superheroes from that source.
+5. Open the app under Unsigned.
+6. Choose Signature, select your certificate and profile, and install after signing.
+7. The build's bundle id is com.crazyp83.cockhamsuperheroes. If your certificate only allows a different id, change the bundle id on the signature screen before you sign.
+
+You can also download Cockham.ipa from the GitHub Release in Safari and share the file into eSign. Use that if the download from the source stops early. GitHub's download link redirects, and some eSign versions handle that redirect better from Safari.
+
+The phone needs a couple of gigabytes free. The app is landscape and needs iOS 13 or later. It will not open until eSign has signed it.
+
+What to check on a phone
+Confirm the source loads, the download finishes, and the signed app reaches the main menu with its pictures, movies, and saves. This game was written in Ren'Py 7.2, and the iPhone build uses Ren'Py 8.3.7. If a script from that older version does not run, Ren'Py shows an error screen. A screenshot of that screen shows what to fix.
