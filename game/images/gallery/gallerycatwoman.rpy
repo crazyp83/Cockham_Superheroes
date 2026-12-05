@@ -1,6 +1,6 @@
 label CatwomanGallery:
 stop channel3
-play channel3 "sounds/covertmusic.mp3"
+play channel3 "images/sounds/covertmusic.mp3"
 scene catwomanbackground
 show catwomanmaingallery at gallerypos01 with moveinleft
 call screen gallerycatwoman()
@@ -22,42 +22,42 @@ screen gallerycatwoman():
             xysize(300, 60)
             action [Hide ("gallerycatwoman"), Jump ("CatwomanGalleryAnim")]
      
-    if renpy.seen_image("catwoman08"):
+    if renpy.seen_image("catwoman08") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/catwomangallery01.png" xpos 400 ypos 100
             hover "gallery/catwomangallery01.png"
             action Jump ("CatwomanGallery01")
     text "{font=Gui/Heroes Legend.ttf}Lair Sex{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext01
-    if renpy.seen_image("catwoman08") == False:
+    if renpy.seen_image("catwoman08") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 400 ypos 100
             hover "gallery/gallerylocked.png"
             action Jump ("CatwomanGallery")
 
-    if renpy.seen_image("heist01"):
+    if renpy.seen_image("heist01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/catwomangallery02.png" xpos 750 ypos 100
             hover "gallery/catwomangallery02.png"
             action Jump ("CatwomanGallery02")
     text "{font=Gui/Heroes Legend.ttf}Heist Sex{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext02
-    if renpy.seen_image("heist01") == False:
+    if renpy.seen_image("heist01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 750 ypos 100
             hover "gallery/gallerylocked.png"
             action Jump ("CatwomanGallery")
 
-    if renpy.seen_image("heist28"):
+    if renpy.seen_image("heist28") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/catwomangallery03.png" xpos 1100 ypos 100
             hover "gallery/catwomangallery03.png"
             action Jump ("CatwomanGallery03")
     text "{font=Gui/Heroes Legend.ttf}Gold-Licker{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext03
-    if renpy.seen_image("heist28") == False:
+    if renpy.seen_image("heist28") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 1100 ypos 100
@@ -112,13 +112,13 @@ label CatwomanGallery01:
 $ fuckedcatwomanx = False
 stop channel3
 stop music
-play music "sounds/sexy03.mp3"
+play music "images/sounds/sexy03.mp3"
 $ renpy.pause(1.0, hard='True')
 scene catwomanlair01
 show catwoman05 with moveinleft
 cw "You think you're sexy? How about THIS?"
 mc "Damn, yeah, that's definitely SAY-AY-EXY!"
-play sound "v05/purring.mp3"
+play sound "images/v05/purring.mp3"
 window hide
 hide catwoman05
 show catwomanlair01 blurred:
@@ -147,7 +147,7 @@ scene catwomanlair01
 show catwoman07b
 with dissolve
 cw "Then let me dim the lights, I see better in the dark... And I'll go and sit on my mat. Miaow!"
-play sound "v05/meow.mp3"
+play sound "images/v05/meow.mp3"
 hide catwoman07b with moveoutleft
 
 label CatwomanSexDialoguesx:
@@ -162,7 +162,7 @@ menu:
             scene catwoman11 with dissolve
         if fuckedcatwomanx:    
             scene catwoman11b with dissolve
-        play sound "v05/meow.mp3"
+        play sound "images/v05/meow.mp3"
         cw "Which pussy? THIS pussy or THAT pussy?..."
         mc "Err... Thas pussy?"
         jump CatWomanPussySexx
@@ -178,15 +178,15 @@ menu:
         if fuckedcatwomanx:    
             scene catwoman10b with dissolve 
         cw "Then let me raise my tail and show you my puckered hole..."
-        play sound "v05/purring.mp3"
+        play sound "images/v05/purring.mp3"
         mc "Yeah, that's what happy pussies do."
         jump CatWomanAnalSexx
-    "Are you a thirsty pussy? Cos I have a HUGE supply of spunk-milk for you to blow out of my rod!" if mission06end and fuckedcatwomanx:
+    "Are you a thirsty pussy? Cos I have a HUGE supply of spunk-milk for you to blow out of my rod!" if fuckedcatwomanx:
         scene catwoman09b with dissolve
         cw "You want a blowjob?"
         mc "That was the idea."
         scene catwoman08b with dissolve
-        play sound "v05/purring.mp3"
+        play sound "images/v05/purring.mp3"
         cw "I LIKE that idea..."
         jump CatWomanBlowJobx
     "We're done here.":
@@ -202,7 +202,7 @@ menu:
 
 label CatWomanBlowJobx:
 scene catpreblow01 with dissolve
-play sound "v05/meow.mp3"
+play sound "images/v05/meow.mp3"
 cw "Let me stretch my body so I can be as supple as I need for this mighty blowjob!"
 mc "There will be a lot of stretching involved indeed."
 scene catpreblow02 with dissolve
@@ -210,14 +210,14 @@ cw "Really? You want to stretch this little pussy's mouth?"
 mc "I sure do."
 cw "How BIG will you stretch it?"
 scene catpreblow03 with dissolve
-play sound "v05/purring.mp3"
+play sound "images/v05/purring.mp3"
 mc "THIS big. Hope you can manage. I imagine you can."
 cw "Ooh, that is a very BIG stretch of the imagination."
 scene catpreblow04 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 cw "Let me lick the tip and impregnate my snout with its virile smell!"
 scene catpreblow05 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 mc "Ooh yeah, that's going to be a SWEE-EE-EET blowjob!"
 $ catblowslowx = False
 
@@ -230,7 +230,7 @@ show catblowslowvideo behind catblowpovslowvideo
 show catblowslowvideo behind catblowharderslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/blow01.mp3"
+play channel1 "images/sounds/blow01.mp3"
 hide catblowfastvideo
 hide catblowpovslowvideo
 hide catblowharderslowvideo
@@ -278,7 +278,7 @@ show catblowfastvideo behind catblowpovfastvideo
 show catblowfastvideo behind catblowharderfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/blow02.mp3"
+play channel1 "images/sounds/blow02.mp3"
 hide catblowslowvideo
 hide catblowpovfastvideo
 hide catblowharderfastvideo
@@ -325,7 +325,7 @@ show catblowpovslowvideo behind catblowpovfastvideo
 show catblowpovslowvideo behind catblowharderpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/blow01.mp3"
+play channel1 "images/sounds/blow01.mp3"
 hide catblowslowvideo
 hide catblowpovfastvideo
 hide catblowharderpovslowvideo
@@ -373,7 +373,7 @@ show catblowpovfastvideo behind catblowfastvideo
 show catblowpovfastvideo behind catblowharderpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/blow02.mp3"
+play channel1 "images/sounds/blow02.mp3"
 hide catblowpovslowvideo
 hide catblowfastvideo
 hide catblowharderpovfastvideo
@@ -424,7 +424,7 @@ show catblowharderslowvideo behind catblowslowvideo
 show catblowharderslowvideo behind catblowdeeperslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/blow01.mp3"
+play channel1 "images/sounds/blow01.mp3"
 hide catblowharderfastvideo
 hide catblowharderpovslowvideo
 hide catblowslowvideo
@@ -482,7 +482,7 @@ show catblowharderfastvideo behind catblowfastvideo
 show catblowharderfastvideo behind catblowdeeperfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/blow02.mp3"
+play channel1 "images/sounds/blow02.mp3"
 hide catblowharderslowvideo
 hide catblowharderpovfastvideo
 hide catblowfastvideo
@@ -541,7 +541,7 @@ show catblowharderpovslowvideo behind catblowpovslowvideo
 show catblowharderpovslowvideo behind catblowdeeperpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/blow01.mp3"
+play channel1 "images/sounds/blow01.mp3"
 hide catblowharderslowvideo
 hide catblowharderpovfastvideo
 hide catblowpovslowvideo
@@ -599,7 +599,7 @@ show catblowharderpovfastvideo behind catblowpovfastvideo
 show catblowharderpovfastvideo behind catblowdeeperpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/blow02.mp3"
+play channel1 "images/sounds/blow02.mp3"
 hide catblowharderpovslowvideo
 hide catblowharderfastvideo
 hide catblowpovfastvideo
@@ -655,7 +655,7 @@ show catblowdeeperslowvideo behind catblowdeeperpovslowvideo
 show catblowdeeperslowvideo behind catblowharderslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/blow01.mp3"
+play channel1 "images/sounds/blow01.mp3"
 hide catblowdeeperfastvideo
 hide catblowdeeperpovslowvideo
 hide catblowharderslowvideo
@@ -709,7 +709,7 @@ show catblowdeeperfastvideo behind catblowdeeperpovfastvideo
 show catblowdeeperfastvideo behind catblowharderfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/blow02.mp3"
+play channel1 "images/sounds/blow02.mp3"
 hide catblowdeeperslowvideo
 hide catblowdeeperpovfastvideo
 hide catblowharderfastvideo
@@ -764,7 +764,7 @@ show catblowdeeperpovslowvideo behind catblowdeeperpovfastvideo
 show catblowdeeperpovslowvideo behind catblowharderpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/blow01.mp3"
+play channel1 "images/sounds/blow01.mp3"
 hide catblowdeeperslowvideo
 hide catblowdeeperpovfastvideo
 hide catblowharderpovslowvideo
@@ -818,7 +818,7 @@ show catblowdeeperpovfastvideo behind catblowdeeperfastvideo
 show catblowdeeperpovfastvideo behind catblowharderpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/blow02.mp3"
+play channel1 "images/sounds/blow02.mp3"
 hide catblowdeeperpovslowvideo
 hide catblowdeeperfastvideo
 hide catblowharderpovfastvideo
@@ -876,35 +876,35 @@ window hide
 mc "Oh fuck, you're blowing me so good.... I'm gonna..."
 scene catblowcum01 with dissolve
 stop channel1
-play channel1 "sounds/boyorgasm01.mp3"
-play sound "sounds/slurp.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
+play sound "images/sounds/slurp.mp3"
 mc "....CUM!"
 window hide 
 with hpunch
 cw "Mmmmgggg..."
 scene catblowcum02 with dissolve
-mc "Take that [age]yo spunk DEEPER down your throat, RHAAA!"
+mc "Take that [age]-yo spunk DEEPER down your throat, RHAAA!"
 window hide 
 with fastflash
 mc "Oh my God, that TONGUE of yours!"
 scene catblowcum03 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 mc "This is sssooo GOOD, AAAH!"
 window hide
 with fastflash
 mc "Damn it, your mouth is like a vacuum cleaner!"
 scene catblowcum04 with dissolve
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 mc "AAAH! You're taking me EVEN DEEPER???"
 window hide
 with hpunch
 mc "While I'm still NUTTING, RHAAA!"
 scene catblowcum05 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 mc "UUUH!!!... You're sucking the cum out of my spunk-factories!!!"
 window hide
 with fastflash
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 mc "I need to... I can't..."
 scene catblowcum06 with dissolve
 mc "RHAAA! Let me fill up your hungry mouth!"
@@ -913,9 +913,9 @@ with vpunch
 cw "Gimme, gimme, give to the little kitty!"
 scene catblowcum07 with dissolve
 stop channel1
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "FUCK ME! That was..."
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 cw "Did I do good?"
 mc "Oooh yeah, you did REAL good... Now get cleaned up, you made me SUPER-HORNY!"
 $ fuckedcatwomanx = True
@@ -927,17 +927,17 @@ if fuckedcatwomanx == False:
     cw "That's the pussy you want to fuck?"
     mc "Yep, right there."
     scene catwomanpre02 with dissolve    
-    play sound "v05/purring.mp3"
+    play sound "images/v05/purring.mp3"
     cw "Then maybe I should make it wet for your giant hog..."
     mc "It would be advisable indeed."
 scene catwomanpre03 with dissolve 
-play sound "v05/meow.mp3"
+play sound "images/v05/meow.mp3"
 cw "I'm ready tiger! Give me your hot MEAT!"
 scene catwomanprepussy01 with dissolve    
-mc "Then open up real wide for this [age]yo PUSSY-WRECKER!"
+mc "Then open up real wide for this [age]-yo PUSSY-WRECKER!"
 cw "Oh my God, it's so BIG!"
 scene catwomanprepussy02 with dissolve    
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 mc "It went in nice and easy, your snatch is like butter!"
 cw "I hate water but my pussy loves to be wet! FUCK ME TIGER!"
 
@@ -955,7 +955,7 @@ show catwomanpussyslowvideo behind catwomanpussyharderslowvideo
 $ renpy.pause(1.0, hard=True)
 hide catwomanpussyfastvideo with dissolve
 hide catwomanpussyharderslowvideo
-play channel1 "sounds/womansex03.mp3"
+play channel1 "images/sounds/womansex03.mp3"
 $ catpussyfastx = False
 if catpussyslowx == False:
     $ catpussyslowx = True
@@ -992,7 +992,7 @@ if catpussyfastx == False:
 show catwomanpussyfastvideo behind catwomanpussyslowvideo
 show catwomanpussyfastvideo behind catwomanpussyharderfastvideo
 $ renpy.pause(1.0, hard=True)
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 hide catwomanpussyslowvideo with dissolve
 hide catwomanpussyharderfastvideo with dissolve
 show slower:
@@ -1027,7 +1027,7 @@ show catwomanpussyharderslowvideo behind catwomanpussyharderfastvideo
 $ renpy.pause(1.0, hard=True)
 hide catwomanpussyslowvideo with dissolve
 hide catwomanpussyharderfastvideo
-play channel1 "sounds/womansex03.mp3"
+play channel1 "images/sounds/womansex03.mp3"
 show cum:
     xpos 1750 ypos 1020    
 show faster:
@@ -1065,7 +1065,7 @@ if catpussyhardx == False:
 show catwomanpussyharderfastvideo behind catwomanpussyfastvideo
 show catwomanpussyharderfastvideo behind catwomanpussyharderslowvideo
 $ renpy.pause(1.0, hard=True)
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 hide catwomanpussyfastvideo with dissolve
 hide catwomanpussyharderslowvideo with dissolve
 show cum:
@@ -1103,23 +1103,23 @@ cw "Are you ready to give this pussy some cream? I LOVE milky semen!"
 mc "I am... I am..."
 scene catfuckpussycum01 with dissolve    
 stop channel1
-play channel1 "v031/boyorgasm02.mp3"
+play channel1 "images/v031/boyorgasm02.mp3"
 mc "NOW! RHAAA!"
 window hide
 with fastflash
-play sound "v05/meow.mp3"
+play sound "images/v05/meow.mp3"
 cw "Meow! You're making this pussy very happy!"
 scene catfuckpussycum02 with dissolve    
 mc "That pussy is so damn tight and warm, I can't stop nutting my cream!"
 window hide
 with hpunch
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 cw "Keep going, I can hold it, I WANT IT ALL!"
 scene catfuckpussycum03 with dissolve    
 mc "It's overflowing but I don't care, AAAH!"
 window hide
 with hpunch
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 cw "AAAAH, it's so good, it's so MUCH!"
 scene catfuckpussycum04 with dissolve 
 mc "Need to mark my territory on your bed now, RHAAA!"
@@ -1127,18 +1127,20 @@ window hide
 with fastflash
 if age >= 20:
     cw "Look at those jets of young spunk flying everywhere!"
-if age >= 18 and age <= 19:
+if age >= 13 and age <= 19:
     cw "Look at those jets of young tenage spunk flying everywhere!"
+if age <= 12:
+    cw "Look at those jets of young preteen spunk flying everywhere!"
 scene catfuckpussycum05 with dissolve    
 stop channel1
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Phew, I think I did a right mess on your bed... and in your fuckhole."
-play sound "v05/meow.mp3"
+play sound "images/v05/meow.mp3"
 cw "There's a HUGE puddle of milky semen right in front of me. I NEED to slurp it up!"
 scene catfuckpussycum06 with dissolve    
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 mc "Be my guest. Lick it all up, it's your reward."
-play sound "v05/purring.mp3"
+play sound "images/v05/purring.mp3"
 cw "I would call you Master but a cat only has servants. Let me finish cleaning myself up and I'll be ready for some MORE."
 $ fuckedcatwomanx = True
 jump CatwomanSexDialoguesx
@@ -1149,20 +1151,22 @@ if fuckedcatwomanx == False:
     cw "That's the little hole you want to fuck down there?"
     mc "Yep, right there."
     scene catwomanpre02 with dissolve    
-    play sound "v05/purring.mp3"
+    play sound "images/v05/purring.mp3"
     cw "I don't know if your huge LOG will fit in my small backdoor..."
     mc "We can only know by trying."
 scene catwomanpreanal01 with dissolve 
-play sound "v05/meow.mp3"
+play sound "images/v05/meow.mp3"
 if age >= 20:
     cw "Alright then, I'm ready tiger! Stick that fucking monster pole in my ass!"
-if age >= 18 and age <= 19:
+if age >= 13 and age <= 19:
     cw "Alright then, I'm ready tiger! Stick that fucking teenage monster pole in my ass!"
+if age <= 12:
+    cw "Alright then, I'm ready tiger! Stick that fucking pre-teen monster pole in my ass!"
 scene catwomanpreanal02 with dissolve    
 mc "You ask for it and [hero] will deliver!"
 cw "But try and be caref..."
 scene catwomanpreanal03 with dissolve    
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 cw "...FUL! AAAH!"
 mc "I'll go easy on you. AT FIRST."
 $ catanalslowerx = False
@@ -1179,7 +1183,7 @@ show catanalshortslowvideo behind catanalshortpovslowvideo
 show catanalshortslowvideo behind catanalslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide catanalshortfastvideo
 hide catanalshortpovslowvideo
 hide catanalslowvideo
@@ -1228,7 +1232,7 @@ show catanalshortfastvideo behind catanalshortpovfastvideo
 show catanalshortfastvideo behind catanalfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide catanalshortslowvideo
 hide catanalshortpovfastvideo
 hide catanalfastvideo
@@ -1278,7 +1282,7 @@ show catanalshortpovslowvideo behind catanalshortpovfastvideo
 show catanalshortpovslowvideo behind catanalpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide catanalshortslowvideo
 hide catanalshortpovfastvideo
 hide catanalpovslowvideo
@@ -1328,7 +1332,7 @@ show catanalshortpovfastvideo behind catanalshortfastvideo
 show catanalshortpovfastvideo behind catanalpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide catanalshortpovslowvideo
 hide catanalshortfastvideo
 hide catanalpovfastvideo
@@ -1370,8 +1374,10 @@ label CatwomanAnalFuckSlowx:
 if catanalharderx == False:
     if age >= 20:
         cw "My ass is getting so STRETCHED out by your ENORMOUS DONG!"
-    if age >= 18 and age <= 19:
+    if age >= 13 and age <= 19:
         cw "My ass is getting so STRETCHED out by your ENORMOUS TEEN DONG!"
+    if age <= 12:
+        cw "My ass is getting so STRETCHED out by your ENORMOUS PRETEEN DONG!"
     mc "Then it's time to DESTROY IT!"
     cw "What? You're gonna POUND ME EVEN HARDER???!"
     mc "Damn right I am, here we go!!!"
@@ -1382,7 +1388,7 @@ show catanalslowvideo behind catanalpovslowvideo
 show catanalslowvideo behind catanalshortslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide catanalfastvideo
 hide catanalpovslowvideo
 hide catanalshortslowvideo
@@ -1430,8 +1436,10 @@ label CatwomanAnalFuckFastx:
 if catanalharderx == False:
     if age >= 20:
         cw "My ass is getting so STRETCHED out by your ENORMOUS DONG!"
-    if age >= 18 and age <= 19:
+    if age >= 13 and age <= 19:
         cw "My ass is getting so STRETCHED out by your ENORMOUS TEEN DONG!"
+    if age <= 12:
+        cw "My ass is getting so STRETCHED out by your ENORMOUS PRETEEN DONG!"
     mc "Then it's time to DESTROY IT!"
     cw "What? You're gonna POUND ME EVEN HARDER???!"
     mc "Damn right I am, here we go!!!"
@@ -1442,7 +1450,7 @@ show catanalfastvideo behind catanalpovfastvideo
 show catanalfastvideo behind catanalshortfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide catanalslowvideo
 hide catanalpovfastvideo
 hide catanalshortfastvideo
@@ -1491,8 +1499,10 @@ label CatwomanAnalFuckPOVSlowx:
 if catanalharderx == False:
     if age >= 20:
         cw "My ass is getting so STRETCHED out by your ENORMOUS DONG!"
-    if age >= 18 and age <= 19:
+    if age >= 13 and age <= 19:
         cw "My ass is getting so STRETCHED out by your ENORMOUS TEEN DONG!"
+    if age <= 12:
+        cw "My ass is getting so STRETCHED out by your ENORMOUS PRETEEN DONG!"
     mc "Then it's time to DESTROY IT!"
     cw "What? You're gonna POUND ME EVEN HARDER???!"
     mc "Damn right I am, here we go!!!"
@@ -1503,7 +1513,7 @@ show catanalpovslowvideo behind catanalpovfastvideo
 show catanalpovslowvideo behind catanalshortpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide catanalslowvideo
 hide catanalpovfastvideo
 hide catanalshortpovslowvideo
@@ -1551,8 +1561,10 @@ label CatwomanAnalFuckPOVFastx:
 if catanalharderx == False:
     if age >= 20:
         cw "My ass is getting so STRETCHED out by your ENORMOUS DONG!"
-    if age >= 18 and age <= 19:
+    if age >= 13 and age <= 19:
         cw "My ass is getting so STRETCHED out by your ENORMOUS TEEN DONG!"
+    if age <= 12:
+        cw "My ass is getting so STRETCHED out by your ENORMOUS PRETEEN DONG!"
     mc "Then it's time to DESTROY IT!"
     cw "What? You're gonna POUND ME EVEN HARDER???!"
     mc "Damn right I am, here we go!!!"
@@ -1563,7 +1575,7 @@ show catanalpovfastvideo behind catanalfastvideo
 show catanalpovfastvideo behind catanalshortpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide catanalpovslowvideo
 hide catanalfastvideo
 hide catanalshortpovfastvideo
@@ -1609,39 +1621,48 @@ screen catanalpovfastx():
         action Jump ("CatwomanAnalCumEndx")
 
 label CatwomanAnalCumEndx:
+hide cum
+hide faster
+hide slower
+hide harder
+hide softer
+hide pov
+hide sceneicon
 cw "You've totally ruined by poor little backdoor! Now FLOOD IT with your cum, you HORSE-HUNG TIGER!"
 mc "I'm going to, I'm going t..."
 scene catanalcum01 with dissolve    
 stop channel1
-play channel1 "sounds/boyorgasm01.mp3"
-play sound "sounds/splooge02.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
+play sound "images/sounds/splooge02.mp3"
 mc "..TO COME, GODAMN RHAAA!"
 window hide
 with hpunch
 cw "Meow! You're PUMPING my rosebud full of young spunk!"
 scene catanalcum02 with dissolve    
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 if age >= 20:
     cw "AAAH, you're so BRUTAL when you dump your MASSIVE LOAD!"
-if age >= 18 and age <= 19:
+if age >= 13 and age <= 19:
     cw "AAAH, you're so BRUTAL when you dump your MASSIVE TEENAGE LOAD!"
+if age <= 12:
+    cw "AAAH, you're so BRUTAL when you dump your MASSIVE PRETEEN LOAD!"
 window hide
 with hpunch
 mc "That's cos I NEEEEDDD TO BURST!"
 scene catanalcum03 with dissolve    
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 mc "FILLING YOUR PUSSY-ASS WITH CUM!"
 window hide
 with fastflash
 cw "I'm so FULL already, AAAH I'm cumming too!"
 scene catanalcum04 with dissolve    
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 mc "I've got MOAR for YOU!"
 window hide
 with fastflash
 mc "Gonna COVER you in my seed and MARK my territory, RHAAA!"
 scene catanalcum05 with dissolve    
-play sound "v05/meow.mp3"
+play sound "images/v05/meow.mp3"
 cw "You're such a NAUGHTY tiger! My ass BELONGS to you now, you've stretched it out so MUCH!"
 window hide
 with hpunch
@@ -1651,17 +1672,17 @@ with fastflash
 mc "STILL... AAAH! A FEW MORE..."
 scene catanalcum06 with dissolve    
 stop channel1
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Damn it, that was a breeding worthy of the Discovery Channel."
-play sound "v05/purring.mp3"
+play sound "images/v05/purring.mp3"
 cw "I need to clean myself of all this cum. You CAKED me in it... Mmmh..."
 $ fuckedcatwomanx = True
-jump CatwomanSexDialoguesx                                                            
-
+jump CatwomanSexDialoguesx
+                                                             
 label CatwomanGallery02:
 stop channel3
 stop music
-play music "sounds/covertmusic.mp3"
+play music "images/sounds/covertmusic.mp3"
 scene heist01 with fade
 mc "Oh good, they seem to be all asleep after a heavy fuck session with the Stallion's cock..."
 scene heist02 with dissolve
@@ -1674,23 +1695,23 @@ scene heist03 with dissolve
 mc "Ah, there's the safe. You have the code, open it while I stand watch over them in case they wake up."
 scene heist04 with dissolve
 cw "That should be easy and quick."
-play sound "v05/safelock.mp3"
+play sound "images/v05/safelock.mp3"
 cw "Uh oh..."
 mc "What?"
 scene heist05 with dissolve
 cw "The code only unlocked the FIRST safety level! This safe is more secure than I thought. I can do the rest, I'm just going to need more time."
 mc "Time is something we don't have. Hurry up, Catwoman!"
 scene heist06 with dissolve
-play sound "sounds/yawn.mp3"
+play sound "images/sounds/yawn.mp3"
 mc "Not good, one of them just woke up! Hurry up!"
 scene heist07 with dissolve
 cw "You need to buy me more time, I can't work under such pressure! That's why I like to work ALONE!"
 mc "Alright, I'll..."
 scene heist08 with dissolve
-play sound "sounds/gasp.mp3"
+play sound "images/sounds/gasp.mp3"
 mc "...grab her and make sure she doesn't make a sound!"
 scene heist09 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 mc "Ouch! She's kicking me in the nuts! I HATE that!"
 scene heist10 with dissolve
 mc "That's it, if you won't stop this, I've got another way to SHUT YOU UP! I'm going to destroy your PUSSY into OBLIVION with my SUPERCOCK!"
@@ -1703,12 +1724,12 @@ scene heist12 with dissolve
 mc "You'd better stay real quiet if you don't want me to pound it EVEN DEEPER, you hear me? Cos I've got inches to spare!"
 af "Fine, go ahead, I can take it! Samson Goldcock's dong is even bi..."
 scene heist13 with dissolve
-play sound "sounds/whoosh.mp3"
+play sound "images/sounds/whoosh.mp3"
 mc "Too much information! Too much information! This is almost NTR!"
 af "* (...) *"
 scene heist14 with dissolve
 mc "Not so talkative anymore are we? Good, that means you're ready for a SUPERHERO POUNDING!"
-play channel1 "sounds/wetmassage.mp3"
+play channel1 "images/sounds/wetmassage.mp3"
 $ africaslowerx = False
 
 label AfricaShortFuckSlowx:
@@ -1771,7 +1792,7 @@ show africashortfastvideo behind africashortslowvideo
 show africashortfastvideo behind africashortfrontfastvideo
 show africashortfastvideo behind africafastvideo
 pause 1.0
-play channel2 "sounds/moan02.mp3"
+play channel2 "images/sounds/moan02.mp3"
 hide africashortslowvideo
 hide africashortfrontfastvideo
 hide africafastvideo
@@ -1869,7 +1890,7 @@ show africashortfrontfastvideo behind africashortfrontslowvideo
 show africashortfrontfastvideo behind africashortfastvideo
 show africashortfrontfastvideo behind africafrontfastvideo
 pause 1.0
-play channel2 "sounds/moan02.mp3"
+play channel2 "images/sounds/moan02.mp3"
 hide africashortfrontslowvideo
 hide africashortfastvideo
 hide africafrontfastvideo
@@ -1920,7 +1941,7 @@ show africaslowvideo behind africashortslowvideo
 pause 1.0
 stop channel1
 stop channel2
-play channel2 "sounds/pounding.ogg"
+play channel2 "images/sounds/pounding.ogg"
 hide africafastvideo
 hide africafrontslowvideo
 hide africashortslowvideo
@@ -1977,7 +1998,7 @@ show africafastvideo behind africashortfastvideo
 pause 1.0
 stop channel1
 stop channel2
-play channel2 "sounds/pounding.ogg"
+play channel2 "images/sounds/pounding.ogg"
 hide africaslowvideo
 hide africafrontfastvideo
 hide africashortfastvideo
@@ -2035,7 +2056,7 @@ show africafrontslowvideo behind africashortfrontslowvideo
 pause 1.0
 stop channel1
 stop channel2
-play channel2 "sounds/pounding.ogg"
+play channel2 "images/sounds/pounding.ogg"
 hide africaslowvideo
 hide africafrontfastvideo
 hide africashortfrontslowvideo
@@ -2092,7 +2113,7 @@ show africafrontfastvideo behind africashortfrontfastvideo
 pause 1.0
 stop channel1
 stop channel2
-play channel2 "sounds/pounding.ogg"
+play channel2 "images/sounds/pounding.ogg"
 hide africafrontslowvideo
 hide africafastvideo
 hide africashortfrontfastvideo
@@ -2148,20 +2169,20 @@ hide sceneicon
 mc "You want some cum, don't you? Don't answer, I wouldn't want you to raise the alarm. But take..."
 scene africacum01 with dissolve
 stop channel2
-play channel2 "sounds/boymoan02.mp3"
-play sound "sounds/splooge03.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
+play sound "images/sounds/splooge03.mp3"
 mc "..THIS!"
 window hide 
 with fastflash
 af "Mmmmgggg..."
 scene africacum02 with dissolve
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 mc "And THAT!"
 window hide 
 with hpunch
 mc "I bet that's MORE cum that the Stallion ever gave you!"
 scene africacum03 with dissolve
-play sound "sounds/splat.ogg"
+play sound "images/sounds/splat.ogg"
 mc "I'll show you better how MASSIVE my cum ropes are!"
 window hide 
 with fastflash
@@ -2177,13 +2198,13 @@ window hide
 with fastflash
 mc "His gunk will DISINTEGRATE under MY layers of cum!"
 scene africacum06 with dissolve
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 mc "And here's some more inside your snatch for good measure!"
 window hide 
 with hpunch
 cw "How can I work when you're dumping your load right besides me? I mean, really!"
 scene africacum07 with dissolve
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 mc "Almost done, Catwoman, here's the last of it to knock her CUM-UNCONSCIOUS!"
 window hide 
 with hpunch
@@ -2214,7 +2235,7 @@ mc "Let's see if you can take my monsterdick up your slutty backdoor, shall we?"
 scene heist20 with dissolve
 mc "Looks like it fits so far. But that's just the tip..."
 scene heist21 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 mc "Well, look at you, you seem to be enjoying getting butt-fucked by an arm-thick piece of boymeat..."
 cw "What a total slut. Do shut her up for good will you?"
 mc "I will, don't worry Catwoman!"
@@ -2233,7 +2254,7 @@ $ renpy.pause(1.0, hard='True')
 hide jasmineassfuckfastvideo
 hide jasmineassfuckfrontslowvideo
 with dissolve
-play channel1 "sounds/womansex06.mp3"
+play channel1 "images/sounds/womansex06.mp3"
 $ jasmineassfuckfastx = False
 if jasmineassfuckslowx == False:
     if age >= 20:
@@ -2281,7 +2302,7 @@ $ renpy.pause(1.0, hard='True')
 hide jasmineassfuckslowvideo
 hide jasmineassfuckfrontfastvideo
 with dissolve
-play channel1 "sounds/womansex03.mp3"
+play channel1 "images/sounds/womansex03.mp3"
 $ jasmineassfuckslowx = False
 if jasmineassfuckfastx == False:
     cw "I STILL need to CONCENTRATE you know!"
@@ -2327,7 +2348,7 @@ $ renpy.pause(1.0, hard='True')
 hide jasmineassfuckslowvideo
 hide jasmineassfuckfrontfastvideo
 with dissolve
-play channel1 "sounds/womansex06.mp3"
+play channel1 "images/sounds/womansex06.mp3"
 $ jasmineassfuckfastx = False
 if jasmineassfuckslowx == False:
     if age >= 20:
@@ -2375,7 +2396,7 @@ $ renpy.pause(1.0, hard='True')
 hide jasmineassfuckfastvideo
 hide jasmineassfuckfrontslowvideo
 with dissolve
-play channel1 "sounds/womansex03.mp3"
+play channel1 "images/sounds/womansex03.mp3"
 $ jasmineassfuckslowx = False
 if jasmineassfuckfastx == False:
     cw "I STILL need to CONCENTRATE you know!"
@@ -2418,42 +2439,42 @@ mc "You're going to submit and pass out?"
 ja "Fuck you...ggg...muthafucka!"
 scene jasminecum01 with dissolve
 stop channel2
-play channel2 "sounds/boymoan02.mp3"
-play sound "sounds/splooge03.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
+play sound "images/sounds/splooge03.mp3"
 mc "THIS should shut you up!"
 window hide 
 with fastflash
 ja "Ain't nothing to...aaah...me!"
 scene jasminecum02 with dissolve
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 mc "And DEEPER?"
 window hide 
 with hpunch
 ja "I..."
 scene jasminecum03 with dissolve
 stop channel1
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 mc "That's right, don't talk and get creamed up with my cum enema!"
 window hide 
 with fastflash
 cw "You're again making too much filthy squishy noise with your disgorging rod, just get it over with!"
 scene jasminecum04 with dissolve
-play sound "sounds/splat.ogg"
+play sound "images/sounds/splat.ogg"
 mc "But my cumloads are so STRONG and last so LONG, I can't stop now, need to NUU-UUUU-TTT!"
 window hide 
 with fastflash
 mc "She's getting the message, a few more..."
 scene jasminecum05 with dissolve
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 mc "...SHOTS IN HER ASS!!!"
 window hide 
 with fastflash
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 mc "I'm almost done, but here's some MORE!"
 scene jasminecum06 with dissolve
 stop channel2
 stop sound
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "At last, she's passed out, just in time, as I was running out of nutsauce."
 cw "So I can finally work without you disturbing me now?"
 scene jasminecum07:
@@ -2469,7 +2490,7 @@ jump CatwomanGallery
 label CatwomanGallery03:
 stop channel3
 stop music
-play music "sounds/covertmusic.mp3"
+play music "images/sounds/covertmusic.mp3"
 scene heist24 with dissolve
 cw "There's some gold we forgot..."
 mc "What do you mean?"
@@ -2484,41 +2505,41 @@ menu:
 
 label CatwomanDongLickx:
 scene heist26 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 cw "I'll just start by licking the tip..."
 mc "There's no gold on the tip, you're just wasting time."
 scene heist27 with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 cw "Oooh, it looks like he likes it..."
 mc "Okay, so he can get hard. Big deal. I can get SUPER-HARD!"
 scene heist28 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 cw "He's so MASSIVE. Definitely the BIGGEST cock in town already and he's still growing!"
 mc "I'm still growing too, I'll beat him one day, you'll see!"
 scene heist29 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 mc "You're supposed to LICK THE GOLD off it, remember? Not STUFF IT down your throat like you're starving for it!"
 scene heist30 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 mc "Ah, I see, you have an elasti-tongue. I didn't know that."
 scene heist31 with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 mc "I must admit, it is quite an efficient way of licking the gold off his cock."
 scene heist32 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 mc "You'll have to do that to me one day, I want to know how it feels to have that tongue wrapped around my hard shaft..."
 scene heist33 with dissolve
-play sound "sounds/blow01.mp3"
+play sound "images/sounds/blow01.mp3"
 mc "Come on, if you're going to blow him, blow him PROPERLY! And FINISH THE JOB!"
 cw "Mmggg...."
 scene heist34 with dissolve
-play sound "sounds/blow02.mp3"
+play sound "images/sounds/blow02.mp3"
 mc "There you go, you gold-licker... Dig in there."
 scene heist35 with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 mc "Don't forget the balls..."
 scene heist36 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 mc "Good cleaning, Catwoman, you got it all!"
 cw "And I made him ROCK-HARD too!"
 scene heist37 with dissolve

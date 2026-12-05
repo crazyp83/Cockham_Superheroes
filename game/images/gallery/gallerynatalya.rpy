@@ -1,6 +1,6 @@
 label NatalyaGallery:
 stop channel3
-play channel3 "v042/russianballet.mp3"
+play channel3 "images/v042/russianballet.mp3"
 scene natalyabackground
 show natalyamaingallery at gallerypos01 with moveinleft
 call screen gallerynatalya()
@@ -22,28 +22,28 @@ screen gallerynatalya():
             xysize(300, 60)
             action [Hide ("gallerynatalya"), Jump ("NatalyaGalleryAnim")]
     
-    if renpy.seen_image("embassy10"):
+    if renpy.seen_image("embassy10") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/natalyagallery01.png" xpos 400 ypos 100
             hover "gallery/natalyagallery01.png"
             action Jump ("NatalyaGallery01")
     text "{font=Gui/Heroes Legend.ttf}Robot Sex{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext01
-    if renpy.seen_image("embassy10") == False:
+    if renpy.seen_image("embassy10") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 400 ypos 100
             hover "gallery/gallerylocked.png"
             action Jump ("NatalyaGallery")
 
-    if renpy.seen_image("widownatalya03"):
+    if renpy.seen_image("widownatalya03") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/natalyagallery02.png" xpos 750 ypos 100
             hover "gallery/natalyagallery02.png"
             action Jump ("NatalyaGallery02")
     text "{font=Gui/Heroes Legend.ttf}3some w/Widow{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext02
-    if renpy.seen_image("widownatalya03") == False:
+    if renpy.seen_image("widownatalya03") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 750 ypos 100
@@ -52,7 +52,7 @@ screen gallerynatalya():
 
 label NatalyaGalleryAnim:
 stop channel3
-play channel3 "sounds/sexy09.mp3"
+play channel3 "images/sounds/sexy09.mp3"
 call screen screenanimnatalya()
 screen screenanimnatalya():
     modal True
@@ -103,7 +103,7 @@ stop channel2
 scene embassy08 with dissolve
 mc "This place is creepy and I just missed the Black Widow! They took the elevator, I'll check which floor they g..."
 scene embassy09 with dissolve
-play music "v042/russianballet.mp3"
+play music "images/v042/russianballet.mp3"
 mc "What the hell...?"
 scene embassy10 with dissolve
 mc "Where did these two... come from?"
@@ -116,23 +116,23 @@ mc "Hey, stop this! These are NOT just dancing robots, they're KILLER-ROBOTS!"
 scene embassy14 with dissolve
 mc "* Her armhold is... super-strong! I can't... breathe... *"
 scene embassy16 with dissolve
-play sound "sounds/mangrunt01.mp3"
+play sound "images/sounds/mangrunt01.mp3"
 mc "SUPER-STRENGTH IN ACTION!"
 scene embassy17 with dissolve
 mc "Oh, you want to fight, hey? Well, I'm prepared to take on BOTH OF YOU METAL FREAKS!"
 scene embassy18 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 mc "You want some of that? Then eat my shoe!"
 scene embassy19 with dissolve
 mc "Oh, no you won't hit my soft baby skin face!"
 scene embassy20 with dissolve
 mc "Now, yield, big-titted ballerina Soviet robot! I have the upper h..."
 scene embassy21 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 mc "...Yikes!"
 scene embassy22 with dissolve
 stop music
-play music "sounds/sexy02.mp3"
+play music "images/sounds/sexy02.mp3"
 mc "Uh oh... I'm in deep trouble now..."
 scene embassy23 with dissolve
 mc "Just let me go, I promise I won't come back ever again!"
@@ -141,7 +141,7 @@ mc "Oh God, she even has a realistic pussy, now I'm getting an erection..."
 scene embassy25 with dissolve
 mc "I see, you girls want to have some fun with my SUPERHERO COCK, hey? Then be my guest, I'll DESTROY your pussies and I'll finally be able to get through!"
 scene embassy26 with dissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 mc "* Damn, I'm kissing a mouthless metal robot. Feels pretty good actually... *"
 scene embassy27 with dissolve
 if age >= 20:
@@ -155,7 +155,7 @@ mc "* She's pinning my throat with her metal arse! *"
 scene embassy30 with dissolve
 mc "* While the other sex-crazed ballerina is about to ride my dong mercilessly! *"
 mc "* I think they're not just killer robots, they're SEX KILLER ROBOTS! * Gonna have to... survive this! *"
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 
 label RobotAssFuckSlowx:
 window hide
@@ -170,7 +170,7 @@ $ renpy.pause(1.0, hard='True')
 hide robotassfuckfastvideo
 hide robotassfuckfrontslowvideo
 with dissolve
-play channel1 "sounds/wank.mp3"
+play channel1 "images/sounds/wank.mp3"
 mc "* Oh Fuck, she can take ssso many inches of my shaft inside her arse, it's amazing! *"
 window hide
 pause
@@ -212,7 +212,7 @@ $ renpy.pause(1.0, hard='True')
 hide robotassfuckslowvideo
 hide robotassfuckfrontfastvideo
 with dissolve
-play channel1 "sounds/wetmassage.mp3"
+play channel1 "images/sounds/wetmassage.mp3"
 show cum:
     xpos 1750 ypos 1020    
 show slower:
@@ -251,7 +251,7 @@ $ renpy.pause(1.0, hard='True')
 hide robotassfuckslowvideo
 hide robotassfuckfrontfastvideo
 with dissolve
-play channel1 "sounds/wank.mp3"
+play channel1 "images/sounds/wank.mp3"
 show cum:
     xpos 1750 ypos 1020    
 show faster:
@@ -290,7 +290,7 @@ $ renpy.pause(1.0, hard='True')
 hide robotassfuckfastvideo
 hide robotassfuckfrontslowvideo
 with dissolve
-play channel1 "sounds/wetmassage.mp3"
+play channel1 "images/sounds/wetmassage.mp3"
 show cum:
     xpos 1750 ypos 1020    
 show slower:
@@ -326,7 +326,7 @@ mc "* I'm starting to get dizzy... And my balls DEMAND release at the same time!
 scene robotcum01 with dissolve
 stop channel2
 stop channel1
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 mc "FU-UUUUCK!"
 window hide
 with fastflash
@@ -337,14 +337,14 @@ window hide
 with hpunch
 mc "* Must... FIGHT IT! *"
 scene robotcum03a with dissolve
-play channel2 "sounds/splooge02.mp3"
+play channel2 "images/sounds/splooge02.mp3"
 mc "By FLOODING her insides, RHAAA!"
 window hide
 with fastflash
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 mc "Take that!"
 scene robotcum04 with dissolve
-play sound "sounds/effort01.mp3"
+play sound "images/sounds/effort01.mp3"
 mc "GGGG... Gotta cum some MORE!"
 window hide 
 with hpunch
@@ -352,24 +352,24 @@ mc "Gotta BLAST it out... And keep that other robot from choking me!"
 scene robotcum05 with dissolve
 stop channel2
 stop channel1
-play channel4 "sounds/boymoan05.mp3"
-play sound "sounds/splooge03.mp3"
+play channel4 "images/sounds/boymoan05.mp3"
+play sound "images/sounds/splooge03.mp3"
 mc "...NOW! RHAAAA!"
 window hide
 with vpunch
 mc "FUCK, YEAH, AAAAH!"
 scene robotcum06 with dissolve
 stop channel4
-play sound "sounds/glitch.mp3"
+play sound "images/sounds/glitch.mp3"
 mc "That's it, next robot to SUBDUE with my mighty PILLAR!"
 scene robotcum07 with dissolve
 mc "And my mighty MUSCLES! What are you gonna do? Who's your daddy now?"
 scene robotcum08 with dissolve
-play sound "sounds/bonecrack.mp3"
+play sound "images/sounds/bonecrack.mp3"
 mc "Since you don't seem to get the message and I don't have all day, I'm gonna get rid of you ONCE and FOR ALL!"
 scene robotcum09 with dissolve
 stop music
-play sound "sounds/glitch.mp3"
+play sound "images/sounds/glitch.mp3"
 mc "Finally, the coast is clear. I'm not even gonna bother putting my thong back on before going back to the gallery."
 stop sound
 stop channel3
@@ -380,7 +380,7 @@ jump NatalyaGallery
 label NatalyaGallery02:
 stop channel3
 stop music
-play music "sounds/sexy09.mp3"
+play music "images/sounds/sexy09.mp3"
 scene widownatalya01:
     zoom 0.5
 with fade
@@ -397,7 +397,7 @@ nt "There. What are you going to do now to thank me for showing you the right pa
 scene widownatalya04 with dissolve
 bw "I..."
 scene widownatalya05 with dissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 nt "Don't say a word. Just kiss me, Natasha..."
 scene widownatalya06 with dissolve
 nt "Now I will implant the bugging device you know where."
@@ -406,12 +406,12 @@ nt "I bet you are. You have been DEPRAVED by Western decadence!"
 scene widownatalya07 with dissolve
 nt "But I will show you the way of Soviet PURITY!"
 scene widownatalya08 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 nt "With a iron FIST if need be!"
 scene widownatalya09 with dissolve
 nt "Normally, you shouldn't be enjoying this AT ALL... We'll see if you have been well-trained..."
-play channel1 "sounds/wetmassage.mp3"
-play channel2 "sounds/moan02.mp3"
+play channel1 "images/sounds/wetmassage.mp3"
+play channel2 "images/sounds/moan02.mp3"
 window hide
 
 label NatalyaFistSlowxx: 
@@ -480,7 +480,7 @@ hide nexticon
 show natalyafistharderslowvideo behind natalyafistharderfastvideo
 pause 1.0
 hide natalyafistharderfastvideo with dissolve
-play sound "sounds/womangroan.mp3"
+play sound "images/sounds/womangroan.mp3"
 bw "AAAH, it's so DEEP!"
 show faster:
      xpos 1700 ypos 500     
@@ -505,7 +505,7 @@ hide slower
 hide faster
 hide nexticon
 show natalyafistharderfastvideo behind natalyafistharderslowvideo
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 nt "You want it even FASTER, don't you, Natasha?"
 bw "No... I..."
 window hide
@@ -537,14 +537,14 @@ nt "I think... I placed it in the right spot..."
 stop channel1
 stop channel2
 scene natalyafistcum01 with dissolve
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 nt "Oh yeah, most definitely!"
 scene natalyafistcum02:
     subpixel True
     xpos 0.0
     linear 3.0 xpos -0.1        
 with dissolve
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 pause
 nt "Look at all that filthy anal cream. We should invent a word for it. Like santorum or something."
 mc "* I think it's time to intervene... *"
@@ -568,7 +568,7 @@ scene widownatalya15:
     zoom 1
     ease 10 xpos -0.05 ypos -0.05 zoom 1.05
 with dissolve
-play sound "sounds/dream.mp3"
+play sound "images/sounds/dream.mp3"
 show mcsoviethero01:
     xpos 0.02 ypos 0.02
 with dissolve
@@ -608,7 +608,7 @@ if evilness >= 13:
     mc "Then we are at an impasse, Agent Natalya..."
     nt "I think not!"
 
-play music "sounds/radiation02.mp3"
+play music "images/sounds/radiation02.mp3"
 show spiral:
     subpixel True
     rotate 0 xanchor 0.285 yanchor 0.375    
@@ -653,17 +653,17 @@ jump HypnoResistancexx
 
 label HypnoCombatxx:
 if selected_power == "usemind":
-    play music "sounds/radiation02.mp3"    
+    play music "images/sounds/radiation02.mp3"    
     scene widownatalya20 with dissolve
     mc "YOU submit to my will!"
     stop music
 
 if selected_power == "usecombat":
     scene widownatalya21 with dissolve
-    play sound "sounds/punch.mp3"
+    play sound "images/sounds/punch.mp3"
     mc "Take THAT, filthy commie spy!"
     scene widownatalya22 with dissolve
-    play sound "sounds/femalegrunt01.mp3"
+    play sound "images/sounds/femalegrunt01.mp3"
     mc "Are you going to be a good little girl and SUBMIT, Natalya?"
     nt "I... Fine, I SUBMIT, please let me go, you're hurting me!"
 
@@ -676,21 +676,21 @@ if evilness <= 12:
     mc "The tables have turned... And to make sure you understand what I mean when I say I'm an All-American Super-Hero, I'll show you what makes me such a SUPER-HERO!" 
 if evilness >= 13:
     mc "The tables have turned... And to make sure you understand what our agreement is all about, I'll show you what makes me such a powerful secret SUPER-VILLAIN!" 
-play music "sounds/sexy09.mp3"
+play music "images/sounds/sexy09.mp3"
 scene natalyapreblow01 with dissolve
-play sound "sounds/wow.mp3"
+play sound "images/sounds/wow.mp3"
 nt "I've never seen a Soviet cock THIS big!"
 mc "That's right. THIS is a REAL SUPERHERO COCK!"
 scene natalyapreblow02 with dissolve
-play sound "sounds/slap.mp3"
+play sound "images/sounds/slap.mp3"
 mc "One that carries a heavy punch!"
 scene natalyapreblow03 with dissolve
-play sound "sounds/slap.mp3"
+play sound "images/sounds/slap.mp3"
 mc "For those who DISOBEY me!"
 scene natalyapreblow04 with dissolve
 mc "So get going and get SUCKING!"
 bw "Yes MASTER!"
-play channel2 "sounds/wank.mp3"
+play channel2 "images/sounds/wank.mp3"
 $ natalyablowslowx = False
 
 label NatalyaBlowSlowxx:
@@ -700,7 +700,7 @@ show natalyablowslowvideo behind natalyablowfastvideo
 show natalyablowslowvideo behind natalyablowpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/lick01.ogg"
+play channel1 "images/sounds/lick01.ogg"
 hide natalyablowfastvideo
 hide natalyablowpovslowvideo
 hide nexticon
@@ -744,7 +744,7 @@ show natalyablowfastvideo behind natalyablowslowvideo
 show natalyablowfastvideo behind natalyablowpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/lick03.mp3"
+play channel1 "images/sounds/lick03.mp3"
 hide natalyablowpovfastvideo
 hide natalyablowslowvideo
 hide nexticon
@@ -789,7 +789,7 @@ show natalyablowpovslowvideo behind natalyablowslowvideo
 show natalyablowpovslowvideo behind natalyablowpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/lick01.ogg"
+play channel1 "images/sounds/lick01.ogg"
 hide natalyablowpovfastvideo
 hide natalyablowslowvideo
 hide nexticon
@@ -833,7 +833,7 @@ show natalyablowpovfastvideo behind natalyablowfastvideo
 show natalyablowpovfastvideo behind natalyablowpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/lick03.mp3"
+play channel1 "images/sounds/lick03.mp3"
 hide natalyablowfastvideo
 hide natalyablowpovslowvideo
 hide nexticon
@@ -889,7 +889,7 @@ scene natalyapostblow01:
     ease 10 xpos -0.05 ypos 0.0 zoom 1.05
 with dissolve
 mc "So time for your big mouths to OPEN WIDE!"
-play channel2 "sounds/wank.mp3"
+play channel2 "images/sounds/wank.mp3"
 $ natalyaswitchslowx = False
 
 label NatalyaSwitchBlowSlowxx:
@@ -899,7 +899,7 @@ show natalyaswitchslowvideo behind natalyaswitchfastvideo
 show natalyaswitchslowvideo behind natalyaswitchcloserslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/lick01.ogg"
+play channel1 "images/sounds/lick01.ogg"
 hide natalyaswitchfastvideo
 hide natalyaswitchcloserslowvideo
 hide nexticon
@@ -943,7 +943,7 @@ show natalyaswitchfastvideo behind natalyaswitchslowvideo
 show natalyaswitchfastvideo behind natalyaswitchcloserfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/lick03.mp3"
+play channel1 "images/sounds/lick03.mp3"
 hide natalyaswitchcloserfastvideo
 hide natalyaswitchslowvideo
 hide nexticon
@@ -988,7 +988,7 @@ show natalyaswitchcloserslowvideo behind natalyaswitchslowvideo
 show natalyaswitchcloserslowvideo behind natalyaswitchcloserfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/lick01.ogg"
+play channel1 "images/sounds/lick01.ogg"
 hide natalyaswitchcloserfastvideo
 hide natalyaswitchslowvideo
 hide nexticon
@@ -1032,7 +1032,7 @@ show natalyaswitchcloserfastvideo behind natalyaswitchfastvideo
 show natalyaswitchcloserfastvideo behind natalyaswitchcloserslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/lick03.mp3"
+play channel1 "images/sounds/lick03.mp3"
 hide natalyaswitchfastvideo
 hide natalyaswitchcloserslowvideo
 hide nexticon
@@ -1085,7 +1085,7 @@ if age >= 18 and age <= 19:
     nt "Your Western teenage monstercock... It's just TOO BIG!"
 mc "Or maybe it's your tiny Commie pussy that's TOO TIGHT! Let's find out..."
 scene natalyaprefuck03 with dissolve
-play sound "sounds/womancum01.mp3"
+play sound "images/sounds/womancum01.mp3"
 nt "AAAH!"
 mc "I guess you're right. It's my American cock that's just HUMONGOUS. Your pussy is just fine."
 bw "He's going to DESTROY you, Natalya, get ready for it... I'm sorry, but I can't help you, he's just too... MANLY!"
@@ -1098,7 +1098,7 @@ show natalyafuckslowvideo behind natalyafuckfastvideo
 show natalyafuckslowvideo behind natalyafuckpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide natalyafuckfastvideo
 hide natalyafuckpovslowvideo
 hide nexticon
@@ -1143,7 +1143,7 @@ show natalyafuckfastvideo behind natalyafuckslowvideo
 show natalyafuckfastvideo behind natalyafuckpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "v031/womansex07.mp3"
+play channel1 "images/v031/womansex07.mp3"
 hide natalyafuckpovfastvideo
 hide natalyafuckslowvideo
 hide nexticon
@@ -1189,7 +1189,7 @@ show natalyafuckpovslowvideo behind natalyafuckslowvideo
 show natalyafuckpovslowvideo behind natalyafuckpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide natalyafuckpovfastvideo
 hide natalyafuckslowvideo
 hide nexticon
@@ -1234,7 +1234,7 @@ show natalyafuckpovfastvideo behind natalyafuckfastvideo
 show natalyafuckpovfastvideo behind natalyafuckpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "v031/womansex07.mp3"
+play channel1 "images/v031/womansex07.mp3"
 hide natalyafuckfastvideo
 hide natalyafuckpovslowvideo
 hide nexticon
@@ -1279,24 +1279,24 @@ hide faster
 hide slower
 hide pov
 bw "Are you about to give her your nutload, [hero]?"
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Fuck yeah, close..."
 scene natalyafuckcum01 with dissolve
 stop channel1
 stop channel2
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 mc "CLOSER, RHAAA!"
 window hide
 with fastflash
 nt "I'm being stuffed by a giant Western cock! AAAH!"
 scene natalyafuckcum02 with dissolve
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 mc "That's right, and now I'm going to fill you up like an AMERICAN GAS-GUZZLER!"
 window hide
 with vpunch
 mc "FUCK YEAH!!!!"
 scene natalyafuckcum03 with dissolve
-play sound "sounds/splooge03.mp3"
+play sound "images/sounds/splooge03.mp3"
 bw "Go on, [hero], fill her tight Russian fuckhole with your super-hero cream, show her what she's been missing!"
 window hide
 with fastflash
@@ -1327,7 +1327,7 @@ scene natalyafuckcum08 with dissolve
 mc "SO HARD in fact that I'm just going to need to POUND that nice pussy of yours HARD and FAST!"
 bw "Oooh, I'm going to get punished too for being such a naughty commie spy then?"
 scene natalyafuckcum09 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 mc "Yes! And I'll turn you into my personal obedient harem cock-slut!"
 bw "AAAH, I can't wait Daddy!"
 
@@ -1337,7 +1337,7 @@ show natalyawidowfuckslowvideo behind natalyawidowfuckfastvideo
 show natalyawidowfuckslowvideo behind natalyawidowfuckfastervideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide natalyawidowfuckfastvideo
 hide natalyawidowfuckfastervideo
 hide nexticon
@@ -1365,7 +1365,7 @@ show natalyawidowfuckfastvideo behind natalyawidowfuckslowvideo
 show natalyawidowfuckfastvideo behind natalyawidowfuckfastervideo
 pause 1.0
 stop channel1
-play channel1 "v031/womansex08.mp3"
+play channel1 "images/v031/womansex08.mp3"
 hide natalyawidowfuckfastervideo
 hide natalyawidowfuckslowvideo
 hide nexticon
@@ -1407,7 +1407,7 @@ show natalyawidowfuckfastervideo behind natalyawidowfuckfastvideo
 show natalyawidowfuckfastervideo behind natalyawidowfuckslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 hide natalyawidowfuckfastvideo
 hide natalyawidowfuckslowvideo
 hide nexticon
@@ -1447,18 +1447,18 @@ bw "Yes daddy, give your little Russian cock-whore a baby!"
 scene widownatalyafuckcum01 with dissolve
 stop channel1
 stop channel2
-play channel1 "sounds/boyorgasm01.mp3"
-play channel2 "sounds/splooge02.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
+play channel2 "images/sounds/splooge02.mp3"
 mc "THERE YOU GO THEN!!!"
 window hide
 with fastflash
 bw "I can feel it Daddy, I can feel your fertile seed inside my poor little slut pussy!!!"
 scene widownatalyafuckcum02 with dissolve
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 mc "HERE, YOU'LL FEEL IT EVEN BETTER, RHAAA!"
 window hide
 with vpunch
-play sound "sounds/womancum02.mp3"
+play sound "images/sounds/womancum02.mp3"
 bw "AAAAH!"
 scene widownatalyafuckcum03 with dissolve
 mc "COMING SO MUCH, RHAAA!"
@@ -1477,21 +1477,21 @@ bw "Uuuh.... HE'S STILL PUMPING ME FULL!"
 nt "Pull out, I beg you [hero], I'll do anything you want but don't destroy her womb like that!"
 scene widownatalyafuckcum05 with dissolve
 stop channel2
-play sound "sounds/femalegrunt01.mp3"
+play sound "images/sounds/femalegrunt01.mp3"
 bw "I can do it myself, AAAAH!"
 window hide
 with vpunch
 nt "Well done, you're plastering him with his own cum, that will teach him a lesson!"
 scene widownatalyafuckcum06 with dissolve
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 mc "I'm not done yet, I'll keep showering you with even MORE scum than you pump out, Natasha!"
 window hide
 with fastflash
-play sound "sounds/splat.ogg"
+play sound "images/sounds/splat.ogg"
 bw "UUUUH! NEED... TO.... BEAT... HIM!"
 scene widownatalyafuckcum07 with dissolve
 stop channel1
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Came... so much... Did I win?..."
 scene widownatalyafuckcum08 with dissolve
 nt "I have to admit you... caked her in GALLONS of cum. We are defeated. And the Black Widow is now yours to dispose of as you wish..."

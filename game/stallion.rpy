@@ -5,7 +5,7 @@ mc "So I'll just pretend I didn't see anything and hopefully, the dev will popul
 jump Main
 
 label StallionNight:
-play music "sounds/stallionmusic.mp3"
+play music "images/sounds/stallionmusic.mp3"
 scene stallionbase03 with fade
 show blackwigglevideo with moveinright
 pause

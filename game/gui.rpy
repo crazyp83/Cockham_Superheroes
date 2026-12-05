@@ -33,14 +33,14 @@ define gui.idle_color = '#555555'
 define gui.idle_small_color = '#aaaaaa'
 
 ## The color that is used for buttons and bars that are hovered.
-define gui.hover_color = '#66c1e0'
+define gui.hover_color = '#b43757'
 
 ## The color used for a text button when it is selected but not focused. A
 ## button is selected if it is the current screen or preference value.
-define gui.selected_color = '#ffffff'
+define gui.selected_color = '#b43757'
 
 ## The color used for a text button when it cannot be selected.
-define gui.insensitive_color = '#5555557f'
+define gui.insensitive_color = '#555555'
 
 ## Colors used for the portions of bars that are not filled in. These are not
 ## used directly, but are used when re-generating bar image files.
@@ -49,7 +49,8 @@ define gui.hover_muted_color = '#005b7a'
 
 ## The colors used for dialogue and menu choice text.
 define gui.text_color = '#feedff'
-define gui.interface_text_color = '#ffffff'
+define gui.interface_text_color = '#444444'
+define gui.text_outlines = [ (2, "#ffffff", 0, 0) ]
 
 
 ## Fonts and Font Sizes ########################################################
@@ -210,8 +211,8 @@ define gui.choice_button_borders = Borders(50, 10, 50, 10)
 define gui.choice_button_text_font = gui.text_font
 define gui.choice_button_text_size = gui.text_size
 define gui.choice_button_text_xalign = 0.5
-define gui.choice_button_text_idle_color = "#cccccc"
-define gui.choice_button_text_hover_color = "#ffffff"
+define gui.choice_button_text_idle_color = "#8b8b8b"
+define gui.choice_button_text_hover_color = "#FF0000"
 
 
 ## File Slot Buttons ###########################################################

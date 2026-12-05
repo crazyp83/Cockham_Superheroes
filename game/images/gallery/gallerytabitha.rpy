@@ -1,6 +1,6 @@
 label TabithaGallery:
 stop channel3
-play channel3 "sounds/dark.mp3"
+play channel3 "images/sounds/dark.mp3"
 scene tabithabackground
 show tabithamaingallery at gallerypos01 with moveinleft
 call screen gallerytabitha()
@@ -22,37 +22,37 @@ screen gallerytabitha():
             xysize(300, 60)
             action [Hide ("gallerytabitha"), Jump ("TabithaGalleryAnim")]
     
-    if renpy.seen_image("tabithadance01"):
+    if renpy.seen_image("tabithadance01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/tabithagallery01.png" xpos 400 ypos 100
             hover "gallery/tabithagallery01.png"
             action Jump ("TabithaGallery01")
     text "{font=Gui/Heroes Legend.ttf}Belly Dancing{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext01
-    if renpy.seen_image("tabithadance01") == False:
+    if renpy.seen_image("tabithadance01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 400 ypos 100
             hover "gallery/gallerylocked.png"
             action Jump ("TabithaGallery")
 
-    if renpy.seen_image("sirensbackroom01"):
+    if renpy.seen_image("sirensbackroom01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/keengallery02.png" xpos 750 ypos 100
             hover "gallery/keengallery02.png"
             action Jump ("TabithaGallery02")
     text "{font=Gui/Heroes Legend.ttf}Back Room Threesome{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext02
-    if renpy.seen_image("sirensbackroom01") == False:
+    if renpy.seen_image("sirensbackroom01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 750 ypos 100
             hover "gallery/gallerylocked.png"
             action Jump ("KeenGallery")
-            
+                
 label TabithaGalleryAnim:
 stop channel3
-play channel3 "sounds/sexy06.mp3"
+play channel3 "images/sounds/sexy06.mp3"
 call screen screenanimtabitha()
 screen screenanimtabitha():
     modal True
@@ -95,10 +95,10 @@ screen screenanimtabitha():
         ypos 800
         xysize(100, 100)        
         action [SetVariable ("animcount", 3), Show ("screenanimtabitha")]
-            
+                       
 label TabithaGallery01:
 stop channel3
-play music "sounds/bellydance.mp3"
+play music "images/sounds/bellydance.mp3"
 scene tabithadance01 with dissolve
 ta "In that case, I'll show you my belly-dance dance routine... Even though I'm not wearing my proper costume for that..."
 mc "Fine by me."
@@ -159,7 +159,7 @@ hide tabithalingerie02
 show tabithalingerie01 at midright
 with fastdissolve
 bk "Now step on the stage and show us the goods, [hero]..."
-play music "sounds/sexy06.mp3"
+play music "images/sounds/sexy06.mp3"
 scene sirensbackroom01 with dissolve
 mc "This is super-embarrassing. My cock is literally hanging out..."
 bk "Never mind that. Take a bow, we're your audience."
@@ -192,7 +192,7 @@ bk "That's what you are. At our clientele's disposal. And therefore at OUR dispo
 mc "I get it. I want the job badly so I'll do as I'm told. Plus, I'm just too horny right now."
 stop music fadeout 2.0
 bk "Your routine was quite good. But it could be better. Why don't you stand next to me while Tabitha shows you how to perform a PROPER pole dance routine?..."
-play music "sounds/sexy11.mp3"
+play music "images/sounds/sexy11.mp3"
 scene sirensbackroom10:
     subpixel True
     xpos 0.0
@@ -240,17 +240,17 @@ mc "Spectacular!"
 stop music
 ta "You ain't seen nothing yet, [hero]... Barbara, why don't you join me on stage?"
 scene sirensbackroom21 with dissolve
-play music "sounds/sexy13.mp3"
+play music "images/sounds/sexy13.mp3"
 bk "I thought you'd never ask. Let me take my top off..."
 scene sirensbackroom22 with dissolve
 ta "Your breast are so soft... I never tire of playing with them!"
 scene sirensbackroom23 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 bk "And I LOVE how you play so delicately with them too..."
 scene sirensbackroom24 with dissolve
 ta "There's something else soft and tender that I'd like to play with..."
 scene sirensbackroom25 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 bk "Mmmh... In front of this... young muscle stud... You're going to make him so jealous..."
 scene sirensbackroom26 with dissolve
 mc "You girls are making me so FUCKING HORNY!"
@@ -261,16 +261,16 @@ scene sirensbackroom28 with dissolve
 ta "I'm going to lick that sumptuous pussy."
 scene sirensbackroom29 with dissolve
 mc "While I finger your sumptuous PUSSY!"
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 ta "Oooh, that's so NAUGHTY!"
 scene sirensbackroom30 with dissolve
-play channel2 "sounds/lick01.ogg"
+play channel2 "images/sounds/lick01.ogg"
 bk "Oooh... That's so..."
 scene sirensbackroom31 with dissolve
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 bk "...GOOOD!"
 scene sirensbackroom30 with fastdissolve
-play channel1 "sounds/moan02.mp3"
+play channel1 "images/sounds/moan02.mp3"
 $ renpy.pause(0.5, hard='True')
 scene sirensbackroom31 with fastdissolve
 $ renpy.pause(1.0, hard='True')
@@ -300,7 +300,7 @@ bk "So what are you going to do, Super-Strong Boy?"
 mc "I'm going to stick my giant pud up your twat so far, you'll be able to TASTE IT!"
 bk "Let' see if you can keep promises then..."
 scene sirensbackroom34 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 bk "OOOOH! It's... * panting * ...already QUITE deep... Just go slow at first..."
 
 label SirensBarbShortFuckSlowxx:
@@ -311,7 +311,7 @@ show sirensbarbshortslowvideo behind sirensbarbshortpovslowvideo
 show sirensbarbshortslowvideo behind sirensbarbslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide sirensbarbshortfastvideo
 hide sirensbarbshortpovslowvideo
 hide sirensbarbslowvideo
@@ -356,7 +356,7 @@ show sirensbarbshortfastvideo behind sirensbarbshortpovfastvideo
 show sirensbarbshortfastvideo behind sirensbarbfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide sirensbarbshortslowvideo
 hide sirensbarbshortpovfastvideo
 hide sirensbarbfastvideo
@@ -402,7 +402,7 @@ show sirensbarbshortpovslowvideo behind sirensbarbshortpovfastvideo
 show sirensbarbshortpovslowvideo behind sirensbarbpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide sirensbarbshortslowvideo
 hide sirensbarbshortpovfastvideo
 hide sirensbarbpovslowvideo
@@ -447,7 +447,7 @@ show sirensbarbshortpovfastvideo behind sirensbarbshortfastvideo
 show sirensbarbshortpovfastvideo behind sirensbarbpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide sirensbarbshortpovslowvideo
 hide sirensbarbshortfastvideo
 hide sirensbarbpovfastvideo
@@ -497,7 +497,7 @@ show sirensbarbslowvideo behind sirensbarbpovslowvideo
 show sirensbarbslowvideo behind sirensbarbshortslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide sirensbarbfastvideo
 hide sirensbarbpovslowvideo
 hide sirensbarbshortslowvideo
@@ -553,7 +553,7 @@ show sirensbarbfastvideo behind sirensbarbpovfastvideo
 show sirensbarbfastvideo behind sirensbarbshortfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide sirensbarbslowvideo
 hide sirensbarbpovfastvideo
 hide sirensbarbshortfastvideo
@@ -610,7 +610,7 @@ show sirensbarbpovslowvideo behind sirensbarbpovfastvideo
 show sirensbarbpovslowvideo behind sirensbarbshortpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide sirensbarbslowvideo
 hide sirensbarbpovfastvideo
 hide sirensbarbshortpovslowvideo
@@ -666,7 +666,7 @@ show sirensbarbpovfastvideo behind sirensbarbfastvideo
 show sirensbarbpovfastvideo behind sirensbarbshortpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide sirensbarbpovslowvideo
 hide sirensbarbfastvideo
 hide sirensbarbshortpovfastvideo
@@ -723,15 +723,17 @@ with dissolve
 window hide
 if age >= 20:
     bk "Please cum, [hero], I want to get FILLED UP with your YOUNG CREAM!"
-if age >= 18 and age <= 19:
+if age >= 13 and age <= 19:
     bk "Please cum, [hero], I want to get FILLED UP with your YOUNG TEENAGE CREAM!"
+if age <= 12:
+    bk "Please cum, [hero], I want to get FILLED UP with your YOUNG PRE-TEEN CREAM!"
 window hide
 show sirensbarbpovfastvideo behind sirensbarbpovslowvideo
 show sirensbarbpovfastvideo behind sirensbarbfastvideo
 show sirensbarbpovfastvideo behind sirensbarbshortpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide sirensbarbpovslowvideo
 hide sirensbarbfastvideo
 hide sirensbarbshortpovfastvideo
@@ -739,7 +741,7 @@ mc "Alright, I'll show you how a SUPERSTUD COMES!"
 window hide
 pause 1.0
 stop channel1
-play channel1 "sounds/splooge02.mp3"
+play channel1 "images/sounds/splooge02.mp3"
 show sirenscum01 at truecenter:
     subpixel True
     linear 3.0 zoom 1.2 xoffset 0 yoffset 0 
@@ -751,34 +753,36 @@ scene sirenscum02 with dissolve
 mc "AND MORE! RHAAA!"
 window hide
 with hpunch
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 bk "AAAAH!"
 window hide
 with fastflash
 ta "Pull out, she loves to be DOUSED in warm ball-batter!"
 scene sirenscum03 with dissolve
 stop channel1
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 mc "HERE YOU ARE, WARM CUM COMING YOUR WAY!!!"
 window hide
 with fastflash
 if age >= 20:
     bk "He's CAKING me in red-hot SPUNK!"
-if age >= 18 and age <= 19:
+if age >= 13 and age <= 19:
     bk "He's CAKING me in red-hot TEEN SPUNK!"
+if age <= 12:
+    bk "He's CAKING me in red-hot PRE-TEEN SPUNK!"
 scene sirenscum05 with dissolve
 stop channel1
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Damn it... I'm still HARD. I'm gonna fuck ANOTHER PUSSY!"
 bk "I guess it's your turn, Tabitha..."
 ta "Is he really STILL HARD?"
 scene sirenscum04 with dissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 mc "Does this sound answer your question?"
 ta "Oh fuck... This is UNREAL..."
 
 scene sirenscum06 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 ta "I can feel his HUGE HELMET... Already distending my pussylips..."
 
 label SirensTabFuckSlowxx:
@@ -788,7 +792,7 @@ show sirenstabslowvideo behind sirenstabfastvideo
 show sirenstabslowvideo behind sirenstabpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex03.mp3"
+play channel1 "images/sounds/womansex03.mp3"
 hide sirenstabfastvideo
 hide sirenstabpovslowvideo
 hide cum
@@ -831,7 +835,7 @@ show sirenstabfastvideo behind sirenstabslowvideo
 show sirenstabfastvideo behind sirenstabpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex05.mp3"
+play channel1 "images/sounds/womansex05.mp3"
 hide sirenstabslowvideo
 hide sirenstabpovfastvideo
 hide cum
@@ -873,7 +877,7 @@ show sirenstabpovslowvideo behind sirenstabslowvideo
 show sirenstabpovslowvideo behind sirenstabpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex03.mp3"
+play channel1 "images/sounds/womansex03.mp3"
 hide sirenstabslowvideo
 hide sirenstabpovfastvideo
 hide cum
@@ -916,7 +920,7 @@ show sirenstabpovfastvideo behind sirenstabpovslowvideo
 show sirenstabpovfastvideo behind sirenstabfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex05.mp3"
+play channel1 "images/sounds/womansex05.mp3"
 hide sirenstabpovslowvideo
 hide sirenstabfastvideo
 hide cum
@@ -958,49 +962,49 @@ bk "He's gonna pump you FULL of his seed, Tabitha. You'd better get prepared!"
 ta "Oh, I AM READY!"
 scene sirenstabcum01 with dissolve
 stop channel1
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 mc "Fuck, AAAAAHHH!"
 window hide
 with fastflash
 ta "YES, YES, I'M CUMMING TOO!"
 scene sirenstabcum02 with dissolve
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 mc "ALL THE WAY IN!"
 window hide
 with hpunch
 ta "AAAAH, IT'S SO DEEP!!!"
 scene sirenstabcum03 with dissolve
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 mc "OH GOD, I still NEED TO CUM SO MUCH, AAAH!"
 window hide
 with fastflash
 bk "EMPTY THOSE BALLS, COME ON, COVER ME AGAIN IN YOUR SPUNK!"
 scene sirenstabcum04 with dissolve
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 mc "I'm CUMMING, BIG TIIIIMMME!"
 window hide
 with fastflash
 ta "I can even HEAR his MASSIVE cumblasts!"
 window hide 
 with hpunch
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 mc "Take those last few shots, my little cum-sluts! RHAAA!"
 scene sirenstabcum05 with dissolve
 bk "He did it again... I'm absolutely DRENCHED in his [age]yo scum..."
 ta "I can feel his goo sliding down my poor ass... And he called us \"cum-sluts\", you heard that?"
 bk "Yes, that was highly inappropriate, even though some of our clientele DO like to be domin..."
-play sound "sounds/spanking.mp3"
+play sound "images/sounds/slap.mp3"
 scene sirenstabcum06 with dissolve
 ta "Ouch! What.. what are you doing?"
 mc "You deserve a punishment for being my little cock-sluts today..."
 scene sirenstabcum05 with dissolve
 bk "He's so MANLY, even though he's just a BOY!"
-play sound "sounds/spanking.mp3"
+play sound "images/sounds/slap.mp3"
 scene sirenstabcum06 with dissolve
 ta "AAAH, yes, slap me Daddy!"
 scene sirenstabcum05 with dissolve
 bk "Daddy? Why are you calling him that???"
-play sound "sounds/spanking.mp3"
+play sound "images/sounds/slap.mp3"
 scene sirenstabcum06 with dissolve
 ta "Ow! Err... I don't know, I just blurted it out..."
 

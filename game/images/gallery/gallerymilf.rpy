@@ -1,6 +1,6 @@
 label MILFGallery:
 stop channel3
-play channel3 "sounds/sexy06.mp3"
+play channel3 "images/sounds/sexy06.mp3"
 scene milfbackground with dissolve
 show milfmaingallery at gallerypos01 with moveinleft
 
@@ -22,175 +22,275 @@ screen gallerymilf():
             ypos 1010
             xysize(300, 60)
             action [Hide ("gallerymilf"), Jump ("MILFGalleryAnim")]
+    add "gallery/rightarrow.png" xpos 1800 ypos 500
+    button:
+        xpos 1800
+        ypos 500
+        xysize(25, 40)        
+        action [Hide ("gallerymilf"), Show ("gallerymilf02")]
 
-    if renpy.seen_image("milfnight04"):
+    if renpy.seen_image("milfnight04") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/milfgallery01.png" xpos 400 ypos 100
             hover "gallery/milfgallery01.png"
             action Jump ("MILFGallery01")
     text "{font=Gui/Heroes Legend.ttf}Room Sexy{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext01
-    if renpy.seen_image("milfnight04") == False:
+    if renpy.seen_image("milfnight04") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 400 ypos 100
             hover "gallery/gallerylocked.png"
             action Jump ("MILFGallery")
 
-    if renpy.seen_image("poolmilfsauna03"):
+    if renpy.seen_image("poolmilfsauna03") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/milfgallery02.png" xpos 750 ypos 100
             hover "gallery/milfgallery02.png"
             action Jump ("MILFGallery02")
     text "{font=Gui/Heroes Legend.ttf}Sauna Blowjob{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext02
-    if renpy.seen_image("poolmilfsauna03") == False:
+    if renpy.seen_image("poolmilfsauna03") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 750 ypos 100
             hover "gallery/gallerylocked.png"
             action Jump ("MILFGallery")
 
-    if renpy.seen_image("milfroomnightyoga02"):
+    if renpy.seen_image("milfroomnightyoga02") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/milfgallery03.png" xpos 1100 ypos 100
             hover "gallery/milfgallery03.png"
             action Jump ("MILFGallery03")
     text "{font=Gui/Heroes Legend.ttf}Yoga Stretching{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext03
-    if renpy.seen_image("milfroomnightyoga02") == False:
+    if renpy.seen_image("milfroomnightyoga02") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 1100 ypos 100
             hover "gallery/gallerylocked.png"
             action Jump ("MILFGallery")
 
-    if renpy.seen_image("milfseduction07"):
+    if renpy.seen_image("milfseduction07") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/milfgallery04.png" xpos 1450 ypos 100
             hover "gallery/milfgallery04.png"
             action Jump ("MILFGallery04")
     text "{font=Gui/Heroes Legend.ttf}Seduction Training{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext04
-    if renpy.seen_image("milfseduction07") == False:
+    if renpy.seen_image("milfseduction07") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 1450 ypos 100
             hover "gallery/gallerylockedhint.png"
             action Jump ("MILFGallery04hint")
 
-    if renpy.seen_image("milfmaledom01"):
+    if renpy.seen_image("milfmaledom01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/milfgallery05.png" xpos 400 ypos 380
             hover "gallery/milfgallery05.png"
             action Jump ("MILFGallery05")
     text "{font=Gui/Heroes Legend.ttf}MILF Maledom{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext05
-    if renpy.seen_image("milfmaledom01") == False:
+    if renpy.seen_image("milfmaledom01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 400 ypos 380
             hover "gallery/gallerylockedhint.png"
             action Jump ("MILFGallery05hint")
 
-    if renpy.seen_image("gymmilfnew01"):
+    if renpy.seen_image("gymmilfnew01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/milfgallery06.png" xpos 750 ypos 380
             hover "gallery/milfgallery06.png"
             action Jump ("MILFGallery06")
     text "{font=Gui/Heroes Legend.ttf}Gym Squats{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext06
-    if renpy.seen_image("gymmilfnew01") == False:
+    if renpy.seen_image("gymmilfnew01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 750 ypos 380
             hover "gallery/gallerylockedhint.png"
             action Jump ("MILFGallery06hint")
 
-    if renpy.seen_image("mcroomsex01"):
+    if renpy.seen_image("mcroomsex01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/milfgallery07.png" xpos 1100 ypos 380
             hover "gallery/milfgallery07.png"
             action Jump ("MILFGallery07")
     text "{font=Gui/Heroes Legend.ttf}Supergirl 3some{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext07
-    if renpy.seen_image("mcroomsex01") == False:
+    if renpy.seen_image("mcroomsex01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 1100 ypos 380
             hover "gallery/gallerylocked.png"
             action Jump ("MILFGallery")
 
-    if renpy.seen_image("mcroomsex43"):
+    if renpy.seen_image("mcroomsex43") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/milfgallery08.png" xpos 1450 ypos 380
             hover "gallery/milfgallery08.png"
             action Jump ("MILFGallery08")
     text "{font=Gui/Heroes Legend.ttf}Massage Sex{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext08
-    if renpy.seen_image("mcroomsex43") == False:
+    if renpy.seen_image("mcroomsex43") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 1450 ypos 380
             hover "gallery/gallerylocked.png"
             action Jump ("MILFGallery")
 
-    if renpy.seen_image("gymmcmilflevel10"):
+    if renpy.seen_image("gymmcmilflevel10") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/milfgallery09.png" xpos 400 ypos 660
             hover "gallery/milfgallery09.png"
             action Jump ("MILFGallery09")
     text "{font=Gui/Heroes Legend.ttf}Gym Thigh Wank{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext09
-    if renpy.seen_image("gymmcmilflevel10") == False:
+    if renpy.seen_image("gymmcmilflevel10") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 400 ypos 660
             hover "gallery/gallerylocked.png"
             action Jump ("MILFGallery")
 
-    if renpy.seen_image("milfpoolresistance01"):
+    if renpy.seen_image("milfpoolresistance01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/milfgallery10.png" xpos 750 ypos 660
             hover "gallery/milfgallery10.png"
             action Jump ("MILFGallery10")
     text "{font=Gui/Heroes Legend.ttf}Sauna Heat{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext10
-    if renpy.seen_image("milfpoolresistance01") == False:
+    if renpy.seen_image("milfpoolresistance01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 750 ypos 660
             hover "gallery/gallerylocked.png"
             action Jump ("MILFGallery")
 
-    if renpy.seen_image("milfnewlingerie01"):
+    if renpy.seen_image("milfnewlingerie01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/milfgallery11.png" xpos 1100 ypos 660
             hover "gallery/milfgallery11.png"
             action Jump ("MILFGallery11")
     text "{font=Gui/Heroes Legend.ttf}Reward Sex{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext11
-    if renpy.seen_image("milfnewlingerie01") == False:
+    if renpy.seen_image("milfnewlingerie01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 1100 ypos 660
             hover "gallery/gallerylocked.png"
             action Jump ("MILFGallery")
 
-    if renpy.seen_image("milfoilpussycum05"):
+    if renpy.seen_image("milfoilpussycum05") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/milfgallery12.png" xpos 1450 ypos 660
             hover "gallery/milfgallery12.png"
             action Jump ("MILFGallery11")
     text "{font=Gui/Heroes Legend.ttf}Harem Sex{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext12
-    if renpy.seen_image("milfoilpussycum05") == False:
+    if renpy.seen_image("milfoilpussycum05") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 1450 ypos 660
             hover "gallery/gallerylocked.png"
             action Jump ("MILFGallery")
     text "{font=Gui/Heroes Legend.ttf}Hero{/font}" color "#008000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytexthero12
+
+call screen gallerymilf02()
+screen gallerymilf02():
+    text "{font=Gui/Heroes Legend.ttf}Naughty Captain MILF{/font}" color "#FF0000" size 50 outlines [(3, "#fff4", 0, 0), (3, "#fff8", 0, 0),  (2, "#fffc", 0, 0)] at gallerytoptext02
+    add "icons/returnicon.png"
+    button:
+        focus_mask True
+        button:
+            xpos 1730
+            ypos 1020
+            xysize(145, 40)
+            action [Hide ("gallerymilf02"), Jump ("MainGallery")]
+    text "{font=Gui/Heroes Legend.ttf}Animation{/font}" color "#FF0000" size 25 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at galleryanimpos
+    button:
+            xpos 35
+            ypos 1010
+            xysize(300, 60)
+            action [Hide ("gallerymilf02"), Jump ("MILFGalleryAnim")]
+    add "gallery/leftarrow.png" xpos 350 ypos 500
+    button:
+        xpos 350
+        ypos 500
+        xysize(25, 40)        
+        action [Hide ("gallerymilf02"), Show ("gallerymilf")]
+
+    if renpy.seen_image("laralevel01") or persistent.galUnlock:
+        imagebutton:
+            focus_mask True
+            idle "images/v08/laragallery04.png" xpos 400 ypos 100
+            hover "images/v08/laragallery04.png"
+            action [Hide ("gallerymilf02"), Jump ("MilfGallery13")]
+    text "{font=Gui/Heroes Legend.ttf}Level 3 Threesome{/font}" color "#8B0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext01
+    if renpy.seen_image("laralevel01") == False and persistent.galUnlock == False:
+        imagebutton:
+            focus_mask True
+            idle "gallery/gallerylocked.png" xpos 400 ypos 100
+            hover "gallery/gallerylocked.png"
+            action Jump ("MILFGallery")
+
+    if renpy.seen_image("mclevel03postgymcmilf01") or persistent.galUnlock:
+        imagebutton:
+            focus_mask True
+            idle "images/v081/milfgallery13.webp" xpos 750 ypos 100
+            hover "images/v081/milfgallery13.webp"
+            action [Hide ("gallerymilf02"), Jump ("MilfGallery14")]
+    text "{font=Gui/Heroes Legend.ttf}Gym Dreams{/font}" color "#8B0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext02
+    if renpy.seen_image("mclevel03postgymcmilf01") == False and persistent.galUnlock == False:
+        imagebutton:
+            focus_mask True
+            idle "gallery/gallerylocked.png" xpos 750 ypos 100
+            hover "gallery/gallerylocked.png"
+            action Jump ("MILFGallery")
+
+    if renpy.seen_image("milfbedroomlevelthree01") or persistent.galUnlock:
+        imagebutton:
+            focus_mask True
+            idle "images/v081/milfgallery14.webp" xpos 1100 ypos 100
+            hover "images/v081/milfgallery14.webp"
+            action [Hide ("gallerymilf02"), Jump ("MilfGallery15")]
+    text "{font=Gui/Heroes Legend.ttf}Level 3 Solo Sex{/font}" color "#8B0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext03
+    if renpy.seen_image("milfbedroomlevelthree01") == False and persistent.galUnlock == False:
+        imagebutton:
+            focus_mask True
+            idle "gallery/gallerylocked.png" xpos 1100 ypos 100
+            hover "gallery/gallerylocked.png"
+            action Jump ("MILFGallery")
+
+    if renpy.seen_image("milfbedroomlevelthree01") or persistent.galUnlock:
+        imagebutton:
+            focus_mask True
+            idle "images/v081/milfgallery14.webp" xpos 1100 ypos 100
+            hover "images/v081/milfgallery14.webp"
+            action [Hide ("gallerymilf02"), Jump ("MilfGallery15")]
+    text "{font=Gui/Heroes Legend.ttf}Level 3 Solo Sex{/font}" color "#8B0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext03
+    if renpy.seen_image("milfbedroomlevelthree01") == False and persistent.galUnlock == False:
+        imagebutton:
+            focus_mask True
+            idle "gallery/gallerylocked.png" xpos 1100 ypos 100
+            hover "gallery/gallerylocked.png"
+            action Jump ("MILFGallery")
+
+    if renpy.seen_image("milfpregnant10") or persistent.galUnlock:
+        imagebutton:
+            focus_mask True
+            idle "images/v082/milfgallery16.png" xpos 1450 ypos 100
+            hover "images/v082/milfgallery16.png"
+            action [Hide ("gallerymilf02"), Jump ("MilfGallery16")]
+    text "{font=Gui/Heroes Legend.ttf}Sexy Pregnancy{/font}" color "#8B0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext04
+    if renpy.seen_image("milfpregnant10") == False and persistent.galUnlock == False:
+        imagebutton:
+            focus_mask True
+            idle "gallery/gallerylocked.png" xpos 1450 ypos 100
+            hover "gallery/gallerylocked.png"
+            action Jump ("MILFGallery")
 
 label MILFGallery04hint:
 show milfmaingallery at gallerypos01
@@ -282,7 +382,7 @@ screen screenanimmilf():
 
 label MILFGallery01:
 stop channel3
-play channel1 "sounds/sexy06.mp3"
+play channel1 "images/sounds/sexy06.mp3"
 scene compoundmilfbedroomnight with fade
 show milfnight01 at centerleft with moveinright
 show milfnight01 at centerleft:
@@ -345,7 +445,7 @@ cm "Then I'll be waiting for you inside, sweetie! Get youself a towel to cover..
 scene poolmilfsauna01 with dissolve
 mc "Right, I'll get a towel, but I'll get out of my speedo too. Don't want it to cling to my sweaty body while we're in there..."
 scene poolmilfsauna02 with fade
-play music "sounds/sexy05.mp3"
+play music "images/sounds/sexy05.mp3"
 cm "This will rid your body of toxins, you just need to sweat them out..."
 mc "Aaahh, this is nice and relaxing..."
 scene poolmilfsauna03 with dissolve
@@ -362,7 +462,7 @@ mc "I WAS looking and now I can't stop my cock from hardening!"
 scene poolmilfsauna08 with dissolve
 cm "Oh dear me, you dropped your towel and now I can see your... HUGE COCK!"
 scene poolmilfsauna09 with dissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 mc "I can't hide it anymore, Carol, sorry..."
 cm "I'm getting weak in the knees..."
 scene poolmilfsauna10 with dissolve
@@ -380,7 +480,7 @@ mc "Go right ahead, it's all yours!"
 cm "My hand can't even get halfway around its GIRTH... I want to feel its POWER!"
 window hide
 show poolmilftonguevideo with dissolve
-play channel2 [ "<silence .75>", "sounds/thud.mp3" ]
+play channel2 [ "<silence .75>", "images/sounds/thud.mp3" ]
 pause
 cm "It's so HEAVY! Like a battering ram!"
 window hide
@@ -388,10 +488,10 @@ pause
 stop channel2
 scene poolmilfsaunapreblow02 with dissolve
 hide poolmilftonguevideo
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 cm "And now, let me DRAIN your fat balls with my MOUTH!"
 mc "Yeah... I'm ready for it, Carol!"
-play channel2 "sounds/wank.mp3"
+play channel2 "images/sounds/wank.mp3"
 window hide
 
 label SaunaMILFSlowx:
@@ -406,8 +506,8 @@ with dissolve
 mc "Damn that's good... Nice and slow..."
 window hide
 show faster:
-     xpos 1700 ypos 500
-play channel1 "sounds/blow01.mp3"
+    xpos 1700 ypos 500
+play channel1 "images/sounds/blow01.mp3"
 call screen screensaunaMILFslowx()
 screen screensaunaMILFslowx():
     modal True
@@ -428,11 +528,11 @@ $ renpy.pause(1.0, hard='True')
 hide milfsaunablowslowvideo
 with dissolve
 stop channel1
-play channel1 "sounds/blow02.mp3"
+play channel1 "images/sounds/blow02.mp3"
 show slower:
-     xpos 50 ypos 500
+    xpos 50 ypos 500
 show cum:
-     xpos 1700 ypos 500
+    xpos 1700 ypos 500
 
 call screen screensaunaMILFfastx()
 screen screensaunaMILFfastx():
@@ -460,25 +560,25 @@ stop channel1
 scene poolmilfsaunacum01 with dissolve
 hide milfsaunablowslowvideo
 hide milfsaunablowfastvideo
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 mc "AAAH! Directly into your mouth!"
 window hide
 with fastflash
 cm "Gllluub..."
-play sound "sounds/boyorgasm01.mp3"
+play sound "images/sounds/boyorgasm01.mp3"
 scene poolmilfsaunacum02 with dissolve
 mc "Fuck! AAAH, my cream is flowing out of your mouth!"
 window hide
 with fastflash
 mc "STIIIILLL... BLLAAA-AAA-STING!"
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 scene poolmilfsaunacum03:
     subpixel True
     xpos 0.0
     linear 3.0 xpos -0.1
 with dissolve
 mc "Oh God..."
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 stop music
 scene poolmilfsaunacum04 with dissolve
 cm "Is it.... finally going to go down now?"
@@ -490,7 +590,7 @@ jump MILFGallery
 label MILFGallery03:
 stop channel3
 scene milfroomnightyoga01 with fade
-play channel1 "sounds/relax.mp3"
+play channel1 "images/sounds/relax.mp3"
 mc "I'll go and see what Captain MILF is doing..."
 scene milfroomnightyoga02 with dissolve
 cm "Oh, hello sweetie. I was just doing a bit of yoga stretching before heading to bed..."
@@ -539,7 +639,7 @@ jump MILFGallery
 label MILFGallery04:
 stop music
 stop channel3
-play music "sounds/sexy05.mp3"
+play music "images/sounds/sexy05.mp3"
 scene compoundmilfnightseduction01
 show milfseduction01
 with dissolve
@@ -557,28 +657,28 @@ cm "Come forward, [name], your landlady is ready for some SENSUAL loving..."
 scene compoundmilfnightseduction02
 show milfseduction04
 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 cm "Mmmh, go slowly, [name]. We have plenty of time..."        
 hide milfseduction04
 show milfseduction05
 with dissolve
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 cm "That's better, [name]..."
 mc "Let me slowly slide your gown off before I..."
 hide milfseduction05
 show milfseduction06
 with dissolve
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 mc "...play with your belly button..."
 cm "Oooh, I didn't expect that..."
 scene milfseduction07 with dissolve
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 cm "Oooh, what are you doing, naughty boy?"
 scene milfseduction08 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 mc "Just making sure your pussy is nice and wet..."
 scene milfseduction09 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 cm "Push my panties aside slowly, [name]..."        
 scene milfseduction10 with dissolve
 cm "Mmh, just like that, gently pull them down now..."
@@ -586,7 +686,7 @@ scene milfseduction11 with dissolve
 mc "And now I can lick your sweet nectar direct from the source..."
 cm "Please hurry up, I'm so wet..."
 scene milfseduction12 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 cm "AAAH!"
 window hide
 with hpunch
@@ -594,7 +694,7 @@ mc "Did I just make you cum, CArol?"
 cm "Yes, a little bit... I need to play with my big titties..." 
 mc "Allow me... As a landboy, it is my duty to pleasure my landlady..."
 scene milfseduction13 with dissolve
-play channel1 "sounds/moan02.mp3"
+play channel1 "images/sounds/moan02.mp3"
 cm "Mmmh, knead them for me, make them all YOURS!"
 scene milfseduction14 with dissolve
 $ renpy.pause(1.0, hard='True')
@@ -612,7 +712,7 @@ if age >= 18 and age <= 19:
     cm "Oh, I'm gonna cum again, my dear teenage hunk of a tenant!"
 stop channel1
 window hide
-play sound "sounds/womancum01.mp3"
+play sound "images/sounds/womancum01.mp3"
 with hpunch
 scene milfseduction13 with dissolve
 $ renpy.pause(0.5, hard='True')
@@ -620,12 +720,12 @@ scene milfseduction14 with dissolve
 $ renpy.pause(1.0, hard='True')
 cm "Now play with my pussy and make me EXPLODE with pleasure, sweetie pie!"
 scene milfseduction15 with dissolve
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 cm "Mmh, yes, just like that..."
 scene milfseduction16 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 cm "AAAH, it's so good!"
-play channel1 "sounds/moan03.mp3"
+play channel1 "images/sounds/moan03.mp3"
 scene milfseduction15 with dissolve
 $ renpy.pause(0.5, hard='True')
 scene milfseduction16 with dissolve
@@ -641,28 +741,28 @@ $ renpy.pause(0.5, hard='True')
 mc "And now for the Grand Finale..."
 stop channel1
 scene milfseduction17 with dissolve
-play sound "sounds/womancum02.mp3"
+play sound "images/sounds/womancum02.mp3"
 cm "OOOOOHHHH!"
 window hide
 with hpunch
 mc "Yeah, squirt for me, Carol!"
 window hide
 with fastflash
-play sound "sounds/womancum01.mp3"
+play sound "images/sounds/womancum01.mp3"
 cm "AAAAH!"
 mc "I did, I made you squirt!"
 cm "So you did, and you deserve a reward. A MILKY REWARD!"
 scene milfseduction18 with dissolve
 cm "So come and get it, your landlady still has breast milk from when, err... whatever."
 scene milfseduction19 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 cm "Oooh, yes, pinch my right nipple while you suckled on my left tit..."
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 mc "I love your landlady milk, I want more!"
 scene milfseduction18 with dissolve
 cm "It's all for you, my sweet boy."
 scene milfseduction19 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 cm "That's it, slurp it all up, you deserve it, you've been  such a GOOD boy!"
 scene milfseduction20 with dissolve
 cm "Was it good, my sweet landboy?"
@@ -675,9 +775,9 @@ scene milfseduction21:
     xpos 0.0
     linear 4.0 xpos -0.1
 with dissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 cm "Now kiss me tenderly..."
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 cm "And go back to your room, my dear young landboy."
 stop music
 stop channel1
@@ -686,7 +786,7 @@ jump MILFGallery
 label MILFGallery05:
 stop channel3
 stop channel1
-play music "sounds/sexy12.mp3"
+play music "images/sounds/sexy12.mp3"
 scene compoundmilfnightseduction02
 show milfmaledom01
 with dissolve
@@ -736,19 +836,19 @@ scene milfmaledom04 with dissolve
 cm "[name], your cock! It's just so ENORMOUS!"
 mc "That's right, and YOU'RE the one who rents a room to this SUPER-STUD."
 scene milfmaledom05 with dissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 cm "I'm such a proud landlady. * kisses *"
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 cm "Having such a HORSE-HUNG landboy... * kiss *"
 scene milfmaledom06 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 if age >= 20:
     cm "And your balls... They're just so MANLY. So full of hot, young VIRILE CUM!"
 if age >= 18 and age <= 19:
     cm "And your balls... They're just so MANLY. So full of hot, young VIRILE TEENAGE CUM!"
 mc "AAAH..."
 scene milfmaledom07 with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 cm "You like it when I worship your HUGE BULL-BALLS?"
 mc "FUCK!!! Yes, I do, you're doing a great job, Carol!"
 scene milfmaledom08 with dissolve
@@ -761,10 +861,10 @@ scene milfmaledom10 with dissolve
 cm "Maybe you should lubricate my rosebud with your abundant precum, [name]."
 mc "Damn, Captain MILF, you're making me LEAK so damn much!"
 scene milfmaledom11 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 cm "Rub your giant pecker against my puckered backdoor then..."
 scene milfmaledom12 with dissolve
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 cm "Yes, just like that, [name]..."
 if evilness <= 12:
     scene milfmaledom13a with dissolve
@@ -777,9 +877,9 @@ if evilness >= 13:
     cm "Oh, you're so ROUGH! You treat your landlady like a cheap whore!"
     mc "That's cos you ARE a CHEAP WHORE, Captain MILF!"
 scene milfmaledom14 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 if evilness <= 12:
-    cm "Aaah, you're so STRONG, [name]! And I've lost all my superpowers anyway... PLease RAVISH me like the young STUD that you are!"
+    cm "Aaah, you're so STRONG, [name]! And I've lost all my superpowers anyway... Please RAVISH me like the young STUD that you are!"
     mc "Are you ready to get STRETCHED by my massive dong, Carol?"
     if age >= 20:
         cm "Yes I am, go on, you can stick your giant pud in me as far as it will go, [name]!"
@@ -808,7 +908,7 @@ $ renpy.pause(1.0, hard='True')
 hide milfassfuckfastvideo
 hide milfassfuckfrontslowvideo
 with dissolve
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 $ milfassfuckfast = False
 if milfassfuckslow == False:
     cm "Oh my God, you're stretching me so much with your enormous dong, [name]!"
@@ -818,9 +918,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show front:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milfassfuckslowx()
 screen milfassfuckslowx():
     modal True
@@ -853,7 +953,7 @@ $ renpy.pause(1.0, hard='True')
 hide milfassfuckslowvideo
 hide milfassfuckfrontfastvideo
 with dissolve
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 $ milfassfuckslow = False
 if milfassfuckfast == False:
     mc "I'm gonna POUND that ass even FASTER now, Carol!"
@@ -863,9 +963,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show front:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen milfassfuckfastx()
 screen milfassfuckfastx():
     modal True
@@ -898,7 +998,7 @@ $ renpy.pause(1.0, hard='True')
 hide milfassfuckslowvideo
 hide milfassfuckfrontfastvideo
 with dissolve
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 $ milfassfuckfast = False
 if milfassfuckslow == False:
     cm "Oh my God, you're stretching me so much with your enormous dong, [name]!"
@@ -908,9 +1008,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show assview:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milfassfuckfrontslowx()
 screen milfassfuckfrontslowx():
     modal True
@@ -943,7 +1043,7 @@ $ renpy.pause(1.0, hard='True')
 hide milfassfuckfastvideo
 hide milfassfuckfrontslowvideo
 with dissolve
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 $ milfassfuckslow = False
 if milfassfuckfast == False:
     mc "I'm gonna POUND that ass even FASTER now, Carol!"
@@ -953,9 +1053,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show assview:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen milfassfuckfrontfastx()
 screen milfassfuckfrontfastx():
     modal True
@@ -984,12 +1084,12 @@ hide front
 mc "Your ass is milking my dong..."
 cm "I can feel every ridge of your MONSTERCOCK, I KNOW you're about to blow! Do it for your landlady, paint her insides with your spunk!" 
 scene milffuckcum01 with dissolve
-play channel1 "sounds/splooge02.mp3"
+play channel1 "images/sounds/splooge02.mp3"
 hide milfassfuckslowvideo
 hide milfassfuckfastvideo
 hide milfassfuckfrontslowvideo
 hide milfassfuckfrontfastvideo
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 if evilness <= 12:
     mc "AAAH, take that, Carol, filling your ass with my cream!"
 if evilness >= 13:
@@ -1001,8 +1101,8 @@ window hide
 with fastflash
 cm "I can feel every MONSTERSHOT inside my ass!"
 scene milffuckcum02 with dissolve
-play sound "sounds/moan04.ogg"
-play channel2 "sounds/boyorgasm01.mp3"
+play sound "images/sounds/moan04.ogg"
+play channel2 "images/sounds/boyorgasm01.mp3"
 cm "[name], you're... PUMPING ME FULL! There's SO MUCH of it!"
 window hide
 with fastflash
@@ -1021,7 +1121,7 @@ if evilness >= 13:
     mc "That's cos you're MY SEX SLAVE NOW!"
 scene milffuckcum04 with dissolve
 stop channel1
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 if age >= 20:
     cm "You're STILL cumming so MUCH, [name]! You're such a HUGE-DICKED STALLION!"
 if age >= 18 and age <= 19:
@@ -1030,7 +1130,7 @@ window hide
 with fastflash
 mc "You're making me cum NON-STOP, FFFUUUUUUCCCCKKKK!"
 scene milffuckcum05 with dissolve
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 if evilness <= 12:
     cm "I'm so happy to be satisfying your sexual needs, [name]!"
 if evilness >= 13:
@@ -1040,7 +1140,7 @@ with fastflash
 mc "Take those shots, RHAAA!"
 scene milffuckcum06 with dissolve
 stop channel2
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 if evilness <= 12:
     cm "You took my ass and turned it inside out, [name]... But I've never been pleasured so much in my life before! You deserve a REWARD!"
 if evilness >= 13:
@@ -1068,12 +1168,12 @@ if evilness <= 12:
     mc "I sure will. They are so fucking big. It will be the BEST titfuck I ever had."
 if evilness >= 13:
     mc "I sure will. They are so fucking big. It will be the BEST titfuck I ever had."
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 cm "You like your landlady's enormous breasts, don't you, you naughty boy?"
 scene milffuckcum10 with dissolve
 mc "Fuck yeah, I'm gonna PUMMEL my shaft between those soft pillows."
 cm "I will make sure you cum a HUGE load again, until you are completely satisfied. I can't leave you like that with such an aching hardon!"
-play channel1 "sounds/wank.mp3"
+play channel1 "images/sounds/wank.mp3"
 window hide
 
 label MilfTitFuckSlowx:
@@ -1089,7 +1189,7 @@ $ renpy.pause(1.0, hard='True')
 hide milftitfuckfastvideo
 hide milftitfuckfrontslowvideo
 with dissolve
-play channel2 "sounds/boymoan04.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 $ milftitfuckfast = False
 if milftitfuckslow == False:
     cm "Your cock is so big, it's stretching all the way to my face!"
@@ -1099,9 +1199,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show front:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milftitfuckslowx()
 screen milftitfuckslowx():
     modal True
@@ -1139,15 +1239,15 @@ $ renpy.pause(1.0, hard='True')
 hide milftitfuckslowvideo
 hide milftitfuckfrontfastvideo
 with dissolve
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 pause
 window hide
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show front:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen milftitfuckfastx()
 screen milftitfuckfastx():
     modal True
@@ -1180,7 +1280,7 @@ $ renpy.pause(1.0, hard='True')
 hide milftitfuckslowvideo
 hide milftitfuckfrontfastvideo
 with dissolve
-play channel2 "sounds/boymoan04.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 $ milftitfuckfast = False
 if milftitfuckslow == False:
     cm "Your cock is so big, it's stretching all the way to my face!"
@@ -1190,9 +1290,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sideicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milftitfuckfrontslowx()
 screen milftitfuckfrontslowx():
     modal True
@@ -1230,15 +1330,15 @@ $ renpy.pause(1.0, hard='True')
 hide milftitfuckfastvideo
 hide milftitfuckfrontslowvideo
 with dissolve
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 pause
 window hide
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show sideicon:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen milftitfuckfrontfastx()
 screen milftitfuckfrontfastx():
     modal True
@@ -1278,54 +1378,54 @@ hide milftitfuckfrontslowvideo
 hide milftitfuckfrontfastvideo
 stop channel1
 stop channel2
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 cm "Oh, look at your huge pole cumming, my horny landboy!"
 window hide
 with fastflash
 mc "AAAH, your giant milkbags did that!"
 scene milftitfuckcum02 with dissolve
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 cm "I'm so PROUD that your landlady's big fat filthy tits made you cum so hard, [name]!"
 window hide
 with fastflash
 mc "I'm not done Captain MILF, RHAAA!"
 scene milftitfuckcum03 with dissolve
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 cm "I KNOW you still have a LOT of creamy fuckjuices for your landlady, don't you, my sweet young boy?"
 window hide
 with fastflash
 mc "Oh, CAROL, AAAAH! You're such a dirty talker, you're making me CUUU-UUUUM!!!"
 scene milftitfuckcum04 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 cm "You gave me so MUCH cum... I'm COVERED in your tenant splooge..."
 mc "Then clean my cock up, I need to go back to my room. We wouldn't want the whole compound turning up here and seeing us like that, now would we?"
 scene milftitfuckcum05 with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 if evilness <= 12:
     mc "Yeah, slurp it all up, Carol, I need a clean cock to fight our super-villain ENEMIES!"
 if evilness >= 13:
     mc "Yeah, slurp it all up, like a good cum-whore..."
 scene milftitfuckcum06 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 if evilness <= 12:
     cm "I agree, [name]... * slurp * You can't go out like that with such a DIRTY, CUM-COVERED DONG!"
 if evilness >= 13:
     cm "I'm a cum-whore for... * slurp * ...my horse-hung landboy who just came all over my big titties!"
 scene milftitfuckcum05 with fastdissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 $ renpy.pause(1.0, hard='True')
 scene milftitfuckcum06 with fastdissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 $ renpy.pause(0.5, hard='True')
 scene milftitfuckcum05 with fastdissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 $ renpy.pause(1.0, hard='True')
 scene milftitfuckcum06 with fastdissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 $ renpy.pause(0.5, hard='True')
 mc "Fuck yeah, that's good, Carol... I'll give you your super-powers back now..."
 scene milftitfuckcum05 with fastdissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 cm "By going back to your room?"
 mc "Yeah, that's right."
 stop channel2
@@ -1381,7 +1481,7 @@ with dissolve
 show nexticon:
     xpos 1750 ypos 1020
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen GymMILFnudesquatx()
 screen GymMILFnudesquatx():
     modal True
@@ -1408,7 +1508,7 @@ with dissolve
 show nexticon:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen GymMILFnudesquatslowx()
 screen GymMILFnudesquatslowx():
     modal True
@@ -1457,7 +1557,7 @@ cm "Maybe I am... Let's see how YOU fare in the muscle department now that your 
 scene gymmilfnew08 with dissolve
 mc "Alright, I've been practising my routine after watching a movie with a new young Austrian muscled actor in it. It was a rubbish B-flick but I learnt a few things about..."
 scene gymmilfnew09 with dissolve
-play sound "sounds/mangrunt01.mp3"
+play sound "images/sounds/mangrunt01.mp3"
 mc "...MUSCLE FLEXING!"
 cm "Mmmh, they really are getting VERY BIG! Captain MILF has a big announcement for you, come closer my dear boy..."
 scene gymmilfnew10 with dissolve
@@ -1483,13 +1583,13 @@ $ talkedswitchsupcumx = False
 stop channel3
 scene mcroomsex01
 stop music
-play music "sounds/sexy04.mp3"
+play music "images/sounds/sexy04.mp3"
 cm "Oh... Where am I? It's you, sweetie pie?"
 mc "Yes Carol, you fainted when...err... I came out of your radiation machine."
 scene mcroomsex02 with dissolve
 cm "And why is Supergirl so... BIG???"
 mc "She also entered the machine. I told her not to but..."
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 sg "Look, I can flex my biceps into BOULDERS OF MUSCLE!"
 scene mcroomsex03 with dissolve
 sg "And I just can't keep my eyes off my new enhanced SUPER-BOOBS!"
@@ -1502,7 +1602,7 @@ cm "That would be lovely, sweetie pie! Let me get some nice cushion so I can lie
 scene mcroomsex06 with dissolve
 cm "I'm ready! And looking the other way so I don't see your huge... thingie."
 mc "I'll try and keep it out of the way but damn! It's at least three inches bigger than it used to be!"
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 cm "THREE INCHES? Ooohhh...."
 scene mcroomsex07 with dissolve
 cm "Mmh, that's nice, sweetie pie..."
@@ -1512,16 +1612,16 @@ cm "I can crush a walnut between my cheeks."
 mc "Right, err... You'll have to show me that one day."
 scene mcroomsex09 with dissolve
 mc "In the meantime..."
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 cm "Oooh, what are you doing, naughty boy?"
 mc "Massaging the INSIDE of your snatch. It needs to dilate quite a bit, considering my NEW size."
 cm "Are you planning on... fucking your landlady with your monster cock?"
 mc "I can't say it didn't cross my mind."
 scene mcroomsex10 with dissolve
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 cm "That was VERY good, my lovely tenant... Now it is MY turn to show my appreciation."
 scene mcroomsex11a with dissolve
-play sound "sounds/gasp.mp3"
+play sound "images/sounds/gasp.mp3"
 cm "Oh my dear Lord! You HAVE grown quite a bit, haven't you, sweetie pie?"
 mc "Yes, and I'm so hard, it's literally aching!"
 sg "It's...even more beautiful that before..."
@@ -1542,25 +1642,25 @@ scene mcroomsex18 with dissolve
 mc "Fuck, I'm just so fucking HUGE for you, Captain MILF!"
 cm "I can't even watch, I fear I might faint again seeing your behemoth plowing through my love canal..."
 scene mcroomsex19a with dissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 mc "Can you feel how HEAVY it is Carol?"
-play channel2 "sounds/moan02.mp3"
+play channel2 "images/sounds/moan02.mp3"
 window hide
 scene mcroomsex19b with dissolve
 $ renpy.pause(.8, hard='True')
-play channel1 [ "sounds/thud.mp3", "<silence .9>"]
+play channel1 [ "images/sounds/thud.mp3", "<silence .9>"]
 scene milfcockslap
 pause
 cm "Oh God... It's the BIGGEST piece of [age]yo boymeat on Earth, sweetie pie! Just Give it to me, I WANT IT!"
 stop channel1
 stop channel2
 scene mcroomsex20 with dissolve
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 mc "I'll make you recover your superpowers by giving you my Super-Cock!"
 $ milfmassagetalkslowx = True
 
 label MILFMassageSlowx:
-play channel2 "sounds/womansex01.mp3"
+play channel2 "images/sounds/womansex01.mp3"
 $ milfmassagetalkfastx = False
 window hide
 hide cum
@@ -1583,9 +1683,9 @@ hide milfmassagefastvideo
 with dissolve
 
 show faster:
-     xpos 1700 ypos 800     
+    xpos 1700 ypos 800     
 show pov:
-     xpos 50 ypos 800     
+    xpos 50 ypos 800     
 call screen milfmassageslowx()
 screen milfmassageslowx():
     modal True
@@ -1601,7 +1701,7 @@ screen milfmassageslowx():
         action Jump ("MILFMassagePOVSlowx")
 
 label MILFMassageFastx:
-play channel2 "sounds/womansex02.mp3"
+play channel2 "images/sounds/womansex02.mp3"
 $ milfmassagetalkslowx = False
 window hide
 hide cum
@@ -1622,9 +1722,9 @@ with dissolve
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 800     
+    xpos 1700 ypos 800     
 show pov:
-     xpos 50 ypos 800     
+    xpos 50 ypos 800     
 call screen milfmassagefastx()
 screen milfmassagefastx():
     modal True
@@ -1645,7 +1745,7 @@ screen milfmassagefastx():
         action Jump ("MILFMassagePOVFastx")
 
 label MILFMassagePOVSlowx:
-play channel2 "sounds/womansex01.mp3"
+play channel2 "images/sounds/womansex01.mp3"
 $ milfmassagetalkfastx = False
 window hide
 hide cum
@@ -1690,7 +1790,7 @@ screen milfmassagepovslowx():
         action Jump ("MILFMassageSlowx")
 
 label MILFMassagePOVFastx:
-play channel2 "sounds/womansex02.mp3"
+play channel2 "images/sounds/womansex02.mp3"
 $ milfmassagetalkslowx = False
 window hide
 hide cum
@@ -1711,9 +1811,9 @@ with dissolve
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milfmassagepovfastx()
 screen milfmassagepovfastx():
     modal True
@@ -1739,13 +1839,13 @@ hide faster
 hide slower
 hide pov
 hide sceneicon
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 cm "Sweetie, I... PLEASE CUM INSIDE ME, YOU STALLION!"
 mc "I wonder if my loads have also increased in..."
 stop channel2
 scene mcroomsex21 with dissolve
-play channel2 "sounds/splooge01.mp3"
-play sound "sounds/boyorgasm01.mp3"
+play channel2 "images/sounds/splooge01.mp3"
+play sound "images/sounds/boyorgasm01.mp3"
 mc "...size. AAAAH! Here it comes!"
 window hide
 with fastflash
@@ -1770,18 +1870,18 @@ window hide
 with fastflash
 cm "Give me more [name], DROWN ME IN YOUR SWEET CUM!"
 scene mcroomsex25 with dissolve
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 mc "HERE YOU GO CAROL, AAAHHH!"
 window hide
 with fastflash
 sg "This is crazy! He's coming like a FIREHOSE!"
 scene mcroomsex26 with dissolve
-play sound "sounds/panting.mp3"
-play channel2 "sounds/splooge02.mp3"
+play sound "images/sounds/panting.mp3"
+play channel2 "images/sounds/splooge02.mp3"
 cm "You came so much inside me, sweetie pie... Oooh..."
 mc "Damn, I can see that..."
 scene mcroomsex27 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 cm "Why don't you come and help me clean up this cummy mess, Linda?"
 scene mcroomsex28 with dissolve
 stop channel2
@@ -1789,21 +1889,21 @@ sg "But... This is so lewd! He's my distant cousin!"
 cm "So? It's not incest, you're way TOO distant. And you've been a NAUGHTY girl testing my machine without my authorization!"
 sg "Uh... Alright, Captain MILF."
 scene mcroomsex30 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 cm "There you go, slurp his cum slowly... And lick my giant MILF funbags..."
 scene mcroomsex31 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 sg "*slurp *  He's made such a MESS!"
 cm "That's why you have to be thorough... My pussy is DRIPPING with his spunk."
 scene mcroomsex32 with dissolve
-play channel2 "sounds/lick03.mp3"
-play sound "sounds/moan03.mp3"
+play channel2 "images/sounds/lick03.mp3"
+play sound "images/sounds/moan03.mp3"
 cm "Yes, just like that! AAAH!"
 mc "Damn, I'm getting HARD again! Actually, I didn't even lose my MONSTER erection, but now I feel like I NEED to FUCK some MORE!"
 scene mcroomsex33 with dissolve
 stop channel2
 cm "Lick my fingers clean Linda, I think [name] is about to give you something BIG to eat!"
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 scene mcroomsex34 with dissolve
 sg "What? Gggllll...."
 mc "You'd better open up REAL WIDE distant cuz, show me that you DESERVE this dick!"
@@ -1811,7 +1911,7 @@ scene mcroomsex35 with dissolve
 mc "Yeah, that's better... My knobhead just fits PERFECTLY inside your tiny cock-hungry mouth, doesn't it?"
 sg "* Gllbbbb.... *"
 cm "Now sweetie, be gentle when you POUND her face with your giant HORSEDICK!"
-play channel1 "sounds/blow01.mp3"
+play channel1 "images/sounds/blow01.mp3"
 
 label LindaDeepThroatSlowx:
 hide slower
@@ -1823,7 +1923,7 @@ hide lindasuckfastvideo
 show nexticon:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen lindasuckslowx()
 screen lindasuckslowx():
     modal True
@@ -1849,7 +1949,7 @@ hide lindasuckslowvideo with dissolve
 show nexticon:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 50 ypos 500
+    xpos 50 ypos 500
 
 call screen lindasuckfastx()
 screen lindasuckfastx():
@@ -1873,15 +1973,15 @@ cm "Sweetie, I think she's struggling a bit, you'd better give it a rest. We'll 
 mc "Alright, that sounds like a good deal!"
 stop channel1
 scene supthroatpost01 with dissolve
-play sound "v031/cough.mp3"
+play sound "images/v031/cough.mp3"
 cm "Are you alright, Linda?"
 sg "I can't... feeel my jaw...."
 mc "Well, use your tongue instead then. On my knob."
 scene supthroatpost02 with dissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 sg "Mmmh, it's so BEAUTIFUL! I want to lick it all over!"
 cm "Me too, I'm totally under its spell right now..."
-play channel1 "sounds/lick01.ogg"
+play channel1 "images/sounds/lick01.ogg"
 scene massagelickthreesomevideo with dissolve
 $ renpy.pause(1.0, hard='True')
 mc "Mmh, two warm tongues... I'm in heavens!"
@@ -1892,17 +1992,17 @@ stop channel1
 mc "Oooh, wow, where do I sign up?"
 cm "You can sign up very soon, sweetie pie. Let us worship that HUMONGOUS dong a bit more first... Especially Linda, she seems ENTRANCED by it!"
 scene doublethroatsup with dissolve
-play channel1 [ "sounds/blow02.mp3", "<silence .9>"]
+play channel1 [ "images/sounds/blow02.mp3", "<silence .9>"]
 pause
 scene supthroatpost02 with dissolve
 stop channel1
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 cm "I think we're ready. Let us lign up our fuckholes for your great big whopper!"
 scene dpprefuck01 with dissolve
 mc "Are you ready to receive my mighty love muscle, Captain MILF?"
 cm "Yes, sweetie pie. We're going to make you cum so many times that it will finally go down and I won't be under its gorgeous spell..."
 scene dpprefuck02 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 cm "OOOH! I can already feel your apple-sized helmet STRETCHING my pussylips... Be careful with that thing, [name]!"
 $ milfdptalk01slowx = True
 $ supdptalk01slowx = True
@@ -1926,7 +2026,7 @@ $ renpy.pause(1.0, hard='True')
 hide doublefuckslowpovvideo
 hide doublefuckfastvideo
 stop channel2
-play channel2 "v031/womansex07.mp3"
+play channel2 "images/v031/womansex07.mp3"
 if milfdptalkfirstx == False:
     if age >= 20:
         cm "Mmmh, that's it sweetie, just fuck my pussy nice and slow with your huge cock..."
@@ -1934,9 +2034,9 @@ if milfdptalkfirstx == False:
         cm "Mmmh, that's it sweetie, just fuck my pussy nice and slow with your huge teenage cock..."
         $ milfdptalkfirstx = True
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show zoomicon:
-     xpos 50 ypos 500 
+    xpos 50 ypos 500 
 show switch:
     xpos 1750 ypos 1020   
 call screen doublefucknomilfslowx()
@@ -1962,7 +2062,7 @@ label DoubleFuckNoMilfFastx:
 $ milfdptalk01slowx = False
 $ supdptalk01slowx = False
 stop channel2
-play channel2 "v031/womansex08.mp3"
+play channel2 "images/v031/womansex08.mp3"
 hide faster
 hide slower
 hide zoomicon
@@ -1979,7 +2079,7 @@ $ renpy.pause(1.0, hard='True')
 hide doublefuckfastpovvideo
 hide doublefuckslowvideo
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show zoomicon:
     xpos 1700 ypos 500 
 show cum:
@@ -2007,7 +2107,7 @@ label DoubleFuckNoMilfPOVSlowx:
 $ milfdptalk01fastx = False
 $ supdptalk01fastx = False
 stop channel2
-play channel2 "v031/womansex07.mp3"
+play channel2 "images/v031/womansex07.mp3"
 hide faster
 hide slower
 hide zoomicon
@@ -2024,9 +2124,9 @@ $ renpy.pause(1.0, hard='True')
 hide doublefuckfastpovvideo
 hide doublefuckslowvideo
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500 
+    xpos 50 ypos 500 
 show switch:
     xpos 1750 ypos 1020   
 call screen doublefucknomilfpovslowx()
@@ -2052,7 +2152,7 @@ label DoubleFuckNoMilfPOVFastx:
 $ milfdptalk01slowx = False
 $ supdptalk01slowx = False
 stop channel2
-play channel2 "v031/womansex08.mp3"
+play channel2 "images/v031/womansex08.mp3"
 hide faster
 hide slower
 hide zoomicon
@@ -2069,9 +2169,9 @@ $ renpy.pause(1.0, hard='True')
 hide doublefuckslowpovvideo
 hide doublefuckfastvideo
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show sceneicon:
-     xpos 1700 ypos 500 
+    xpos 1700 ypos 500 
 show cum:
     xpos 1750 ypos 1020   
 call screen doublefucknomilfpovfastx()
@@ -2103,7 +2203,7 @@ hide switch
 hide doublefucksupslowvideo
 if talkedswitchsupx == False:
     mc "I'm gonna switch for a while and dip my dong inside Supergirl's snatch!"
-    play sound "sounds/boymoan.mp3"
+    play sound "images/sounds/boymoan.mp3"
     cm "As long as you come back to cum inside me, sweetie pie!"
     $ talkedswitchsupx = True
 window hide
@@ -2133,7 +2233,7 @@ hide switch
 hide doublefuckslowvideo
 if talkedswitchmilfx == False:
     mc "I'm gonna switch for a while and ram my shaft inside Captain MILF's pussy again!"
-    play sound "sounds/boymoan.mp3"
+    play sound "images/sounds/boymoan.mp3"
     sg "Just don't forget you OWE me a HUGE load!"
     $ talkedswitchmilfx = True
 window hide
@@ -2150,7 +2250,7 @@ label DoubleFuckNoSupSlowx:
 $ milfdptalk01fastx = False
 $ supdptalk01fastx = False
 stop channel2
-play channel2 "v031/womansex07.mp3"
+play channel2 "images/v031/womansex07.mp3"
 hide faster
 hide slower
 hide zoomicon
@@ -2167,9 +2267,9 @@ $ renpy.pause(1.0, hard='True')
 hide doublefucksupslowpovvideo
 hide doublefucksupfastvideo
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show zoomicon:
-     xpos 50 ypos 500 
+    xpos 50 ypos 500 
 show switch:
     xpos 1750 ypos 1020   
 call screen doublefucknosupslowx()
@@ -2195,7 +2295,7 @@ label DoubleFuckNoSupFastx:
 $ milfdptalk01slowx = False
 $ supdptalk01slowx = False
 stop channel2
-play channel2 "v031/womansex08.mp3"
+play channel2 "images/v031/womansex08.mp3"
 hide faster
 hide slower
 hide zoomicon
@@ -2213,7 +2313,7 @@ $ renpy.pause(1.0, hard='True')
 hide doublefucksupfastpovvideo
 hide doublefucksupslowvideo
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show zoomicon:
     xpos 1700 ypos 500 
 show cum:
@@ -2241,7 +2341,7 @@ label DoubleFuckNoSupPOVSlowx:
 $ milfdptalk01fastx = False
 $ supdptalk01fastx = False
 stop channel2
-play channel2 "v031/womansex07.mp3"
+play channel2 "images/v031/womansex07.mp3"
 hide faster
 hide slower
 hide zoomicon
@@ -2258,9 +2358,9 @@ $ renpy.pause(1.0, hard='True')
 hide doublefucksupfastpovvideo
 hide doublefucksupslowvideo
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500 
+    xpos 50 ypos 500 
 show switch:
     xpos 1750 ypos 1020   
 call screen doublefucknosuppovslowx()
@@ -2286,7 +2386,7 @@ label DoubleFuckNoSupPOVFastx:
 $ milfdptalk01slowx = False
 $ supdptalk01slowx = False
 stop channel2
-play channel2 "v031/womansex08.mp3"
+play channel2 "images/v031/womansex08.mp3"
 hide faster
 hide slower
 hide zoomicon
@@ -2304,9 +2404,9 @@ $ renpy.pause(1.0, hard='True')
 hide doublefucksupslowpovvideo
 hide doublefucksupfastvideo
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show sceneicon:
-     xpos 1700 ypos 500 
+    xpos 1700 ypos 500 
 show cum:
     xpos 1750 ypos 1020   
 call screen doublefucknosuppovfastx()
@@ -2337,13 +2437,13 @@ hide zoomicon
 hide sceneicon
 hide cum
 hide switch
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 mc "I feel like I'm ready to blow a load, Captain MILF!"
 cm "Then pump your seed inside me [name]!"
 scene dpmilfnocum01 with dissolve
 stop channel2
-play channel2 "sounds/boyorgasm01.mp3"
-play channel1 "sounds/splooge01.mp3"
+play channel2 "images/sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/splooge01.mp3"
 mc "Fuck, I'm cumming! RHAAA!"
 window hide
 with hpunch
@@ -2363,7 +2463,7 @@ scene dpmilfnocum04 with dissolve
 mc "Still more shots BLASTING, RHAAA!"
 window hide
 with fastflash
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 cm "I'm cumming too, just from the feel of those MASSIVE cumshots WHACKING my body! OOOH!"
 scene dpmilfcum05 with dissolve
 mc "Getting back in that tight snatch of yours, Captain MILF!"
@@ -2380,33 +2480,33 @@ hide zoomicon
 hide sceneicon
 hide cum
 hide switch
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 sg "Your cock... It's becoming even BIGGER inside my pussy!"
 mc "That's cos I'm about to blow another load!"
 scene dpsupnocum01 with dissolve
 stop channel2
-play channel2 "sounds/splooge01.mp3"
-play sound "sounds/boymoan05.mp3" 
+play channel2 "images/sounds/splooge01.mp3"
+play sound "images/sounds/boymoan05.mp3" 
 mc "AAAAH!"
 window hide
 with hpunch
 sg "You're pumping so much spunk inside me, aaah!"
 scene dpsupnocum02 with dissolve
-play sound "sounds/boymoan04.mp3" 
+play sound "images/sounds/boymoan04.mp3" 
 mc "There's more where that came from, RHAAA!"
 window hide
 with fastflash
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 if dpsupcamex == 0:
     sg "I'm getting BLOATED but it feels so good!"
 if dpsupcamex >= 1:
     sg "I'm getting BLOATED again by your MONSTER LOAD, you just cum like a FIREHOSE!"
 scene dpsupnocum03 with dissolve
-play sound "sounds/boymoan03.mp3" 
+play sound "images/sounds/boymoan03.mp3" 
 mc "Endless supplies of young, virile cum from THIS Super-Stud!"
 window hide
 with hpunch
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 sg "Don't stop, keep cumming, AAAH, I'm gonna squirt!"
 window hide
 with fastflash
@@ -2441,7 +2541,7 @@ $ renpy.pause(1.0, hard='True')
 hide doublefuckcumpovslowvideo
 hide doublefuckcumfastvideo
 stop channel2
-play channel2 "v031/womansex07.mp3"
+play channel2 "images/v031/womansex07.mp3"
 if milfdptalkcumfirstx == False:
     if age >= 20:
         cm "You just came and you're STILL hard? My tenant is such a STALLION!"
@@ -2449,9 +2549,9 @@ if milfdptalkcumfirstx == False:
         cm "You just came and you're STILL hard? My tenant is such a TEENAGE STALLION!"
         $ milfdptalkcumfirstx = True
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show zoomicon:
-     xpos 50 ypos 500 
+    xpos 50 ypos 500 
 show switch:
     xpos 1750 ypos 1020   
 call screen doublefuckmilfslowx()
@@ -2477,7 +2577,7 @@ label DoubleFuckMilfFastx:
 $ milfdptalk01slowx = False
 $ supdptalk01slowx = False
 stop channel2
-play channel2 "v031/womansex08.mp3"
+play channel2 "images/v031/womansex08.mp3"
 hide faster
 hide slower
 hide zoomicon
@@ -2494,7 +2594,7 @@ $ renpy.pause(1.0, hard='True')
 hide doublefuckcumpovfastvideo
 hide doublefuckcumslowvideo
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show zoomicon:
     xpos 1700 ypos 500 
 show cum:
@@ -2522,7 +2622,7 @@ label DoubleFuckMilfPOVSlowx:
 $ milfdptalk01fastx = False
 $ supdptalk01fastx = False
 stop channel2
-play channel2 "v031/womansex07.mp3"
+play channel2 "images/v031/womansex07.mp3"
 hide faster
 hide slower
 hide zoomicon
@@ -2539,9 +2639,9 @@ $ renpy.pause(1.0, hard='True')
 hide doublefuckcumpovfastvideo
 hide doublefuckcumslowvideo
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500 
+    xpos 50 ypos 500 
 show switch:
     xpos 1750 ypos 1020   
 call screen doublefuckmilfpovslowx()
@@ -2567,7 +2667,7 @@ label DoubleFuckMilfPOVFastx:
 $ milfdptalk01slowx = False
 $ supdptalk01slowx = False
 stop channel2
-play channel2 "v031/womansex08.mp3"
+play channel2 "images/v031/womansex08.mp3"
 hide faster
 hide slower
 hide zoomicon
@@ -2584,9 +2684,9 @@ $ renpy.pause(1.0, hard='True')
 hide doublefuckcumpovslowvideo
 hide doublefuckcumfastvideo
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show sceneicon:
-     xpos 1700 ypos 500 
+    xpos 1700 ypos 500 
 show cum:
     xpos 1750 ypos 1020   
 call screen doublefuckmilfpovfastx()
@@ -2612,7 +2712,7 @@ label DoubleFuckSupSlowx:
 $ milfdptalk01fastx = False
 $ supdptalk01fastx = False
 stop channel2
-play channel2 "v031/womansex07.mp3"
+play channel2 "images/v031/womansex07.mp3"
 hide faster
 hide slower
 hide zoomicon
@@ -2634,9 +2734,9 @@ $ renpy.pause(1.0, hard='True')
 hide doublefucksupcumpovslowvideo
 hide doublefucksupcumfastvideo
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show zoomicon:
-     xpos 50 ypos 500 
+    xpos 50 ypos 500 
 show switch:
     xpos 1750 ypos 1020   
 call screen doublefucksupslowx()
@@ -2662,7 +2762,7 @@ label DoubleFuckSupFastx:
 $ milfdptalk01slowx = False
 $ supdptalk01slowx = False
 stop channel2
-play channel2 "v031/womansex08.mp3"
+play channel2 "images/v031/womansex08.mp3"
 hide faster
 hide slower
 hide zoomicon
@@ -2680,7 +2780,7 @@ $ renpy.pause(1.0, hard='True')
 hide doublefucksupcumpovfastvideo
 hide doublefucksupcumslowvideo
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show zoomicon:
     xpos 1700 ypos 500 
 show cum:
@@ -2708,7 +2808,7 @@ label DoubleFuckSupPOVSlowx:
 $ milfdptalk01fastx = False
 $ supdptalk01fastx = False
 stop channel2
-play channel2 "v031/womansex07.mp3"
+play channel2 "images/v031/womansex07.mp3"
 hide faster
 hide slower
 hide zoomicon
@@ -2726,9 +2826,9 @@ $ renpy.pause(1.0, hard='True')
 hide doublefucksupcumpovfastvideo
 hide doublefucksupcumslowvideo
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500 
+    xpos 50 ypos 500 
 show switch:
     xpos 1750 ypos 1020   
 call screen doublefucksuppovslowx()
@@ -2754,7 +2854,7 @@ label DoubleFuckSupPOVFastx:
 $ milfdptalk01slowx = False
 $ supdptalk01slowx = False
 stop channel2
-play channel2 "v031/womansex08.mp3"
+play channel2 "images/v031/womansex08.mp3"
 hide faster
 hide slower
 hide zoomicon
@@ -2772,9 +2872,9 @@ $ renpy.pause(1.0, hard='True')
 hide doublefucksupcumpovslowvideo
 hide doublefucksupcumfastvideo
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show sceneicon:
-     xpos 1700 ypos 500 
+    xpos 1700 ypos 500 
 show cum:
     xpos 1750 ypos 1020   
 call screen doublefucksuppovfastx()
@@ -2806,7 +2906,7 @@ hide switch
 hide doublefucksupcumslowvideo
 if talkedswitchsupcumx == False:
     mc "I'm gonna switch for a while and dip my dong inside Supergirl's snatch!"
-    play sound "sounds/boymoan.mp3"
+    play sound "images/sounds/boymoan.mp3"
     if dpmilfcamex <= 1:
         cm "As long as you give me another BIG load, sweetie pie!"
     if dpmilfcamex >= 2:
@@ -2839,7 +2939,7 @@ hide switch
 hide doublefuckcumslowvideo
 if talkedswitchmilfcumx == False:
     mc "I'm gonna switch for a while and dip my dong inside Supergirl's snatch!"
-    play sound "sounds/boymoan.mp3"
+    play sound "images/sounds/boymoan.mp3"
     sg "Just don't forget you OWE me a HUGE load!"
     $ talkedswitchmilfcumx = True
 window hide
@@ -2861,13 +2961,13 @@ hide zoomicon
 hide sceneicon
 hide cum
 hide switch
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 mc "Gonna cum again, Captain MILF, I can feel it!"
 cm "Then pump your seed inside me and all over my back [name]!"
 scene dpmilfcum01 with dissolve
 stop channel2
-play channel2 "sounds/boyorgasm01.mp3"
-play channel1 "sounds/splooge01.mp3"
+play channel2 "images/sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/splooge01.mp3"
 mc "Fuck, I'm cumming! RHAAA!"
 window hide
 with hpunch
@@ -2887,7 +2987,7 @@ scene dpmilfcum04 with dissolve
 mc "Still more shots BLASTING, RHAAA!"
 window hide
 with fastflash
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 cm "I'm cumming too, just from the feel of those MASSIVE cumshots WHACKING my body! OOOH!"
 if dpmilfcamex >= 2 and dpsupcamex >= 2:
     mc "FUUU-UUU-CK!"
@@ -2907,33 +3007,33 @@ hide zoomicon
 hide sceneicon
 hide cum
 hide switch
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 sg "Your cock... It's becoming even BIGGER inside my pussy!"
 mc "That's cos I'm about to blow another load!"
 scene dpsupcum01 with dissolve
 stop channel2
-play channel2 "sounds/splooge01.mp3"
-play sound "sounds/boymoan05.mp3" 
+play channel2 "images/sounds/splooge01.mp3"
+play sound "images/sounds/boymoan05.mp3" 
 mc "AAAAH!"
 window hide
 with hpunch
 sg "You're pumping so much spunk inside me, aaah!"
 scene dpsupcum02 with dissolve
-play sound "sounds/boymoan04.mp3" 
+play sound "images/sounds/boymoan04.mp3" 
 mc "There's more where that came from, RHAAA!"
 window hide
 with fastflash
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 if dpsupcamex == 0:
     sg "I'm getting BLOATED but it feels so good!"
 if dpsupcamex >= 1:
     sg "I'm getting BLOATED again by your MONSTER LOAD, you just cum like a FIREHOSE!"
 scene dpsupcum03 with dissolve
-play sound "sounds/boymoan03.mp3" 
+play sound "images/sounds/boymoan03.mp3" 
 mc "Endless supplies of young, virile cum from THIS Super-Stud!"
 window hide
 with hpunch
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 sg "Don't stop, keep cumming, AAAH, I'm gonna squirt!"
 window hide
 with fastflash
@@ -2951,7 +3051,7 @@ jump DoubleFuckSupSlowx
 
 label DoubleFuckEndx:
 stop channel2
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 scene doublefuckend01 with dissolve
 mc "That's it, I think you girls finally drained me... After I came over 5 MEGA-LOADS..."
 if age >= 18:
@@ -2959,7 +3059,7 @@ if age >= 18:
 scene doublefuckend02 with dissolve
 cm "Your landlady is very proud of you, [name]. You've definitely MASTERED Level02 Super-Studliness! * slurp *"
 scene doublefuckend03 with dissolve
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 sg "My pussy is so full of warm cream... Mmhhh..."
 scene doublefuckend02 with dissolve
 cm "Now I'd better go back to my room and clean up before some Super-Villains attack the compound."
@@ -2988,7 +3088,7 @@ stop channel3
 $ milflonetalk01slowx = False
 $ milflonetalk01fastx = False
 $ milflonetalkfirstx = False
-play music "sounds/sexy04.mp3"
+play music "images/sounds/sexy04.mp3"
 scene milfmassage01 with fade
 voice "milf/room20"
 cm "Where would you like me to go, sweetie pie?"
@@ -3004,7 +3104,7 @@ mc "Well, err... I already gave you one, remember?"
 scene milfmassage04 with dissolve
 voice "milf/room23"
 cm "Ah yes, that's true, you ended up pounding me with your great big enhanced whopper. So I have to get naked then."
-mc "Correctomundo!"
+mc "Correctamundo!"
 scene milfmassage05 with dissolve
 voice "milf/room24"
 cm "And YOU have to get naked too, my sweet tenant... Maybe I could help you achieve a hardon faster..."
@@ -3017,11 +3117,11 @@ scene mcroomsex15 with dissolve
 voice "milf/room26"
 cm "But before that, I need to make sure I'm REALLY wet down there. Your level 02 dong is just so... HUGE now!"
 scene mcroomsex16 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 voice "milf/room27"
 cm "Mmh, my pussy feels so tender..."
 scene mcroomsex17 with dissolve
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 mc "Yeah, you got yourself off, Carol!"
 scene mcroomsex05 with dissolve
 voice "milf/room28"
@@ -3032,7 +3132,7 @@ voice "milf/room29"
 cm "And I'm looking the other way so I don't see your huge... thingie and faint in admiration."
 mc "I'll try and keep it out of the way for the moment..."
 scene mcroomsex07 with dissolve
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 voice "milf/room30"
 cm "Mmh, that's nice, sweetie pie..."
 scene mcroomsex08 with dissolve
@@ -3042,7 +3142,7 @@ cm "I can crush a walnut between my cheeks, [name]."
 mc "Right, err... You'll have to show me that one day."
 scene mcroomsex09 with dissolve
 mc "In the meantime..."
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 voice "milf/room32"
 cm "Oooh, what are you doing, naughty boy?"
 mc "Massaging the INSIDE of your snatch. It needs to dilate quite a bit, considering the size of my level 02 Super-Dong..."
@@ -3050,11 +3150,11 @@ voice "milf/room33"
 cm "Mmmh, my machine really did work, didn't it..."
 mc "It sure did, Carol."
 scene mcroomsex10 with dissolve
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 voice "milf/room34"
 cm "That was VERY good, my sweet young tenant... Now it is MY turn to show my appreciation."
 scene mcroomsex11b with dissolve
-play sound "sounds/gasp.mp3"
+play sound "images/sounds/gasp.mp3"
 voice "milf/room35"
 cm "Oh my dear Lord! Look at that GIANT boymeat you're sporting, sweetie pie!"
 mc "Yes, and I'm so hard, it's literally aching!"
@@ -3071,13 +3171,13 @@ mc "Fuck, I'm just so fucking HUGE for you!"
 voice "milf/room38"
 cm "I can't even watch, I fear I might faint seeing your behemoth plowing through my love canal..."
 scene mcroomsex19a with dissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 mc "Can you feel how HEAVY it is, Carol?"
-play channel2 "sounds/moan02.mp3"
+play channel2 "images/sounds/moan02.mp3"
 window hide
 scene mcroomsex19b with dissolve
 $ renpy.pause(.8, hard='True')
-play channel1 [ "sounds/thud.mp3", "<silence .8>"]
+play channel1 [ "images/sounds/thud.mp3", "<silence .8>"]
 scene milfcockslap
 pause
 voice "milf/room39"
@@ -3085,12 +3185,12 @@ cm "Oh God... It's the BIGGEST piece of [age]yo manmeat on Earth, sweetie pie! J
 stop channel1
 stop channel2
 scene mcroomsex20 with dissolve
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 mc "I'll make you cum in no time with my Super-Cock!"
 $ milfmassagetalkslowx = True
 
 label MILFloneMassageSlowx:
-play channel2 "sounds/womansex01.mp3"
+play channel2 "images/sounds/womansex01.mp3"
 $ milfmassagetalkfastx = False
 window hide
 hide cum
@@ -3131,7 +3231,7 @@ screen milflonemassageslowx():
         action Jump ("MILFloneMassagePOVSlowx")
 
 label MILFloneMassageFastx:
-play channel2 "sounds/womansex02.mp3"
+play channel2 "images/sounds/womansex02.mp3"
 $ milfmassagetalkslowx = False
 window hide
 hide cum
@@ -3153,9 +3253,9 @@ with dissolve
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 800     
+    xpos 1700 ypos 800     
 show pov:
-     xpos 50 ypos 800     
+    xpos 50 ypos 800     
 call screen milflonemassagefastx()
 screen milflonemassagefastx():
     modal True
@@ -3176,7 +3276,7 @@ screen milflonemassagefastx():
         action Jump ("MILFloneMassagePOVFastx")
 
 label MILFloneMassagePOVSlowx:
-play channel2 "sounds/womansex01.mp3"
+play channel2 "images/sounds/womansex01.mp3"
 $ milfmassagetalkfastx = False
 window hide
 hide cum
@@ -3198,9 +3298,9 @@ hide milfmassageslowvideo
 hide milfmassagepovfastvideo
 with dissolve
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milflonemassagepovslowx()
 screen milflonemassagepovslowx():
     modal True
@@ -3221,7 +3321,7 @@ screen milflonemassagepovslowx():
         action Jump ("MILFloneMassageSlowx")
 
 label MILFloneMassagePOVFastx:
-play channel2 "sounds/womansex02.mp3"
+play channel2 "images/sounds/womansex02.mp3"
 $ milfmassagetalkslowx = False
 window hide
 hide cum
@@ -3243,9 +3343,9 @@ with dissolve
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milflonemassagepovfastx()
 screen milflonemassagepovfastx():
     modal True
@@ -3271,14 +3371,14 @@ hide faster
 hide slower
 hide pov
 hide sceneicon
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 voice "milf/room41"
 cm "Sweetie, I... PLEASE CUM INSIDE ME, YOU STALLION!"
 mc "Sure Carol, I'm right on the edge and..."
 stop channel2
 scene mcroomsex21 with dissolve
-play channel2 "sounds/splooge01.mp3"
-play sound "sounds/boyorgasm01.mp3"
+play channel2 "images/sounds/splooge01.mp3"
+play sound "images/sounds/boyorgasm01.mp3"
 mc "...AAAAH! Here it comes!"
 window hide
 with fastflash
@@ -3308,20 +3408,20 @@ with fastflash
 voice "milf/room45"
 cm "Give me more [name], DROWN YOUR FILTHY LANDLADY IN YOUR SWEET CUM!"
 scene mcroomsex25 with dissolve
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 mc "HERE YOU GO, AAAHHH!"
 window hide
 with fastflash
 voice "milf/room46"
 cm "You're blasting so FURIOUSLY for your landlady, you dirty tenant!"
 scene mcroomsex26 with dissolve
-play sound "sounds/panting.mp3"
-play channel2 "sounds/splooge02.mp3"
+play sound "images/sounds/panting.mp3"
+play channel2 "images/sounds/splooge02.mp3"
 voice "milf/room47"
 cm "You came so much inside me, sweetie pie... Oooh..."
 mc "Damn, I can see that..."
 scene mcroomsex40 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 voice "milf/room48"
 cm "Let me slurp as much as I can of your sweet young nectar..."
 mc "There's a LOT of cum to slurp up, Carol. And I'm still HARD for you!"
@@ -3351,7 +3451,7 @@ mc "Are you ready to receive my mighty love muscle, Captain MILF?"
 voice "milf/room54"
 cm "Yes, sweetie pie. I'm going to make you cum so many times that it will finally go down and I won't be under its gorgeous spell..."
 scene mcroomsex45 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 voice "milf/room55"
 cm "OOOH! I can already feel your apple-sized helmet STRETCHING my pussylips... Be careful with that thing, [name]!"
 $ milflonetalk01slowx = True
@@ -3374,7 +3474,7 @@ $ renpy.pause(1.0, hard='True')
 hide milfloneslowpovvideo
 hide milflonefastvideo
 stop channel2
-play channel2 "sounds/womansex03.mp3"
+play channel2 "images/sounds/womansex03.mp3"
 if milflonetalkfirstx == False:
     if age >= 20:
         voice "milf/room57a"
@@ -3384,9 +3484,9 @@ if milflonetalkfirstx == False:
         cm "Mmmh, that's it sweetie, just fuck my pussy nice and slow with your huge teenage cock..."
         $ milflonetalkfirstx = True
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show zoomicon:
-     xpos 50 ypos 500  
+    xpos 50 ypos 500  
 call screen milflonenomilfslowx()
 screen milflonenomilfslowx():
     modal True
@@ -3404,7 +3504,7 @@ screen milflonenomilfslowx():
 label MILFLoneNoMilfFastx:
 $ milflonetalk01slowx = False
 stop channel2
-play channel2 "sounds/womansex04.mp3"
+play channel2 "images/sounds/womansex04.mp3"
 hide faster
 hide slower
 hide zoomicon
@@ -3421,7 +3521,7 @@ $ renpy.pause(1.0, hard='True')
 hide milflonefastpovvideo
 hide milfloneslowvideo
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show zoomicon:
     xpos 1700 ypos 500 
 show cum:
@@ -3448,7 +3548,7 @@ screen milflonenomilffastx():
 label MILFLoneNoMilfPOVSlowx:
 $ milflonetalk01fastx = False
 stop channel2
-play channel2 "sounds/womansex03.mp3"
+play channel2 "images/sounds/womansex03.mp3"
 hide faster
 hide slower
 hide zoomicon
@@ -3465,9 +3565,9 @@ $ renpy.pause(1.0, hard='True')
 hide milflonefastpovvideo
 hide milfloneslowvideo
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500   
+    xpos 50 ypos 500   
 call screen milflonenomilfpovslowx()
 screen milflonenomilfpovslowx():
     modal True
@@ -3485,7 +3585,7 @@ screen milflonenomilfpovslowx():
 label MILFLoneNoMilfPOVFastx:
 $ milflonetalk01slowx = False
 stop channel2
-play channel2 "sounds/womansex04.mp3"
+play channel2 "images/sounds/womansex04.mp3"
 hide faster
 hide slower
 hide zoomicon
@@ -3502,9 +3602,9 @@ $ renpy.pause(1.0, hard='True')
 hide milfloneslowpovvideo
 hide milflonefastvideo
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show sceneicon:
-     xpos 1700 ypos 500 
+    xpos 1700 ypos 500 
 show cum:
     xpos 1750 ypos 1020   
 call screen milflonenomilfpovfastx()
@@ -3539,14 +3639,14 @@ hide zoomicon
 hide sceneicon
 hide cum
 hide switch
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 mc "I feel like I'm ready to blow a load, Carol!"
 voice "milf/room59"
 cm "Then pump your seed inside your landlady!"
 scene milflonenocum01 with dissolve
 stop channel2
-play channel2 "sounds/boyorgasm01.mp3"
-play channel1 "sounds/splooge01.mp3"
+play channel2 "images/sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/splooge01.mp3"
 mc "Fuck, I'm cumming! RHAAA!"
 window hide
 with hpunch
@@ -3560,7 +3660,7 @@ voice "milf/room61"
 cm "Cover my back in your HOT, YOUNG, BALL-BATTER!"
 scene milflonenocum03 with dissolve
 stop channel1
-mc "There you go, Catain MILF, RHOOO!"
+mc "There you go, Captain MILF, RHOOO!"
 window hide
 with fastflash
 voice "milf/room62"
@@ -3568,7 +3668,7 @@ cm "You're really cumming like a STALLION!"
 window hide
 with fastflash
 mc "Still more shots BLASTING, RHAAA!"
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 window hide
 with fastflash
 voice "milf/room63"
@@ -3599,7 +3699,7 @@ $ renpy.pause(1.0, hard='True')
 hide milflonecumpovslowvideo
 hide milflonecumfastvideo
 stop channel2
-play channel2 "sounds/womansex03.mp3"
+play channel2 "images/sounds/womansex03.mp3"
 if milflonetalkfirstx == False:
     if age >= 20:
         voice "milf/room57a"
@@ -3609,9 +3709,9 @@ if milflonetalkfirstx == False:
         cm "Mmmh, that's it sweetie, just fuck my pussy nice and slow with your huge teenage cock..."
         $ milflonetalkfirstx = True
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show zoomicon:
-     xpos 50 ypos 500  
+    xpos 50 ypos 500  
 call screen milflonecumnomilfslowx()
 screen milflonecumnomilfslowx():
     modal True
@@ -3629,7 +3729,7 @@ screen milflonecumnomilfslowx():
 label MilfCameFastx:
 $ milflonetalk01slowx = False
 stop channel2
-play channel2 "sounds/womansex04.mp3"
+play channel2 "images/sounds/womansex04.mp3"
 hide faster
 hide slower
 hide zoomicon
@@ -3646,7 +3746,7 @@ $ renpy.pause(1.0, hard='True')
 hide milflonecumpovfastvideo
 hide milflonecumslowvideo
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show zoomicon:
     xpos 1700 ypos 500 
 show cum:
@@ -3673,7 +3773,7 @@ screen milflonecumnomilffastx():
 label MilfCamePOVSlowx:
 $ milflonetalk01fastx = False
 stop channel2
-play channel2 "sounds/womansex03.mp3"
+play channel2 "images/sounds/womansex03.mp3"
 hide faster
 hide slower
 hide zoomicon
@@ -3690,9 +3790,9 @@ $ renpy.pause(1.0, hard='True')
 hide milflonecumpovfastvideo
 hide milflonecumslowvideo
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500   
+    xpos 50 ypos 500   
 call screen milflonecumnomilfpovslowx()
 screen milflonecumnomilfpovslowx():
     modal True
@@ -3710,7 +3810,7 @@ screen milflonecumnomilfpovslowx():
 label MilfCamePOVFastx:
 $ milflonetalk01slowx = False
 stop channel2
-play channel2 "sounds/womansex04.mp3"
+play channel2 "images/sounds/womansex04.mp3"
 hide faster
 hide slower
 hide zoomicon
@@ -3727,9 +3827,9 @@ $ renpy.pause(1.0, hard='True')
 hide milflonecumpovslowvideo
 hide milflonecumfastvideo
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show sceneicon:
-     xpos 1700 ypos 500 
+    xpos 1700 ypos 500 
 show cum:
     xpos 1750 ypos 1020   
 call screen milflonecumnomilfpovfastx()
@@ -3757,24 +3857,24 @@ hide slower
 hide zoomicon
 hide sceneicon
 hide cum
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 mc "Gonna cum again, Captain MILF, I can feel it!"
 voice "milf/room65"
 cm "Then pump your sweet boyseed inside me and all over my back again!"
 scene milflonecum01 with dissolve
 stop channel2
-play channel2 "v031/boyorgasm02.mp3"
-play channel1 "sounds/splooge01.mp3"
+play channel2 "images/v031/boyorgasm02.mp3"
+play channel1 "images/sounds/splooge01.mp3"
 mc "FLOODING YOUR SNATCH AGAIN, RHAAAA!"
 window hide
 with hpunch
 voice "milf/room66"
 cm "I can feel it [name], you're pumping all that sweet young cum inside me, you're such a good boy!"
 scene milflonecum02 with dissolve
-mc "Her's more for you, DEEP INSIDE, AAAH!"
+mc "Here's more for you, DEEP INSIDE, AAAH!"
 window hide
 with fastflash
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 voice "milf/room67"
 cm "I'm coming too, your giant horsedick is sssooo virile!"
 scene milflonecum03 with dissolve
@@ -3788,11 +3888,11 @@ window hide
 with fastflash
 mc "Sorry Carol, just can't stop NUTTING!"
 stop channel2
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 scene milflonecumend01 with dissolve
 mc "That's it, I think you finally drained me... After I came 3 MEGA-LOADS..."
 scene milflonecumend02 with dissolve
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 voice "milf/room69"
 cm "I'm very proud of you, [name]. You've definitely MASTERED Level02 Super-Studliness! * slurp *"
 scene milflonecumend03 with dissolve
@@ -3815,7 +3915,7 @@ stop music
 scene gymmcprecurl02 with dissolve
 mc "That's it. Ready to RUMBLE!"
 window hide
-play channel2 "sounds/effort01.mp3"
+play channel2 "images/sounds/effort01.mp3"
 show gymmccurlvideo with dissolve
 pause
 mc "Fuck yeah! Chest-pressing over 20 TONS! A few more reps..."
@@ -3828,7 +3928,7 @@ scene gymmcpostcurl01:
     linear 3.0 xpos -0.1
 with dissolve
 $ renpy.pause(1.0, hard='True')
-mc "Wow, look at those damn MASSIVE biceps! Need to pose and admire my hot muscled body like a total narcisssist pronto!"
+mc "Wow, look at those damn MASSIVE biceps! Need to pose and admire my hot muscled body like a total narcissist pronto!"
 $ d3rollgymworkoutx = renpy.random.randint(1, 3)
 if d3rollgymworkoutx == 1:
     scene gymmcpost04 with dissolve
@@ -3843,7 +3943,7 @@ if d3rollgymworkoutx == 3:
     if age >= 18 and age <= 19:
         mc "Damn! Check those biceps, monster teenage muscle STUD right there!"
 
-play music "sounds/sexy03.mp3"
+play music "images/sounds/sexy03.mp3"
 scene gymmcmilflevel01 with dissolve
 cm "Ooh, my landboy is getting so BIG!" 
 mc "Err, Captain MILF?"
@@ -3865,7 +3965,7 @@ cm "But, what are you doing, [name]? I'm... your League Captain, this is..."
 scene gymmcmilflevel08 with dissolve
 mc "Please Carol, you can't leave me like this, my cock... It's getting HARD!"
 scene gymmcmilflevel09 with dissolve
-play sound "sounds/ripping.mp3"
+play sound "images/sounds/ripping.mp3"
 if age >= 20:
     cm "Oh dear, I can see that, it's getting so BIG too! You've got take it out of your thong or you'll RIP it apart! Bring that giant fuckstick over here, I want to FEEL it!"
 if age >= 18 and age <= 19:
@@ -3875,17 +3975,17 @@ cm "It's so BIG... You keep GROWING and GROWING, like a true SEX Superhero!"
 mc "Please let me take your bottom off now, Carol, I'm dying to CUM inside you again!"
 cm "Right here, where everyone could see us if they walked in? I... can't allow this. But stick it between my legs and pretend you're fucking my wet snatch..."
 scene gymmcmilflevel11 with dissolve
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 mc "At least help me get your top off, Carol..."
 cm "Fine, just this once..."
 scene gymmcmilflevel12 with dissolve
 mc "You have the best titties of the whole League, captain MILF!"
 cm "What a charmer! Are you ready now? You'll see, the feel of the lycra rubbing against your hard dong will send ELECTRIC shockwaves down your shaft all the way to your balls!"
-play channel2 "sounds/wetmassage.mp3"
+play channel2 "images/sounds/wetmassage.mp3"
 $ milfwankgymtalkslowx = False
 
 label MilfGymWankSlowx:
-play channel1 "sounds/moan02.mp3"
+play channel1 "images/sounds/moan02.mp3"
 $ milfwankgymtalkfastx = False
 window hide
 hide nexticon
@@ -3908,9 +4008,9 @@ if milfwankgymtalkslowx == False:
 window hide
 
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show front:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milfwankgymslowx()
 screen milfwankgymslowx():
     modal True
@@ -3926,7 +4026,7 @@ screen milfwankgymslowx():
         action Jump ("MilfGymWankFrontSlowx")
 
 label MilfGymWankFastx:
-play channel1 "sounds/moan03.mp3"
+play channel1 "images/sounds/moan03.mp3"
 $ milfwankgymtalkslowx = False
 window hide
 hide nexticon
@@ -3948,9 +4048,9 @@ with dissolve
 show nexticon:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show front:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milfwankgymfastx()
 screen milfwankgymfastx():
     modal True
@@ -3971,7 +4071,7 @@ screen milfwankgymfastx():
         action Jump ("MilfGymWankFrontFastx")
 
 label MilfGymWankFrontSlowx:
-play channel1 "sounds/moan02.mp3"
+play channel1 "images/sounds/moan02.mp3"
 $ milfwankgymtalkfastx = False
 window hide
 hide nexticon
@@ -3994,9 +4094,9 @@ if milfwankgymtalkslowx == False:
 window hide
 
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milfwankgymfrontslowx()
 screen milfwankgymfrontslowx():
     modal True
@@ -4017,7 +4117,7 @@ screen milfwankgymfrontslowx():
         action Jump ("MilfGymWankSlowx")
 
 label MilfGymWankFrontFastx:
-play channel1 "sounds/moan03.mp3"
+play channel1 "images/sounds/moan03.mp3"
 $ milfwankgymtalkslowx = False
 window hide
 hide nexticon
@@ -4039,9 +4139,9 @@ with dissolve
 show nexticon:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milfwankgymfrontfastx()
 screen milfwankgymfrontfastx():
     modal True
@@ -4070,7 +4170,7 @@ hide sceneicon
 stop channel1
 mc "Why don't you grab it with your hands and slowly wank me off, Captain MILF? YOu know you want to..."
 cm "Oooh, you're such a naughty landboy... But you're right, I can't help myself, I want to just hold this beautiful piece of boymeat in my hands!"
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 scene milfwankhold01:
     subpixel True
     xpos 0.0
@@ -4078,11 +4178,11 @@ scene milfwankhold01:
 with dissolve
 cm "Sssoo huge.. So STURDY..."
 stop channel2
-play channel2 "sounds/wank.mp3"
+play channel2 "images/sounds/wank.mp3"
 $ milfhjgymtalkslowx = False
 
 label MilfGymHandjobSlowx:
-play channel1 "sounds/womansex06.mp3"
+play channel1 "images/sounds/womansex06.mp3"
 $ milfhjgymtalkfastx = False
 window hide
 hide cum
@@ -4102,9 +4202,9 @@ hide milfhjgymfastvideo
 with dissolve
 
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show front:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milfhjgymslowx()
 screen milfhjgymslowx():
     modal True
@@ -4120,7 +4220,7 @@ screen milfhjgymslowx():
         action Jump ("MilfGymHandjobFrontSlowx")
 
 label MilfGymHandjobFastx:
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 $ milfhjgymtalkslowx = False
 window hide
 hide cum
@@ -4141,9 +4241,9 @@ with dissolve
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show front:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milfhjgymfastx()
 screen milfhjgymfastx():
     modal True
@@ -4164,7 +4264,7 @@ screen milfhjgymfastx():
         action Jump ("MilfGymHandjobFrontFastx")
 
 label MilfGymHandjobFrontSlowx:
-play channel1 "sounds/womansex06.mp3"
+play channel1 "images/sounds/womansex06.mp3"
 $ milfhjgymtalkfastx = False
 window hide
 hide cum
@@ -4183,9 +4283,9 @@ hide milfhjgymslowvideo
 hide milfhjgymfrontfastvideo
 with dissolve
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milfhjgymfrontslowx()
 screen milfhjgymfrontslowx():
     modal True
@@ -4206,7 +4306,7 @@ screen milfhjgymfrontslowx():
         action Jump ("MilfGymHandjobSlowx")
 
 label MilfGymHandjobFrontFastx:
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 $ milfhjgymtalkslowx = False
 window hide
 hide cum
@@ -4227,9 +4327,9 @@ with dissolve
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milfhjgymfrontfastx()
 screen milfhjgymfrontfastx():
     modal True
@@ -4257,23 +4357,23 @@ hide front
 hide sceneicon
 mc "I'm gonna come, Carol!"
 scene milfholdcum01 with dissolve
-play sound "sounds/boyorgasm01.mp3"
+play sound "images/sounds/boyorgasm01.mp3"
 stop channel2
 cm "No, I'm coming, not YOU, AAAH!"
 window hide
 with fastflash
 cm "I've got so much pent-up cum to discharge, I wanna cum and cum and cum!"
 scene milfholdcum02 with dissolve
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 mc "Ooooh, AAAAH!"
 window hide
 with hpunch
 stop channel1
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 cm "Mmmh, look at how much MY cock is spewing, it's flying just EVERYWHERE!"
 scene milfholdcum03 with dissolve
 stop channel2
-play channel2 "v031/boyorgasm02.mp3"
+play channel2 "images/v031/boyorgasm02.mp3"
 cm "Sssooo, ssooo much CUM! I want to keep BLASTING! I NEED to, you hear me, [name]?"
 window hide
 with fastflash
@@ -4293,10 +4393,10 @@ cm "And it's so tasty too? Do you want to taste some of MY cream, [hero]?"
 window hide
 with vpunch
 mc "Ggggg..."
-cm "I seem to be have drained myself GOOD. * wink *"
+cm "I seem to have drained myself GOOD. * wink *"
 scene milfholdcum07 with dissolve
 stop channel2
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 cm "I came so MUCH, I guess I'm gonna need to ask Consuela to come and clean the gym again..."
 mc "* pant * I didn't even know we had a cleaning lady..."
 stop music
@@ -4305,7 +4405,7 @@ jump MILFGallery
 label MILFGallery10:
 stop channel3
 stop music
-play music "sounds/sexy01.mp3"
+play music "images/sounds/sexy01.mp3"
 scene milfpoolresistance01 with dissolve
 cm "You'll have to get totally NAKED for this resistance test. And please try not to get a hardon in front of your League Captain..."
 mc "Not a problem. I'm good at getting naked."
@@ -4346,7 +4446,7 @@ cm "My skin is... BURNING!"
 mc "I need to use my cock skin surface to let the HEAT out and save Captain MILF before it's too late!"
 scene milfpoolresistance13 with dissolve
 mc "Focus, FOCUS!"
-play sound "sounds/mangrunt01.mp3"
+play sound "images/sounds/mangrunt01.mp3"
 mc "It's working! I can feel the heat escaping through my dong!"
 scene milfpoolresistance14 with dissolve
 cm "Hurry up, my skin..."
@@ -4354,7 +4454,7 @@ mc "I'll turn the heat down now, Captain MILF, hang in there!"
 scene milfpoolresistance15 with dissolve
 mc "Damn, it's not enough, there's too much steam inside the sauna cabin. I need to break this strong glass window!"
 scene milfpoolresistance16 with dissolve
-play sound "sounds/brokenglass.mp3"
+play sound "images/sounds/brokenglass.mp3"
 mc "Fortunately, I'm SUPER-STRONG!" 
 scene milfpoolresistance17 with dissolve
 mc "I'll get you out of this steaming sauna, Captain MILF!"
@@ -4362,13 +4462,13 @@ scene milfpoolresistance18 with dissolve
 cm "I'm feeling... BETTER. My Super-Resistance is back up and running! I hope my breasts weren't too damaged..."
 scene milfpoolresistance19 with dissolve
 mc "Let me check that for you..."
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 cm "Oooh, what are you doing, naughty boy?"
 scene milfpoolresistance20 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 mc "Just checking that everything is functional..."
 scene milfpoolresistance21 with dissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 cm "And?..."
 mc "It all seems to be, Captain MILF..."
 cm "You're making me so horny, I need to go back to my gallery and REALLY cool down..."
@@ -4378,7 +4478,7 @@ jump MILFGallery
 label MILFGallery11:
 stop channel3
 stop music
-play music "sounds/sexy14.mp3"
+play music "images/sounds/sexy14.mp3"
 scene compoundmilfnightseduction02
 show milfnewlingerie01
 with dissolve
@@ -4530,8 +4630,8 @@ show milfoillingerie05
 with dissolve
 cm "There, I've put it on. Now you can get that massive [age]yo cock out of your thong, sweetie pie!"
 mc "About time, Carol!"
-play sound "sounds/ripping.mp3"
-cm "Ooh, that sounds tells me you got an INSTANT BONER for your landlady!"
+play sound "images/sounds/ripping.mp3"
+cm "Ooh, that sound tells me you got an INSTANT BONER for your landlady!"
 hide milfoillingerie05
 show milfoillingerie06
 with dissolve
@@ -4555,12 +4655,12 @@ scene milfnewtitjob05 with dissolve
 cm "Like this, [name]? Is the iron bar fitting snugly between my breasts?"
 mc "It sure is, Carol..."
 
-play channel1 "sounds/wetmassage.mp3"
+play channel1 "images/sounds/wetmassage.mp3"
 $ milftitjobsofterx = False
 $ milftitjobharderx = False
 
 label MilfTitjobSlowx:
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 window hide
 hide cum
 hide slower
@@ -4587,9 +4687,9 @@ if milftitjobsofterx == False:
 window hide
 pause
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show harder:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milftitjobslowx()
 screen milftitjobslowx():
     modal True
@@ -4610,7 +4710,7 @@ screen milftitjobslowx():
         action Jump ("MilfTitjobHarderSlowx")
 
 label MilfTitjobFastx:
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 window hide
 hide cum
 hide slower
@@ -4637,9 +4737,9 @@ if milftitjobsofterx == False:
 window hide
 pause
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show harder:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen milftitjobfastx()
 screen milftitjobfastx():
     modal True
@@ -4682,15 +4782,15 @@ hide milftitjobslowvideo
 hide milftitjobharderfastvideo
 hide milftittransitionhardervideo
 with dissolve
-play channel2 "sounds/boyorgasm01.mp3"
+play channel2 "images/sounds/boyorgasm01.mp3"
 window hide
 pause
 show cum:
-     xpos 1750 ypos 1020
+    xpos 1750 ypos 1020
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show softer:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milftitjobharderslowx()
 screen milftitjobharderslowx():
     modal True
@@ -4731,15 +4831,15 @@ $ renpy.pause(0.5, hard='True')
 hide milftitjobfastvideo
 hide milftitjobharderslowvideo
 with dissolve
-play channel2 "sounds/boyorgasm01.mp3"
+play channel2 "images/sounds/boyorgasm01.mp3"
 window hide
 pause
 show cum:
-     xpos 1750 ypos 1020
+    xpos 1750 ypos 1020
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show softer:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen milftitjobharderfastx()
 screen milftitjobharderfastx():
     modal True
@@ -4770,7 +4870,7 @@ mc "Oh God, I..."
 scene milfnewtitjobcum01 with dissolve
 stop channel2
 stop channel1
-play channel1 "v031/boyorgasm02.mp3"
+play channel1 "images/v031/boyorgasm02.mp3"
 mc "...AAAAH!"
 window hide
 with fastflash
@@ -4781,7 +4881,7 @@ window hide
 with hpunch
 cm "Oooh, I can FEEL the heavy splatters of your HOT SPUNK on my tits now!"
 scene milfnewtitjobcum03 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 cm "Your shaft is CONVULSING even more and I can tell it's RAINING cum on me!"
 window hide
 with fastflash
@@ -4792,7 +4892,7 @@ window hide
 with vpunch
 mc "Y... YYYYEEESSSS! RHAAAA!"
 scene milfnewtitjobcum05 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 cm "You're STILL pumping that load for me?"
 window hide
 with fastflash
@@ -4802,11 +4902,11 @@ if age >= 18 and age <= 19:
     cm "Mmmmh, I need to get my tongue on that convulsing teenage rod!"
 scene milfnewtitjobcum06 with dissolve
 stop channel1
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 cm "Mmmh, it's so tasty, [name]! And I can tell you really came a LOT, didn't you?"
 mc "I... I guess I did... Uuuhhh..."
 scene milfnewtitjobcum07 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 cm "Did your landlady totally drain your fat balls?"
 mc "Gggg... Yes, Carol, you were great..."
 if renpy.seen_image("milfoilpussycum05"):
@@ -4864,8 +4964,8 @@ show milfoillingerie05
 with dissolve
 cm "There, I've put it on. Now you can get that massive [age]yo cock out of your thong, sweetie pie!"
 mc "About time!"
-play sound "sounds/ripping.mp3"
-cm "Ooh, that sounds tells me you got an INSTANT BONER for your landlady!"
+play sound "images/sounds/ripping.mp3"
+cm "Ooh, that sound tells me you got an INSTANT BONER for your landlady!"
 hide milfoillingerie05
 show milfoillingerie06
 with dissolve
@@ -4882,7 +4982,7 @@ mc "...around my fat dong!"
 cm "Mmmh, I can FEEL the warmth of your HOT shaft on my little feet..."
 scene milffootjob03 with dissolve
 mc "Yeah, let's start this. Your oily feet on my rock-hard dong!"
-play channel2 "sounds/wank.mp3"
+play channel2 "images/sounds/wank.mp3"
 $ milffootjobslowx = False
 
 label MilfFootjobSlowx:
@@ -4908,7 +5008,7 @@ show milffootjobslowvideo behind milffootjobslowpovvideo
 show milffootjobslowvideo behind milffootjobharderslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/boymoan02.mp3"
+play channel1 "images/sounds/boymoan02.mp3"
 hide milffootjobfastvideo
 hide milffootjobslowpovvideo
 hide milffootjobharderslowvideo
@@ -4931,9 +5031,9 @@ if milffootjobslowx == False and milffootstart == False:
 show harder:
     xpos 1700 ypos 700    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milffootjobslowx()
 screen milffootjobslowx():
     modal True
@@ -4971,7 +5071,7 @@ show milffootjobfastvideo behind milffootjobfastpovvideo
 show milffootjobfastvideo behind milffootjobharderfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/moan01.mp3"
+play channel1 "images/sounds/moan01.mp3"
 hide milffootjobslowvideo
 hide milffootjobfastpovvideo
 hide milffootjobharderfastvideo
@@ -4980,9 +5080,9 @@ window hide
 show harder:
     xpos 1700 ypos 700    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milffootjobfastx()
 screen milffootjobfastx():
     modal True
@@ -5024,16 +5124,16 @@ show milffootjobslowpovvideo behind milffootjobfastpovvideo
 show milffootjobslowpovvideo behind milffootjobharderpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/moan01.mp3"
+play channel1 "images/sounds/moan01.mp3"
 hide milffootjobslowvideo
 hide milffootjobfastpovvideo
 hide milffootjobharderpovslowvideo
 show harder:
     xpos 1700 ypos 700    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milffootjobslowpovx()
 screen milffootjobslowpovx():
     modal True
@@ -5072,7 +5172,7 @@ show milffootjobfastpovvideo behind milffootjobfastvideo
 show milffootjobfastpovvideo behind milffootjobharderpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/moan01.mp3"
+play channel1 "images/sounds/moan01.mp3"
 hide milffootjobslowpovvideo
 hide milffootjobfastvideo
 hide milffootjobharderpovfastvideo
@@ -5081,9 +5181,9 @@ window hide
 show harder:
     xpos 1700 ypos 700    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milffootjobfastpovx()
 screen milffootjobfastpovx():
     modal True
@@ -5114,7 +5214,7 @@ show milffootjobharderslowvideo behind milffootjobharderpovslowvideo
 show milffootjobharderslowvideo behind milffootjobslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/moan02.mp3"
+play channel1 "images/sounds/moan02.mp3"
 hide milffootjobharderfastvideo
 hide milffootjobharderpovslowvideo
 hide milffootjobslowvideo
@@ -5131,9 +5231,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milffootjobharderslowx()
 screen milffootjobharderslowx():
     modal True
@@ -5169,7 +5269,7 @@ show milffootjobharderfastvideo behind milffootjobharderpovfastvideo
 show milffootjobharderfastvideo behind milffootjobfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/moan02.mp3"
+play channel1 "images/sounds/moan02.mp3"
 hide milffootjobharderslowvideo
 hide milffootjobharderpovfastvideo
 hide milffootjobfastvideo
@@ -5187,9 +5287,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milffootjobharderfastx()
 screen milffootjobharderfastx():
     modal True
@@ -5225,7 +5325,7 @@ show milffootjobharderpovslowvideo behind milffootjobharderpovfastvideo
 show milffootjobharderpovslowvideo behind milffootjobslowpovvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/moan02.mp3"
+play channel1 "images/sounds/moan02.mp3"
 hide milffootjobharderslowvideo
 hide milffootjobharderpovfastvideo
 hide milffootjobslowpovvideo
@@ -5242,9 +5342,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milffootjobharderpovslowx()
 screen milffootjobharderpovslowx():
     modal True
@@ -5280,7 +5380,7 @@ show milffootjobharderpovfastvideo behind milffootjobharderfastvideo
 show milffootjobharderpovfastvideo behind milffootjobfastpovvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/moan02.mp3"
+play channel1 "images/sounds/moan02.mp3"
 hide milffootjobharderpovslowvideo
 hide milffootjobharderfastvideo
 hide milffootjobfastpovvideo
@@ -5298,9 +5398,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milffootjobharderpovfastx()
 screen milffootjobharderpovfastx():
     modal True
@@ -5331,12 +5431,12 @@ hide slower
 hide pov
 hide sceneicon
 hide cum
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 mc "That's it Carol, I think I'm about to..."
 scene milffootjobcum01 with dissolve
 stop channel1
 stop channel2
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 mc "... CUUUUMMMM!!!"
 window hide
 with fastflash
@@ -5355,13 +5455,13 @@ window hide
 with fastflash
 mc "UUUH, There's MORE!"
 scene milffootjobcum04 with dissolve
-play sound "sounds/wow.mp3"
+play sound "images/sounds/wow.mp3"
 cm "Oh, wow! You're cumming like a WILD BRONCO for your landlady!"
 window hide
 with vpunch
 mc "Just a... few more shots, RHAAA!"
 scene milffootjobcum05 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 cm "Mmmh, all that slimy red-hot cream dripping down my back.... And my hair... You really made a CUM-MESS out of your landlady, didn't you?"
 mc "Yeah, sorry... I just..."
 cm "Don't you apologize sweetheart, it's perfectly natural for a horny young tenant like you to blast such a powerful load on his landlady."
@@ -5381,27 +5481,27 @@ cm "And now on the legs..."
 mc "Hurry up Carol, I don't think I can hold off getting hard much longer!"
 scene milfnewanal03 with dissolve
 cm "That's it, sweetie, the blindfold is on and I'm ready! You can get hard now and join me on the bed..."
-play sound "sounds/ripping.mp3"
+play sound "images/sounds/ripping.mp3"
 mc "Finally..."
 label NewMILFAnalBx:
 scene milfnewanal04 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 cm "Oooh, is that your hand on my breast, [name]?"
 mc "Yes it is. I just want to play with those oiled-up funbags a bit first..."
 cm "Then kiss me while you fondle my giant funbags..."
 scene milfnewanal05 with dissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 pause
 scene milfnewanal06 with dissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 cm "Keep going, you're doing good. You're becoming such a SUPER-SEDUCER!"
 scene milfnewanal07 with dissolve
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 cm "Oooh, [name]! Your tongue on my breast... Mmmh..."
 scene milfnewanal08 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 cm "You're playing with my sensitive nipple... Aaaah... You're making me so horny! I just want you to FUCK ME now!"
-mc "ALright, let's get into ANAL DESTRUCTION POSITIONS then!"
+mc "Alright, let's get into ANAL DESTRUCTION POSITIONS then!"
 scene milfnewanal09 with dissolve
 mc "You're going to have to really open that backdoor up, Carol!"
 cm "Ooh, what did I let myself into..."
@@ -5410,11 +5510,11 @@ scene milfnewanal10:
     xpos 0.0
     linear 3.0 xpos -0.1
 with dissolve
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 pause
 mc "I'll help you by slowly inserting my lubricated glans..."
 scene milfnewanal11 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 cm "AAAH!"
 mc "And a few inches of my ARM-THICK [age]yo MEGA-DONG!"
 $ milfnewanalslowx = False
@@ -5441,7 +5541,7 @@ show milfnewanalslowvideo behind milfnewanalslowpovvideo
 show milfnewanalslowvideo behind milfnewanalharderslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/moan01.mp3"
+play channel1 "images/sounds/moan01.mp3"
 hide milfnewanalfastvideo
 hide milfnewanalslowpovvideo
 hide milfnewanalharderslowvideo
@@ -5456,9 +5556,9 @@ with dissolve
 show harder:
     xpos 1700 ypos 700    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milfnewanalslowx()
 screen milfnewanalslowx():
     modal True
@@ -5496,7 +5596,7 @@ show milfnewanalfastvideo behind milfnewanalfastpovvideo
 show milfnewanalfastvideo behind milfnewanalharderfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/moan01.mp3"
+play channel1 "images/sounds/moan01.mp3"
 hide milfnewanalslowvideo
 hide milfnewanalfastpovvideo
 hide milfnewanalharderfastvideo
@@ -5505,9 +5605,9 @@ window hide
 show harder:
     xpos 1700 ypos 700    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milfnewanalfastx()
 screen milfnewanalfastx():
     modal True
@@ -5548,16 +5648,16 @@ show milfnewanalslowpovvideo behind milfnewanalfastpovvideo
 show milfnewanalslowpovvideo behind milfnewanalharderpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/moan01.mp3"
+play channel1 "images/sounds/moan01.mp3"
 hide milfnewanalslowvideo
 hide milfnewanalfastpovvideo
 hide milfnewanalharderpovslowvideo
 show harder:
     xpos 1700 ypos 700    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milfnewanalslowpovx()
 screen milfnewanalslowpovx():
     modal True
@@ -5596,7 +5696,7 @@ show milfnewanalfastpovvideo behind milfnewanalfastvideo
 show milfnewanalfastpovvideo behind milfnewanalharderpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/moan01.mp3"
+play channel1 "images/sounds/moan01.mp3"
 hide milfnewanalslowpovvideo
 hide milfnewanalfastvideo
 hide milfnewanalharderpovfastvideo
@@ -5605,9 +5705,9 @@ window hide
 show harder:
     xpos 1700 ypos 700    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milfnewanalfastpovx()
 screen milfnewanalfastpovx():
     modal True
@@ -5638,7 +5738,7 @@ show milfnewanalharderslowvideo behind milfnewanalharderpovslowvideo
 show milfnewanalharderslowvideo behind milfnewanalslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/moan02.mp3"
+play channel1 "images/sounds/moan02.mp3"
 hide milfnewanalharderfastvideo
 hide milfnewanalharderpovslowvideo
 hide milfnewanalslowvideo
@@ -5655,9 +5755,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milfnewanalharderslowx()
 screen milfnewanalharderslowx():
     modal True
@@ -5693,7 +5793,7 @@ show milfnewanalharderfastvideo behind milfnewanalharderpovfastvideo
 show milfnewanalharderfastvideo behind milfnewanalfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/moan02.mp3"
+play channel1 "images/sounds/moan02.mp3"
 hide milfnewanalharderslowvideo
 hide milfnewanalharderpovfastvideo
 hide milfnewanalfastvideo
@@ -5711,9 +5811,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milfnewanalharderfastx()
 screen milfnewanalharderfastx():
     modal True
@@ -5749,7 +5849,7 @@ show milfnewanalharderpovslowvideo behind milfnewanalharderpovfastvideo
 show milfnewanalharderpovslowvideo behind milfnewanalslowpovvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/moan02.mp3"
+play channel1 "images/sounds/moan02.mp3"
 hide milfnewanalharderslowvideo
 hide milfnewanalharderpovfastvideo
 hide milfnewanalslowpovvideo
@@ -5766,9 +5866,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milfnewanalharderpovslowx()
 screen milfnewanalharderpovslowx():
     modal True
@@ -5804,7 +5904,7 @@ show milfnewanalharderpovfastvideo behind milfnewanalharderfastvideo
 show milfnewanalharderpovfastvideo behind milfnewanalfastpovvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/moan02.mp3"
+play channel1 "images/sounds/moan02.mp3"
 hide milfnewanalharderpovslowvideo
 hide milfnewanalharderfastvideo
 hide milfnewanalfastpovvideo
@@ -5822,9 +5922,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milfnewanalharderpovfastx()
 screen milfnewanalharderpovfastx():
     modal True
@@ -5859,21 +5959,21 @@ mc "Gonna nut inside that tight ass!"
 cm "Go on, fill me up with your sweet cum!"
 scene milfanalnewcum01 with dissolve
 stop channel1
-play channel2 "sounds/splooge01.mp3"
-play channel1 "v031/boyorgasm02.mp3"
+play channel2 "images/sounds/splooge01.mp3"
+play channel1 "images/v031/boyorgasm02.mp3"
 mc "Here it CO-O-MES!"
 window hide
 with fastflash
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 cm "AAAH, it's so STRONG!"
 scene milfanalnewcum02 with dissolve
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 cm "Mommy loves your cum, [name]! AAAH!"
 window hide
 with hpunch
 mc "RHAAA! Fuck yeah, anal cum-plosion!"
 scene milfanalnewcum03 with dissolve
-play sound "sounds/womancum01.mp3"
+play sound "images/sounds/womancum01.mp3"
 cm "Oooh, that's just so naughty, it's making me come too!"
 window hide
 with fastflash
@@ -5890,10 +5990,10 @@ with fastflash
 cm "You're such a good boy, coming so much for your dear old landlady!"
 scene milfanalnewcum06 with dissolve
 stop channel1
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 stop channel2
 mc "That's it, I gave you all I had... Phew..."
-play sound "sounds/splat.ogg"
+play sound "images/sounds/splat.ogg"
 cm "I can see that. My ass is leaking like a cum-faucet..."
 scene milfanalnewcum07:
     subpixel True
@@ -5927,22 +6027,22 @@ mc "Let me inspect the grounds first... Yes, I see the problem. You have some le
 cm "Ooh, can you do something about it?"
 mc "I will attempt a sealing procedure. I must get underneath you for easier access."
 scene milfoilpussy03 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 cm "Mmmh, you're such a handyman, my sweet tenant!"
 mc "In a tongue-in-cheek way, yes."
 scene milfoilpussy04 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 cm "Aaaah! Is it working?"
 mc "I don't know yet, I feel some rumbling down the pipe..."
 scene milfoilpussy05 with dissolve
-play sound "sounds/womancum02.mp3"
+play sound "images/sounds/womancum02.mp3"
 cm "Ooooh!"
 mc "I fear the leak is more severe than previously anticipated."
 scene milfoilpussy06 with dissolve
 cm "I sure hope you have the tools to fix it!"
 mc "I've brought the biggest one available on the market. It should be to your satisfaction, Carol."
 scene milfoilpussy07 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 cm "Ooh, what are you doing naughty boy? You're so STRONG!"
 mc "Sorry, I couldn't resist..."
 scene milfoilpussy08:
@@ -5950,7 +6050,7 @@ scene milfoilpussy08:
     xpos 0.0
     linear 3.0 xpos -0.1
 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 mc "And I can't resist this either. But it's time to lay on your back and start the procedure..."
 cm "Alright, sweetie pie! I entrust my body into your hands. And BIG tool."
 scene milfoilpussy09 with dissolve
@@ -5983,7 +6083,7 @@ show milfnewpussyslowvideo behind milfnewpussyslowpovvideo
 show milfnewpussyslowvideo behind milfnewpussyharderslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/moan01.mp3"
+play channel1 "images/sounds/moan01.mp3"
 hide milfnewpussyfastvideo
 hide milfnewpussyslowpovvideo
 hide milfnewpussyharderslowvideo
@@ -5998,9 +6098,9 @@ with dissolve
 show harder:
     xpos 1700 ypos 700    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milfnewpussyslowx()
 screen milfnewpussyslowx():
     modal True
@@ -6038,7 +6138,7 @@ show milfnewpussyfastvideo behind milfnewpussyfastpovvideo
 show milfnewpussyfastvideo behind milfnewpussyharderfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/moan01.mp3"
+play channel1 "images/sounds/moan01.mp3"
 hide milfnewpussyslowvideo
 hide milfnewpussyfastpovvideo
 hide milfnewpussyharderfastvideo
@@ -6047,9 +6147,9 @@ window hide
 show harder:
     xpos 1700 ypos 700    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milfnewpussyfastx()
 screen milfnewpussyfastx():
     modal True
@@ -6087,16 +6187,16 @@ show milfnewpussyslowpovvideo behind milfnewpussyfastpovvideo
 show milfnewpussyslowpovvideo behind milfnewpussyharderpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/moan01.mp3"
+play channel1 "images/sounds/moan01.mp3"
 hide milfnewpussyslowvideo
 hide milfnewpussyfastpovvideo
 hide milfnewpussyharderpovslowvideo
 show harder:
     xpos 1700 ypos 700    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milfnewpussyslowpov()
 screen milfnewpussyslowpov():
     modal True
@@ -6135,7 +6235,7 @@ show milfnewpussyfastpovvideo behind milfnewpussyfastvideo
 show milfnewpussyfastpovvideo behind milfnewpussyharderpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/moan01.mp3"
+play channel1 "images/sounds/moan01.mp3"
 hide milfnewpussyslowpovvideo
 hide milfnewpussyfastvideo
 hide milfnewpussyharderpovfastvideo
@@ -6144,9 +6244,9 @@ window hide
 show harder:
     xpos 1700 ypos 700    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milfnewpussyfastpov()
 screen milfnewpussyfastpov():
     modal True
@@ -6177,7 +6277,7 @@ show milfnewpussyharderslowvideo behind milfnewpussyharderpovslowvideo
 show milfnewpussyharderslowvideo behind milfnewpussyslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/moan02.mp3"
+play channel1 "images/sounds/moan02.mp3"
 hide milfnewpussyharderfastvideo
 hide milfnewpussyharderpovslowvideo
 hide milfnewpussyslowvideo
@@ -6194,9 +6294,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milfnewpussyharderslowx()
 screen milfnewpussyharderslowx():
     modal True
@@ -6232,7 +6332,7 @@ show milfnewpussyharderfastvideo behind milfnewpussyharderpovfastvideo
 show milfnewpussyharderfastvideo behind milfnewpussyfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/moan02.mp3"
+play channel1 "images/sounds/moan02.mp3"
 hide milfnewpussyharderslowvideo
 hide milfnewpussyharderpovfastvideo
 hide milfnewpussyfastvideo
@@ -6250,9 +6350,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milfnewpussyharderfastx()
 screen milfnewpussyharderfastx():
     modal True
@@ -6288,7 +6388,7 @@ show milfnewpussyharderpovslowvideo behind milfnewpussyharderpovfastvideo
 show milfnewpussyharderpovslowvideo behind milfnewpussyslowpovvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/moan02.mp3"
+play channel1 "images/sounds/moan02.mp3"
 hide milfnewpussyharderslowvideo
 hide milfnewpussyharderpovfastvideo
 hide milfnewpussyslowpovvideo
@@ -6305,9 +6405,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milfnewpussyharderpovslowx()
 screen milfnewpussyharderpovslowx():
     modal True
@@ -6343,7 +6443,7 @@ show milfnewpussyharderpovfastvideo behind milfnewpussyharderfastvideo
 show milfnewpussyharderpovfastvideo behind milfnewpussyfastpovvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/moan02.mp3"
+play channel1 "images/sounds/moan02.mp3"
 hide milfnewpussyharderpovslowvideo
 hide milfnewpussyharderfastvideo
 hide milfnewpussyfastpovvideo
@@ -6361,9 +6461,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen milfnewpussyharderpovfastx()
 screen milfnewpussyharderpovfastx():
     modal True
@@ -6398,25 +6498,25 @@ mc "Full-blown pressure down the hose coming!"
 cm "I'm bracing myself for it!"
 scene milfoilpussycum01 with dissolve
 stop channel1
-play channel2 "sounds/splooge01.mp3"
-play channel1 "v031/boyorgasm02.mp3"
+play channel2 "images/sounds/splooge01.mp3"
+play channel1 "images/v031/boyorgasm02.mp3"
 mc "BLASTING! RHAAA!!!"
 window hide
 with fastflash
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 cm "AAAH, it's a DELUGE!"
 scene milfoilpussycum02 with dissolve
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 cm "My insides are turning RED-HOT from your HUGE POUNDING TOOL!"
 window hide
 with hpunch
 mc "Hold on, I'm gonna..."
 scene milfoilpussycum03 with dissolve
-play sound "sounds/womancum01.mp3"
+play sound "images/sounds/womancum01.mp3"
 mc "...COME BIG TIME, AAAH!"
 window hide
 with fastflash
-play sound "sounds/womancum02.mp3"
+play sound "images/sounds/womancum02.mp3"
 cm "So much for me, I'm CONVULSING!"
 scene milfoilpussycum04:
     subpixel True
@@ -6439,9 +6539,9 @@ scene milfoilpussycum06:
     linear 3.0 xpos -0.1
 with dissolve
 stop channel1
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "I'm gonna say the procedure worked and that your pipes are cleaned..."
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 cm "Uuuhh..."
 scene milfoilpussycum07 with dissolve
 cm "I feel there's still a MASSIVE leakage down there."
@@ -6449,3 +6549,79 @@ mc "Yeah, but it's the good type."
 cm "Is your tool ready for more handiwork?"
 mc "Of course, Carol!"
 jump MilfSaunaRewardMenuCx
+
+label MilfGallery13:
+$ renpy.call_replay("LevelUp03Sex")
+stop music
+stop channel2
+stop channel1
+stop channel3
+jump MILFGallery
+
+label MilfGallery14:
+$ renpy.call_replay("MILFGymDreams")
+stop music
+stop channel2
+stop channel1
+stop channel3
+jump MILFGallery
+
+label MilfGallery15:
+$ renpy.call_replay("MILFLevelThreeBedroomSex")
+stop music
+stop channel2
+stop channel1
+stop channel3
+jump MILFGallery
+
+label MilfGallery16:
+scene compoundmilfbedroomnight with fade
+show milfpregnant01 at centerleft with moveinright
+show milfpregnant01 at centerleft:
+    breathe
+cm "Hello sweetie, you are back. To make sure your future offspring is in good belly."
+mc "Show me that curvy pregnant body Carol."
+cm "Of course my Harem Master. And future father of... whatever comes out of my uterus."
+hide milfpregnant01
+show compoundmilfbedroomnight blurred:
+    subpixel True
+    zoom 1.8
+    xpos 0.4 ypos 1.0
+    ease 7.5 xpos 0.42 ypos 1.4           
+show milfpregnant04:
+    subpixel True
+    xpos -0.1 ypos -1.0
+    linear 8.0 ypos -0.1
+with dissolve
+$ renpy.pause(4.0, hard='True')
+with fastdissolve
+mc "Turn round, let's check if those glutes are still as tight as ever..."
+window hide
+hide milfpregnant04
+show compoundmilfbedroomnight blurred:
+    subpixel True
+    zoom 1.8
+    xpos 0.4 ypos 1.8
+    ease 7.5 xpos 0.38 ypos 1.4           
+show milfpregnant03:
+    subpixel True
+    xpos 0.0 ypos -0.1
+    linear 8.0 xpos -0.05 ypos -1.2
+with fastdissolve
+$ renpy.pause(4.0, hard='True')
+cm "Are they?" 
+mc "They sure look just as fuckable as before..."
+mc "And it looks like your bosom has grown some too."
+scene compoundmilfbedroomnight with dissolve
+show milfpregnant01 at centerleft:
+    breathe
+cm "Yes... I knew you would notice. You're so a tit-man."
+mc "I'm a tit-man AND an ass-man."
+
+$ renpy.call_replay("MILFpregnant")
+stop music
+stop channel2
+stop channel1
+stop channel3
+jump MILFGallery
+

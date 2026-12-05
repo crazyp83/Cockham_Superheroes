@@ -87,7 +87,7 @@ menu:
             with fastdissolve
         lp "So it's..."
         window hide
-        play sound "sounds/skill.mp3"
+        play sound "images/sounds/skill.mp3"
         show locationlois at poslocation
         $ renpy.pause(0.5, hard=True)
         $ loclois = True
@@ -248,7 +248,7 @@ mc "Like here? Am I in the frame?"
 lp "Don't worry, I'll move around to take pics from different angles."
 scene photoshoot03 with dissolve
 lp "Smile for your female fans, [hero]!"
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 scene photoshoot03 with fastflash
 if age >= 20:
     lp "Perfect! Now flex those huge muscles for me..."
@@ -256,22 +256,22 @@ if age >= 18 and age <= 19:
     lp "Perfect! Now flex those huge teenage muscles for me..."
 scene photoshoot04 with dissolve
 mc "Like that?"
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 scene photoshoot04 with fastflash
 lp "Damn boy, you are RIPPED! Now flex those biceps..."
 scene photoshoot05 with dissolve
 lp "These are the biggest boulders I ever shot..."
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 scene photoshoot05 with fastflash
 lp "They seem to be rippling with POWER... Next, do a superhero pose with your fist up in the air."
 scene photoshoot06 with dissolve
 lp "Like you've just defeated the worst super-villain in Cockham City."
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 scene photoshoot06 with fastflash
 lp "Keep that pose a bit longer..."
 scene photoshoot07 with dissolve
 lp "Nice..."
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 scene photoshoot07 with fastflash
 lp "Just a few more pics..."
 scene photoshoot08 with dissolve
@@ -292,7 +292,7 @@ if age >= 18 and age <= 19:
 mc "Go ahead and take pictures of it..."
 scene photoshoot13 with dissolve
 lp "Okay, but just for my *personal* collection..."
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 scene photoshoot13 with fastflash
 lp "It seems to be GROWING [hero]! I'm not sure if I should... Can I... touch it?"
 mc "Sure, you need to FEEL its power to get a REAL-LIFE viewpoint for your article, right?"
@@ -302,16 +302,16 @@ lp "It's so HEAVY... It weighs like several pounds of flesh."
 mc "And it's not even half-hard Ms Pane..."
 lp "I can feel it growing some more... It's so BEAUTIFUL up close..."
 scene photoshoot15 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 lp "I just wanna lick it..."
 scene photoshoot16 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 lp "And suck out the abundant precum flowing from its tip..."
 scene photoshoot17 with dissolve
 lp "And kiss it and worship it..."
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 scene photoshoot18 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 lp "And suck your tasty balls and make them churn an extra-big load for me..."
 scene photoshoot19 with dissolve
 stop sound
@@ -322,10 +322,10 @@ scene photoshoot21 with dissolve
 mc "Oh fuck, yeah, I'll do it Lois! I'm so fucking hard for you right now!"
 scene photoshoot22 with dissolve
 lp "I can see that, your cock is just... ENORMOUS! And your balls look so.. FULL!"
-play channel2 "sounds/wank.mp3"
+play channel2 "images/sounds/wank.mp3"
 scene photoshoot23 with dissolve
 lp "I'm gonna take MANY picture of you jerking off your mammoth love sword!"
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 scene photoshoot23 with fastflash
 lp "Go on, show me how you pleasure such a huge piece of boymeat!"
 window hide
@@ -347,11 +347,11 @@ if age == 18 or age == 19:
     mc "That's right, just watch me bring this fat teenage fifteen-incher to a mighty eruption of cum!"
 stop channel2
 scene photoshootcum01 with dissolve
-play sound "sounds/boymoan.mp3"
+play sound "images/sounds/boymoan.mp3"
 mc "AAAH!"
 lp "Oh my God, that plume of spunk is GIGANTIC!"
 scene photoshootcum02 with dissolve
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 lp "You're COVERING me in your warm seed... I LOVE IT, MORE, MORE!"
 window hide
 with fastflash
@@ -362,13 +362,13 @@ window hide
 with fastflash
 mc "Damn, can't stop CU-UU-MING!"
 scene photoshootcum04 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 lp "I've never been so completely DRENCHED in anything, let alone a boy's red-hot seed... mmmh..."
 mc "Come and suck out the afterdregs..."
 scene photoshootcum05 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 lp "Yes sir, it's sssoo tasty... Yummy!"
-play sound "sounds/scratch.mp3"
+play sound "images/sounds/scratch.mp3"
 scene photoshootcum06 with dissolve
 lp "Shit, Clark? What are you doing here?"
 mc "Err, Supe... I mean, wassup, Kunt?"
@@ -408,7 +408,7 @@ menu:
         mc "Oh well, everything's fine then, let's just leave it at th..."
         cl "BUT, I'll make an exception in THIS CASE."
         scene photoshootcum11 with dissolve
-        play sound "sounds/punch.mp3"
+        play sound "images/sounds/punch.mp3"
         scene photoshootcum11 with hpunch  
         cl "Now you know how it feels to receive a punch from a Level 3 Super-Strength superhero!"
         if mcresistance >= 1:
@@ -438,7 +438,7 @@ if mission02fail:
 lp "Really? You'll have to tell me MORE about this mission of yours. After the photoshoot."
 scene danipreshoot03 with dissolve
 lp "So let's get started, Sergeant Dani, just be natural, I'll take the photos and make sure I take them from the BEST angles... And take the props I prepared for you."
-play music "sounds/sexy13.mp3"
+play music "images/sounds/sexy13.mp3"
 hide screen calendar
 hide screen statscreenicon
 hide screen questscreenicon
@@ -446,13 +446,13 @@ scene danishoot01 with dissolve
 da "Like this?"
 window hide
 with fastflash
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 lp "Perfect! Keep going."
 scene danishoot02 with dissolve
 lp "Turn around and keep holding your baton."
 window hide
 with fastflash
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 mc "This is getting steamy..."
 scene danishoot03 with dissolve
 lp "That's it, look like you're about to arrest a dangerous criminal."
@@ -464,7 +464,7 @@ $ renpy.pause(2.0, hard='True')
 pause
 window hide
 with fastflash
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 lp "You might as well take your skirt off."
 scene danishoot05 with dissolve
 mc "Damn, I'd like to get arrested RIGHT NOW!"
@@ -474,7 +474,7 @@ scene danishoot07 with dissolve
 mc "Mamma Mia!"
 window hide
 with fastflash
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 da "I have an idea of what to do with my baton."
 scene danishoot08:
     subpixel True
@@ -488,26 +488,26 @@ scene danishoot10 with dissolve
 da "This is making me quite horny actually..."
 window hide
 with fastflash
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 lp "Then take off your panties and play with your pussy, Sergeant Dani."
 scene danishoot11 with dissolve
 lp "That's perfect, nicely trimmed and very APPETIZING!"
 scene danishoot12 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 da "Uh..."
 scene danishoot13 with dissolve
 mc "Can I make a suggestion? Stick your fing..."
 scene danishoot14 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 window hide
 with fastflash
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 mc "Ah, okay, you didn't need my suggestion."
 scene danishoot13 with fastdissolve
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 $ renpy.pause(0.5, hard='True')
 scene danishoot14 with fastdissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 $ renpy.pause(0.5, hard='True')
 da "Aaaah..."
 scene danishoot15 with dissolve
@@ -519,13 +519,13 @@ scene danishoot17 with dissolve
 mc "Or MY baton perhaps?"
 window hide
 with fastflash
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 lp "Please [hero], this is meant to be a solo shoot only."
 scene danishoot18 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 da "Mmmh... Oooh..."
 show daniwankslowvideo with dissolve
-play channel1 "sounds/moan02.mp3"
+play channel1 "images/sounds/moan02.mp3"
 show faster:
     xpos 1700 ypos 500    
 call screen daniwankslow()
@@ -559,25 +559,25 @@ label DaniWankEnd:
 hide nexticon
 scene danishoot20 with dissolve
 stop channel1
-play sound "sounds/womancum02.mp3"
+play sound "images/sounds/womancum02.mp3"
 da "AHHH, I'm coming!!!"
 scene danishoot21 with dissolve
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 mc "Damn, she's squirting big time!"
 window hide
 with fastflash
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 lp "That's the centerfold pic right there!"
 scene danishoot22 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 mc "Do I get a free copy of that issue?"
 window hide
 with fastflash
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 lp "No, you'll have to pay for it, like everyone else."         
 scene danishoot23 with dissolve
 mc "That's not fair, I don't have any money."
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 lp "That's a wrap, thank you Sergeant Dani."                           
 stop music
 scene danipostshoot01 with dissolve
@@ -602,13 +602,13 @@ lp "Oh, I made SURE of that! * wink *"
 scene supermanshoot01 with dissolve
 lp "While [hero] is changing, let's start off this photoshoot with you, Superman!"
 window hide
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 with fastflash
 lp "Smile!"
 scene supermanshoot02 with dissolve
 lp "Now pretend you're about to LIFT OFF!"
 window hide
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 with fastflash
 sm "I have a cape so I'm a REAL Superhero!"
 scene supermanshoot03 with dissolve
@@ -621,14 +621,14 @@ mc "Come on man, it's MY turn!"
 scene supermanshoot05 with dissolve
 mc "I'll do a pose like I'm about to BANG on the ground and make my enemies TREMBLE WITH FEAR!"
 window hide
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 with fastflash
 lp "Ooh, you're such a STRONG superhero!"
 sm "I'm stronger than him. Super-Strength level 3. He's only Level 2."
 scene supermanshoot06 with dissolve
 mc "How about these SUPER-MUSCLES?"
 window hide
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 with fastflash
 lp "My God, they're so BIG!"
 sm "Pff, you don't need ridiculously huge muscles to have Super-Strength!"
@@ -652,7 +652,7 @@ lp "Err, let's get back to the photoshoot shall we? Pose like you are both fight
 scene supermanshoot11 with dissolve
 sm "Take that Sexy Luthor!"
 window hide
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 with fastflash
 mc "Oh, she took something from me alright! My MASSIVE cock! That's how I, err..."
 scene supermanshoot12 with dissolve
@@ -661,13 +661,13 @@ mc "Well, yeah, I mean, she Super-Seduced me, so I had no choice! But thanks to 
 scene supermanshoot09 with dissolve
 sm "She never Super-Seduced me... * sigh *"
 window hide
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 with fastflash
 mc "Why would she? You can't give it to her good like me."
 scene supermanshoot13 with dissolve
 lp "She could do... stuff TO him though."
 window hide
-play sound "sounds/flash.mp3"
+play sound "images/sounds/flash.mp3"
 with fastflash
 sm "What... are you saying?"
 scene supermanshoot12 with dissolve
@@ -686,7 +686,7 @@ scene supermanshoot16 with dissolve
 sm "I... didn't know that she... liked that... But why?"
 mc "Different women have different sex kinks, buddy. That's just the way the SEX world is. Trust me, I know everything about what women WANT."
 mc "You might learn a few things from watching ME perform. Call it sexual education for dickless superheroes."
-play music "sounds/sexy09.mp3"
+play music "images/sounds/sexy09.mp3"
 scene supermanshoot17 with dissolve
 lp "Here I am. Now you two, off with those tight bodysuits! * wink *"
 mc "Ooh yeah! I was getting hard already anyway!"
@@ -724,12 +724,12 @@ scene supermanshoot23 with dissolve
 mc "Slap that dildo on his buttcheeks, Lois!"
 lp "You think so? Let's try..."
 scene supermanshoot24 with dissolve
-play sound "sounds/slap.mp3"
-play channel1 "sounds/boymoan02.mp3"
+play sound "images/sounds/slap.mp3"
+play channel1 "images/sounds/boymoan02.mp3"
 lp "Do you like that, Superman? Me slapping my MASSIVE dildo on your filthy ass?"
 sm "I... I think so..."
 window hide
-play channel2 [ "sounds/slap.mp3", "<silence .7>" ]
+play channel2 [ "images/sounds/slap.mp3", "<silence .7>" ]
 scene loisrackdildo
 pause
 stop music
@@ -741,7 +741,7 @@ sm "Please be careful, I've never..."
 window hide
 stop channel1
 show supershootanim01video
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 $ renpy.pause(1.36, hard='True')
 scene supermanshoot25b
 sm "...AAAH!"
@@ -756,13 +756,13 @@ if age >= 18 and age <= 19:
 window hide
 show supershootanim02video
 $ renpy.pause(1.40, hard='True')
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 scene supermanshoot27b
 lp "OOOOH! Let me get used to that GIRTH!"
 scene supermanshoot28 with dissolve
 mc "No time to waste here, let's FUCK!"
 
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 
 label StrapFuckSlow:
 window hide
@@ -777,7 +777,7 @@ $ renpy.pause(1.0, hard='True')
 hide strapfuckfastvideo
 hide strapfuckpovslowvideo
 with dissolve
-play channel1 "v031/womansex07.mp3"
+play channel1 "images/v031/womansex07.mp3"
 $ strapfuckfast = False
 if strapfuckslow == False:
     lp "You're a Barbie boy, in a Barbie world, strap-on plastic, it's fantastic!"
@@ -787,9 +787,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen strapfuckslow()
 screen strapfuckslow():
     modal True
@@ -822,7 +822,7 @@ $ renpy.pause(1.0, hard='True')
 hide strapfuckslowvideo
 hide strapfuckpovfastvideo
 with dissolve
-play channel1 "v031/womansex08.mp3"
+play channel1 "images/v031/womansex08.mp3"
 $ strapfuckslow = False
 if strapfuckfast == False:
     mc "Fuck, get ready for a MASSIVE ANAL POUNDING. BOTH OF YOU!"
@@ -832,9 +832,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show pov:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen strapfuckfast()
 screen strapfuckfast():
     modal True
@@ -867,7 +867,7 @@ $ renpy.pause(1.0, hard='True')
 hide strapfuckslowvideo
 hide strapfuckpovfastvideo
 with dissolve
-play channel1 "v031/womansex07.mp3"
+play channel1 "images/v031/womansex07.mp3"
 $ strapfuckfast = False
 if strapfuckslow == False:
     lp "You're a Barbie boy, in a Barbie world, strap-on plastic, it's fantastic!"
@@ -877,9 +877,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen strapfuckpovslow()
 screen strapfuckpovslow():
     modal True
@@ -912,7 +912,7 @@ $ renpy.pause(1.0, hard='True')
 hide strapfuckfastvideo
 hide strapfuckpovslowvideo
 with dissolve
-play channel1 "v031/womansex08.mp3"
+play channel1 "images/v031/womansex08.mp3"
 $ strapfuckslow = False
 if strapfuckfast == False:
     mc "Fuck, get ready for a MASSIVE ANAL POUNDING. BOTH OF YOU!"
@@ -922,9 +922,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show sceneicon:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen strapfuckpovfast()
 screen strapfuckpovfast():
     modal True
@@ -953,14 +953,14 @@ hide front
 mc "This is so HAWT, it's making want to..."
 stop channel1
 scene supershootcum01 with dissolve
-play channel1 "v031/boyorgasm02.mp3"
+play channel1 "images/v031/boyorgasm02.mp3"
 mc "...blast! RHAAAA!"
 window hide
 with fastflash
-play sound "v032/womancum03.mp3"
+play sound "images/v032/womancum03.mp3"
 lp "AAAH, I can feel it, right in my guts!"
 scene supershootcum02 with dissolve
-play sound "v032/womancum04.mp3"
+play sound "images/v032/womancum04.mp3"
 lp "SSSSOOO DEEP!"
 window hide
 with hpunch
@@ -969,40 +969,40 @@ scene supershootcum03 with dissolve
 mc "No! Keep it in in his pussy ass, while I pump my load inside yours, AAAH!"
 window hide
 with fastflash
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 lp "Yes, MASTER!"
 scene supershootcum04 with dissolve
 stop channel1
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 mc "Take those fat wads, still NU-UUU-TTTIIINNNG!"
 window hide
 with hpunch
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 if age >= 20:
     lp "Can you see that, Superman? Can you see how much spunk is ERUPTING from this SUPERSTUD'S STALLION COCK?"
 if age >= 18 and age <= 19:
     lp "Can you see that, Superman? Can you see how much spunk is ERUPTING from this SUPERSTUD'S TEENAGE STALLION COCK?"
 scene supershootcum05 with dissolve
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 lp "Oooh yeah, cover Superman in your hot sauce, make him BEG FOR MORE!"
 window hide
 with fastflash
 mc "Sure Lois, here I CO-O-MMME!"
 stop channel2
 scene supershootcum06 with dissolve
-play sound "sounds/splat.ogg"
+play sound "images/sounds/splat.ogg"
 sm "This is so humiliating...."
 window hide
 with fastflash
 lp "What are you complaining about? I thought you liked it. I definitely heard you moan a lot."
 scene supershootcum07 with dissolve
-play sound "sounds/splat.ogg"
+play sound "images/sounds/splat.ogg"
 sm "I... might have, but..."
 window hide
 with fastflash
 lp "You deserve a good spanking for LYING!"
 scene supershootcum08 with dissolve
-play sound "sounds/slap.mp3"
+play sound "images/sounds/slap.mp3"
 lp "Admit that you LIKE this and that you DESERVE this!"
 window hide
 with hpunch
@@ -1010,21 +1010,21 @@ sm "I... Please stop, it's... nice but not very nice..."
 scene supershootcum09 with dissolve
 lp "I didn't hear you well enough! Say it out LOUD!"
 scene supershootcum10 with dissolve
-play sound "sounds/slap.mp3"
+play sound "images/sounds/slap.mp3"
 sm "Alright, I DO, Lois, I deserve it!"
 lp "You sure as hell do, you dickless superhero!"
 stop channel1
 scene supershootcum11 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 lp "Let me clean you of all this tasty virile seed..."
 scene supershootcum12 with dissolve
-play sound "sounds/slap.mp3"
+play sound "images/sounds/slap.mp3"
 mc "Hey, maybe HE wants to have a taste..."
 scene supershootcum11 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 lp "I want it all for ME!"
 scene supershootcum12 with dissolve
-play sound "sounds/slap.mp3"
+play sound "images/sounds/slap.mp3"
 mc "Well, hurry up Lois, cos I'm STILL HARD as you can feel from my fat rod slapping your backside!"
 lp "Of course Master. Superman, get back on your feet, I wil let you have a taste. From somewhere I can't reach. My little overfilled rosebud!"
 scene supermanshoot30:
@@ -1032,22 +1032,22 @@ scene supermanshoot30:
     xpos 0.0
     linear 3.0 xpos -0.1
 with dissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 lp "While I kiss [hero] and show my total devotion to his Super-Studliness!"
 scene supermanshoot31 with dissolve
 sm "But, I... never..."
 lp "Just stick your tongue in there and slurp up all of [hero]'s manly juices. Including what's dripping OUT of my hole... DO IT NOW!"
 scene supermanshoot32 with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 sm "If this please you, Lois..."
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 lp "Mmmh, twirl that tongue DEEPER..."
 scene supermanshoot33 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 lp "Yes, that's it, you're hitting the right spot, AAAH!"
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 scene supermanshoot34 with dissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 lp "You did well, Superman..."
 scene supermanshoot35 with dissolve
 stop sound
@@ -1056,18 +1056,18 @@ if age >= 20:
 if age <= 19:
     lp "Now, gently take my strapon off. I want to get FUCKED by a REAL cock! A HUGE, MASSIVE, YOUNG DONKEY-DICK!"
 scene supermanshoot36 with dissolve
-play sound "sounds/wow.mp3"
+play sound "images/sounds/wow.mp3"
 lp "Just look at it, Superman! It's so GIGANTIC!"
 sm "I wish I had a cock now..."
 mc "Why don't you have a quick taste first Lois?"
 scene supermanshoot37 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 lp "It's just DEE-LI-CIOUS!"
 scene supermanshoot38 with dissolve
 lp "Best shaft I've EVER tasted!"
 window hide
 show loissuperlick
-play channel2 "sounds/lick01.ogg"
+play channel2 "images/sounds/lick01.ogg"
 pause
 mc "Now that I'm SUPER-HARD, let's show Superman how to Super-Please a woman!"
 stop channel2
@@ -1079,7 +1079,7 @@ if age >= 20:
 if age >= 18 and age <= 19:
     lp "I'm just having a little bit of fun. Just to show you how WIDE I'm going to have to open my legs to let this teenage monstercock slide into my tight little fuckhole..."
 scene supermanshoot40 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 mc "Now watch closely, this is how a Super-Stud like me gets all the girls..."
 scene supermanshoot41 with dissolve
 lp "I'm already dripping wet just by looking at his beautiful piece of boymeat!"
@@ -1094,7 +1094,7 @@ show loissupershortslowvideo behind loissupershortpovslowvideo
 show loissupershortslowvideo behind loissuperfuckslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide loissupershortfastvideo
 hide loissupershortpovslowvideo
 hide loissuperfuckslowvideo
@@ -1113,9 +1113,9 @@ if loissuperfuckslow == False:
 show harder:
     xpos 1700 ypos 700    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen loissupershortslow()
 screen loissupershortslow():
     modal True
@@ -1143,7 +1143,7 @@ show loissupershortfastvideo behind loissupershortpovfastvideo
 show loissupershortfastvideo behind loissuperfuckfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide loissupershortslowvideo
 hide loissupershortpovfastvideo
 hide loissuperfuckfastvideo
@@ -1163,9 +1163,9 @@ if loissuperfuckfast == False:
 show harder:
     xpos 1700 ypos 700    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen loissupershortfast()
 screen loissupershortfast():
     modal True
@@ -1193,7 +1193,7 @@ show loissupershortpovslowvideo behind loissupershortpovfastvideo
 show loissupershortpovslowvideo behind loissuperfuckpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide loissupershortslowvideo
 hide loissupershortpovfastvideo
 hide loissuperfuckpovslowvideo
@@ -1212,9 +1212,9 @@ if loissuperfuckslow == False:
 show harder:
     xpos 1700 ypos 700    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen loissupershortpovslow()
 screen loissupershortpovslow():
     modal True
@@ -1242,7 +1242,7 @@ show loissupershortpovfastvideo behind loissupershortfastvideo
 show loissupershortpovfastvideo behind loissuperfuckpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide loissupershortpovslowvideo
 hide loissupershortfastvideo
 hide loissuperfuckpovfastvideo
@@ -1262,9 +1262,9 @@ if loissuperfuckfast == False:
 show harder:
     xpos 1700 ypos 700    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen loissupershortpovfast()
 screen loissupershortpovfast():
     modal True
@@ -1296,7 +1296,7 @@ show loissuperfuckslowvideo behind loissuperfuckpovslowvideo
 show loissuperfuckslowvideo behind loissupershortslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide loissuperfuckfastvideo
 hide loissuperfuckpovslowvideo
 hide loissupershortslowvideo
@@ -1313,9 +1313,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen loissuperfuck()
 screen loissuperfuck():
     modal True
@@ -1352,7 +1352,7 @@ show loissuperfuckfastvideo behind loissuperfuckpovfastvideo
 show loissuperfuckfastvideo behind loissupershortfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide loissuperfuckslowvideo
 hide loissuperfuckpovfastvideo
 hide loissupershortfastvideo
@@ -1370,9 +1370,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen loissuperfuckfast()
 screen loissuperfuckfast():
     modal True
@@ -1409,7 +1409,7 @@ show loissuperfuckpovslowvideo behind loissuperfuckpovfastvideo
 show loissuperfuckpovslowvideo behind loissupershortpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide loissuperfuckslowvideo
 hide loissuperfuckpovfastvideo
 hide loissupershortpovslowvideo
@@ -1426,9 +1426,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen loissuperfuckpovslow()
 screen loissuperfuckpovslow():
     modal True
@@ -1465,7 +1465,7 @@ show loissuperfuckpovfastvideo behind loissuperfuckfastvideo
 show loissuperfuckpovfastvideo behind loissupershortpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide loissuperfuckpovslowvideo
 hide loissuperfuckfastvideo
 hide loissupershortpovfastvideo
@@ -1483,9 +1483,9 @@ show cum:
 show softer:
     xpos 1700 ypos 300    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen loissuperfuckpovfast()
 screen loissuperfuckpovfast():
     modal True
@@ -1523,8 +1523,8 @@ mc "I'm gonna pump you full of cum soon, Lois!"
 lp "Do it, STUD! Fill me up till I'm bloated with your hot spunk and I BELONG TO YOU!"
 stop channel1
 scene loissupercum01 with dissolve
-play channel1 "sounds/boyorgasm01.mp3"
-play channel1 "sounds/splooge01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/splooge01.mp3"
 mc "HERE I GO! AAAH!"
 window hide
 with hpunch
@@ -1533,7 +1533,7 @@ scene loissupercum02 with dissolve
 sm "This is... horrible, she seems to be in such pain!"
 window hide
 with fastflash
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 lp "No I'm not, I'm CU....MMMMIIIING! AAAH!"
 scene loissupercum03 with dissolve
 mc "Looks like my huge dick is stuck in there, gonna need your help a little..."
@@ -1547,32 +1547,32 @@ with fastflash
 sm "I... I'm trying..."
 scene loissupercum05 with dissolve
 stop channel1
-play sound "v041/plop.mp3"
+play sound "images/v041/plop.mp3"
 mc "AAAH, that's better, FUCK!"
 window hide
 with hpunch
 sm "Yuck, you're still blasting this weird white stuff!"
 scene loissupercum06 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 lp "Cover my body in it, I LOVE IT, I CRAVE YOUR YOUNG SPUNK!"
 window hide
 with fastflash
 mc "Will do, Lois! Oh Fuck, I'm in HEAVENS, AAAH!"
 scene loissupercum07 with dissolve
 stop channel2
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Damn it... I came so much..."
 lp "Mmmh, look at that huge dollop of sperm dangling from his engorged tip, there's more cum in that single drop than a normal man could produce in a week!"
 scene loissupercum08 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 lp "And he's TOTALLY covered me with OUNCES of his sweet young semen... It's so tasty..."
 sm "Is it?..."
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 lp "Ooh yeah, you want to taste it too, Superman?"
 sm "I..."
 scene loissupercum09 with dissolve
 lp "Go on, have a lick, it might give you enough testosterone to grow you a dicklet one day..."
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 mc "I doubt it but it's worth a try..."
 label SupermanFuckNoSee:
 scene loissupercum10 with dissolve
@@ -1581,7 +1581,7 @@ if seensupermanshoot:
     sm "I suppose so... Thank you for showing me. AGAIN. * sigh *"
 if loisharem == False:
     window hide
-    play sound "sounds/achievement.mp3"
+    play sound "images/sounds/achievement.mp3"
     show haremgirllois at posharem
     $ renpy.pause(0.5, hard='True')
     show haremgirltext at posharemtext

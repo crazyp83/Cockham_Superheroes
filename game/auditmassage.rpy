@@ -3,7 +3,7 @@ hide screen calendar
 hide screen statscreenicon
 hide screen questscreenicon
 scene auditmassage00 with fade
-play channel1 "sounds/relax.mp3"
+play channel1 "images/sounds/relax.mp3"
 if mctoldauditlingerie == False:
     $ mctoldauditlingerie = True    
     mc "Ooh, you're in lingerie?"
@@ -29,14 +29,14 @@ label AuditMassage02:
 scene auditmassage02 with dissolve
 voice "audit/massage05"
 ag "You seem very tense. Your back muscles are super-hard. I hope my hands will help relieve the tension."
-play sound "sounds/boymoan.mp3"
+play sound "images/sounds/boymoan.mp3"
 voice "audit/massage06"
 ag "Yes, relax your muscles [name]. Just like that."
 scene auditmassage03 with dissolve
 voice "audit/massage07"
 ag "And now I'm going to use my elbow to really push on the tension points..."
 scene auditmassage04 with dissolve
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 mc "Yeah, that's good..."
 scene auditmassage05 with dissolve
 voice "audit/massage08"
@@ -56,7 +56,7 @@ if gotmassage:
 
 label AuditMassageFirst:
 scene auditmassage06 with dissolve
-play sound "sounds/bonecrack.mp3"
+play sound "images/sounds/bonecrack.mp3"
 mc "Oh God, AAAH!"
 scene auditmassage08 with dissolve
 voice "audit/massage11"
@@ -86,7 +86,7 @@ mc "Oooh! I'm READY, Kayla!"
 scene auditmassage14 with dissolve
 voice "audit/massage17"
 ag "Alright, let me get into position. Placing my big fat dirty tits on your muscular back..."
-play channel2 "sounds/wetmassage.mp3"
+play channel2 "images/sounds/wetmassage.mp3"
 window hide
 scene auditbackmassagea with dissolve
 voice "audit/massage18"
@@ -102,7 +102,7 @@ scene auditmassage16 with fade
 voice "audit/massage19b"
 ag "I hope you're feeling better now. And relieved from the stress of being a superhero..."
 mc "I sure am, thanks a lot for this wonderful... backrub, Audit Girl!"
-mc "Hopefully, next time, we can work on relieving the stress out of some other part of my body... * wink*"
+mc "Hopefully, next time, we can work on relieving the stress out of some other part of my body... * wink *"
 voice "audit/massage20"
 ag "Err, I... I'll try my best to help you."
 $ gotmassage = True
@@ -147,7 +147,7 @@ if seentitmassage:
     ag "Still so HUGE! The perfect size for my HUGE MOUNDS!"
     mc "That's what I was thinking too."
 scene auditmassage24 with dissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 voice "audit/massage29"
 ag "Let me help you get even more ROCK-HARD and SUPER-BIG for my monster boobs... By kissing the tip."
 mc "Are you planning on a tit massage Kayla?"
@@ -157,7 +157,7 @@ ag "Isn't that what you wanted, [name]?"
 mc "Fuck yeah!"
 voice "audit/massage31"
 ag "Just lie back and let me take care of your HUGE cock."
-play channel2 "sounds/wank.mp3"
+play channel2 "images/sounds/wank.mp3"
 window hide
 
 label AuditTitsAnim:
@@ -172,9 +172,9 @@ $ renpy.pause(2.0, hard='True')
 mc "Damn that's good... Nice and slow between those huge tiddies..."
 window hide
 show alternatetitfuck:
-     xpos 50 ypos 500
+    xpos 50 ypos 500
 show cum:
-     xpos 1700 ypos 500
+    xpos 1700 ypos 500
 call screen audittitfuck()
 screen audittitfuck():
     modal True
@@ -201,9 +201,9 @@ $ renpy.pause(1.0, hard='True')
 window hide
 hide auditmassage01video with dissolve
 show titfucking:
-     xpos 50 ypos 500
+    xpos 50 ypos 500
 show cum:
-     xpos 1700 ypos 500
+    xpos 1700 ypos 500
 
 call screen audittitfuckup()
 screen audittitfuckup():
@@ -233,7 +233,7 @@ stop channel2
 scene audittitcum01 with dissolve
 hide auditmassage01video
 hide auditmassage02video
-play sound "sounds/boyorgasm01.mp3"
+play sound "images/sounds/boyorgasm01.mp3"
 mc "...IT! AAAH!"
 window hide
 with fastflash
@@ -253,7 +253,7 @@ with fastflash
 mc "I am, I am, FU-UUU-CK!"
 stop sound
 scene audittitcum04 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 voice "audit/massage37"
 ag "There you go [name]. Did my filthy tits do a good job?"
 mc "Yeah... A damn good job, Kayla... Phew..."

@@ -21,7 +21,7 @@ define gui.show_name = True
 
 ## The version of the game.
 
-define config.version = "v0.7"
+define config.version = "v0.8.2"
 
 ## Text that is placed on the game's about screen. To insert a blank line
 ## between paragraphs, write \n\n.
@@ -43,7 +43,6 @@ define config.has_sound = True
 define config.has_music = True
 define config.has_voice = True
 
-
 ## To allow the user to play a test sound on the sound or voice channel,
 ## uncomment a line below and use it to set a sample sound to play.
 
@@ -55,7 +54,7 @@ define config.has_voice = True
 ## the player is at the main menu. This file will continue playing into the
 ## game, until it is stopped or another file is played.
 
-define config.main_menu_music = "sounds/mainmenu.mp3"
+define config.main_menu_music = "images/sounds/mainmenu.mp3"
 
 
 ## Transitions #################################################################
@@ -134,7 +133,12 @@ default preferences.afm_time = 15
 define config.save_directory = "Cockham"
 init -1:
     python hide:
-        config.developer = True
+        # Desktop builds keep the console. The iOS IPA and other mobile
+        # packages ship with developer mode off.
+        if renpy.ios or renpy.android or renpy.variant("mobile"):
+            config.developer = False
+        else:
+            config.developer = True
 
 
 ## Icon ########################################################################

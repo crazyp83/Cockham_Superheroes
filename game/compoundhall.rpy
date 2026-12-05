@@ -7,14 +7,14 @@ if d10locday >= 7 and d10locday <= 8:
 if d10locday == 9 or d10locday == 10:
     jump CompoundHallDayChoose
 
-play channel1 "sounds/piano01.mp3"
+play channel1 "images/sounds/piano01.mp3"
 scene compoundhalldaychoose with fade
 mc "Nobody's around. I could play the piano but I'm level 0 in Super-Piano, so..."
 stop channel1
 jump MainTime
 
 label CompoundHallDayChoose:
-play channel1 "sounds/piano01.mp3"
+play channel1 "images/sounds/piano01.mp3"
 scene compoundhalldaychoose
 call screen hallcompoundday()
 screen hallcompoundday():
@@ -176,7 +176,7 @@ if mission05 and mission05end and mission05win and toldmilfmission05 == False:
     jump Main    
 
 if mclevel02 and supergirlgone == False:
-    play channel1 "sounds/piano01.mp3"
+    play channel1 "images/sounds/piano01.mp3"
     $ supergirlgone = True
     scene compoundhall01d
     show compoundmilf02 at right
@@ -206,7 +206,7 @@ if mclevel02 and supergirlgone == False:
     hide compoundmilf03
     show compoundmilf04 at right
     with fastdissolve    
-    cm "Supergirl has a cape, she can fly all my herself. Unlike you, [name]."
+    cm "Supergirl has a cape, she can fly all by herself. Unlike you, [name]."
     mc "Yeah, thanks for reminding me. Bye, Linda, it was great meeting you, hopefully we'll meet again!"
     hide sgirl02
     show sgirl03 at left
@@ -218,7 +218,7 @@ if mclevel02 and supergirlgone == False:
     jump Main
 
 if quest07 == False and mission06end and wondertalkpregnant:
-    play channel1 "sounds/piano01.mp3"
+    play channel1 "images/sounds/piano01.mp3"
     scene compoundhall01d
     show compoundmilf02
     with fade
@@ -244,7 +244,7 @@ if quest07 == False and mission06end and wondertalkpregnant:
     with fastdissolve    
     cm "I DON'T WANT TO KNOW HOW YOU DO IT! Just do it. Report back to me with valuable intel about Colonel Stroheim. Hopefully..."
     window hide
-    play sound "sounds/achievement.mp3"
+    play sound "images/sounds/achievement.mp3"
     $ quest07 = True
     show quest07icon at poslocation
     $ renpy.pause(0.5, hard=True)
@@ -255,7 +255,7 @@ if quest07 == False and mission06end and wondertalkpregnant:
     jump InterrogationRoom
 
 if mission06end and quest07end and mission07 == False and mission07win == False and harleypicture:
-    play channel1 "sounds/piano01.mp3"
+    play channel1 "images/sounds/piano01.mp3"
     scene compoundhall01d
     show compoundmilf01
     with fade
@@ -269,9 +269,9 @@ if mission06end and quest07end and mission07 == False and mission07win == False 
     show compoundmilf05
     with fastdissolve    
     cm "And I even managed to find you a waiting job there tonight! It was surprisingly easy, like they WANTED you to come..."
-    mc "Err... Barbaara Keen is just recognizing my great... waiting skills."
+    mc "Err... Barbara Keen is just recognizing my great... waiting skills."
     window hide
-    play sound "sounds/achievement.mp3"
+    play sound "images/sounds/achievement.mp3"
     $ mission07 = True
     show mission07icon at poslocation
     $ renpy.pause(0.5, hard=True)
@@ -285,11 +285,11 @@ if mission06end and quest07end and mission07 == False and mission07win == False 
 
 if mission07win and spokemilfmission07 == False:
     $ spokemilfmission07 = True
-    play channel1 "sounds/piano01.mp3"
+    play channel1 "images/sounds/piano01.mp3"
     scene compoundhall01d
     show compoundmilf01
     with fade
-    cm "Ah, there your are!"
+    cm "Ah, there you are!"
     mc "Here I am, since here I chose to come."
     hide compoundmilf01
     show compoundmilf04
@@ -319,7 +319,68 @@ if period == 1:
     cm "Hello, [name]."
 label CompoundHallMilfDialoguesDay:
 menu:
-    "That's right. I'm READY to FIGHT!" if period == 0 and mission01end:
+    "It is time for me to LEVEL UP!" if all([mission08mafiawin or mission08triadwin, quest07end, mclevel02, ivyharem, not spokemilfquest08]):
+        mc "I am READY to enter your dangerous machine and UPGRADE, Captain MILF!"        
+        if not hulkharem:
+            hide compoundmilf01
+            show compoundmilf02
+            with fastdissolve
+            cm "I don't think so. She-Hulk isn't in your harem yet. What kind of Level 3 super-hero would you be without a muscular green monstergirl in his harem?"
+            mc "Ah, I see your point. But how do I do it?"
+            hide compoundmilf02
+            show compoundmilf04
+            with fastdissolve
+            cm "Perhaps you should stop fucking her and let her escape? Or perhaps she DID escape but you haven't found her, when it's obvious that Emma Frost has her and you shoud go and pay her a visit?"
+            mc "I will look hard and deep into my memories of what I did and didn't do in this playthrough. Especially when the last update was quite a while ago."
+            hide compoundmilf04
+            show compoundmilf01
+            with fastdissolve
+            cm "That's right, sweetie."
+            jump CompoundHallMilfDialoguesDay            
+        if not auditharem:
+            hide compoundmilf01
+            show compoundmilf02
+            with fastdissolve
+            cm "I don't think so. Audit Girl isn't in your harem yet. What kind of Level 3 super-hero would you be without such a busty nerd girl in his harem?"
+            mc "Ah, I see your point. But how do I do it?"
+            hide compoundmilf02
+            show compoundmilf04
+            with fastdissolve
+            cm "Perhaps you pay her visit when she's in the gym. She can get quite horny when she's in sweat..."
+            mc "Indeed she can, indeed she can. Thank you for the hint, Captain MILF!"
+            hide compoundmilf04
+            show compoundmilf01
+            with fastdissolve
+            cm "You're welcome, sweetie."
+            jump CompoundHallMilfDialoguesDay            
+        if not powerharem:
+            hide compoundmilf01
+            show compoundmilf02
+            with fastdissolve
+            cm "I don't think so. Powergirl isn't in your harem yet. What kind of Level 3 super-hero would you be without your own landlady's daughter in his harem?"
+            mc "Ah, I see your  point. I still have to get Kara to join my harem somehow..."
+            hide compoundmilf02
+            show compoundmilf01
+            with fastdissolve
+            cm "That's right, sweetie."
+            jump CompoundHallMilfDialoguesDay
+        $ spokemilfquest08 = True
+        hide compoundmilf01
+        show compoundmilf02
+        with fastdissolve
+        cm "Oh well, that's great to hear. But you can't upgrade that way my sweet tenant."
+        mc "What do you mean?"
+        hide compoundmilf02
+        show compoundmilf04
+        with fastdissolve
+        cm "To level up to such a HIGH Super-Hero level would require more energy that the entire power grid of the Eastern seaboard can deliver. I won't expose my sweet landboy to such danger."
+        mc "So I need MORE energy? Tell me where to find it and I will bring it back here!"
+        hide compoundmilf04
+        show compoundmilf01
+        with fastdissolve
+        cm "Talk to Lara Crotch, she might know of some alien artefact that holds such powers. But the technology on this planet simply isn't here yet I'm afraid [name]..."
+        jump CompoundHallMilfDialoguesDay
+    "That's right. I'm READY to FIGHT!" if period == 0 and mission01end and mclevel03 == False:
         if mission03end:
             hide compoundmilf01
             show compoundmilf02
@@ -373,7 +434,7 @@ menu:
             cm "Now off you go. Just stand OUTSIDE her cell, she can't use her superpowers on you as long as you stay OUT OF HER CELL."
             mc "Roger that."
             window hide
-            play sound "sounds/achievement.mp3"
+            play sound "images/sounds/achievement.mp3"
             $ mission02 = True
             show missionicon02 at poslocation
             $ renpy.pause(0.5, hard=True)
@@ -401,7 +462,7 @@ menu:
             hide compoundmilf01
             show compoundmilf02
             with fastdissolve
-            cm "How about your finish your CURRENT mission first."
+            cm "How about you finish your CURRENT mission first."
             mc "I don't like that mission, it's boring."
             hide compoundmilf02
             show compoundmilf06
@@ -423,7 +484,7 @@ menu:
         show compoundmilf06
         with fastdissolve
         cm "I suppose so... Well, there is a store downtown that has exclusive rights to sell superhero costumes... Whether they have HER size..."
-        play sound "sounds/skill.mp3"
+        play sound "images/sounds/skill.mp3"
         show auditquestcostumeprogress01 at poslocation
         $ renpy.pause(0.5, hard='True')
         mc "Great, I'll take her there then!"
@@ -548,7 +609,7 @@ menu:
         with fastdissolve
         cm "I already tried to follow her lately and I found out she always rides her Dodge downtown at high speeds. You must find out where she goes!"
         window hide
-        play sound "sounds/achievement.mp3"
+        play sound "images/sounds/achievement.mp3"
         $ mission05 = True
         show missionicon05 at poslocation
         $ renpy.pause(0.5, hard=True)
@@ -561,6 +622,42 @@ menu:
         cm "Exactly. This is a MISSION, not a mere quest. So good luck, and God Speed!"
         mc "I'd better start following her around right NOW!"
         jump SovietEmbassy        
+    "You don't look pregnant at all." if impregnatecaptainmilf and weekimpregnatemilf <= 9:
+        hide compoundmilf01
+        show compoundmilf02
+        with fastdissolve
+        cm "Well, you can't expect me to become pregnant INSTANTLY. I don't have a Super-Womb sweetie."
+        hide compoundmilf02
+        show compoundmilf01
+        with fastdissolve
+        jump CompoundHallMilfDialoguesDay
+    "You don't look pregnant anymore!" if impregnatecaptainmilf and weekimpregnatemilf >= 10:
+        hide compoundmilf01
+        show compoundmilf02
+        with fastdissolve
+        cm "My Super-Tight costume is pushing everything back into its original shape, that's why. But I AM pregnant I can assure you."
+        mc "I think the dev simply didn't want to make a whole new bunch of renders of you looking pregnant in that costume cos he's lazy."
+        hide compoundmilf02
+        show compoundmilf01
+        with fastdissolve
+        cm "That is also a very strong possibility..." 
+        jump CompoundHallMilfDialoguesDay
+    "I haven't seen Superman in a while. Not that I miss him." if (foughtastral and evilness >= 13):
+        hide compoundmilf01
+        show compoundmilf05
+        with fastdissolve
+        cm "Superman is indeed MISSING. No one knows where he went."
+        mc "* Ooh... It appears that I REALLY got rid of him on that astral alter-plane... *"
+        hide compoundmilf05
+        show compoundmilf02
+        with fastdissolve
+        cm "My Super-Senses tell me that something... terrible might have happened."
+        mc "Oh well, good thing I'm super-strong now. Even stronger than he was. Err, I mean IS."    
+        hide compoundmilf02
+        show compoundmilf01
+        with fastdissolve
+        cm "I suppose..."
+        jump CompoundHallMilfDialoguesDay
     "I'm done talking to you.":
         hide compoundmilf01
         show compoundmilf05
@@ -739,10 +836,10 @@ if d10locnight == 8 or d10locnight == 9:
 if d10locnight == 1 or d10locnight == 2:
     jump CompoundHallAudit
 
-if d10locnight == 3 or d10locnight == 4:
+if (d10locnight == 3 or d10locnight == 4) and ((foughtastral == False) or (foughtastral and evilness <= 12)):
     jump CompoundHallSuper
 
-play channel1 "sounds/piano01.mp3"
+play channel1 "images/sounds/piano01.mp3"
 scene compoundhallnightchoose with fade
 mc "Nobody's around. I could play the piano but I'm level 0 in Super-Piano, so..."
 stop channel1
@@ -781,7 +878,7 @@ menu:
         hide allleaguesuper02
         show allleaguesuper04 at centerleft
         with fastdissolve
-        sm "I have a love interest for your information! Lois Pane, a reporter from the Cockham Planet. I work wih her. Undercover as Clark Kunt."
+        sm "I have a love interest for your information! Lois Pane, a reporter from the Cockham Planet. I work with her. Undercover as Clark Kunt."
         mc "Why are you undercover anyway?"
         hide allleaguesuper04
         show allleaguesuper03 at centerleft
@@ -836,7 +933,7 @@ menu:
         hide allleaguesuper01
         show allleaguesuper02 at centerleft
         with fastdissolve
-        sm "The CCPD are USELESS! She just seduces the guard with her Super-Seduction powers and they let her out."
+        sm "The CCPD are USELESS! She just seduces the guards with her Super-Seduction powers and they let her out."
         mc "I bet you're IMMUNE to Super-Seduction. Having no dick and all that."
         hide allleaguesuper02
         show allleaguesuper01 at centerleft
@@ -859,6 +956,21 @@ menu:
         show allleaguesuper01 at centerleft:
             breathe
         sm "It's very useful to fight SUPER-VILLAINS. You'll learn the hard way I guess."
+        jump CompoundSMDialogue
+    "Boy am I glad to see you. Alive." if foughtastral and evilness <= 12:
+        sm "Why would I NOT be alive?"
+        mc "Err, never mind. I've come to the realization that I have not been fair to you."
+        hide allleaguesuper01
+        show allleaguesuper02 at centerleft
+        with fastdissolve
+        sm "NOW you realize?"
+        mc "Better late than never. I will help you. Get Lois. For I am a GOOD Super-Hero, despite also being a horny sex one."
+        hide allleaguesuper02
+        show allleaguesuper01 at centerleft
+        with fastdissolve
+        show allleaguesuper01 at centerleft:
+            breathe
+        sm "I'll believe it when I see it. Possibly in the next update."
         jump CompoundSMDialogue
     "I'm done here.":
         hide allleaguesuper01

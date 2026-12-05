@@ -1,10 +1,12 @@
 label ArkhamAsylum:
 scene arkham01 with fade
-play channel1 "sounds/dark.mp3"
+play channel1 "images/sounds/dark.mp3"
 show scarlet01 with moveinright
 show scarlet01 at center:
     breathe
 sc "[hero]. What an interesting... visitor."
+if mclevel03:
+    sc "Especially that you are now a LEVEL 3 Super-Hero."
 label ScarletDialogues:
 menu:
     "I'd like to check this place out. Please give me a tour." if visitedarkham == False:
@@ -36,7 +38,7 @@ menu:
         with fastdissolve        
         sc "I need you to... agree to some psychiatric evaluation."
         mc "I'm perfectly normal! I'm not a looney, like your inmates!"
-        sc "And to better understand the crimina mind, I need to find out about the mind of the SUPER-HERO. Like yourself."
+        sc "And to better understand the criminal mind, I need to find out about the mind of the SUPER-HERO. Like yourself."
         menu:
             "Fine, I'll be your guinea pig. I AM a SUPER-HERO after all.":
                 hide scarlet02
@@ -59,9 +61,9 @@ menu:
         hide scarlet02
         show scarlet04
         with fastdissolve        
-        sc "Than maybe I can CHANGE that... Please follow me..."
+        sc "Then maybe I can CHANGE that... Please follow me..."
         jump ArkhamPsych
-    "I'm now a Level 2 Superhero. Does this mean anything to you?" if mclevel02:
+    "I'm now a Level 2 Superhero. Does this mean anything to you?" if mclevel02 and mclevel03 == False:
         hide scarlet01
         show scarlet04
         with fastdissolve        
@@ -94,7 +96,7 @@ menu:
         with fastdissolve        
         sc "Now if you'll excuse me, I need to isolate the venomous compound from these flowers."
         window hide
-        play sound "sounds/skill.mp3"
+        play sound "images/sounds/skill.mp3"
         show questivyprogress02 at poslocation
         $ renpy.pause(0.5, hard='True')
         pause
@@ -103,6 +105,52 @@ menu:
         if inventorygoldtrunks:
             mc "She is right though, I need to wear some protective gear on my cock. I'll go back and face off with Poison Ivy again, but this time, I'll be wearing my golden trunks!"
         jump Main
+    "Not only am I now Level 3 but I have tons of Chromium." if foughtastral == False and lostlevelthreefight:
+        hide scarlet01
+        show scarlet04
+        with fastdissolve        
+        sc "Chromium? Isn't that a totally illegal drug?"
+        mc "Err, yeah, but I obtained it from a drug-busting operation so it's like totally legit. And super high-grade."
+        hide scarlet04
+        show scarlet02
+        with fastdissolve 
+        sc "High-grade Chromium is supposed to be an extremely potent mind-altering psychotic. And I have theories about its abilities to not alter just perception but one's self-awareness."
+        mc "I'm already super-aware, I have Super-Senses."
+        hide scarlet02
+        show scarlet01
+        with fastdissolve
+        sc "But you are only Level 2 in Super-Strength. What if I told you I think Chromium could make you BELIEVE than you are Level 3. To the point that you would BECOME level 3?"
+        mc "Like a Beast-type personality that would take over the Horde?"
+        hide scarlet01
+        show scarlet02
+        with fastdissolve    
+        sc "What \"horde\"???"
+        mc "Err..."
+        hide scarlet02
+        show scarlet03
+        with fastdissolve    
+        sc "Follow me to my lab [hero], you won't regret it."
+        jump StrengthThreeLab    
+    "I'd like to try some more Chromium-induced reality altering power astral trip." if foughtastral:
+        hide scarlet01
+        show scarlet02
+        with fastdissolve        
+        sc "I used up all the Chromium you gave me last time. Perhaps you should have checked your inventory before bothering to come here."
+        mc "AAh, that's a bugger. So I came for nothing?"
+        sc "Yes, you came for nothing."
+        hide scarlet02
+        show scarlet01 at center:
+            breathe
+        jump ScarletDialogues
+    "I'm horny for your hot REAL bod, Scarlet.":
+        hide scarlet01
+        show scarlet04
+        with fastdissolve        
+        sc "I'm a busy scientist! Use the gallery if you want to virtually fuck me again!"
+        hide scarlet04
+        show scarlet01 at center:
+            breathe
+        jump ScarletDialogues
     "I'm done here.":
         hide scarlet01
         show scarlet04
@@ -142,7 +190,7 @@ jump Main
 
 label ArkhamPsych:
 if sawmuscleeval or sawbreasteval:
-    play music "sounds/mental.mp3"
+    play music "images/sounds/mental.mp3"
     scene psycheval00 with fade
     sc "Please sit in the armchair and get naked for our SECOND session."
     mc "Sure, as a SUPER-HERO, I have no qualms getting naked."
@@ -164,7 +212,7 @@ if sawmuscleeval or sawbreasteval:
 
 if sawmuscleeval == False and sawbreasteval == False:
     $ dideval = True
-    play music "sounds/mental.mp3"
+    play music "images/sounds/mental.mp3"
     scene psycheval00 with fade
     sc "Please sit in this armchair. And get naked first, clothing hinders our mind reading machine..."
     mc "You plan to read my mind? Prepare to be BLOWN AWAY then!"
@@ -191,7 +239,7 @@ hide screen statscreenicon
 hide screen questscreenicon
 $ sawbreasteval = True
 stop music
-play music "sounds/sexy14.mp3"
+play music "images/sounds/sexy14.mp3"
 window hide
 show psychevalback blurred:
     zoom 1.1 xoffset 0 yoffset -1000
@@ -230,7 +278,7 @@ sc "AAAH, my tits! They are GROWING!"
 hide scarlettpsych06
 show scarlettpsych07
 with dissolve
-play sound "sounds/ripping.mp3"
+play sound "images/sounds/ripping.mp3"
 mc "FUCK YEAH!"
 sc "Why are you thinking of me as a SEX OBJECT, [hero]?"
 hide psychevalback blurred
@@ -267,12 +315,12 @@ sc "And you would like to... AAAH!... stick it up my wet snatch?"
 hide scarlettpsych11
 show scarlettpsych12
 with dissolve
-play sound "sounds/womancum01.mp3"
+play sound "images/sounds/womancum01.mp3"
 mc "Yeah, now you're READY for my GIANT COCK!"
 scene scarlettpsychbackground02
 show scarlettpsych13
 with dissolve
-play sound "sounds/gasp.mp3"
+play sound "images/sounds/gasp.mp3"
 sc "What the??? This is MUCH BIGGER than I anticipated!"
 mc "Is it? I thought that was my normal size."
 sc "It's your IMAGINARY size! And it's much TOO LARGE, it will never fit!"
@@ -292,11 +340,11 @@ if age >= 18 and age <= 19:
 hide psychprefuck01
 show psychprefuck02
 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 sc "AAAH, your cock is already so deep inside me!"
 mc "What? That's just like the helmet. Brace yourself for the rest of my arm-thick shaft!"
 stop channel1
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 label PsychFuckSlow:
 scene scarlettpsychbackground05
 show psychfuckslowvideo 
@@ -305,9 +353,9 @@ $ renpy.pause(1.0, hard='True')
 sc "It's sooo big... You're stretching me so MUCH!"
 window hide
 show pov:
-     xpos 50 ypos 500
+    xpos 50 ypos 500
 show faster:
-     xpos 1700 ypos 500
+    xpos 1700 ypos 500
 call screen psychfuckslowscreen()
 screen psychfuckslowscreen():
     modal True
@@ -332,9 +380,9 @@ show psychfuckfastvideo
 with dissolve
 $ renpy.pause(1.0, hard='True')
 show pov:
-     xpos 50 ypos 500
+    xpos 50 ypos 500
 show slower:
-     xpos 1700 ypos 500
+    xpos 1700 ypos 500
 show cum:
     xpos 1750 ypos 1020    
 call screen psychfuckfastscreen()
@@ -365,9 +413,9 @@ mc "Yeah, this is the imaginary eye view of my MONSTER cock DESTROYING your tigh
 sc "AAAH, I've never been STRETCHED like this before!"
 window hide
 show sceneicon:
-     xpos 50 ypos 500
+    xpos 50 ypos 500
 show faster:
-     xpos 1700 ypos 500
+    xpos 1700 ypos 500
 call screen psychfuckslowpovscreen()
 screen psychfuckslowpovscreen():
     modal True
@@ -389,9 +437,9 @@ with dissolve
 sc "My GIANT BOOBIES are just wiggling all over the place, you fuck me so good, [hero]!"
 window hide
 show sceneicon:
-     xpos 50 ypos 500
+    xpos 50 ypos 500
 show slower:
-     xpos 1700 ypos 500
+    xpos 1700 ypos 500
 show cum:
     xpos 1750 ypos 1020    
 call screen psychfuckfastpovscreen()
@@ -426,17 +474,17 @@ hide pov
 show psychfuckcum01
 with dissolve
 stop channel1
-play channel1 "sounds/splooge01.mp3"
-play sound "sounds/boymoan05.mp3"
+play channel1 "images/sounds/splooge01.mp3"
+play sound "images/sounds/boymoan05.mp3"
 mc "And I can feel it ERUPTING, like a VOLCANO!"
 window hide
 with hpunch
 mc "RHAAA! Take my scalding seed!"
-play channel2 "sounds/boyorgasm01.mp3"
+play channel2 "images/sounds/boyorgasm01.mp3"
 hide psychfuckcum01
 show psychfuckcum02
 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 sc "You're BLASTING so DEEP inside my poor pussy! And you're OVERFLOWING IT!!!"
 window hide
 with fastflash
@@ -445,7 +493,7 @@ hide psychfuckcum02
 show psychfuckcum03
 with dissolve
 stop channel1
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 sc "Mmmmh, COVER my body in your filthy spunk, you horse-hung SUPERHERO!"
 window hide
 with fastflash
@@ -454,7 +502,7 @@ hide psychfuckcum03
 show psychfuckcum04
 with dissolve
 mc "Hang on, why are you disappearing???"
-sc "I mmust be disconnecti..."
+sc "I must be disconnecti..."
 stop channel2
 stop music
 jump PsychEnd
@@ -465,7 +513,7 @@ hide screen statscreenicon
 hide screen questscreenicon
 stop music
 $ sawmuscleeval = True
-play music "sounds/sexy04.mp3"
+play music "images/sounds/sexy04.mp3"
 window hide
 show psychevalback blurred:
     zoom 1.1 xoffset 0 yoffset -1000
@@ -526,12 +574,12 @@ mc "FUCK YEAH!"
 hide scarlettpsychmuscle08
 show scarlettpsychmuscle09
 with dissolve
-play sound "sounds/womangroan.mp3"
+play sound "images/sounds/womangroan.mp3"
 pause 1.0
 hide scarlettpsychmuscle09
 show scarlettpsychmuscle10
 with dissolve
-play sound "sounds/womangroan.mp3"
+play sound "images/sounds/womangroan.mp3"
 pause 1.0
 mc "Pump those muscles, Ms Scarlet, you're getting me HARD!"
 hide scarlettpsychmuscle10
@@ -541,12 +589,12 @@ sc "Now watch THIS!"
 hide scarlettpsychmuscle08
 show scarlettpsychmuscle13
 with dissolve
-play sound "sounds/womangroan.mp3"
+play sound "images/sounds/womangroan.mp3"
 pause 1.0
 hide scarlettpsychmuscle13
 show scarlettpsychmuscle11
 with dissolve
-play sound "sounds/womangroan.mp3"
+play sound "images/sounds/womangroan.mp3"
 sc "BOTH OF THEM!"
 hide scarlettpsychmuscle11
 show scarlettpsychmuscle12
@@ -555,7 +603,7 @@ sc "I feel so STRONG!"
 hide scarlettpsychmuscle12
 show scarlettpsychmuscle14
 with dissolve
-play sound "sounds/womangroan.mp3"
+play sound "images/sounds/womangroan.mp3"
 sc "I could do it with weights that are TEN TIMES HEAVIER!"
 show scarlettpsychmuscle14 at farright with move
 show scarlettpsychmuscle16 at left with moveinleft
@@ -563,7 +611,7 @@ mc "How about you swing my kettlebell then?"
 hide scarlettpsychmuscle14
 show scarlettpsychmuscle15 at farright
 with dissolve
-play sound "sounds/gasp.mp3"
+play sound "images/sounds/gasp.mp3"
 sc "What is this??? Your cock has grown absolutely MASSIVE!!! I NEED to WORSHIP IT!"
 hide scarlettpsychmuscle15
 hide scarlettpsychmuscle16
@@ -575,7 +623,7 @@ sc "I LOVE IT! I can't even get halfway around its GIGANTIC girth!"
 hide scarlettpsychmuscle17
 show scarlettpsychmuscle18
 with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 mc "Oh God, you're licking directly INSIDE my cumhole!"
 hide scarlettpsychmuscle18
 show scarlettpsychmuscle19
@@ -587,7 +635,7 @@ if age >= 18 and age <= 19:
 hide scarlettpsychmuscle19
 show scarlettpsychmuscle20
 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 mc "Yeah, you're doing good, Ms Scarlet! Take a few more inches in!"
 hide scarlettpsychmuscle20
 show scarlettpsychmuscle21
@@ -596,8 +644,8 @@ mc "Oh FUCK! You're gonna suck the cum out of me!..."
 hide scarlettpsychmuscle21
 show scarlettpsychmuscle22
 with dissolve
-play channel1 "sounds/boyorgasm01.mp3"
-play sound "sounds/splooge01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
+play sound "images/sounds/splooge01.mp3"
 mc "AAAAH! CUMMING DIRECTLY DOWN YOUR GULLET!"
 window hide
 with fastflash
@@ -605,7 +653,7 @@ sc "* Ggggllllbbbb *"
 scene scarlettpsychbackground03
 show scarlettpsychmuscle23
 with dissolve
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 mc "FFF-UUUU-CCCKKK!!!!"
 window hide
 with hpunch
@@ -671,9 +719,447 @@ if sawmuscleeval and sawbreasteval:
     sc "There you are. One dose should be sufficient to tame She-Hulk by my calculations..."
     window hide
     $ inventorysedative = True
-    play sound "sounds/achievement.mp3"
+    play sound "images/sounds/achievement.mp3"
     show acquiredsedative at poslocation
     $ renpy.pause(0.5, hard='True')
     pause
     mc "Thank you Ms Scarlet, pleasure doing business with you..."    
     jump Main
+
+label StrengthThreeLab:
+scene psycheval00 with fade
+sc "Please be seated [hero]."
+mc "Naked?"
+sc "Of course."
+play music "images/sounds/mental.mp3"
+scene psycheval02 with dissolve
+sc "You are now equipped. I will inject Chromium into your veins. And alter your mind and the reality of the world around you."
+mc "Sounds cool and not at all dangerous to me."
+scene psycheval05:
+    subpixel True
+    xpos -0.01 ypos -0.01 zoom 1
+    linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+with dissolve
+sc "You are slowing fading into another reality. Another astral plane..."
+scene astral01 with fade
+stop music
+play music "images/sounds/coldwind.mp3" volume 0.5
+scene astral01 with dissolve
+mc "I'm falling! And I can't fly!"
+sc "** its' not real use your superpowers **"
+scene astral02:
+    subpixel True
+    xpos -0.01 ypos -0.01 zoom 1
+    linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+with dissolve
+play sound "images/v06/thump.mp3" volume 0.8
+mc "Super-Agility activated! Black Widow landing mode!"
+scene astral03 with dissolve
+mc "Where am I?"
+sc "** wherever you want to be **"
+mc "I want to become Super-Strong, this is not the right pla..."
+scene astral04:
+    subpixel True
+    xpos 0.0
+    linear 5.0 xpos -0.1    
+with dissolve
+mc "Hang on, why is Superman here? And Batman? I hate these guys, this is a nightmare!"
+sc "** or an opportunity ***"
+mc "You mean?... To BEAT them?"
+sc "** show your super-strength to them **"
+scene astral05 with dissolve
+mc "But I'm only Level 2! Superman will beat the crap out of me, I didn't bring any Kryptonite with me!"
+sc "** you don't need it you are stronger than him **"
+mc "Am I?"
+sc "** if you believe it **"
+scene astral06:
+    subpixel True
+    xpos -0.01 ypos -0.01 zoom 1
+    linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+with dissolve
+bm "Time for you to go back to turning water into ice cubes!"
+sm "It's over [hero]! We have the upper ground by virtue of being able to fly."
+mc "What have I done for you to be here?"
+scene astral05 with dissolve
+sc "** you summoned them to this alternate reality to FIGHT THEM **"
+mc "Did I? But I can't beat them! Even if I am more muscular than these two doofuses."
+scene astral07 with dissolve
+sc "** flex your muscles show them make them grow make them stronger **"
+scene astral08 with dissolve
+play sound "images/sounds/panting.mp3"
+mc "AAHHH! My Body... It's GROWING!!!"
+scene astral09 with dissolve
+play sound "images/sounds/hulkgrowl.mp3" volume 0.8
+sc "** grow some MORE become a BEAST **"
+bm "We have to stop him before he grows too powerful Superman!"
+play music "images/sounds/battlemusic.mp3" volume 0.5
+scene astral10:
+    subpixel True
+    xpos -0.01 ypos -0.01 zoom 1
+    linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+with dissolve
+sm "He'll regret calling us here!"
+scene astral11 with dissolve
+play sound "images/sounds/punch.mp3" volume 0.8
+mc "GGRRR!"
+bm "AAAH, he's got me in a chokeh..."
+scene astral12 with dissolve
+bm "...hold!!!"
+play sound "images/sounds/bonecrack.mp3" volume 0.8
+mc "You cannot fight against my ULTIMATE LEVEL SUPER-STRENGTH!!!"
+call StrengthPlus
+scene astral13 with dissolve
+mc "You are NOTHING Batman. You return to the depths of the Earth."
+sm "Nooo!!!"
+scene astral14 with dissolve
+mc "Now to take care of YOU, Superman!"
+sm "What? But..."
+scene astral15 with dissolve
+sm "I am the ULTIMATE SUPERHERO! According to a reporter from the Cockham Planet."
+scene astral16 with dissolve
+play sound "images/sounds/effort01.mp3"
+mc "Clarke Kunt? The wimp who happens to be YOU?"
+scene astral17 with dissolve
+play sound "images/sounds/whoosh.mp3" volume 0.8
+sm "And who happens to move faster than the speed of light!"
+mc "Hey!"
+scene astral18 with dissolve
+play sound "images/sounds/punch.mp3" volume 0.8
+sm "And to also be at Super-Strength Level THREE!"
+mc "AAAH!!!"
+scene astral19 with dissolve
+mc "Didn't hurt one bit, Superman, unlike what I did to Batman..."
+sm "How could you [hero]? You killed Batman! You're supposed to be a SUPER-HERO!"
+scene astral20 with dissolve
+play sound "images/sounds/mangrunt01.mp3" volume 0.5
+if evilness <= 8:
+    mc "Places are LIMITED inside the League. And you're past your sell by date, Superman!"
+if evilness >= 13:
+    mc "Now is the time for you to learn the truth. As YOU DIE!"
+scene astral21:
+    subpixel True
+    xpos -0.01 ypos -0.01 zoom 1
+    linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+with dissolve
+play sound "images/sounds/mangrunt01.mp3" volume 0.8
+sm "No! Stop this, this rock weighs too much for me to deflect it!"
+scene astral22 with dissolve
+sm "AAAH!!!!"
+play sound "images/sounds/bonecrack.mp3" volume 0.8
+stop music
+show blackscreen with fade
+mc "That's it? I won?"
+sc "** yes you won you can come back to our world now **"
+$ foughtastral = True
+
+label PostAstralSex:
+scene postastral01 with dissolve
+mc "That was cool. You should probably patent these virtual reality goggles in the future."
+sc "I will once I've fixed a small remaining problem, the ocular drift."
+scene postastral02 with dissolve
+sc "I see you are sporting a massive hardon. It turned you on to beat Superman and Batman?"
+mc "Oh yeah, total power astral trip."
+scene postastral03:
+    subpixel True
+    xpos -0.01 ypos -0.01 zoom 1
+    linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+with dissolve
+play music "images/sounds/sexy11.mp3" volume 0.2
+sc "I can't let you walk out of my facility sporting such a rock-hard erection [hero]..."
+sc "Plus, I never had REAL sex with that monstrous thing..."
+scene postastral04:
+    subpixel True
+    xoffset -50 yoffset 0 
+    linear 8.0 xoffset 0 yoffset -1400
+with dissolve
+$ renpy.pause(3.0, hard='True')     
+sc "So what do you say? Is that massive cock staying hard?"
+mc "Most definitely!"
+scene postastral05:
+    subpixel True
+    xoffset 0 yoffset -1400 
+    linear 8.0 xoffset -50 yoffset 0
+with dissolve
+$ renpy.pause(3.0, hard='True')     
+sc "I'm glad you approve. And that your Super-SEX Hero companion approves too..."
+mc "He approves but he would like to see some tiddies..."
+scene postastral06 with dissolve
+sc "Is that so? Are they to his satisfaction? When seen for REAL this time?"
+mc "YES!"
+scene postastral07 with dissolve
+sc "And..Is there anything else I could do to please HIM?..."
+mc "Let me take those panties off for him..."
+scene postastral08 with dissolve
+play sound "images/sounds/moan02.mp3"
+sc "Mmmh..."
+scene postastral09 with dissolve
+sc "Is that what he was REALLY yearning for?"
+mc "I believe it was..."
+scene postastral10 with dissolve
+sc "But this pussy has to be deserved..."
+scene postastral11 with dissolve
+sc "So why do you think this GIANT [age]-yo pole deserves my tender love flesh?"
+mc "Err.. It's massive size?"
+scene postastral12 with dissolve
+sc "In REAL life, that would be the wrong answer. But in this astral game plane, it might just work..."
+scene postastral13 with dissolve
+sc "Because he's so ENORMOUS, bigger than anything should be. In real life. Now, how BIG is it, REALLY? Don't tell me, let me guess, I'm a scientist after all."
+if age >= 20:
+    sc "I'd say it's at LEAST 20 MEGA-INCHES of Super-Cock!"
+if age >= 18 and age <= 19:
+    sc "I'd say it's at LEAST 20 MEGA-INCHES of teenage Super-Cock!"
+mc "Spot inches on!"
+scene postastral14 with dissolve
+play sound "images/sounds/moan03.mp3"
+sc "It's so UNREALISTICALLY HUGE! But it IS REAL. REAL for me."
+mc "Of course it is. I'm a SEX Super-Hero Level THREE, remember?"
+scene postastral15:
+    subpixel True
+    xpos -0.01 ypos -0.01 zoom 1
+    linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+with dissolve
+sc "You like my tits? They are 34DDD..."
+play sound "images/sounds/lick01.ogg"
+scene postastral16 with dissolve
+sc "It should normally be hard to find lingerie that fits them but we have the best lingerie store in the world right here in Cockham City for huge-breasted babes such as myself..."
+scene postastral17 with dissolve
+play sound "images/sounds/lick02.mp3"
+mc "They also cater to SUPER-HUNG studs like me as it turns out..."
+play sound "images/sounds/moan04.ogg"
+sc "Oooh... I was wondering where you got this oversized speedo to always fit your bulge so perfectly..."
+scene postastral16 with dissolve
+mc "Yes, I'm a loyal customer there. And I never pay."
+scene postastral17 with dissolve
+play sound "images/sounds/moan01.mp3"
+sc "Mmmh... I think that's because you're very naughty with the clerk there..."
+scene postastral18 with dissolve
+play sound "images/sounds/boymoan.mp3"
+mc "She just makes me so horny every time I go there..."
+sc "But a REAL sex Super-Hero should be able to control himself..."
+
+scene astralfuckscenestart with dissolve
+play sound "images/sounds/moan05.mp3" volume 0.75
+sc "AAH! WIll you be able to control yourself whle I ride your behemoth [hero]?"
+mc "I'll... I'll try..."
+play channel1 "images/sounds/womansex04.mp3"
+play channel2 "images/sounds//boymoan.mp3"
+
+label AstralFuckSlow:
+$ astralfuckfast = False
+hide slower
+hide faster
+hide cum
+hide sceneicon
+hide closer
+scene astralfucksceneslowvideo with fastdissolve
+$ renpy.pause(1.0, hard='True')
+show faster:
+    xpos 50 ypos 500
+show closer:
+    xpos 1700 ypos 500
+call screen astralfuckslow()
+screen astralfuckslow():
+    modal True
+    button:
+        xpos 50
+        ypos 500
+        xysize(200, 60)        
+        action Jump ("AstralFuckFast")
+    button:
+        xpos 1700
+        ypos 500
+        xysize(120, 60)        
+        action Jump ("AstralFuckCloseSlow")
+
+label AstralFuckFast:
+hide slower
+hide faster
+hide cum
+hide sceneicon
+hide closer
+if astralfuckfast == False:
+    sc "I'm gonna ride you faster now, I want that cock in me so much!"
+    $ astralfuckfast = True
+scene astralfuckscenefastvideo with fastdissolve
+$ renpy.pause(1.0, hard='True')
+show slower:
+    xpos 50 ypos 500
+show cum:
+    xpos 1750 ypos 1020
+show closer:
+    xpos 1700 ypos 500
+call screen astralfuckfast()
+screen astralfuckfast():
+    modal True
+    button:
+        xpos 50
+        ypos 500
+        xysize(200, 60)        
+        action Jump ("AstralFuckSlow")
+    button:
+        xpos 1700
+        ypos 500
+        xysize(120, 60)        
+        action Jump ("AstralFuckCloseFast")
+    button:
+        xpos 1750
+        ypos 1020
+        xysize(150, 60)        
+        action Jump ("AstralFuckEnd")
+
+label AstralFuckCloseSlow:
+$ astralfuckfast = False
+hide slower
+hide faster
+hide cum
+hide sceneicon
+hide closer
+scene astralfuckcloseslowvideo with fastdissolve
+$ renpy.pause(1.0, hard='True')
+show faster:
+    xpos 50 ypos 500
+show sceneicon:
+    xpos 1700 ypos 500
+call screen astralfuckslowpov()
+screen astralfuckslowpov():
+    modal True
+    button:
+        xpos 50
+        ypos 500
+        xysize(200, 60)        
+        action Jump ("AstralFuckCloseFast")
+    button:
+        xpos 1700
+        ypos 500
+        xysize(150, 60)        
+        action Jump ("AstralFuckSlow")
+
+label AstralFuckCloseFast:
+hide slower
+hide faster
+hide cum
+hide sceneicon
+hide closer
+if astralfuckfast == False:
+    sc "I'm gonna ride you faster now, I want that cock in me so much!"
+    $ astralfuckfast = True
+scene astralfuckclosefastvideo with fastdissolve
+$ renpy.pause(1.0, hard='True')
+show slower:
+    xpos 50 ypos 500
+show cum:
+    xpos 1750 ypos 1020
+show sceneicon:
+    xpos 1700 ypos 500
+call screen astralfuckfastpov()
+screen astralfuckfastpov():
+    modal True
+    button:
+        xpos 50
+        ypos 500
+        xysize(200, 60)        
+        action Jump ("AstralFuckCloseSlow")
+    button:
+        xpos 1700
+        ypos 500
+        xysize(150, 60)        
+        action Jump ("AstralFuckFast")
+    button:
+        xpos 1750
+        ypos 1020
+        xysize(150, 60)        
+        action Jump ("AstralFuckEnd")
+
+label AstralFuckEnd:
+hide cum
+hide closer
+hide sceneicon
+hide faster
+hide slower
+sc "You're destroying my pussy with your monster dong! Now destroy it with your young CUM!!!"
+scene postastralfuckcum01 with dissolve
+stop channel2
+play channel2 "images/sounds/boyorgasm01.mp3"
+mc "Fuck, AAH!!"
+window hide
+with fastflash
+play sound "images/sounds/splooge01.mp3" volume 0.75
+sc "I can feel it, it's pumping so damn POWERFULLY inside me!!!"
+scene postastralfuckcum02 with dissolve
+stop channel1
+play channel1 "images/sounds/womancum02.mp3"
+play sound "images/sounds/slap.mp3" volume 0.75
+sc "Get it DEEP inside me, AAAH!!!"
+window hide
+with vpunch
+mc "UUUH!!!!"
+scene postastralfuckcum03 with dissolve
+stop channel1
+play sound "images/sounds/splooge02.mp3" volume 0.75
+mc "You want more, I'll give you MORE, RHAAAA!!!!"
+window hide
+with fastflash
+sc "So GOOD!!!"
+scene postastralfuckcum04:
+    subpixel True
+    xpos -0.01 ypos -0.01 zoom 1
+    linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+with dissolve
+play sound "images/sounds/splooge01.mp3" volume 0.75
+sc "Let me coax some extra shots out of these massive cum-laden boulders of yours..."
+window hide
+with fastflash
+play sound "images/sounds/moan04.ogg"
+mc "UUUH..."
+scene postastralfuckcum05 with dissolve
+play sound "images/sounds/moan06.ogg" volume 0.5
+sc "Gimme, gimme GIMME YOUR CUM, ALL OF IT!!!"
+window hide
+with hpunch
+play sound "images/sounds/gasp.mp3"
+mc "I'm pumping as much as I can, AHHH!!!"
+scene postastralfuckcum06:
+    subpixel True
+    xpos 0.0
+    linear 5.0 xpos -0.1    
+with dissolve
+play sound "images/sounds/splooge02.mp3" volume 0.75
+sc "Let me give you a better angle to fill up my belly with your fertile seed..."
+window hide
+with fastflash
+mc "Hurry up, I'm still CUMMING, OOOH!!!"
+scene postastralfuckcum07:
+    subpixel True
+    xpos -0.01 ypos -0.01 zoom 1
+    linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+with dissolve
+play sound "images/sounds/moan04.ogg"
+sc "Just let loose of the final shots deep inside my womb, [name]..."
+window hide
+with fastflash
+play sound "images/sounds/splooge03.mp3" volume 0.5
+mc "Oh God, yeah, FUCK... So good..."
+scene postastralfuckcum08 with dissolve
+stop channel1
+stop channel2
+play sound "images/sounds/panting.mp3"
+sc "Mmh, killing your League competitors really made you cum HARD, didn't it?"
+mc "Yeah, it sure did. Even if it wasn't real."
+$ renpy.end_replay()
+
+if evilness <= 12:
+    sc "Good thing you are a TRUE Super-Hero and you didn't WANT to believe it to be real."
+if evilness >= 13:
+    sc "Who said it wasn't? Astral planes are no laughing matters and do exist."
+mc "You mean?..."
+sc "I warned you, the power of BELIEF can alter reality..."
+if evilness <= 12:
+    mc "Then I need to make amend with Batman and Superman. Even if they ARE total doofuses."
+    sc "It might ne a GOOD idea. As in, not a villain one. Goodbye [hero]."
+if evilness >= 13:
+    mc "Oh well, the League didn't need these two doofuses anyway. Now that I'm LEVEL THREE, I alone will RULE the League and... err...."
+    sc "You were going to say?"
+    mc "Err, nothing. Goodbye, Ms Scarlet."
+
+jump Main
+ 

@@ -1,6 +1,6 @@
 label WonderGallery:
 stop channel3
-play sound "sounds/wwomanmusic01.mp3"
+play sound "images/sounds/wwomanmusic01.mp3"
 scene wonderbackground
 show wondermaingallery at gallerypos01 with moveinleft
 call screen gallerywonder()
@@ -21,126 +21,126 @@ screen gallerywonder():
             ypos 1010
             xysize(300, 60)
             action [Hide ("gallerywonder"), Jump ("WonderGalleryAnim")]    
-    if renpy.seen_image("twister01"):
+    if renpy.seen_image("twister01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/wondergallery01.png" xpos 400 ypos 100
             hover "gallery/wondergallery01.png"
             action Jump ("WonderGallery01")
     text "{font=Gui/Heroes Legend.ttf}Twister Game{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext01
-    if renpy.seen_image("twister01") == False:
+    if renpy.seen_image("twister01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 400 ypos 100
             hover "gallery/gallerylocked.png"
             action Jump ("WonderGallery")
 
-    if renpy.seen_image("gymwonderbeastcum01"):
+    if renpy.seen_image("gymwonderbeastcum01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/wondergallery02.png" xpos 750 ypos 100
             hover "gallery/wondergallery02.png"
             action Jump ("WonderGallery02")
     text "{font=Gui/Heroes Legend.ttf}Gym Beast{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext02
-    if renpy.seen_image("gymwonderbeastcum01") == False:
+    if renpy.seen_image("gymwonderbeastcum01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 750 ypos 100
             hover "gallery/gallerylocked.png"
             action Jump ("WonderGallery")
 
-    if renpy.seen_image("wonderblowcum01"):
+    if renpy.seen_image("wonderblowcum01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/wondergallery03.png" xpos 1100 ypos 100
             hover "gallery/wondergallery03.png"
             action Jump ("WonderGallery03")
     text "{font=Gui/Heroes Legend.ttf}Agility Training{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext03
-    if renpy.seen_image("wonderblowcum01") == False:
+    if renpy.seen_image("wonderblowcum01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 1100 ypos 100
             hover "gallery/gallerylocked.png"
             action Jump ("WonderGallery")
 
-    if renpy.seen_image("stroheimend01"):
+    if renpy.seen_image("stroheimend01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/wondergallery04.png" xpos 1450 ypos 100
             hover "gallery/wondergallery04.png"
             action Jump ("WonderGallery04")
     text "{font=Gui/Heroes Legend.ttf}Impregnation{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext04
-    if renpy.seen_image("stroheimend01") == False:
+    if renpy.seen_image("stroheimend01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 1450 ypos 100
             hover "gallery/gallerylockedhint.png"
             action Jump ("WonderGallery04hint")
 
-    if renpy.seen_image("wonderfightcum01"):
+    if renpy.seen_image("wonderfightcum01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/wondergallery05.png" xpos 400 ypos 380
             hover "gallery/wondergallery05.png"
             action Jump ("WonderGallery05")
     text "{font=Gui/Heroes Legend.ttf}Anal Combat{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext05
-    if renpy.seen_image("wonderfightcum01") == False:
+    if renpy.seen_image("wonderfightcum01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 400 ypos 380
             hover "gallery/gallerylocked.png"
             action Jump ("WonderGallery")
 
-    if renpy.seen_image("wonderyoga12"):
+    if renpy.seen_image("wonderyoga12") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/wondergallery06.png" xpos 750 ypos 380
             hover "gallery/wondergallery06.png"
             action Jump ("WonderGallery06")
     text "{font=Gui/Heroes Legend.ttf}Senses Training{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext06
-    if renpy.seen_image("wonderyoga12") == False:
+    if renpy.seen_image("wonderyoga12") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 750 ypos 380
             hover "gallery/gallerylocked.png"
             action Jump ("WonderGallery")
 
-    if renpy.seen_image("interrogation04"):
+    if renpy.seen_image("interrogation04") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/wondergallery07.png" xpos 1100 ypos 380
             hover "gallery/wondergallery07.png"
             action Jump ("WonderGallery07")
     text "{font=Gui/Heroes Legend.ttf}Nazi Sex (not WW){/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext07
-    if renpy.seen_image("interrogation04") == False:
+    if renpy.seen_image("interrogation04") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 1100 ypos 380
             hover "gallery/gallerylocked.png"
             action Jump ("WonderGallery")
 
-    if renpy.seen_image("wonderbedtitcum01"):
+    if renpy.seen_image("wonderbedtitcum01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/wondergallery08.png" xpos 1450 ypos 380
             hover "gallery/wondergallery08.png"
             action Jump ("WonderGallery08")
     text "{font=Gui/Heroes Legend.ttf}BE scene{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext08
-    if renpy.seen_image("wonderbedtitcum01") == False:
+    if renpy.seen_image("wonderbedtitcum01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 1450 ypos 380
             hover "gallery/gallerylocked.png"
             action Jump ("WonderGallery")
 
-    if renpy.seen_image("wonderroompreass01"):
+    if renpy.seen_image("wonderroompreass01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/wondergallery09.png" xpos 400 ypos 660
             hover "gallery/wondergallery09.png"
             action Jump ("WonderGallery09")
     text "{font=Gui/Heroes Legend.ttf}Room Sex{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext09
-    if renpy.seen_image("wonderroompreass01") == False:
+    if renpy.seen_image("wonderroompreass01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 400 ypos 660
@@ -207,7 +207,7 @@ screen screenanimwonder():
         ypos 800
         xysize(100, 100)        
         action [SetVariable ("animcount", 4), Show ("screenanimwonder")]
-            
+
 label WonderGallery01:
 stop sound
 stop channel3
@@ -241,7 +241,7 @@ scene twister05b with dissolve
 voice "wonder/twister08"
 ww "Do a twisting somersault. The game is called twister right?"
 scene twister05c with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "I can do it..."
 if mcagility >= 1:
     call screen usepower("useagility", "TwisterLosex", "TwisterWinx") with dissolve
@@ -250,7 +250,7 @@ label TwisterLosex:
 scene twister05d with dissolve
 mc "AAAh, my agility is not high enough!"
 scene twister05e with dissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 voice "wonder/twister09"
 ww "Really? ZERO super-agility in action right there. You LOSE!"
 mc "It's unfair, I got to skip my turn!"
@@ -272,21 +272,21 @@ voice "wonder/twister13"
 ww "And use it to lick my pussy. And relieve me of the stress of the day."
 mc "Alright Princess Diana, I'll try my best."
 window hide
-play channel2 "sounds/lick01.ogg"
+play channel2 "images/sounds/lick01.ogg"
 show twisterwonderlick with dissolve
 pause
 voice "wonder/twister14"
 ww "Yes, just like that... Just like th..."
 scene twister15 with dissolve
 stop channel2
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 voice "wonder/twister15"
 ww "Aaah, I'm CUMMING!"
 window hide
 with fastflash
 mc "I made you SQUIRT! Like a true SUPER-STUD! And I didn't even use my super-cock."
 scene twister16 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 voice "wonder/twister16"
 ww "God! I'm emptying my pussyjuices all over your face!"
 window hide
@@ -296,13 +296,13 @@ stop sound
 scene twister19 with dissolve
 voice "wonder/twister17"
 ww "Now I feel better and I'll sleep VERY WELL. Thank you, [name], you can go."
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 mc " Sure, after I've licked my face clean... *lick*"
 jump WonderGallery
 
 label TwisterWinx:
 scene twister06 with dissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 mc "Perfect landing! Now you get to have to reach out for a green dot with your right arm."
 scene twister07 with dissolve
 voice "wonder/twister18"
@@ -316,8 +316,9 @@ scene twister09 with dissolve
 voice "wonder/twister20"
 ww "What is this? Your phallus is moving!"
 scene twister10 with dissolve
-voice "wonder/twister21a"
-ww "You're blocking my head movement with that thing! How can a man's phallus be THAT BIG???"
+if age >= 18:
+    voice "wonder/twister21a"
+    ww "You're blocking my head movement with that thing! How can a man's phallus be THAT BIG???"
 mc "I'm entitled to use ANY part of my body to hinder your movements. Do you give up Wonder Woman?"
 scene twister20 with dissolve
 voice "wonder/twister22"
@@ -332,7 +333,7 @@ voice "wonder/twister24"
 ww "You're lucky they produce a WONDERFUL quality milk..."
 mc "Oooh, I can't wait to taste it!"
 scene twister17 with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 voice "wonder/twister25"
 ww "You were thirsty, weren't you, naughty boy?"
 scene twister18 with dissolve
@@ -342,7 +343,7 @@ voice "wonder/twister26"
 ww "That was not really part of the deal. But if that can make you leave my bedroom fully satisfied, then so be it."
 window hide
 
-play channel1 "sounds/wank.mp3"
+play channel1 "images/sounds/wank.mp3"
 show twistergrindvideo with dissolve
 $ renpy.pause(2.0, hard='True')
 voice "wonder/twister27"
@@ -359,7 +360,7 @@ $ renpy.pause(2.0, hard='True')
 stop channel1
 scene twistergrindcum01 with dissolve
 hide twistergrindvideo
-play channel2 "sounds/splooge02.mp3"
+play channel2 "images/sounds/splooge02.mp3"
 mc "Oh fuck, I'm blowing SUPER BIG-TIME!"
 window hide
 with fastflash
@@ -379,7 +380,7 @@ with fastflash
 mc "I just NEEDED that release, RHAAA!"
 stop channel2
 scene twistergrindcum03 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 voice "wonder/twister31"
 ww "Finally... You made such a BIG mess. Fortunately, most of your spunk landed on the twister mat."
 mc "That was... sssoo good."
@@ -405,14 +406,14 @@ hide wondergym04
 show wondergym03 at centerleft
 with fastdissolve
 ww "Come over here and let's compare MUSCLES!"
-play channel1 "sounds/sexy01.mp3"
+play channel1 "images/sounds/sexy01.mp3"
 scene wondergymbeast01 with dissolve
 mc "Alright. Get ready to witness some BEASTLY muscles, Diana!"
 ww "Oh oh, come closer then and flex next to MY muscles."
 scene wondergymbeast02 with dissolve
 ww "Are you ready for MAXIMUM BICEPS FLEX?"
 mc "Yeah, I'm ready, Diana!"
-play sound "sounds/womangroan.mp3"
+play sound "images/sounds/womangroan.mp3"
 scene wondergymbeast03 with dissolve
 ww "See how my biceps are BULGING [name]?"
 mc "I can see... But mine are bulging EVEN MORE!"
@@ -426,7 +427,7 @@ if period == 1:
 ww "Are you sure about that, [hero]?"
 mc "Wh... What are you doing, Wonder Woman?"
 scene wondergymbeast06 with dissolve
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 ww "All the blood seems to be flowing somewhere else right now..."
 mc "That's cheating... You're teasing my cock into a hardon!"
 ww "I think you need to take that thong off before you rip it apart, don't you think?"
@@ -438,12 +439,10 @@ scene wondergymbeast08 with dissolve
 ww "Oh wow, it IS beastly!"
 if age >= 20:
     mc "Fifteen inches of prime boymeat for you, Wonder Woman!"
-if age >= 13 and age <= 19:
+if age >= 18 and age <= 19:
     mc "Fifteen inches of prime teenage boymeat for you, Wonder Woman!"
-if age <= 12:
-    mc "Fifteen inches of prime pre-teen boymeat for you, Wonder Woman!"
 ww "Wonder Woman's biceps will handle this BEAST!"
-play channel2 "sounds/boymoan04.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 window hide
 
 label GymWonderBeastx:
@@ -505,7 +504,7 @@ ww "...more than you can handle [hero]?"
 window hide
 $ renpy.pause(1.5, hard=True)
 stop channel2
-play sound "sounds/boyorgasm01.mp3"
+play sound "images/sounds/boyorgasm01.mp3"
 scene gymwonderbeastcum01 with dissolve
 hide gymbeastvideo
 hide gymbeastpovvideo
@@ -552,7 +551,7 @@ ww "I can feel the final GIANT SPURTS erupting...!"
 stop sound
 stop channel1
 scene gymwonderbeastcum06 with dissolve
-play sound "sounds/wwomanmusic02.mp3"
+play sound "images/sounds/wwomanmusic02.mp3"
 ww "And finally, the BEAST IS DEFEATED BY WONDER WOMAN..."
 mc "Oooh... I don't even have the strength to train anymore, which is why I came here in the first place..."
 stop sound
@@ -562,7 +561,7 @@ label WonderGallery03:
 stop sound
 stop channel3
 stop music
-play channel1 "sounds/sexy09.mp3"
+play channel1 "images/sounds/sexy09.mp3"
 scene wonderstretch00 with dissolve
 ww "Let me start by concentrating my power into my muscles for MAXIMUM agility..."
 mc "Oh, so that's how superpowers work then."
@@ -585,7 +584,7 @@ scene wonderstretch06 with dissolve
 mc " * I'm getting a better view now... * "
 ww "And... Let go."
 scene wonderstretch07 with dissolve
-play sound "sounds/womangroan.mp3"
+play sound "images/sounds/womangroan.mp3"
 mc "I'll stretch a bit too..."
 ww "That's a good idea, [name]."
 scene wonderstretch08 with dissolve
@@ -624,10 +623,8 @@ ww "Err... But your cock... Still needs to learn to find another place to settle
 mc "It's too big for it to go anywhere else..."
 if age >= 20:
     ww" Your fat BULLBALLS look like they are churning up something..."
-if age >= 13 and age <= 19:
+if age >= 18 and age <= 19:
     ww" Your fat teen BULLBALLS look like they are churning up something..."
-if age <= 12:
-    ww" Your fat pre-teen BULLBALLS look like they are churning up something..."
 scene wonderstretch19 with dissolve
 ww "What, you're getting hard while doing the exercise I assigned you???"
 mc "AM I? I can't tell from where I'm standing. Or sitting."
@@ -643,12 +640,12 @@ hide nexticon
 hide faster
 hide slower
 stop channel2
-play channel2 "sounds/blow02.mp3"
+play channel2 "images/sounds/blow02.mp3"
 show wonderblowslowvideo behind wonderblowfastvideo
 $ renpy.pause(1.0, hard=True)
 hide wonderblowfastvideo with dissolve
 stop channel2
-play channel2 "sounds/blow02.mp3"
+play channel2 "images/sounds/blow02.mp3"
 show nexticon:
     xpos 1700 ypos 1020     
 show faster:
@@ -672,7 +669,7 @@ hide nexticon
 hide faster
 hide slower
 stop channel2
-play channel2 "sounds/blow01.mp3"
+play channel2 "images/sounds/blow01.mp3"
 show wonderblowfastvideo behind wonderblowslowvideo
 $ renpy.pause(1.0, hard=True)
 hide wonderblowslowvideo with dissolve
@@ -703,7 +700,7 @@ stop channel2
 scene wonderblowcum01 with dissolve
 hide wonderblowslowvideo
 hide wonderblowfastvideo
-play channel2 "sounds/splooge02.mp3"
+play channel2 "images/sounds/splooge02.mp3"
 mc "FUCK, RHAAA!"
 window hide
 with fastflash
@@ -723,14 +720,14 @@ with fastflash
 ww "Mmmmbbbmmmm!!!!"
 scene wonderblowcum04 with dissolve
 stop channel2
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 mc "You're too full? Then I'll dump the rest of my load on your hot bod, RHAAA!"
 window hide
 with fastflash
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 ww "You're cumming like a STALLION!"
 scene wonderblowcum05 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Damn, that was INTENSE. And I displayed some true HERO Super-Agility!"
 ww "That wan NOT meant to happen... You fucked my throat and I'm full of your semen!"
 mc "Yeah, sure, but it was tasty, right?"
@@ -763,17 +760,15 @@ scene stroheimend08 with dissolve
 mc "Hey, I'm SAVING the timeline of the universe here!"
 ww "Don't listen to your sister. I am ready... and submissively willing to receive your virile offering."
 scene wonderstroheimprefuck01 with dissolve
-play channel1 "sounds/sexy06.mp3"
+play channel1 "images/sounds/sexy06.mp3"
 mc "Now that's what I like to hear! My cum-missile will ravish your uterus until it swells with my baby-making load!"
 cm "Please go slowly at first. She needs to get used to your MASSIVE size. It's even bigger than the nazi dildo they used to rape her..."
 scene wonderstroheimprefuck02 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 if age >= 20:
     mc "That's just a few inches of my ALPHA-DONG... Get ready for MANY MORE of them!"
-if age >= 13 and age <= 19:
+if age >= 18 and age <= 19:
     mc "That's just a few inches of my teenage ALPHA-DONG... Get ready for MANY MORE of them!"
-if age <= 12:
-    mc "That's just a few inches of my pre-teen ALPHA-DONG... Get ready for MANY MORE of them!"
 window hide
 $ wonderpoundtalkx = False
 label WonderSlowFuckx:
@@ -789,7 +784,7 @@ hide wonderstroheimfuckfastvideo
 hide wonderstroheimhardslowvideo
 with dissolve
 stop channel2
-play channel2 "sounds/womansex06.mp3"
+play channel2 "images/sounds/womansex06.mp3"
 $ wondertalkfastx = False
 pause
 show faster:
@@ -826,7 +821,7 @@ hide wonderstroheimfuckslowvideo
 hide wonderstroheimhardfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/womansex06.mp3"
+play channel2 "images/sounds/womansex06.mp3"
 pause
 window hide
 show slower:
@@ -864,7 +859,7 @@ hide wonderstroheimfuckslowvideo
 hide wonderstroheimhardfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/womansex03.mp3"
+play channel2 "images/sounds/womansex03.mp3"
 $ wondertalkfastx = False
 pause
 show cum:
@@ -912,7 +907,7 @@ hide wonderstroheimhardslowvideo
 hide wonderstroheimfuckfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/womansex03.mp3"
+play channel2 "images/sounds/womansex03.mp3"
 pause
 window hide
 show cum:
@@ -949,23 +944,23 @@ hide softer
 mc "That's it, I can feel my balls churning up a..."
 stop channel2
 scene wonderstroheimcum01 with dissolve
-play channel2 "sounds/splooge02.mp3"
-play sound "sounds/boymoan05.mp3"
+play channel2 "images/sounds/splooge02.mp3"
+play sound "images/sounds/boymoan05.mp3"
 mc "...MONSTERLOAD! AAAH!"
 window hide
 with fastflash
 ww "AAH, I can feel my womb being WHITEWASHED with your seed!"
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 scene wonderstroheimcum02 with hpunch
 mc "Damn right, Adolf's spermies won't stand a chance, RHAAA!"
 window hide
 with fastflash
 cm "I hope this works, give her all you've got, sweetie pie!"
 scene wonderstroheimcum03 with dissolve
-mc "I am, Captain MILF, I am! FILLING HER UP BIG TIME!"
+mc "I am, mom, I am! FILLING HER UP BIG TIME!"
 window hide
 with fastflash
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 ww "AAAH, my uterus is SWELLLING!"
 scene wonderstroheimcum04 with dissolve
 ww "Gggg... I'm just a walking womb... My sole duty as a woman is to carry babies... * sob *"
@@ -975,7 +970,7 @@ cm "Err, okay, I think that's enough [name], she's about to BURST!"
 stop channel1
 stop channel2
 scene wonderstroheimcum05 with dissolve
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 mc "That's it. I'm pretty sure I just saved the timeline of our universe."
 cm "Hopefully, not TOO much or you'll end up creating an alternate world filled with horse-hung muscle shota boys..."
 mc "Mmmh..."
@@ -1011,22 +1006,22 @@ if nowhip == False:
     ww "Wonder Woman ALWAYS WINS!"
     
 scene wonderfight03 with dissolve
-play music "sounds/wwomanmusic02.mp3"
+play music "images/sounds/wwomanmusic02.mp3"
 $ renpy.pause(1, hard=True)
 mc "What the???"
 scene wonderfight04 with dissolve
 ww "Amazonian STRIKE!"
 if nowhip == False:
     scene wonderfight05 with dissolve
-    play sound "v03/whip.mp3"
+    play sound "images/v03/whip.mp3"
     ww "Missed! You can't use a whip like Wonder Woman can!"
 scene wonderfight06 with dissolve
-play sound "v03/whip.mp3"
+play sound "images/v03/whip.mp3"
 ww "And now you are already at the mercy of my LASSO OF TRUTH!"
 mc "Hey, what the hell, untie me, Wonder Woman!"
 scene wonderfight07 with dissolve
 stop music
-play music "sounds/infiltrate.mp3"
+play music "images/sounds/infiltrate.mp3"
 ww "Not before Wonder Woman asks you a few questions... Which you will have to answer TRUTHFULLY!"
 mc "Err... I don't like that. I don't like that at all..."
 scene wonderfight08 with dissolve
@@ -1056,14 +1051,14 @@ if evilness >= 13:
     
 scene wonderfight10 with dissolve
 stop music
-play music "sounds/sexy04.mp3"
-play sound "sounds/lick03.mp3"
+play music "images/sounds/sexy04.mp3"
+play sound "images/sounds/lick03.mp3"
 ww "Wonder Woman wants a GOOD, CLEAN PUSSY-LICKING TRIM DOWN THERE!"
 scene wonderfight11 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 ww "Mmmh, yeah, just like this... Keep going, [name]..."
 scene wonderfight12 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 ww "AAAH! You made Wonder Woman cum!... Mmmh,that's a good boy."
 mc "Can you untie me now please?"
 if evilness >= 13:
@@ -1079,17 +1074,17 @@ if evilness <= 12:
 label WonderFight02x:
 scene wonderfight14 with dissolve
 ww "And now, kiss my hand, like a loyal and inferior male subject in my home island would do... Considering I'm a Princess."
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 scene wonderfight14 with dissolve
 if evilness >= 13:
     scene wonderfight18 with dissolve
-    ww "You are free to go. After Woman Woman once again PROVED her superiority over mere male mortals."
+    ww "You are free to go. After Wonder Woman once again PROVED her superiority over mere male mortals."
     scene wonderfight19 with dissolve
     mc "* She's turning her back to me, time to STRIKE! *"
     stop music
-    play music "v03/fightmusic.mp3"
+    play music "images/v03/fightmusic.mp3"
     scene wonderfight21 with dissolve
-    play sound "sounds/punch.mp3"
+    play sound "images/sounds/punch.mp3"
     ww "You thought Wonder Woman had not sensed your evil intent?"
     mc "Ouch! Not in my cock!"
     scene wonderfight22 with dissolve
@@ -1099,20 +1094,20 @@ if evilness >= 13:
     jump WonderFight03bx    
 if evilness <= 12:
     scene wonderfight18 with dissolve
-    ww "After Woman Woman once again PROVED her superiority over mere male mortals, you may rise again and get prepared for your training."
+    ww "After Wonder Woman once again PROVED her superiority over mere male mortals, you may rise again and get prepared for your training."
     mc "Gee, thank you, oh Mighty and Gracious Highness Princess Diana..."
     jump WonderFight03x
 
 label WonderFight03x:
 stop music
-play music "v03/fightmusic.mp3"
+play music "images/v03/fightmusic.mp3"
 scene wonderfight20 with dissolve
 ww "We shall train without equipment. In pure hand-to-hand Amazonian COMBAT!"
 label WonderFight03bx:
 scene wonderfight02b with dissolve
 mc "Fine by me! This time, I'll prove my worth! HEEE-YAH!"
 scene wonderfight21 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 ww "You need to be FASTER and more Super-Agile if you plan to beat Wonder Woman!"
 mc "Ouch! Not in my cock!"
 label WonderFight04x:
@@ -1122,11 +1117,11 @@ ww "You won't be impregnating anyone anytime soon, [hero]!"
 scene wonderfight23 with dissolve
 mc "That's it, I've had enough of this. You want Super-Fast Combat, I'll give you Super-Fast Combat!"
 scene wonderfight24 with dissolve
-play sound "sounds/slap.mp3"
+play sound "images/sounds/slap.mp3"
 mc "Not my dong again!"
 ww "Still not fast enough for Wonder Woman! FOCUS, if you want to have any hope of beating me!"
 scene wonderfight25 with dissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 mc "AAAH!"
 ww "Wonder is easily disposing of her opponent!"
 mc "* But I sense some weakness in her move... *"
@@ -1137,23 +1132,23 @@ scene wonderfight27 with dissolve
 mc "And now my Super-Strength in action, Princess Diana!"
 ww "Let me down!"
 stop music
-play music "sounds/sexy13.mp3"
+play music "images/sounds/sexy13.mp3"
 scene wonderfight28 with dissolve
 mc "I don't think so, I have the upper hand and I intend to KEEP IT! Speaking of upper hand..."
 scene wonderfight29 with dissolve
 mc "Take THAT hand up your poontang!"
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 ww "WHHHAAAA!!!!"
 scene wonderfight28 with dissolve
 mc "Sorry, I didn't hear. You were saying?"
 scene wonderfight29 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 ww "UUUUH..."
 scene wonderfight30 with dissolve
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 mc "I'm enjoying this. And I think your pussy is too..."
 window hide
-play music [ "sounds/moan04.ogg", "<silence 1.0>"]
+play music [ "images/sounds/moan04.ogg", "<silence 1.0>"]
 scene wonderfightfistfuck
 $ renpy.pause(3.0, hard='True')
 pause
@@ -1166,18 +1161,18 @@ ww "No!!! I... I can't fight you anymore... I..."
 mc "You will submit and recognize that I am BETTER than you at Super-Combat Wonder Woman?"
 ww "No! I... can't... MUST... FIGHT... * sigh *"
 scene wonderpreanal01 with dissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 if age >= 20:
-    mc "Don't fight it! Feel how HEAVY and powerful my fucktool is... THIS is going to enter you backdoor!"
+    mc "Don't fight it! Feel how HEAVY and powerful my fucktool is... THIS is going to enter your backdoor!"
 if age >= 18 and age <= 19:
-    mc "Don't fight it! Feel how HEAVY and powerful my teenage fucktool is... THIS is going to enter you backdoor!"
+    mc "Don't fight it! Feel how HEAVY and powerful my teenage fucktool is... THIS is going to enter your backdoor!"
 ww "* sob * I deserve it, I am just a woman and must satisfy a man's sexual desires to the best of my ability."
 scene wonderpreanal02 with dissolve
-play sound "sounds/moan04.ogg"
-mc "You go that right, Wonder Woman!"
+play sound "images/sounds/moan04.ogg"
+mc "You got that right, Wonder Woman!"
 ww "It's so BIG... Tooo big... My poor ass..."
 mc "Too late to back down, here we go!"
-play channel2 "sounds/womansex01.mp3"
+play channel2 "images/sounds/womansex01.mp3"
 
 $ wonderanalslowx = False
 $ wonderanalfastx = False
@@ -1198,7 +1193,7 @@ $ renpy.pause(1.0, hard='True')
 hide wonderanalfastvideo
 hide wonderanalfrontslowvideo
 with dissolve
-play channel2 "sounds/womansex01.mp3"
+play channel2 "images/sounds/womansex01.mp3"
 $ wonderanalfastx = False
 if wonderanalslowx == False:
     ww "My ass is yours, [hero]! Pound it like the filthy underserving hole it is!"
@@ -1245,7 +1240,7 @@ hide wonderanalslowvideo
 hide wonderanalfrontfastvideo
 hide wonderanalhardvideo
 with dissolve
-play channel2 "sounds/womansex04.mp3"
+play channel2 "images/sounds/womansex04.mp3"
 pause
 window hide
 show harder:
@@ -1288,7 +1283,7 @@ $ renpy.pause(1.0, hard='True')
 hide wonderanalslowvideo
 hide wonderanalfrontfastvideo
 with dissolve
-play channel2 "sounds/womansex01.mp3"
+play channel2 "images/sounds/womansex01.mp3"
 $ wonderanalfastx = False
 if wonderanalslowx == False:
     ww "My ass is yours, [hero]! Pound it like the filthy underserving hole it is!"
@@ -1335,7 +1330,7 @@ hide wonderanalfastvideo
 hide wonderanalfrontslowvideo
 hide wonderanalfronthardvideo
 with dissolve
-play channel2 "sounds/womansex04.mp3"
+play channel2 "images/sounds/womansex04.mp3"
 pause
 window hide
 show harder:
@@ -1381,7 +1376,7 @@ $ renpy.pause(1.0, hard='True')
 hide wonderanalfastvideo
 hide wonderanalfronthardvideo
 with dissolve
-play channel2 "sounds/womansex05.mp3"
+play channel2 "images/sounds/womansex05.mp3"
 pause
 window hide
 show cum:
@@ -1427,7 +1422,7 @@ $ renpy.pause(1.0, hard='True')
 hide wonderanalfastvideo
 hide wonderanalhardvideo
 with dissolve
-play channel2 "sounds/womansex05.mp3"
+play channel2 "images/sounds/womansex05.mp3"
 pause
 window hide
 show cum:
@@ -1470,8 +1465,8 @@ if age >= 18 and age <= 19:
     ww "AAAH, your teenage monster cock is DESTROYING MY ANAL HOLE!"
 scene wonderfightcum01 with dissolve
 stop channel2
-play channel2 "sounds/splooge02.mp3"
-play sound "sounds/boyorgasm01.mp3"
+play channel2 "images/sounds/splooge02.mp3"
+play sound "images/sounds/boyorgasm01.mp3"
 mc "Not totally yet, I'll destroy it NOW, WITH MY CUM! RHAAA!"
 window hide
 with hpunch
@@ -1496,7 +1491,7 @@ window hide
 with hpunch
 ww "Sssooo much cum! It's flying EVERYWHERE!"
 scene wonderfightcum05 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 ww "I'm totally soaked in your cum. I belong to you now... * sigh *"
 if evilness >= 13:
     mc "Now before you go, you're going to keep quiet and not say ANYTHING to Captain MILF, you hear me? If you disobey, I'll brutally anal-rape you AGAIN!"
@@ -1534,7 +1529,7 @@ mc "Right, right, totally makes super-sense now. I'll be doing curls then, I'm g
 
 window hide
 stop music
-play music "sounds/gymmusic.mp3"
+play music "images/sounds/gymmusic.mp3"
 
 label WonderSquatx: 
 hide mccurlicon
@@ -1606,56 +1601,56 @@ ww "I see. Some muscles might need a bit more TENSING."
 scene wonderyoga10 with dissolve
 ww "Like this one for example..."
 scene wonderyoga11 with dissolve
-play sound "sounds/bonecrack.mp3"
+play sound "images/sounds/bonecrack.mp3"
 mc "I'm tensing, I'm tensing! You can stop now!"
 scene wonderyoga10 with dissolve
 ww "Alright, just..."
 scene wonderyoga11 with dissolve
-play sound "sounds/bonecrack.mp3"
+play sound "images/sounds/bonecrack.mp3"
 ww"...one MORE time!"
 scene wonderyoga12 with dissolve
 ww "Now concentrate intensely. InTENSEly, get it?"
 mc "No, I don't get it. Was that supposed to be funny?"
 scene wonderyoga13 with dissolve
-play channel1 "v031/radiation01.mp3"
+play channel1 "images/v031/radiation01.mp3"
 ww "And RELEASE that stored-up muscle energy around you through the power of your mind."
 scene wonderyoga14 with dissolve
 ww "Now that the Super-Energy is floating in the ether, you should experience enhanced Super-Senses."
 scene wonderyoga15 with dissolve
 mc "I can... hear voices... A girl... flying above the compound... It's Powergirl!"
-play sound "sounds/nightsounds.mp3"
+play sound "images/sounds/nightsounds.mp3"
 scene wonderyoga16 with dissolve
 pg "* Are you talking to me [name]? Where are you? I can hear you but I can't see you. Are you Super-Sensing me?*"
 scene wonderyoga17 with dissolve
 stop sound
 ww "It worked, but now I need to DE-tense you quickly, or the side effects will be..."
 scene wonderyoga18 with dissolve
-play sound "sounds/ripping.mp3"
+play sound "images/sounds/ripping.mp3"
 ww "...THIS, what I FEARED!"
 stop channel1
 scene wonderyoga19 with dissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 if age >= 20:
     ww "You've RIPPED your thong to pieces! And now your cock is SUPER-TENSE!"
-if age >= 18 and age <= 19:
+if age >= 18and age <= 19:
     ww "You've RIPPED your thong to pieces! And now your teen cock is SUPER-TENSE!"
 scene wonderyoga20 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "FUCK, I'm SSSOOO HARD! Please do something about it, Princess Diana of...errr. Themys... something!"
 ww "THEMYSCIRA! Alright, I suppose I put you in this predicament, so Wonder Woman will come to your RESCUE!"
 stop music
-play music "sounds/sexy03.mp3"
+play music "images/sounds/sexy03.mp3"
 scene wonderyoga21 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 ww "First, she will use her Super-Mouth to prep your cum-laden MONSTERBALLS for their upcoming release..."
 scene wonderyoga22 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 ww "Then the arm-thick root of your shaft..."
 scene wonderyoga23 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 mc "Oh God... Keep going!"
 scene wonderyoga24 with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 if age >= 20:
     ww "Now stand still and let my mouth take care of your aching hardon..."
 if age >= 18 and age <= 19:
@@ -1679,7 +1674,7 @@ show wonderblowshortslowvideo behind wonderblowshortpovslowvideo
 show wonderblowshortslowvideo behind wonderblowhardslowvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "v032/blow03.mp3"
+play channel1 "images/v032/blow03.mp3"
 hide wonderblowshortfastvideo
 hide wonderblowshortpovslowvideo
 hide wonderblowhardslowvideo
@@ -1728,7 +1723,7 @@ show wonderblowshortfastvideo behind wonderblowshortpovfastvideo
 show wonderblowshortfastvideo behind wonderblowhardfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "v032/blow03.mp3"
+play channel1 "images/v032/blow03.mp3"
 hide wonderblowshortslowvideo
 hide wonderblowshortpovfastvideo
 hide wonderblowhardfastvideo
@@ -1776,7 +1771,7 @@ show wonderblowshortpovslowvideo behind wonderblowshortpovfastvideo
 show wonderblowshortpovslowvideo behind wonderblowhardpovslowvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "v032/blow03.mp3"
+play channel1 "images/v032/blow03.mp3"
 hide wonderblowshortslowvideo
 hide wonderblowshortpovfastvideo
 hide wonderblowhardpovslowvideo
@@ -1826,7 +1821,7 @@ show wonderblowshortpovfastvideo behind wonderblowshortfastvideo
 show wonderblowshortpovfastvideo behind wonderblowhardpovfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "v032/blow03.mp3"
+play channel1 "images/v032/blow03.mp3"
 hide wonderblowshortpovslowvideo
 hide wonderblowshortfastvideo
 hide wonderblowhardpovfastvideo
@@ -1876,7 +1871,7 @@ show wonderblowhardslowvideo behind wonderblowhardpovslowvideo
 show wonderblowhardslowvideo behind wonderblowshortslowvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/blow01.mp3"
+play channel1 "images/sounds/blow01.mp3"
 hide wonderblowhardfastvideo
 hide wonderblowhardpovslowvideo
 hide wonderblowshortslowvideo
@@ -1929,7 +1924,7 @@ show wonderblowhardfastvideo behind wonderblowhardpovfastvideo
 show wonderblowhardfastvideo behind wonderblowshortfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/blow01.mp3"
+play channel1 "images/sounds/blow01.mp3"
 hide wonderblowhardslowvideo
 hide wonderblowhardpovfastvideo
 hide wonderblowshortfastvideo
@@ -1983,7 +1978,7 @@ show wonderblowhardpovslowvideo behind wonderblowhardpovfastvideo
 show wonderblowhardpovslowvideo behind wonderblowshortpovslowvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/blow01.mp3"
+play channel1 "images/sounds/blow01.mp3"
 hide wonderblowhardslowvideo
 hide wonderblowhardpovfastvideo
 hide wonderblowshortpovslowvideo
@@ -2036,7 +2031,7 @@ show wonderblowhardpovfastvideo behind wonderblowhardfastvideo
 show wonderblowhardpovfastvideo behind wonderblowshortpovfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/blow01.mp3"
+play channel1 "images/sounds/blow01.mp3"
 hide wonderblowhardpovslowvideo
 hide wonderblowhardfastvideo
 hide wonderblowshortpovfastvideo
@@ -2084,21 +2079,21 @@ hide pov
 hide sceneicon
 stop channel1
 mc "That's it, I can feel my cum boiling, it's surging through my shaft, sssooo goood..."
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 scene wonderblowhardcum01 with dissolve
 mc "...IT'S CO-O-MING!"
-play sound "v032/gulp.mp3"
+play sound "images/v032/gulp.mp3"
 window hide
 with fastflash
 mc "... BIG TIME, AAAH!"
 scene wonderblowhardcum02 with dissolve
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 ww "Mmmmgggg!"
 window hide
 with hpunch
 mc "Your mouth... It's SUCKING the cum out of my dong!"
 scene wonderblowhardcum03 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 ww "I need to BREATHE! But you, don't you dare stop SPEWING that nasty load!"
 window hide
 with fastflash
@@ -2110,7 +2105,7 @@ with vpunch
 mc "I am! RHAAA!"
 scene wonderblowhardcum05 with dissolve
 stop channel1
-play sound "sounds/boymoan.mp3"
+play sound "images/sounds/boymoan.mp3"
 ww "Once again, Wonder Woman has tamed your wild beast. Sort of."
 stop channel1
 stop channel3
@@ -2120,7 +2115,7 @@ jump WonderGallery
 label WonderGallery07:
 stop sound
 stop channel3
-play music "sounds/underworld.mp3"
+play music "images/sounds/underworld.mp3"
 scene interrogation01 with fade
 mc "Well, well, well. If it isn't my two favorite nazi girls. Tied up like hogs."
 scene interrogation02 with dissolve
@@ -2131,20 +2126,20 @@ scene interrogation03 with dissolve
 mc "Who said I was going to torture you? I just want to have a feel of those nice funbags of yours... And play with your uptight German pussy."
 ig "You're just a PERVERT!"
 scene interrogation04 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 mc "* lick * Yeah, maybe. But I don't think you are as frigid as you make it out to be."
 ig "V... Vat are you doing?"
 fr "Don't let zis disgusting American Schwein get to you! BE FRIGID, INGRID!"
 scene interrogation05 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 ig "N...Nein! I am zo sensitive down there...."
 mc "I can see that, you're all wet..."
 scene interrogation06 with dissolve
 mc "Those big babies must be aching to release their warm milk..."
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 ig "I must... resist!"
 scene interrogation07 with dissolve
-play sound "sounds/womancum02.mp3"
+play sound "images/sounds/womancum02.mp3"
 ig "AAAH! Das ist zo GUT!"
 scene interrogation08 with dissolve
 mc "Well, that was fast, I must be making you very HORNY..."
@@ -2165,14 +2160,14 @@ scene interrogation13 with dissolve
 mc "...My giant boyhood..."
 fr "Wat is zis thing? It's..."
 scene interrogation14 with dissolve
-play sound "sounds/gasp.mp3"
+play sound "images/sounds/gasp.mp3"
 mc "...HUGE, right?"
 fr "Mein Gott! It's zo much bigger than Colonel Stroheim's bratwurst!"
 scene interrogation15 with dissolve
 mc "That's right. It's much more POWERFUL too. I'll show you..."
 window hide
 scene friedatits with fastdissolve
-play channel2 [ "sounds/slap.mp3", "<silence .75>" ]
+play channel2 [ "images/sounds/slap.mp3", "<silence .75>" ]
 $ renpy.pause(2.0, hard='True')
 fr "You are BRUISING mein chest... But it's a gut pain... I like it... I am supposed to be SADISTIC, wat is happening?..."
 pause
@@ -2184,9 +2179,9 @@ stop channel2
 scene interrogation19 with dissolve
 mc "Shut up, I'm not done proving my COCK SUPERIORITY to you..."
 stop music
-play music "sounds/sexy02.mp3"
+play music "images/sounds/sexy02.mp3"
 scene interrogation20 with dissolve
-play channel1 "sounds/moan02.mp3"
+play channel1 "images/sounds/moan02.mp3"
 fr "Wat are you doing????"
 mc "Just using my cock as a pussy crank. You'll see..."
 
@@ -2216,7 +2211,7 @@ window hide
 show friedaliftfastvideo behind friedaliftslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide friedaliftslowvideo
 hide faster
 hide slower
@@ -2246,9 +2241,9 @@ label FriedaLiftEndx:
 fr "Mein pussy is getting zo wet..."
 scene interrogation21 with dissolve
 stop channel1
-play sound "sounds/mangrunt01.mp3"
+play sound "images/sounds/mangrunt01.mp3"
 mc "Houston, we have LIFT OFF!"
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 fr "AAAH, you're such a young STALLION!"
 scene interrogation22 with dissolve
 mc "That's right, so you'd better show your appreciation for this SUPER-COCK!"
@@ -2258,7 +2253,7 @@ scene interrogation22 with dissolve
 mc "What did you say? This SUPERIOR COCK isn't good enough for you?"
 fr "Nein, nein! It's gut, I..."
 scene interrogation23 with dissolve
-play sound "sounds/womancum02.mp3"
+play sound "images/sounds/womancum02.mp3"
 mc "No more superior cock for you! Until you tell me EVERYTHING!"
 scene interrogation24 with dissolve
 fr "Untie me and I will talk. If you prove to me you are from the Superior race..."
@@ -2278,8 +2273,8 @@ ig "I... Yes, I suppose it is sehr HOT!"
 scene interrogation29 with dissolve
 mc "Let me place it between your thighs..."
 mc "And..."
-play channel1 "sounds/moan02.mp3"
-play channel2 "sounds/wetmassage.mp3"
+play channel1 "images/sounds/moan02.mp3"
+play channel2 "images/sounds/wetmassage.mp3"
 
 label IngridLiftSlowx:
 window hide
@@ -2339,7 +2334,7 @@ mc "Let me emphasize how STRONG it is right now..."
 scene interrogation30 with dissolve
 stop channel1
 stop channel2
-play sound "v032/womancum04.mp3"
+play sound "images/v032/womancum04.mp3"
 mc "There! Did you feel that?"
 ig "JA, JA, I DID!"
 scene interrogation31 with dissolve
@@ -2349,10 +2344,10 @@ scene interrogation32 with dissolve
 mc "Next round. My cock versus your Nazi ass!"
 ig "NEIN! You are crazy, it vill never fit!"
 scene interrogation33 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 mc "I don't see any fitting issues so far..."
 ig "AAAH! It feels like I am being IMPALED on your Lieb-Sword!"
-play channel1 "sounds/moan03.mp3"
+play channel1 "images/sounds/moan03.mp3"
 $ ingridanalfuckslowx = False
 
 label IngridAnalFuckSlowx:
@@ -2362,7 +2357,7 @@ show ingridanalslowvideo behind ingridanalfastvideo
 show ingridanalslowvideo behind ingridanalcloserslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex03.mp3"
+play channel1 "images/sounds/womansex03.mp3"
 hide ingridanalfastvideo
 hide ingridanalcloserslowvideo
 hide cum
@@ -2406,7 +2401,7 @@ show ingridanalfastvideo behind ingridanalslowvideo
 show ingridanalfastvideo behind ingridanalcloserfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 hide ingridanalcloserfastvideo
 hide ingridanalslowvideo
 hide cum
@@ -2454,7 +2449,7 @@ show ingridanalcloserslowvideo behind ingridanalslowvideo
 show ingridanalcloserslowvideo behind ingridanalcloserfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex03.mp3"
+play channel1 "images/sounds/womansex03.mp3"
 hide ingridanalcloserfastvideo
 hide ingridanalslowvideo
 hide cum
@@ -2498,7 +2493,7 @@ show ingridanalcloserfastvideo behind ingridanalfastvideo
 show ingridanalcloserfastvideo behind ingridanalcloserslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 hide ingridanalfastvideo
 hide ingridanalcloserslowvideo
 hide cum
@@ -2548,8 +2543,8 @@ mc "It's time for me to fill up that dirty hole with my SUPERIOR SPUNK!"
 fr "If he totally fills you up, then he IS from the Superior Race!"
 scene ingridanalcum01 with dissolve
 stop channel1
-play channel1 "sounds/splooge02.mp3"
-play channel2 "v031/boyorgasm02.mp3"
+play channel1 "images/sounds/splooge02.mp3"
+play channel2 "images/v031/boyorgasm02.mp3"
 mc "That's it, take THAT, you nazi-whore!"
 window hide
 with hpunch
@@ -2563,30 +2558,30 @@ scene ingridanalcum03 with dissolve
 mc "I'll give you a CUM ENEMA, AAAH!"
 window hide
 with vpunch
-play sound "sounds/womancum02.mp3"
+play sound "images/sounds/womancum02.mp3"
 ig "Zo much nutzauce! I'm cumming too!"
 scene ingridanalcum04 with dissolve
 stop channel1
-play sound "sounds/splat.ogg"
+play sound "images/sounds/splat.ogg"
 mc "Now for the GRAND CUM FINALE!!!!"
 window hide
 with fastflash
 fr "You're LEAKING spunk from dein ass, Ingrid! He IS from the Superior Race!"
 scene ingridanalcum05 with dissolve
 stop channel2
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 mc "There. I totally covered you in my HOT SEED."
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 ig "Uuuhhh, I feel zo dirty... And zo GUT!"
 scene ingridanalcum06 with dissolve
 fr "I hope you kept some cream for MICH!"
 mc "Ooh yeah, a SEX SUPERHERO like me ain't done with just one little load. Come over here and I'll show you..."
 scene interrogation40 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 ig "Zo tasty..."
 mc "Come closer, Frieda. I want to..."
 scene interrogation41 with dissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 mc "...kiss YOU!"
 fr "Mmmh... Zuch a good kisser...."
 mc "Now get down on your knees...."
@@ -2595,19 +2590,19 @@ if age >= 20:
     mc "...And worship my MASSIVE HORSECOCK!"
 if age >= 18 and age <= 19:
     mc "...And worship my MASSIVE TEEN HORSECOCK!"
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 fr "I vill, I vill! * kisses *"
 mc "And you, Ingrid, clean the tip from my overflowing cum-cannon!"
 ig "Ja wohl!"
 scene interrogation43 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 mc "That's good, my little nazi cock-sluts. Yeah, sehr good."
 scene interrogation44 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 mc "Keep going, suck that dong... Make me COME AGAIN!"
 
 stop channel1
-play channel1 "v032/blow03.mp3"
+play channel1 "images/v032/blow03.mp3"
 $ ssblowjobslowx = False
 
 label SSBlowjobSlowx:
@@ -2668,7 +2663,7 @@ hide closer
 with dissolve
 if ssblowjobfastx == False:
     $ ssblowjobfastx = True
-    play sound "sounds/boymoan02.mp3"
+    play sound "images/sounds/boymoan02.mp3"
     mc "Oh yeah, it's even better like that... Mmmh..."    
 window hide
 show cum:
@@ -2753,7 +2748,7 @@ hide slower
 hide closer
 if ssblowjobfastx == False:
     $ ssblowjobfastx = True
-    play sound "sounds/boymoan02.mp3"
+    play sound "images/sounds/boymoan02.mp3"
     mc "Oh yeah, it's even better like that... Mmmh..."    
 window hide
 show cum:
@@ -2792,26 +2787,26 @@ fr "Ja, JA! Bitte, give us your young cum!"
 scene ssblowjobcum01 with dissolve
 stop sound
 stop channel1
-play channel1 "v031/boyorgasm02.mp3"
+play channel1 "images/v031/boyorgasm02.mp3"
 mc "HERE YOU GO, MY LITTLE NAZI CUM-WHORES, AAAH!"
 window hide
 with fastflash
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 ig "Mmmggg...."
 scene ssblowjobcum02 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 mc "MAJOR CUM RELEASE AHEAD!"
 window hide
 with hpunch
 mc "Fuck yeah! Suck that hot spunk!"
 scene ssblowjobcum03 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 fr "You're... * slurp * cumming zzzooo much!"
 window hide
 with fastflash
 mc "Damn right I am, RHAAA!"
 scene ssblowjobcum04 with dissolve
-play sound "sounds/splat.ogg"
+play sound "images/sounds/splat.ogg"
 ig "* gargle * He is filling... Mein mouth!"
 window hide
 with fastflash
@@ -2821,31 +2816,31 @@ if age >= 18 and age <= 19:
     mc "...with a MASSIVE dose of my unending supply of teenage jizz!"
 scene ssblowjobcum05 with dissolve
 stop channel1
-play sound "v031/cough.mp3"
+play sound "images/v031/cough.mp3"
 ig "I can't... swallow all zis cream... schnell enough...."
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 fr "Let me lick your mighty cum-cannon clean..."
 mc "Yeah, go ahead. Then clean your little friend's face and chest, I made a big cum mess over there..."
 scene ssblowjobcum06 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 ig "Oooh, Frieda..."
 mc "Yeah, that's hot, keep going..."
 scene ssblowjobcum07 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 fr "I just love the taste of that young spunk.... It smells zo VIRILE!"
 ig "I know... But... We must not tell him anything..."
 scene ssblowjobcum08 with dissolve
 mc "I see, you girls need some more CUM PERSUASION! Well, I'm STILL HARD so you'll get what you want!"
 ig "Was? How can he still have a hardon after theze zwei MASSIVE RELEASES???"
 scene ssblowjobcum09 with dissolve
-play sound "sounds/gasp.mp3"
+play sound "images/sounds/gasp.mp3"
 mc "And it's YOUR turn to feel the POWER of my mighty ROD OF PLEASURE, Frieda!"
 ig "I...can't fight him anymore. Zorry, Frieda..."
 scene ssblowjobcum10 with dissolve
 mc "I'm gonna fucking tear your womb apart if you don't talk soon..."
 fr "I... Go on, FUCK MICH! I DON'T CARE!"
 scene ssblowjobcum11 with dissolve
-play sound "sounds/womancum02.mp3"
+play sound "images/sounds/womancum02.mp3"
 mc "Cumming already? But that's just the tip..."
 ig "There's way over ein foot of MEGACOCK still outzide Frieda!"
 mc "That's right, so get ready for a HEAVY POUNDING!"    
@@ -2863,7 +2858,7 @@ show friedafuckslowvideo behind friedafuckpovslowvideo
 show friedafuckslowvideo behind friedafuckharderslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide friedafuckfastvideo
 hide friedafuckpovslowvideo
 hide friedafuckharderslowvideo
@@ -2905,7 +2900,7 @@ $ friedafuckharderx = False
 $ friedafuckslowx = False
 if friedafucfastx == False:
     $ friedafucfastx = True
-    fr "Is that all you have? You'll never get what you what with suck WEAK pounding!"
+    fr "Is that all you have? You'll never get what you want with WEAK pounding!"
     mc "Oh, you're taunting me now? I'm gonna fuck you FASTER then!"
 window hide
 show friedafuckfastvideo behind friedafuckslowvideo
@@ -2913,7 +2908,7 @@ show friedafuckfastvideo behind friedafuckpovfastvideo
 show friedafuckfastvideo behind friedafuckharderfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide friedafuckslowvideo
 hide friedafuckpovfastvideo
 hide friedafuckharderfastvideo
@@ -2963,7 +2958,7 @@ show friedafuckpovslowvideo behind friedafuckpovfastvideo
 show friedafuckpovslowvideo behind friedafuckharderpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide friedafuckslowvideo
 hide friedafuckpovfastvideo
 hide friedafuckharderpovslowvideo
@@ -3006,7 +3001,7 @@ $ friedafuckharderx = False
 $ friedafuckslowx = False
 if friedafucfastx == False:
     $ friedafucfastx = True
-    fr "Is that all you have? You'll never get what you what with suck WEAK pounding!"
+    fr "Is that all you have? You'll never get what you want with WEAK pounding!"
     mc "Oh, you're taunting me now? I'm gonna fuck you FASTER then!"
 window hide
 show friedafuckpovfastvideo behind friedafuckpovslowvideo
@@ -3014,7 +3009,7 @@ show friedafuckpovfastvideo behind friedafuckfastvideo
 show friedafuckpovfastvideo behind friedafuckharderpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide friedafuckpovslowvideo
 hide friedafuckfastvideo
 hide friedafuckharderpovfastvideo
@@ -3063,7 +3058,7 @@ show friedafuckharderslowvideo behind friedafuckharderpovslowvideo
 show friedafuckharderslowvideo behind friedafuckslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 hide friedafuckharderfastvideo
 hide friedafuckharderpovslowvideo
 hide friedafuckslowvideo
@@ -3118,7 +3113,7 @@ show friedafuckharderfastvideo behind friedafuckharderpovfastvideo
 show friedafuckharderfastvideo behind friedafuckfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/pounding.ogg"
+play channel1 "images/sounds/pounding.ogg"
 hide friedafuckharderslowvideo
 hide friedafuckharderpovfastvideo
 hide friedafuckfastvideo
@@ -3174,7 +3169,7 @@ show friedafuckharderpovslowvideo behind friedafuckharderpovfastvideo
 show friedafuckharderpovslowvideo behind friedafuckpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 hide friedafuckharderslowvideo
 hide friedafuckharderpovfastvideo
 hide friedafuckpovslowvideo
@@ -3229,7 +3224,7 @@ show friedafuckharderpovfastvideo behind friedafuckharderfastvideo
 show friedafuckharderpovfastvideo behind friedafuckpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/pounding.ogg"
+play channel1 "images/sounds/pounding.ogg"
 hide friedafuckharderpovslowvideo
 hide friedafuckharderfastvideo
 hide friedafuckpovfastvideo
@@ -3286,12 +3281,12 @@ mc "Are you ready to spill the beans? Cos I'm ready to spill MY SEED!"
 ig "Hold tight, Frieda!"
 scene friedafuckcum01 with dissolve
 stop channel1
-play channel1 "sounds/splooge02.mp3"
-play sound "sounds/boymoan05.mp3"
+play channel1 "images/sounds/splooge02.mp3"
+play sound "images/sounds/boymoan05.mp3"
 fr "Nein! He's cumming..."    
 window hide
 with fastflash
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 mc "That's right, and that's just the START!"
 scene friedafuckcum02 with dissolve
 mc "RHAAA! I won't stop until you're BLOATED with my spunk!"
@@ -3299,29 +3294,29 @@ window hide
 with hpunch
 mc "Talk, or I'll WRECK your womb with a mighty CUMPLOSION!"
 scene friedafuckcum03 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 fr "AAAh! I vill talk, I vill talk! Colonel Stroheim vent back in time. To... Berlin, 1945. AAAH!"
 window hide
 with hpunch
 ig "The day after our Führer had a tragic gun-related inzident. Leave her alone now!"
 scene friedafuckcum04 with dissolve
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 mc "Tell me MORE! Or the next shot will DESTROY your womb! I want to know EVERYTHING!"
 window hide
 with fastflash
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 fr "UUUH! He is gathering his burnt remains to clone him back to LIFE!"
 mc "Then, there is no past time to waste! I must STOP him before it was too late! Tell me how to get there!"
 window hide
 with hpunch
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 ig "I can take you there, I know how to program ze portal command module! Let her go!"
 scene friedafuckcum05 with dissolve
 stop channel1
-play sound "sounds/moan02.mp3"
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/moan02.mp3"
+play sound "images/sounds/splooge01.mp3"
 mc "Alright, for THIS time, I will spare your womb... And I'll fetch Wonder Woman while you girls clean yourselves up. Of all the Super-heroes, she's the one who deserves to put an END to this neo-nazi madness!"
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 fr "Vat have ve done? Ve have betrayed Colonel Stroheim!"
 ig "And our future cloned Führer..."
 stop channel1
@@ -3333,7 +3328,7 @@ label WonderGallery08:
 stop sound
 stop channel3
 stop music
-play music "sounds/sexy03.mp3"
+play music "images/sounds/sexy03.mp3"
 scene wonderroomnight02
 show wonderworn01 at centerleft
 with fade
@@ -3381,18 +3376,18 @@ hide wonderworn07
 show wonderworn08 at centerleft
 with fastdissolve
 mc "...THAT!"
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 ww "Uuuhhh..."
 scene wonderroomnight03 blurred:
     zoom 1.2
 show wonderworn09 
 with fastdissolve
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 mc "It's working, let's get more titty juice flowing..."
 hide wonderworn09
 show wonderworn10
 with fastdissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 ww "My boobs are growing! You're doing it all WRONG!"
 hide wonderworn10
 show wonderworn11
@@ -3422,9 +3417,9 @@ scene wonderworn16 with dissolve
 mc "First, let me introduce my big friend here..."
 ww "I remember him. He's hard-headed and ends up spewing non-stop nonsense."
 scene wonderworn17 with dissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 mc "You feel that? That's your way out of this predicament..."
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 ww "Uuuh..."
 window hide
 show wondertitslap
@@ -3435,7 +3430,7 @@ mc "...those soft tittes, AAAH!"
 
 $ wonderworntalkslowx = False
 
-play channel1 "sounds/wank.mp3"
+play channel1 "images/sounds/wank.mp3"
 label WonderWornSlowx:
 hide cum
 hide faster
@@ -3449,7 +3444,7 @@ hide wonderwornfastvideo
 hide wonderwornpovslowvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan04.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 $ wonderworntalkfastx = False
 if wonderworntalkslowx == False:
     ww "This doesn't seem to work, I still feel PAIN in my boobs!"
@@ -3488,7 +3483,7 @@ hide wonderwornslowvideo
 hide wonderwornpovfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 $ wonderworntalkslowx = False
 if wonderworntalkfastx == False:
     ww "Come on, please, help me get my tits back to normal, [name]!"
@@ -3534,7 +3529,7 @@ hide wonderwornslowvideo
 hide wonderwornpovfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 $ wonderworntalkfastx = False
 if wonderworntalkslowx == False:
     ww "This doesn't seem to work, I still feel PAIN in my boobs!"
@@ -3573,7 +3568,7 @@ hide wonderwornpovslowvideo
 hide wonderwornfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan04.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 $ wonderworntalkslowx = False
 if wonderworntalkfastx == False:
     ww "Come on, please, help me get my tits back to normal, [name]!"
@@ -3616,7 +3611,7 @@ ww "They're still MASSIVE!"
 mc "Not for long, I'm about to..."
 scene wonderbedtitcum01 with dissolve
 stop channel2
-play channel2 "sounds/boyorgasm01.mp3"
+play channel2 "images/sounds/boyorgasm01.mp3"
 mc ".... BLOW MY NUT!"
 window hide
 with hpunch
@@ -3638,7 +3633,7 @@ with fastflash
 ww "Keep pumping, if what you say is true, they need to be COVERED in it!"
 scene wonderbedtitcum05 with dissolve
 stop channel2
-play sound "sounds/femalegrunt01.mp3"
+play sound "images/sounds/femalegrunt01.mp3"
 ww "This had better work! My breasts are aching so much!"
 scene wonderbedtitcum06 with dissolve
 ww "AAAAH! Finally, they seem to... get smaller..."
@@ -3656,7 +3651,7 @@ label WonderGallery09:
 stop sound
 stop music
 stop channel3
-play music "sounds/sexy03.mp3"
+play music "images/sounds/sexy03.mp3"
 scene wonderroomnight02
 show wonderlingerie03 at centerleft
 ww "I'm in my lingerie, ready to serve you as your harem slave..."
@@ -3721,7 +3716,7 @@ if evilness <= 12:
 window hide
 $ wonderasstalkslowx = False
 
-play channel1 "sounds/wank.mp3"
+play channel1 "images/sounds/wank.mp3"
 label WonderAssSlowx:
 hide cum
 hide faster
@@ -3735,7 +3730,7 @@ hide wonderassfastvideo
 hide wonderasspovslowvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan04.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 $ wonderasstalkfastx = False
 if wonderasstalkslowx == False:
     ww "Is my ass making your cock SUPER-HARD, [name]?"
@@ -3774,7 +3769,7 @@ hide wonderassslowvideo
 hide wonderasspovfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 $ wonderasstalkslowx = False
 if wonderasstalkfastx == False:
     ww "And what if I slid down your shaft a bit faster... Would that make you EXPLODE?"
@@ -3820,7 +3815,7 @@ hide wonderassslowvideo
 hide wonderasspovfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 $ wonderasstalkfastx = False
 if wonderasstalkslowx == False:
     ww "Is my ass making your cock SUPER-HARD, [name]?"
@@ -3859,7 +3854,7 @@ hide wonderasspovslowvideo
 hide wonderassfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan04.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 $ wonderasstalkslowx = False
 if wonderasstalkfastx == False:
     ww "And what if I slid down your shaft a bit faster... Would that make you EXPLODE?"
@@ -3906,11 +3901,11 @@ scene wonderroompretits02 with dissolve
 ww "Fine, go ahead, I'm here to serve you after all..."
 mc "That's a good girl."
 scene wonderroompretits03 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 mc "Now let's see if there's still some titty-milk left in there for ME!"
 ww "Aaaah..."
 scene wonderroompretits04 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 mc "Ta-da!"
 scene wonderroompretits05 with dissolve
 ww "That was embarrassing, it should have been for Alpha-Girl."
@@ -3919,17 +3914,17 @@ scene wonderroompretits06 with dissolve
 ww "As your harem slave, I am bound to find this funny. Even if I didn't get it. Let me get you off with my tits, and this time, Wonder Woman will succeed!"
 mc "Alright! Let's see what you've got in store for me then!"
 scene wonderroompretits07 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 scene wonderroompretits08 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 ww "Too much for you, [name]?"
-play sound "sounds/boymoan.mp3"
+play sound "images/sounds/boymoan.mp3"
 mc "Uuuh.... It's just a small plume of premature cum, not to worry..."
 scene wonderroompretits09 with dissolve
-play sound "v032/gulp.mp3"
+play sound "images/v032/gulp.mp3"
 ww "Is that so? Then let's make this cock REALLY EXPLODE!"
 window hide
-play channel1 "sounds/wank.mp3"
+play channel1 "images/sounds/wank.mp3"
 $ wondertittalkslowx = False
 
 label WonderTitSlowx:
@@ -3945,7 +3940,7 @@ hide wondertitfastvideo
 hide wondertitpovslowvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan04.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 $ wondertittalkfastx = False
 if wondertittalkslowx == False:
     ww "This time, don't even try and resist."
@@ -3983,7 +3978,7 @@ hide wondertitslowvideo
 hide wondertitpovfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 $ wondertittalkslowx = False
 if wondertittalkfastx == False:
     if age >= 20:
@@ -4032,7 +4027,7 @@ hide wondertitslowvideo
 hide wondertitpovfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 $ wondertittalkfastx = False
 if wondertittalkslowx == False:
     ww "This time, don't even try and resist."
@@ -4070,7 +4065,7 @@ hide wondertitpovslowvideo
 hide wondertitfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan04.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 $ wondertittalkslowx = False
 if wondertittalkfastx == False:
     if age >= 20:
@@ -4115,14 +4110,14 @@ hide pov
 ww "Come on, come for me, come for WONDER WOMAN!"
 scene wwomantitcum01 with dissolve
 stop channel2
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 mc "Alrigh,t here it comes, AAAH!"
 window hide
 with fastflash
-play channel2 "v031/boyorgasm02.mp3"
+play channel2 "images/v031/boyorgasm02.mp3"
 ww "Yes, YES!"
 scene wwomantitcum02 with dissolve
-play sound "sounds/wow.mp3"
+play sound "images/sounds/wow.mp3"
 ww "I did it, I made you come!"
 window hide
 with hpunch
@@ -4135,26 +4130,26 @@ mc "RHOOOOO!"
 scene wwomantitcum04 with dissolve
 stop channel1
 stop channel2
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 ww "Once again, Wonder Woman defeats her beastly opponent."
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 mc "Gggg...."
 scene wwomantitcum05:
     subpixel True
     xpos 0.0
     linear 3.0 xpos -0.1    
 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 ww "Mmh, it's wonderfully tasty..."
 mc "I agree, I tasted it myself when, err... the Black Widow forced me to."
 scene wwomantitcum06 with dissolve
 ww "But that wasn't enough for you, was it?"
 mc "What? I mean, yeah, one is NEVER enough!"
 scene wwomantitcum07 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 ww "So I NEED to make you explode AGAIN, right?"
 scene wwomantitcum08 with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 mc "Indeed, you have your need, I have my needs too!"
 scene wwomantitcum09 with dissolve
 if age >= 20:
@@ -4182,18 +4177,18 @@ scene wwomantitcum13 with dissolve
 ww "You promise you'll be gentle?"
 mc "Of course, Pricness Diana."
 scene wwomantitcum14 with dissolve
-play sound "sounds/gasp.mp3"
+play sound "images/sounds/gasp.mp3"
 mc "What harm could THIS weapon possibly do?"
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 ww "It's so BIG..."
 scene wwomantitcum15 with dissolve
 mc "Get on top of me and let me gently pleasure... your backdoor."
 scene wwomantitcum16 with dissolve
-play sound "sounds/womangroan.mp3"
+play sound "images/sounds/womangroan.mp3"
 ww "My ass! It's distending so much!"
 scene wwomantitcum17 with dissolve
 mc "NOT ENOUGH FOR MY DONG!"
-play channel1 "sounds/wank.mp3"
+play channel1 "images/sounds/wank.mp3"
 $ wonderbedanaltalkslowx = False
 
 label WonderBedAnalSlowx:
@@ -4209,7 +4204,7 @@ hide wonderbedanalfastvideo
 hide wonderbedanalfrontslowvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan04.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 $ wonderbedanaltalkfastx = False
 if wonderbedanaltalkslowx == False:
     ww "Oh God, it's so BIG in my ass!"
@@ -4247,7 +4242,7 @@ hide wonderbedanalslowvideo
 hide wonderbedanalfrontfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 $ wonderbedanaltalkslowx = False
 if wonderbedanaltalkfastx == False:
     mc "Yeah, that's it, ride my fat dong faster, you know you want to!"
@@ -4293,7 +4288,7 @@ hide wonderbedanalslowvideo
 hide wonderbedanalfrontfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 $ wonderbedanaltalkfastx = False
 if wonderbedanaltalkslowx == False:
     ww "Oh God, it's so BIG in my ass!"
@@ -4331,7 +4326,7 @@ hide wonderbedanalfrontslowvideo
 hide wonderbedanalfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan04.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 $ wonderbedanaltalkslowx = False
 if wonderbedanaltalkfastx == False:
     mc "Yeah, that's it, ride my fat dong faster, you know you want to!"
@@ -4374,8 +4369,8 @@ ww "Are you ready to explode your cream inside Wonder Woman's ass?"
 mc "Is that what you want? Go on, say it, my harem slave!"
 scene wwomananalcum01 with dissolve
 stop channel2
-play channel2 "v031/boyorgasm02.mp3"
-play channel1 "sounds/splooge01.mp3"
+play channel2 "images/v031/boyorgasm02.mp3"
+play channel1 "images/sounds/splooge01.mp3"
 mc "AAAH! FU-UUUUCK!!!"
 window hide
 with fastflash
@@ -4389,7 +4384,7 @@ scene wwomananalcum03 with dissolve
 mc "I've got more in store for you, Wonder Woman! RHAAA!"
 window hide
 with fastflash
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 ww "AAAAAH, By Zeus, you're coming so DEEP inside me!"
 scene wwomananalcum04 with dissolve
 ww "I'm just ass-blowing your cum now, there's just too much of it!"
@@ -4407,11 +4402,11 @@ with fastflash
 mc "Damn right, AAAH!"
 scene wwomananalcum06 with dissolve
 stop channel2
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 ww "You came so much..."
 mc "Phew, thanks to your HOT BOD, Princess Diana!"
 scene wwomananalcum07 with dissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 ww "That's such a sweet thing to say. Kiss me, my beloved BREEDING STUD!"
 stop channel3
 stop music

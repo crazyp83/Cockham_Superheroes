@@ -18,6 +18,8 @@ default mcflight = 0
 default mcmind = 0
 default evilness = 5
 
+default persistent.galUnlock = False
+
 default animcount = 1
 
 default dreamangel = 5
@@ -629,6 +631,125 @@ default auditassveryfast = False
 
 default auditgymevil = False
 
+# v08
+
+default powerharemevil = False
+default powerharemgood = False
+default powerhandslow = False
+default powerhandfast = False
+default powerlickslow = False
+default powerlickfast = False
+
+default mclevel03 = False
+default quest08 = False
+default quest08end = False
+default spokemilfquest08 = False
+default spokelaraquest08 = False
+default usedmeraagility = False
+default usedmeraresistance = False
+default merahandfast = False
+default merafuckfast = False
+default milflevelfootfast = False
+default laratitfuckfast = False
+default leveldoubletitfast = False
+
+default laraharem = False
+default powerharem = False
+
+default levelaraassfast = False
+default levemilfassfast = False
+default levelaraassslow = False
+default levemilfassslow = False
+
+default levelswitch = False
+
+default levelaracumassfast = False
+default levemilfcumassfast = False
+default levelaracumassslow = False
+default levemilfcumassslow = False
+
+# v081
+
+default spokefrostlevel03 = False
+default spokemilflevelthreeroom = False
+
+default levelaraassfastnew = False
+default levemilfassfastnew = False
+default levelaraassslownew = False
+default levemilfassslownew = False
+default levelswitchnew = False
+default levelaracumassfastnew = False
+default levemilfcumassfastnew = False
+default levelaracumassslownew = False
+default levemilfcumassslownew = False
+
+default bedroommilfnew = False
+
+default milfthreefucknewharder = False
+default milfthreefucknewslow = False
+default milfthreefucknewfast = False
+default milfthreefucknewstart = False
+
+default impregnatecaptainmilf = False
+
+default frostevilthong = False
+
+default frostfemdomfuckfastnew = False
+
+default mcgymwidowwankfastnew = False
+
+default frostthreeevilness = False
+
+default powerpoollevelthreewankslow = False
+default powerpoollevelthreewankfast = False
+default powerpoollevelthreewankharder = False
+
+default auditjacuzzilevelthreefast = False
+
+# v082
+
+default gymwidowlevelthreetease = False
+default lostlevelthreefight = False
+default wonlevelthreefight = False
+default usedwreslinglevelagility = False
+default usedwreslinglevelcombat = False
+
+default wrestlingleveljerkfast = False
+
+default wrestlinglevelamazonharder = False
+default wrestlinglevelamazonslow = False
+default wrestlinglevelamazonfast = False
+
+default wrestlinglevelwidowharder = False
+default wrestlinglevelwidowslow = False
+default wrestlinglevelwidowfast = False
+
+default hulkname = False
+default wrestlinglevelhulkharder = False
+default wrestlinglevelhulkslow = False
+default wrestlinglevelhulkfast = False
+
+default impregnatehulk = False
+default shehulkpregnant = False
+
+default weekimpregnatemilf = 0
+default spokemilfpregnant = False
+
+default demonaassfucked = False
+default angelaassfucked = False
+
+default demonaassslow = False
+default demonaassfast = False
+default demonaassharder = False
+
+default angelaassslow = False
+default angelaassfast = False
+default angelaassharder = False
+
+default foughtastral = False
+default astralfuckfast = False
+
+
 # EXTRAvariables
 
 default gotmassage = False
@@ -666,7 +787,7 @@ label Good:
         return
     $ evilness -= 1
     window hide
-    play sound "sounds/skill.mp3"
+    play sound "images/sounds/skill.mp3"
     show superhero at poslocation
     $ renpy.pause(0.5, hard=True)
     return
@@ -677,7 +798,7 @@ label Evil:
         return
     $ evilness += 1
     window hide
-    play sound "sounds/skill.mp3"
+    play sound "images/sounds/skill.mp3"
     show supervillain at poslocation
     $ renpy.pause(0.5, hard=True)
     return
@@ -687,7 +808,7 @@ label Evil:
 define config.voice_filename_format = "voice/{filename}.mp3"
 define voice_tags = [("nar", "Narrator"), ("cm", "Captain MILF"), ("pg", "Powergirl"), ("bw", "Black Widow"), ("ww", "Wonder Woman"), ("ag", "Audit Girl"), ("lc", "Lara Crotch"), ("hq", "Harley Quiff"), ("lp", "Lois Pane"), ("sc", "Scarlet"), ("an", "Angela"), ("de", "Demona"), ("bm", "Batman"), ("sm", "Superman"), ("ef", "Emma Frost")]
 
-define nar = Character('Narrator', what_style="say_dialogue2", voice_tag="nar")
+define nar = Character('Narrator', what_style="say_dialogue3", voice_tag="nar")
 
 define cm = Character('Captain MILF', what_style="say_dialogue1", image="sidecm", voice_tag="cm")
 define pg = Character('Powergirl', what_style="say_dialogue1", image="sidepg", voice_tag="pg")
@@ -765,6 +886,8 @@ define cd = Character('Cab Driver', what_style="say_dialogue2", image="sidecd")
 
 define ah = Character('Adolf Hitler', what_style="say_dialogue2", image="sideah")
 
+define me = Character('Queen Mera', what_style="say_dialogue2", image="sideme")
+
 image side sidemc = "Sprites/sidemc01.png"    
 image side sidecm = "Sprites/sidecm.png"
 image side sideag = "Sprites/sideag.png"    
@@ -833,6 +956,8 @@ image side sideaf = "v05/sideaf.png"
 image side sideja = "v05/sideja.png"
 
 image side sideah = "v051/sideah.png"
+
+image side sideme = "v08/sidemera.png"
 
 label Questscreen:
     show questscreen at left with moveinleft
@@ -1357,7 +1482,7 @@ label QuestInterfaceThirdPageQuest:
                 xysize(300, 169)        
                 action [renpy.hide_screen("questscreeninterfacemain05"), Jump ("QuestMission03")]
 
-        if quest07:
+        if quest07 and quest07end:
             text "{font=Gui/Heroes Legend.ttf}The Nazi Truth{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (1, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at posquesttext01
             add "v051/quest07icon.png" pos(1000,200)
             if quest07end:            
@@ -1365,12 +1490,29 @@ label QuestInterfaceThirdPageQuest:
 
         if quest07 and quest07end == False:
             text "{font=Gui/Heroes Legend.ttf}The Nazi Truth{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (1, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at posquesttext01
+            add "v051/quest07icon.png" pos(1000,200)
             add "icons/clickhints.png" pos(1350,200)
             button:
                 xpos 1000
                 ypos 200
                 xysize(300, 169)        
                 action [renpy.hide_screen("questscreeninterfacemain05"), Jump ("Quest07")]
+
+        if quest08 and quest08end:
+            text "{font=Gui/Heroes Legend.ttf}Power Deep Down{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (1, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at posquesttext02
+            add "v08/questorichalcum.png" pos(1000,450)
+            if quest08end:            
+                add "icons/winicon.png" pos(1030,450)
+
+        if quest08 and quest08end == False:
+            text "{font=Gui/Heroes Legend.ttf}Power Deep Down{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (1, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at posquesttext02
+            add "v08/questorichalcum.png" pos(1000,450)
+            add "icons/clickhints.png" pos(1350,450)
+            button:
+                xpos 1000
+                ypos 450
+                xysize(300, 169)        
+                action [renpy.hide_screen("questscreeninterfacemain05"), Jump ("Quest08")]
 
         add "icons/uparrow.png" pos(1400,110)
         button:
@@ -1691,6 +1833,24 @@ label Quest07:
         key "hide_windows" action NullAction()
         key ["game_menu"] action NullAction()
 
+label Quest08:
+    hide returnicon
+    hide mciconquest
+    show backicon at posbackicon
+    hide screen questscreeninterfacemain
+    call screen questinterfacequest08()
+    screen questinterfacequest08():
+        text "{font=Gui/Heroes Legend.ttf}Power Deep Down{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (1, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at postopquesttext
+        text "{font=Gui/Boogaloo-Regular.ttf} - Choose Super-Senses then Super-Resistance when prompted! {/font}" color "#ff0000" size 40 outlines [(2, "#fff4", 0, 0), (1, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at posquesthints01
+        add "v08/questorichalcum.png" pos(1250,200)
+        button:
+            xpos 1730
+            ypos 1020
+            xysize(80, 45)        
+            action [renpy.hide_screen("questinterfacequest08"), Jump ("QuestInterfaceThirdPageQuest")]
+        key "hide_windows" action NullAction()
+        key ["game_menu"] action NullAction()
+
 label LeaveQuestScreen:
     window hide
     return
@@ -1983,6 +2143,10 @@ label HaremScreen:
             show haremgirlada at posharem09
     if excellaharem:
         show haremgirlexcella at posharem09
+    if powerharem:
+        show haremgirlpower at posharem10
+    if laraharem:
+        show haremgirllara at posharem11
 
     call screen haremscreeninterface()
     screen haremscreeninterface():
@@ -2020,5 +2184,9 @@ label LeaveHaremScreen:
             hide haremgirlada
     if excellaharem:
         hide haremgirlexcella
+    if powerharem:
+        hide haremgirlpower
+    if laraharem:
+        hide haremgirllara
     jump Statscreen
 

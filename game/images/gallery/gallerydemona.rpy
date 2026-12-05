@@ -1,6 +1,6 @@
 label DemonaGallery:
 stop channel3
-play channel3 "sounds/dark.mp3"
+play channel3 "images/sounds/dark.mp3"
 scene demonabackground
 show demonamaingallery at gallerypos01 with moveinleft
 call screen gallerydemona()
@@ -22,34 +22,48 @@ screen gallerydemona():
             xysize(300, 60)
             action [Hide ("gallerydemona"), Jump ("DemonaGalleryAnim")]
     
-    if renpy.seen_image("demonaroom01"):
+    if renpy.seen_image("demonaroom01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/demonagallery01.png" xpos 400 ypos 100
             hover "gallery/demonagallery01.png"
             action Jump ("DemonaGallery01")
     text "{font=Gui/Heroes Legend.ttf}Dreamy titjob{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext01
-    if renpy.seen_image("demonaroom01") == False:
+    if renpy.seen_image("demonaroom01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 400 ypos 100
             hover "gallery/gallerylockedhint.png"
             action Jump ("DemonaGallery01hint")
 
-    if renpy.seen_image("demonaroom11"):
+    if renpy.seen_image("demonaroom11") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/demonagallery02.png" xpos 750 ypos 100
             hover "gallery/demonagallery02.png"
             action Jump ("DemonaGallery02")
     text "{font=Gui/Heroes Legend.ttf}Hellish Fuck{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext02
-    if renpy.seen_image("demonaroom11") == False:
+    if renpy.seen_image("demonaroom11") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 750 ypos 100
             hover "gallery/gallerylockedhint.png"
             action Jump ("DemonaGallery02hint")
             
+    if renpy.seen_image("demonalevelthree01") or persistent.galUnlock:
+        imagebutton:
+            focus_mask True
+            idle "v082/demonagallery03.png" xpos 1100 ypos 100
+            hover "v082/demonagallery03.png"
+            action [Hide ("gallerydemona"), Jump ("DemonaGallery03")]
+    text "{font=Gui/Heroes Legend.ttf}Fiery Anal{/font}" color "#8B0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext03
+    if renpy.seen_image("demonalevelthree01") == False and persistent.galUnlock == False:
+        imagebutton:
+            focus_mask True
+            idle "gallery/gallerylocked.png" xpos 1100 ypos 100
+            hover "gallery/gallerylockedhint.png"
+            action Jump ("DemonaGallery")
+
 label DemonaGallery01hint:
 show demonamaingallery at gallerypos01
 show demonagallery01 at posgalleryhintpic
@@ -109,9 +123,9 @@ $ demonatitfucktoldx = False
 stop channel3
 scene intromcsleep02
 with dissolve
-play sound "sounds/dream.mp3"
+play sound "images/sounds/dream.mp3"
 $ renpy.pause(1.0, hard='True')
-play music "sounds/introdreaming.mp3"
+play music "images/sounds/introdreaming.mp3"
 show demona02a at topright with moveinright
 hide demona02a
 show demonafly02 at topright
@@ -125,13 +139,13 @@ mc "But... You're gone?"
 voice "demona/titjob02"
 de "I'm still here, just REALLY open your eyes and look down this time..."
 stop music
-play sound "sounds/demon.mp3"
+play sound "images/sounds/demon.mp3"
 scene demonaroom01 with fade
 mc "Is... Is this for real?"
 voice "demona/titjob03"
 de "Maybe. Maybe not. Who cares?"
 scene demonaroom02 with dissolve
-play music "sounds/sexy13.mp3"
+play music "images/sounds/sexy13.mp3"
 mc "Aaaah, what are you doing, Demona?!"
 voice "demona/titjob04"
 de "What does it look like? I'm licking your fat pole with my super-long tongue!"    
@@ -161,8 +175,8 @@ if age >= 18 and age <= 19:
 mc "Oh God, you're nasty too..."
 voice "demona/titjob09"
 de "You ain't seen nothing yet, you horse-hung muscle EVIL boy!"
-play channel1 "sounds/wank.mp3"
-play channel2 "sounds/boymoan02.mp3"
+play channel1 "images/sounds/wank.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 window hide
 label DemonaTitfuckSlowx: 
 hide cum
@@ -233,7 +247,7 @@ hide demonatitfuckfastvideo
 hide demonatitfuckslowvideo
 stop channel1
 stop channel2
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 voice "demona/titjob12"
 de "You're really close, the pre-cum is flowing..."
 if demonawankevil:
@@ -276,9 +290,9 @@ label DemonaGallery02:
 $ demonafucktoldx = False
 stop channel3
 scene intromcsleep02
-play sound "sounds/dream.mp3"
+play sound "images/sounds/dream.mp3"
 $ renpy.pause(1.0, hard='True')
-play music "sounds/introdreaming.mp3"
+play music "images/sounds/introdreaming.mp3"
 show demona02a at topright with moveinright
 hide demona02a
 show demonafly02 at topright
@@ -290,13 +304,13 @@ hide demonafly02 with dissolve
 mc "But... You're gone?"
 de "I'm still here, just REALLY open your eyes and look down this time..."
 stop music
-play sound "sounds/demon.mp3"
+play sound "images/sounds/demon.mp3"
 scene demonaroom11 with fade
 mc "Is... Is this for real?"
 de "Maybe. Maybe not. Who cares?"
 scene demonaroom12 with dissolve
 stop sound
-play music "sounds/sexy13.mp3"
+play music "images/sounds/sexy13.mp3"
 if ivyharem and tolddemonaharem == False:
     de "What's important right now is that you got yourself a new WHORE for your EVIL HAREM!"
     mc "Ah yes, Poison Ivy. Although her tits have gone back to their normal size now that she's in my harem..."
@@ -317,16 +331,16 @@ de "There might be a stairway to heavens in most VN games, but right now, you're
 scene demonaroom16 with dissolve
 de "Therefore, you're allowed to fuck my PUSSY. But let ME do the RIDING, cowboy!"
 scene demonaroom17 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 if age >= 20:
-    de "Dear Beelzebub, I didn't expect such a... HUGE monstercock on such a young [age]yo man! But it's my job to entice young STALLIONS, so let's DO IT!"
+    de "Dear Beelzebub, I didn't expect such a... HUGE monstercock on such a young [age]-yo man! But it's my job to entice young STALLIONS, so let's DO IT!"
 if age >= 18 and age <= 19:
-    de "Dear Beelzebub, I didn't expect such a... HUGE monstercock on such a young [age]yo teenage boy! But it's my job to entice young STALLIONS, so let's DO IT!"
+    de "Dear Beelzebub, I didn't expect such a... HUGE monstercock on such a young [age]-yo teenage boy! But it's my job to entice young STALLIONS, so let's DO IT!"
 window hide
 
 label DemonaFuckSlowx: 
 stop channel2
-play channel2 "sounds/womansex06.mp3"
+play channel2 "images/sounds/womansex06.mp3"
 hide cum
 hide faster
 hide slower
@@ -365,7 +379,7 @@ hide slower
 mc "Oh please... Fuck me faster, I need to come!"
 hide demonafuckslowvideo with dissolve
 stop channel1
-play channel2 "sounds/womansex06.mp3"
+play channel2 "images/sounds/womansex06.mp3"
 show cum:
     xpos 1750 ypos 1020    
 show slower:
@@ -393,7 +407,7 @@ de "It's time for you to FILL ME UP with your SPUNK!"
 scene demonacum01 with dissolve
 stop channel1
 stop channel2
-play channel1 "v031/boyorgasm02.mp3"
+play channel1 "images/v031/boyorgasm02.mp3"
 de "That's it, let it EXPLODE out of your cumslit and into my hungry snatch!"
 window hide 
 with hpunch
@@ -407,12 +421,12 @@ window hide
 with fastflash
 mc "That's so NAAAA-AAASTY! UUUHH!"
 scene demonacum03 with dissolve
-de "DEEPER! FLOOD my 6500yo uterus!"
+de "DEEPER! FLOOD my 6500-yo uterus!"
 window hide
 with vpunch
 mc "OH MY GOD, YOUR PUSSY IS LIKE A VICE! AAAH!"
 scene demonacum04 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 de "Just there... just there, I'm gonna cum too!"
 scene demonacum05 with dissolve
 de "You're such an evil jerk! You're waking up just when I was getting MY rocks off!"
@@ -422,4 +436,12 @@ stop channel1
 stop channel2
 scene mcwakecumlevel02 with fade
 mc "Oh shit, it wasn't real after all... And I came all over myself instead of inside Demona's hellish twat... * sigh *"
+jump DemonaGallery
+
+label DemonaGallery03:
+$ renpy.call_replay("DemonaLevelThree")
+stop music
+stop channel2
+stop channel1
+stop channel3
 jump DemonaGallery

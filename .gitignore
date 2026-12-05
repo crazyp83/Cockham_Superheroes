@@ -1,0 +1,8 @@
+# Produced by the iOS workflow. The IPA is published as a GitHub Release.
+/ios/
+/ios-build/
+*.ipa
+/temp/
+.renpy-sdk/
+__pycache__/
+*.pyc

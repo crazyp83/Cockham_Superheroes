@@ -1,6 +1,12 @@
 label HulkCompound:
-play music "sounds/underworld.mp3"
-if mclevel02 and hulkharem:
+play music "images/sounds/underworld.mp3"
+
+if mclevel03:
+    scene hulknewmeet with fade
+    mc "I don't know why I came here. There are no Level 3 scenes with you..."
+    jump Main
+
+if mclevel02 and hulkharem and mclevel03 == False:
     scene hulknewmeet with fade
     menu:
         "Jacuzzi Sex":
@@ -11,6 +17,7 @@ if mclevel02 and hulkharem:
             mc "Ah, there you are, smiling and ready for a gym session!"
             hu "Oooh, I can't wait, [name]!"
             jump HulkGym
+
 if seenhulk01 == False:
     scene hulkcompound00 with fade
     mc "This place doesn't look familiar, I think I'm lost. Damn, this compound is just too big..."
@@ -19,7 +26,7 @@ if seenhulk01 and inventorysedative == False:
     scene hulkcompound00 with fade
     mc "Let's visit the SHE-HULK again, just to check on her..."
     scene hulkcompound06 with dissolve    
-    play sound "sounds/hulkgrowl.mp3"
+    play sound "images/sounds/hulkgrowl.mp3"
     $ renpy.pause(1.0, hard=True)
     mc "It appears she is still as angry as ever... No need to hang around until I find a way to free her. I should probably check my quest hints."
     mc "By clicking on the small down arrow at the bottom of the quest screen to get to the next page, since it's the fourth quest already."
@@ -43,17 +50,17 @@ if seenhulk01 and inventorysedative and questhulkcompleted:
 
 label SheHulkFirst:
 $ seenhulk01 = True
-play sound "sounds/hulkgrowl.mp3"
+play sound "images/sounds/hulkgrowl.mp3"
 $ renpy.pause(1.0, hard=True)
 mc "What's that noise? It's coming from over there, let's have a closer look."
 scene hulkcompound01 with dissolve
 mc "Hang on, what is She-Hulk doing down here??? NAKED to boot."
 scene hulkcompound02 with dissolve
-play channel1 "sounds/wank.mp3"
+play channel1 "images/sounds/wank.mp3"
 mc "And Batman??? The dirty pervert is having a wank!"
 scene hulkcompound03 with dissolve
 stop channel1
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 bm "Uh? Why are you here? Go away, dammit, I'm busy! AAAH!"
 mc "You're jerking off to... She-Hulk??? That's disgusting!"
 scene hulkcompound04 with dissolve
@@ -64,13 +71,13 @@ bm "Oh yeah? AH AH AH! Nothing will come of it! I bankroll this League, remember
 scene hulkcompound05 with dissolve
 mc "And why is She-Hulk tied up like that, that's just PLAIN WRONG!"
 scene hulkcompound06 with dissolve
-play sound "sounds/hulkgrowl.mp3"
+play sound "images/sounds/hulkgrowl.mp3"
 bm "Cos she's NUTS, that's why!"
 mc "Does Captain MILF know about this?"
 scene hulkcompound04 with dissolve
 bm "Well, why don't you ask her? * snickers * Now if you'll excuse me, I'm a busy man, I need to go and fight some CRIME!"
 window hide
-play sound "sounds/skill.mp3"
+play sound "images/sounds/skill.mp3"
 $ questhulk = True
 show questshehulk at poslocation
 $ renpy.pause(0.5, hard=True)
@@ -87,13 +94,13 @@ mc "Ah there she is. Damn she's TALL!"
 scene hulkprefuck02 with dissolve
 mc "I should probably inject the sedative on her butt. That's usually where doctors stick syringes."
 scene hulkprefuck03 with dissolve
-play sound "sounds/hulkgrowl.mp3"
+play sound "images/sounds/hulkgrowl.mp3"
 mc "Uh oh, she doesn't like the sound of it."
 call screen usepower("useagility", "HulkNoAgility", "HulkAgility") with dissolve
 
 label HulkNoAgility:
 scene hulknoagility01 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 hu "GRRRR!"
 scene hulknoagility02 with dissolve
 mc "Damn! I think I'll come back another time. When she's less angry and I'm more Super-Agile..."
@@ -116,7 +123,7 @@ scene hulkprefuck09 with dissolve
 mc "I see. You're sexually frustrated. Well, fear not, cos I have exactly what you need."
 stop music
 scene hulkprefuck10 with dissolve
-play sound "sounds/intromusic.mp3"
+play sound "images/sounds/intromusic.mp3"
 mc "A SUPER-COCK!"
 hu "Oh! It's so beautiful!"
 scene hulkprefuck10 with dissolve
@@ -140,7 +147,7 @@ hide screen statscreenicon
 hide screen questscreenicon
 stop sound
 scene hulkpreblow01 with dissolve
-play music "sounds/sexy07.mp3"
+play music "images/sounds/sexy07.mp3"
 mc "Err, How tall are you She-Hulk?"
 hu "I've grown to... 6ft10. Let me get on my knees to your level."
 label HulkSexAgain:
@@ -151,7 +158,7 @@ if questhulkcompleted:
 if questhulkcompleted == False:
     mc "Then I guess we'll start with a blowj..."
 
-play channel1 "sounds/boymoan02.mp3"
+play channel1 "images/sounds/boymoan02.mp3"
 label HulkPreBlowSlow: 
 window hide
 hide cum
@@ -159,13 +166,13 @@ hide faster
 hide slower
 show hulkpreblowslowvideo behind hulkpreblowfastvideo
 $ renpy.pause(1.0, hard='True')
-play channel2 "sounds/blow01.mp3"
+play channel2 "images/sounds/blow01.mp3"
 hide hulkpreblowfastvideo with dissolve
 mc "Oh Fuck! You're gobbling me up so good!"
 show nexticon:
-     xpos 1750 ypos 1020        
+    xpos 1750 ypos 1020        
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 
 call screen hulkpreblowslow()
 screen hulkpreblowslow():
@@ -192,9 +199,9 @@ mc "Yeah, now slide your throat down my horsedick FASTER!"
 window hide
 hide hulkpreblowslowvideo with dissolve
 show nexticon:
-     xpos 1750 ypos 1020        
+    xpos 1750 ypos 1020        
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 
 call screen hulkpreblowfast()
 screen hulkpreblowfast():
@@ -227,7 +234,7 @@ hide sceneicon
 show hulkblowslowvideo behind hulkblowpovslowvideo
 show hulkblowslowvideo behind hulkblowfastvideo
 $ renpy.pause(1.0, hard='True')
-play channel2 "sounds/blow02.mp3"
+play channel2 "images/sounds/blow02.mp3"
 hide hulkblowpovslowvideo
 hide hulkblowfastvideo
 with dissolve
@@ -235,9 +242,9 @@ if hulkblowtalkslow == False:
     mc "Let me help you, I want to PUMMEL your throat!"
     $ hulkblowtalkslow = True
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen hulkblowslow()
 screen hulkblowslow():
     modal True
@@ -273,9 +280,9 @@ window hide
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen hulkblowfast()
 screen hulkblowfast():
     modal True
@@ -313,9 +320,9 @@ if hulkblowtalkslow == False:
     mc "Let me help you, I want to PUMMEL your throat!"
     $ hulkblowtalkslow = True
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen hulkblowpovslow()
 screen hulkblowpovslow():
     modal True
@@ -356,9 +363,9 @@ if hulkblowtalkfast == False:
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen hulkblowpovfast()
 screen hulkblowpovfast():
     modal True
@@ -392,7 +399,7 @@ hide hulkblowslowvideo
 hide hulkblowpovfastvideo
 scene hulkblowcum01
 stop channel1
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 mc "AAAH, you're making me spill my sauce!"
 window hide 
 with fastflash
@@ -410,7 +417,7 @@ with fastflash
 hu "Cover my face with your SUPER-SPUNK!"
 stop channel1
 scene hulkblowcum04 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 hu "You're FILTHY! You just come and come, like a SEX MACHINE!"
 mc "You're the one who made me blow SUPER-HARD, She-Hulk."
 scene hulkblowcum05 with dissolve
@@ -430,12 +437,12 @@ hide harder
 hide softer
 scene hulkfuckslowvideo with dissolve
 $ renpy.pause(1.0, hard='True')
-play channel2 "sounds/womansex06.mp3"
+play channel2 "images/sounds/womansex06.mp3"
 hu "UHH OOOH, I needed a HUGE cock so bad!"
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show harder:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen hulkfuckslow()
 screen hulkfuckslow():
     modal True
@@ -459,16 +466,16 @@ hide harder
 hide softer
 scene hulkfuckfastvideo with dissolve
 $ renpy.pause(1.0, hard='True')
-play channel2 "sounds/womansex06.mp3"
+play channel2 "images/sounds/womansex06.mp3"
 if age >= 20:
     hu "This MASSIVE HORSEDICK is sssooo good! AAAH!"
 if age >= 18 and age <= 19:
     hu "This MASSIVE TEENAGE HORSEDICK is sssooo good! AAAH!"
 window hide
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show harder:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen hulkfuckfast()
 screen hulkfuckfast():
     modal True
@@ -492,12 +499,12 @@ hide harder
 hide softer
 scene hulkfuckharderslowvideo with dissolve
 $ renpy.pause(1.0, hard='True')
-play channel2 "sounds/womansex05.mp3"
+play channel2 "images/sounds/womansex05.mp3"
 hu "I want it HARDER and DEEPER!"
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show softer:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen hulkfuckharderslow()
 screen hulkfuckharderslow():
     modal True
@@ -526,7 +533,7 @@ hide harder
 hide softer
 scene hulkfuckharderfastvideo with dissolve
 $ renpy.pause(1.0, hard='True')
-play channel2 "sounds/womansex05.mp3"
+play channel2 "images/sounds/womansex05.mp3"
 window hide
 if age >= 20:
     hu "Your MONSTERCOCK is drilling me so DEEP!!!"
@@ -535,9 +542,9 @@ if age >= 18 and age <= 19:
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show softer:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen hulkfuckharderfast()
 screen hulkfuckharderfast():
     modal True
@@ -569,8 +576,8 @@ window hide
 $ renpy.pause(1.0, hard='True')
 scene hulkfuckcum01 with dissolve
 stop channel2
-play channel2 "sounds/splooge01.mp3"
-play channel1 "sounds/boyorgasm01.mp3"
+play channel2 "images/sounds/splooge01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 mc "Yeah, AAAAH, FUCK!"
 window hide
 with hpunch
@@ -580,19 +587,19 @@ hu "You're FILLING ME UP! I've never been filled so much in my life!"
 window hide
 with hpunch
 mc "Take my SUPER-SPUNK, SHE-HULK!"
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 hu "Pull out and dump the rest on me, [hero]!"
 scene hulkfuckcum03 with dissolve
 stop channel2
-play sound "sounds/splooge03.mp3"
+play sound "images/sounds/splooge03.mp3"
 hu "Cover my body in your scalding scum!"
 window hide
 with fastflash
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 mc "FUCK YEAH! RHAAA!"
 scene hulkfuckcum04 with dissolve
 stop channel1
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 hu "Mmmh, that was so nice of you... I really needed that."
 mc "Happy to oblige."
 scene hulkfuckcum05 with dissolve
@@ -625,7 +632,7 @@ $ renpy.pause(1.0, hard='True')
 hide hulkanalfuckfastvideo
 hide hulkanalfuckbackslowvideo
 with dissolve
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 if hulkanalslowtalk == False:
     if age >= 20:
         hu "Mmmh, just like that... Your giant cock... in my ass..."
@@ -637,9 +644,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show assview:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen hulkanalfuckslow()
 screen hulkanalfuckslow():
     modal True
@@ -673,7 +680,7 @@ $ renpy.pause(1.0, hard='True')
 hide hulkanalfuckslowvideo
 hide hulkanalfuckbackfastvideo
 with dissolve
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 if hulkanalfasttalk == False:
     mc "That ass needs to be pounded HARDER and FASTER!"
     $ hulkanalfasttalk = True
@@ -682,9 +689,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show assview:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen hulkanalfuckfast()
 screen hulkanalfuckfast():
     modal True
@@ -718,7 +725,7 @@ $ renpy.pause(1.0, hard='True')
 hide hulkanalfuckslowvideo
 hide hulkanalfuckbackfastvideo
 with dissolve
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 if hulkanalslowtalk == False:
     if age >= 20:
         hu "Mmmh, just like that... Your giant cock... in my ass..."
@@ -730,9 +737,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen hulkanalfuckbackslow()
 screen hulkanalfuckbackslow():
     modal True
@@ -766,7 +773,7 @@ $ renpy.pause(1.0, hard='True')
 hide hulkanalfuckfastvideo
 hide hulkanalfuckbackslowvideo
 with dissolve
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 if hulkanalfasttalk == False:
     mc "That ass needs to be pounded HARDER and FASTER!"
     $ hulkanalfasttalk = True
@@ -775,9 +782,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show sceneicon:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen hulkanalfuckbackfast()
 screen hulkanalfuckbackfast():
     modal True
@@ -811,31 +818,31 @@ hide hulkanalfuckbackslowvideo
 hide hulkanalfuckbackslowvideo
 scene hulkanalcum01
 stop channel1
-play channel1 "sounds/splooge01.mp3"
-play channel2 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/splooge01.mp3"
+play channel2 "images/sounds/boyorgasm01.mp3"
 mc "There you go, my third MEGA-LOAD of the day! RHAAA!"
 window hide 
 with hpunch
 hu "You're such a STALLION! You're cumming so much AGAIN!"
 scene hulkanalcum02 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 hu "Yes, Yes, I'm cumming too! Your spunk in my ass is making me EXPLODE!"
 window hide
 with fastflash
 mc "CUM with me, She-HULK! RHAAA!"
 scene hulkanalcum03 with dissolve
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 mc "Take more, take ALL OF MY CUM, AAAH!"
 window hide
 with hpunch
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 hu "AAAHHH! My ass is already full to the brim!"
 scene hulkanalcum04 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 stop channel1
 stop channel2
 hu "Mmmh, are you alright back there?"
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Rhhhhooo...."
 hu "You poor thing, She-Hulk totally DRAINED your bull-balls. And now you're out of commission and need to go back to your bedroom..."
 $ questhulkcompleted = True
@@ -880,7 +887,7 @@ scene hulkgym17 with dissolve
 hu "Like this?"
 mc "Yeah, just like that. I'll watch from afar. And from above too."
 window hide
-play music "sounds/gymmusic.mp3"
+play music "images/sounds/gymmusic.mp3"
 
 label HulkGymLiftSide:
 hide topicon
@@ -896,7 +903,7 @@ pause
 show nexticon:
     xpos 1750 ypos 1020    
 show topicon:
-     xpos 1650 ypos 500    
+    xpos 1650 ypos 500    
 
 call screen hulkgymliftside()
 screen hulkgymliftside():
@@ -926,7 +933,7 @@ pause
 show nexticon:
     xpos 1750 ypos 1020    
 show topicon:
-     xpos 1650 ypos 500    
+    xpos 1650 ypos 500    
 call screen hulkgymlifttop()
 screen hulkgymlifttop():
     modal True
@@ -962,7 +969,7 @@ pause
 show nexticon:
     xpos 1750 ypos 1020    
 show topicon:
-     xpos 1650 ypos 500    
+    xpos 1650 ypos 500    
 call screen hulkgymliftsidenude()
 screen hulkgymliftsidenude():
     modal True
@@ -991,7 +998,7 @@ pause
 show nexticon:
     xpos 1750 ypos 1020    
 show topicon:
-     xpos 1650 ypos 500    
+    xpos 1650 ypos 500    
 call screen hulkgymlifttopnude()
 screen hulkgymlifttopnude():
     modal True
@@ -1011,32 +1018,32 @@ stop music
 scene hulkgym18 with dissolve
 mc "I think you've trained enough, you can come down now."
 scene hulkgym19 with dissolve
-play sound "sounds/femalegrunt01.mp3"
+play sound "images/sounds/femalegrunt01.mp3"
 hu "I liked this exercise, it's making my muscles SWELL UP!"
 mc "I see that. Just stand behind the punching bag and wait for me to begin the PROPER training."
 scene hulkgym03 with dissolve
 mc "Okay, are you ready?"
 hu "Ready for what?"
 scene hulkgym04 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 mc "Well, for THAT!"
 hu "What was that for?"
 scene hulkgym03 with dissolve
 mc "I see. Not enough for you?"
 scene hulkgym05 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 mc "Then take this!"
 scene hulkgym06 with dissolve
 hu "I still don't get it. What are you trying to do exactly?"
 mc "Push it back as hard as you can, I'll show you!"
 scene hulkgym07 with dissolve
-play sound "sounds/whoosh.mp3"
+play sound "images/sounds/whoosh.mp3"
 hu "Like this?"
 scene hulkgym08 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 mc "Hey!"
 scene hulkgym09 with dissolve
-play sound "v032/ouch.mp3"
+play sound "images/v032/ouch.mp3"
 hu "What happened, are you alright? Why didn't you simply stop the punching bag?"
 scene hulkgym10 with dissolve
 mc "You... kind of hit it too hard. Let's do some stretching to get you more supple."
@@ -1049,10 +1056,10 @@ mc "Almost perfect. I'll give you a slight nudge..."
 scene hulkgym13 with dissolve
 mc "Right here..."
 scene hulkgym14 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 hu "Don't touch my tits when I'm stretching, it makes me ANGRY!"
 scene hulkgym15 with dissolve
-play sound "v032/ouch.mp3"
+play sound "images/v032/ouch.mp3"
 mc "I.... I think I need to find a steak to put on my jaw. Thanks God we have a huge supply of them in the kitchen..."
 hu "So it's over? It's YOUR fault! I'll do some stretching ON MY OWN while you nurse that well-deserved injury!"
 hide screen calendar
@@ -1064,11 +1071,11 @@ label HulkStrengthGym:
 scene hulkgym20 with dissolve
 mc "This is Superman's own Kryptonium kettlebell. Not to be confused with Kryptonite, which the weakling wouldn't be able to lift at all."
 scene hulkgym21 with dissolve
-play sound "sounds/mangrunt01.mp3"
+play sound "images/sounds/mangrunt01.mp3"
 mc "Even I can barely move it and I'm Super-Strong. Level 2 to be more precise."
 hu "Level 2?"
 scene hulkgym22 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Yeah, on a scale that goes to 3 apparently. Now let's see how you fare with it. Try and pick it up."
 scene hulkgym23 with dissolve
 mc "It weighs 100 tons."
@@ -1085,16 +1092,16 @@ hu "No. Look, I can lift it easily with just one arm."
 mc "What the????"
 scene hulkgym27 with dissolve
 hu "I bet I could even crush it in my hand."
-play sound "sounds/femalegrunt01.mp3"
+play sound "images/sounds/femalegrunt01.mp3"
 mc "I doubt that. Kryptonium is unbreakable."
 scene hulkgym28 with dissolve
-play sound "sounds/bonecrack.mp3"
+play sound "images/sounds/bonecrack.mp3"
 hu "SHe-Hulk can BREAK anything she wants!"
 mc "Err, yeah, I see that."
 scene hulkgym29 with dissolve
 mc "Uh oh, you droppped it now..."
 scene hulkgym30 with dissolve
-play sound "v06/thump.mp3" volume 2.0
+play sound "images/v06/thump.mp3" volume 2.0
 mc "The whole building is SHAKING!!!"
 scene hulkgym10 with dissolve
 mc "Damn, you almost BROKE THE FLOOR, you've got to be more careful."
@@ -1105,7 +1112,7 @@ scene hulkgym32:
     zoom 1 xpos -0.03 ypos -0.03
     ease 10 xpos -0.05 ypos -0.05 zoom 1.05
 with dissolve
-play sound "sounds/womangroan.mp3"
+play sound "images/sounds/womangroan.mp3"
 hu "...growing!"
 mc "Damn!"
 scene hulkgym33a:
@@ -1122,7 +1129,7 @@ hu "Alright, but you might not appreciate the DIFFERENCE between us two, I'm war
 scene hulkgym34 with dissolve
 mc "* Damn, she's right, she's twice as big as I am... I feel like a weakling next to her... *"
 scene hulkgym35 with dissolve
-play sound "sounds/mangrunt01.mp3"
+play sound "images/sounds/mangrunt01.mp3"
 mc "Okay, you're asking for it, MAXIMUM MUSCLE FLEX!!!"
 hu "Not bad, [name], but you still have a long way to go to reach MY size."
 scene hulkgym36 with dissolve
@@ -1138,23 +1145,23 @@ mc "I..."
 scene hulkgym38:
     zoom 0.5
 with dissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 mc "Yes, I just NEED to kiss those MASSIVE muscles!"
 scene hulkgym38:
     subpixel True
     zoom 0.5
     ease 8.0 zoom 1.0 xpos -0.4 ypos -0.4 
 with fastdissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 $ renpy.pause(4.0, hard='True') 
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 hu "Go ahead... And LICK them too."
 scene hulkgym39 with dissolve
 hu "Keep going, there's some MUSCLE SWEAT that needs to be LICKED UP!"
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 scene hulkgym40 with dissolve
 hu "You like doing this don't you? Even though you're my harem Master..."
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 mc "I... err..."
 scene hulkgym41 with dissolve
 hu "It looks like worshipping my muscles is making you horny, [name]..."

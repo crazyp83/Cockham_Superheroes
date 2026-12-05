@@ -1,6 +1,6 @@
 label IvyGallery:
 stop channel3
-play channel3 "v03/ivymusic.mp3"
+play channel3 "images/v03/ivymusic.mp3"
 scene ivybackground
 show ivymaingallery at gallerypos01 with moveinleft
 call screen galleryivy()
@@ -22,93 +22,75 @@ screen galleryivy():
             xysize(300, 60)
             action [Hide ("galleryivy"), Jump ("IvyGalleryAnim")]
     
-    if renpy.seen_image("robinson01"):
+    if renpy.seen_image("robinson01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/poisongallery01.png" xpos 400 ypos 100
             hover "gallery/poisongallery01.png"
             action Jump ("IvyGallery01")
     text "{font=Gui/Heroes Legend.ttf}Poison Ivy Combat{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext01
-    if renpy.seen_image("robinson01") == False:
+    if renpy.seen_image("robinson01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 400 ypos 100
             hover "gallery/gallerylocked.png"
             action Jump ("IvyGallery")
 
-    if renpy.seen_image("ivyhumcum01"):
+    if renpy.seen_image("ivyhumcum01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/poisongallery02.png" xpos 750 ypos 100
             hover "gallery/poisongallery02.png"
             action Jump ("IvyGallery02")
     text "{font=Gui/Heroes Legend.ttf}Femdom Tease{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext02
-    if renpy.seen_image("ivyhumcum01") == False:
+    if renpy.seen_image("ivyhumcum01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 750 ypos 100
             hover "gallery/gallerylocked.png"
             action Jump ("IvyGallery")
 
-    if renpy.seen_image("ivyprefuck01"):
+    if renpy.seen_image("ivyprefuck01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/poisongallery03.png" xpos 1100 ypos 100
             hover "gallery/poisongallery03.png"
             action Jump ("IvyGallery03")
     text "{font=Gui/Heroes Legend.ttf}Maledom Sex{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext03
-    if renpy.seen_image("ivyprefuck01") == False:
+    if renpy.seen_image("ivyprefuck01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 1100 ypos 100
             hover "gallery/gallerylocked.png"
             action Jump ("IvyGallery")
 
-    if renpy.seen_image("ivyprefuckharem06"):
+    if renpy.seen_image("ivyprefuckharem06") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/poisongallery04.png" xpos 1450 ypos 100
             hover "gallery/poisongallery04.png"
             action Jump ("IvyGallery04")
     text "{font=Gui/Heroes Legend.ttf}Harem Doggy{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext04
-    if renpy.seen_image("ivyprefuckharem06") == False:
+    if renpy.seen_image("ivyprefuckharem06") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 1450 ypos 100
             hover "gallery/gallerylockedhint.png"
             action Jump ("PoisonGallery04hint")
 
-    if renpy.seen_image("ivypretitfuckharem01"):
+    if renpy.seen_image("ivypretitfuckharem01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/poisongallery05.png" xpos 400 ypos 380
             hover "gallery/poisongallery05.png"
             action Jump ("IvyGallery05")
     text "{font=Gui/Heroes Legend.ttf}Harem Titfuck{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext05
-    if renpy.seen_image("ivypretitfuckharem01") == False:
+    if renpy.seen_image("ivypretitfuckharem01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 400 ypos 380
             hover "gallery/gallerylockedhint.png"
             action Jump ("PoisonGallery05hint")
-
-label PoisonGallery04hint:
-show ivymaingallery at gallerypos01
-show poisongallery04 at posgalleryhintpic
-show poisongalleryhint04 at posgalleryhint
-pause
-hide poisongalleryhint04
-hide poisongallery04
-call screen galleryivy()
-
-label PoisonGallery05hint:
-show ivymaingallery at gallerypos01
-show poisongallery05 at posgalleryhintpic
-show poisongalleryhint04 at posgalleryhint
-pause
-hide poisongalleryhint04
-hide poisongallery05
-call screen galleryivy()
 
 label IvyGalleryAnim:
 call screen screenanimivy()
@@ -158,7 +140,7 @@ label IvyGallery01:
 stop channel3
 stop sound
 scene robinson01
-play music "v03/parkambience.mp3"
+play music "images/v03/parkambience.mp3"
 mc "So, let's look for some sex crime. * Damn, look at that hot chick jogging our way... *"
 sg "Fine. What about this derelict greenhouse over there? It looks out of place..."
 scene robinson02 with dissolve
@@ -181,7 +163,7 @@ sg "Umpf! I don't feel like I'm getting any proper training from YOU!"
 mc "I'll show you! We'll go there and we'll fight some SEX CRIME together!"
 
 scene ivycompound01 with fade
-play music "v03/ivymusic.mp3"
+play music "images/v03/ivymusic.mp3"
 show ivy01 with moveinleft
 show ivy01:
     breathe
@@ -204,7 +186,7 @@ with dissolve
 pi "How dare you call the only plant paradise left in this filthy town a dump!"
 sg "It is a DUMP! And I bet you're a Super-Villainess!"
 window hide
-play sound "v03/rumble.mp3"
+play sound "images/v03/rumble.mp3"
 hide ivy05
 show ivy06
 with dissolve
@@ -219,26 +201,26 @@ sg "I KNEW it! Supergirl will show her the might of the Cockham League of Justic
 hide ivy08
 show ivy09
 with dissolve
-play sound "sounds/whoosh.mp3"
+play sound "images/sounds/whoosh.mp3"
 sg "Take that, MUTANT FREAK!"
 mc "Hang on there for a moment, Sup..."
-play sound "v03/rumble.mp3"
+play sound "images/v03/rumble.mp3"
 scene ivy10 with dissolve
 pi "My venomous snapping friends will take care of you, Supergirl!"
 mc "[hero] to the rescue!"
 scene ivy11 with dissolve
-play sound "sounds/bonecrack.mp3"
+play sound "images/sounds/bonecrack.mp3"
 sg "AAAh, it bit me! Right on my sensitive nipple too!"
 scene ivy12 with dissolve
 mc "Stop biting Supergirl, Poison Ivy!"
 pi "You desecrated my paradise with your presence, now you must DIE!"
 scene ivy13 with dissolve
-play sound "sounds/bonecrack.mp3"
+play sound "images/sounds/bonecrack.mp3"
 mc "I'm gonna rip those creatures off your back! And get them off my back too..."
 pi "Noooo, my Preciouses, my Preciouses!"
 mc "I think I'll add of your carnivorous vines to my inventory, thank you very much!"
 scene ivy14 with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 pi "I will avenge you, my Preciouses!"
 mc "Ouch, not thank you very much for that!"
 scene ivy15 with dissolve
@@ -252,17 +234,17 @@ scene ivy17 with dissolve
 sg "What... what are you doing?"
 mc "There is no time to waste, I must suck the poison out or you'll probably die!"
 scene ivy18 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 sg "But... You're sucking right on my poor little nipple..."
 scene ivy19 with dissolve
-play sound "v03/spit.mp3"
+play sound "images/v03/spit.mp3"
 mc "And now I spit it out..."
 sg "Eew..."
 scene ivy18 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 sg "Again? But..."
 scene ivy19 with dissolve
-play sound "v03/spit.mp3"
+play sound "images/v03/spit.mp3"
 mc "I need to suck it ALL out."
 scene ivy20 with dissolve
 sg "I feel... much better. Thank you so much, [name]... You saved my life. Probably."
@@ -275,10 +257,10 @@ jump IvyGallery
 label IvyGallery02:
 stop channel3
 stop music
-play music "v03/fightmusic.mp3"
+play music "images/v03/fightmusic.mp3"
 scene ivyfight01a with dissolve
 mc "I'm ready, Poison Ivy! And I'll defeat you, just like last time!"
-play sound "sounds/fight.mp3"
+play sound "images/sounds/fight.mp3"
 window hide
 show fightsign:
     xpos 0.42
@@ -287,10 +269,10 @@ $ renpy.pause(1, hard=True)
 scene ivyfight02a with dissolve
 mc "* She's coming on fast, I need to use my SUPERPOWERS QUICK! *"
 scene ivyfight03a with dissolve
-play sound "sounds/whoosh.mp3"
+play sound "images/sounds/whoosh.mp3"
 mc "* Damn, she's SUPER-FAST! *"
 scene ivyfight04a with dissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 if mcagility == 1:
     mc "* And I'm not FAST ENOUGH! *"
 if mcagility >= 2:
@@ -300,19 +282,19 @@ stop music
 pi "Pff, that was too easy. Your cock might be massive, but it's USELESS against me!"
 mc "Err, how about we make it best of three?"
 scene ivyfight06a with dissolve
-play sound "sounds/bonecrack.mp3"
+play sound "images/sounds/bonecrack.mp3"
 pi "Feed on his MEAT, my carnivorous familiars!"
 mc "AAAAH, not my sensitive cock!"
 scene ivyfight07a with dissolve
 pi "And now for your final gasp of air... Enjoy the view!"
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Uuuuh..."
 scene ivyfight08a with dissolve
-play sound "v03/rumble.mp3"
+play sound "images/v03/rumble.mp3"
 pi "Mmmh, now that he's passed out, let's have some FUN with his MASSIVE DONG! You can leave, my familiars..."
-play music "sounds/sexy07.mp3"
+play music "images/sounds/sexy07.mp3"
 scene ivyfight09a with dissolve
-pi "Let's have a peak, he clearly won't mind, HA HA HA!"
+pi "Let's have a peek, he clearly won't mind, HA HA HA!"
 scene ivyfight08 with dissolve
 pi "Even soft, it's really BIG. And to think he's only [age]... Let's get some STEEL in it!"
 scene ivyfight09 with dissolve
@@ -336,7 +318,7 @@ show ivytwerkslowvideo behind ivytwerkfastvideo
 show ivytwerkslowvideo behind ivytwerkbackground
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/boymoan04.mp3"
+play channel1 "images/sounds/boymoan04.mp3"
 hide ivytwerkbackground
 hide ivytwerkfrontslowvideo
 hide ivytwerkfastvideo
@@ -376,7 +358,7 @@ show ivytwerkfrontslowvideo behind ivytwerkslowvideo
 show ivytwerkfrontslowvideo behind ivytwerkfrontfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/boymoan04.mp3"
+play channel1 "images/sounds/boymoan04.mp3"
 hide ivytwerkslowvideo
 hide ivytwerkfrontfastvideo
 if ivytwerkslowx == False:
@@ -415,7 +397,7 @@ show ivytwerkfastvideo behind ivytwerkfrontfastvideo
 show ivytwerkfastvideo behind ivytwerkbackground
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/boymoan02.mp3"
+play channel1 "images/sounds/boymoan02.mp3"
 hide ivytwerkbackground
 hide ivytwerkslowvideo
 hide ivytwerkfrontfastvideo
@@ -463,7 +445,7 @@ show ivytwerkfrontfastvideo behind ivytwerkfrontslowvideo
 show ivytwerkfrontfastvideo behind ivytwerkfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/boymoan02.mp3"
+play channel1 "images/sounds/boymoan02.mp3"
 hide ivytwerkfrontslowvideo
 hide ivytwerkfastvideo
 if ivytwerkfastx == False:
@@ -520,7 +502,7 @@ show ivyhumslowvideo behind ivyhumsideslowvideo
 show ivyhumslowvideo behind ivyhumfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/boymoan04.mp3"
+play channel1 "images/sounds/boymoan04.mp3"
 hide ivyhumsideslowvideo
 hide ivyhumfastvideo
 if ivyhumslowx == False:
@@ -557,7 +539,7 @@ show ivyhumsideslowvideo behind ivyhumslowvideo
 show ivyhumsideslowvideo behind ivyhumsidefastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/boymoan04.mp3"
+play channel1 "images/sounds/boymoan04.mp3"
 hide ivyhumslowvideo
 hide ivyhumsidefastvideo
 if ivyhumslow == False:
@@ -595,7 +577,7 @@ show ivyhumfastvideo behind ivyhumslowvideo
 show ivyhumfastvideo behind ivyhumsidefastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/boymoan02.mp3"
+play channel1 "images/sounds/boymoan02.mp3"
 hide ivyhumslowvideo
 hide ivyhumsidefastvideo
 if ivyhumfastx == False:
@@ -640,7 +622,7 @@ show ivyhumsidefastvideo behind ivyhumsideslowvideo
 show ivyhumsidefastvideo behind ivyhumfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/boymoan02.mp3"
+play channel1 "images/sounds/boymoan02.mp3"
 hide ivyhumsideslowvideo
 hide ivyhumfastvideo
 if ivyhumfastx == False:
@@ -679,10 +661,10 @@ hide faster
 hide slower
 hide sceneicon
 hide sideicon
-pi "Mmmh, yeah, I can feel your spermtub BEGGGING for release!"
+pi "Mmmh, yeah, I can feel your spermtub BEGGING for release!"
 scene ivyhumcum01 with dissolve
 stop channel1
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 pi "There you go, spurting while you're unconscious, that's just so NASTY!"
 scene ivyhumcum02 with dissolve
 pi "Oooh! And now, you're REALLY disgorging THICK jets of cum, aren't you?"
@@ -699,14 +681,14 @@ with hpunch
 mc "Ggggg..."
 scene ivyhumcum04 with dissolve
 stop channel1
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 pi "Oh look, you're waking up, just while you're PUMPING YOUR SEED ALL OVER YOUR FACE, HA HA HA!"
 window hide
 with fastflash
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 mc "What the...?"
 scene ivyhumcum05 with dissolve
-play sound "sounds/splat.ogg"
+play sound "images/sounds/splat.ogg"
 pi "I should really add my own juices to your face to MARK MY TERRITORY!"
 mc "Yuck!"
 scene ivyhumcum06 with dissolve
@@ -716,14 +698,14 @@ mc "Tha... Thanks for not killing me I guess."
 stop channel2
 stop channel1
 jump IvyGallery
-
+    
 label IvyGallery03:
 stop channel3
 stop music
 scene ivyfight15 with dissolve
 mc "Perhaps, but not today. In the meantime..."
 scene ivyprefuck01 with dissolve
-play music "sounds/sexy14.mp3"
+play music "images/sounds/sexy14.mp3"
 mc "...you've lost the fight, and I have vanquished you Poison Ivy! So now, you'll do as you're told!"
 pi "N...NO! NEVER!"
 scene ivyprefuck02 with dissolve
@@ -737,12 +719,12 @@ if age >= 20:
     mc "Now, these nice huge titties are just about the right size for my SUPERHERO MEGA-DONG!"
 if age >= 18 and age <= 19:
     mc "Now, these nice huge titties are just about the right size for my SUPERHERO TEENAGE MEGA-DONG!"
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 pi "My milkbags are too sensitive for a rough titfuck, they are the nourishing fertilizer for my plants!"
 mc "Not anymore, they're just huge mounds of titflesh for my horny love muscle!"
 $ ivytitslowx = False
 
-play channel2 "sounds/wetmassage.mp3"
+play channel2 "images/sounds/wetmassage.mp3"
 label IvyTitSlowx:
 window hide
 $ ivytitfastx = False
@@ -755,7 +737,7 @@ show ivytitslowvideo behind ivytitfrontslowvideo
 show ivytitslowvideo behind ivytitfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/boymoan04.mp3"
+play channel1 "images/sounds/boymoan04.mp3"
 hide ivytitfrontslowvideo
 hide ivytitfastvideo
 if ivytitslowx == False:
@@ -792,7 +774,7 @@ show ivytitfrontslowvideo behind ivytitslowvideo
 show ivytitfrontslowvideo behind ivytitfrontfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/boymoan04.mp3"
+play channel1 "images/sounds/boymoan04.mp3"
 hide ivytitslowvideo
 hide ivytitfrontfastvideo
 if ivytitslowx == False:
@@ -833,7 +815,7 @@ show ivytitfastvideo behind ivytitslowvideo
 show ivytitfastvideo behind ivytitfrontfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/boymoan02.mp3"
+play channel1 "images/sounds/boymoan02.mp3"
 hide ivytitslowvideo
 hide ivytitfrontfastvideo
 pause
@@ -878,7 +860,7 @@ show ivytitfrontfastvideo behind ivytitfrontslowvideo
 show ivytitfrontfastvideo behind ivytitfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/boymoan02.mp3"
+play channel1 "images/sounds/boymoan02.mp3"
 hide ivytitfrontslowvideo
 hide ivytitfastvideo
 pause
@@ -918,14 +900,14 @@ pi "Just spew your vile load already and be gone!"
 scene ivytitcum01 with dissolve
 stop channel2
 stop channel1
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 mc "I'll come but... RHAAA!"
 window hide
 with hpunch
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 mc "I doubt I'll be gone after this, AAAH!"
 scene ivytitcum02 with dissolve
-play channel1 "v031/boyorgasm02.mp3"
+play channel1 "images/v031/boyorgasm02.mp3"
 mc "I've got a HUGE SUPPLY of young spunk for you, Poison Ivy, YEAH!"
 window hide
 with fastflash
@@ -942,7 +924,7 @@ with fastflash
 pi "You're not done yet?"
 scene ivytitcum05 with dissolve
 stop channel1
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Phew, I am now. For THIS LOAD."
 pi "Wh... What? You can't be serious?"
 scene ivytitcum06 with dissolve
@@ -957,7 +939,7 @@ mc "So get ready for some SERIOUS POUNDING!"
 scene ivytitcum08 with dissolve
 pi "I won't tell you, even if you..."
 scene ivytitcum09 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 pi "...AAAH!"
 mc "You were saying? It's rude to talk with your pussy full..."
 pi "I'll resist, my vaginal muscles will REJECT your pile-driving non-vegan meat!"
@@ -978,7 +960,7 @@ show ivyfucksoftvideo behind ivyfucksoftsidevideo
 show ivyfucksoftvideo behind ivyfuckbackground
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex03.mp3"
+play channel1 "images/sounds/womansex03.mp3"
 hide ivyfuckbackground
 hide ivyfuckhardslowvideo
 hide ivyfucksoftsidevideo
@@ -1018,7 +1000,7 @@ show ivyfucksoftsidevideo behind ivyfucksoftvideo
 show ivyfucksoftsidevideo behind ivyfuckhardsideslowvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex03.mp3"
+play channel1 "images/sounds/womansex03.mp3"
 hide ivyfucksoftvideo
 hide ivyfuckhardsideslowvideo
 pi "You won't get what you want from... * puff * me, I'm immune to... AAAAH, pain!"
@@ -1059,7 +1041,7 @@ show ivyfuckhardslowvideo behind ivyfuckhardsideslowvideo
 show ivyfuckhardslowvideo behind ivyfuckbackground
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 hide ivyfuckbackground
 hide ivyfuckhardfastvideo
 hide ivyfucksoftvideo
@@ -1107,7 +1089,7 @@ show ivyfuckhardfastvideo behind ivyfuckhardsidefastvideo
 show ivyfuckhardfastvideo behind ivyfuckbackground
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 hide ivyfuckbackground
 hide ivyfuckhardslowvideo
 hide ivyfuckhardsidefastvideo
@@ -1157,7 +1139,7 @@ show ivyfuckhardsideslowvideo behind ivyfucksoftsidevideo
 show ivyfuckhardsideslowvideo behind ivyfuckhardsidefastvideo
 $ renpy.pause(.1, hard='True')
 stop channel1
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 hide ivyfuckhardslowvideo
 hide ivyfucksoftsidevideo
 hide ivyfuckhardsidefastvideo
@@ -1205,7 +1187,7 @@ show ivyfuckhardsidefastvideo behind ivyfuckhardsideslowvideo
 show ivyfuckhardsidefastvideo behind ivyfuckhardslowvideo
 $ renpy.pause(.1, hard='True')
 stop channel1
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 hide ivyfuckhardsideslowvideo
 hide ivyfuckhardfastvideo
 window hide
@@ -1249,8 +1231,8 @@ stop channel1
 scene ivyfuckbackground
 show ivyfuckcum01
 with dissolve
-play channel1 "sounds/boyorgasm01.mp3"
-play channel2 "sounds/splooge02.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
+play channel2 "images/sounds/splooge02.mp3"
 mc "Then I will flood your insides with my ALPHA-SPUNK!"
 window hide
 with hpunch
@@ -1262,7 +1244,7 @@ mc "Pull out? Why would I do that when I'm emptying my balls directly into your 
 window hide
 with fastflash
 stop channel1
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 pi "I'll give you the antidote I swear! Just don't make me pregnant!"
 scene ivyfuckcum03 with dissolve
 mc "AAAH! still pumping! Tell me NOW where it is cos I'm NUTTING BIG TIME!"
@@ -1277,21 +1259,21 @@ menu:
 
 label IvyCumOutx:
 stop channel2
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 scene ivyfuckcum04a with dissolve
 mc "Still gonna PLASTER your body in my cream though, FU-UUU-UCCCK!"
 window hide
 with hpunch
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 pi "You filthy boy, I don't want your vile scum on me!"
 scene ivyfuckcum04b with dissolve
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 mc "You're in luck, I'm cumming so forcefully, it's sailing over your head, AAAH!"
 window hide
 with fastflash
 pi "It's not true, I can feel heavy blasts on my back, LIAR!"
 scene ivyfuckcum04c with dissolve
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 mc "Here's the last of it anyway, phew!"
 window hide
 with fastflash
@@ -1302,20 +1284,20 @@ mc "Yeah, well, I don't spurt pollen, sorry... Now where's that godamn primer an
 jump IvyGallery
 
 label IvyCumMorex:
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 scene ivyfuckcum03b with dissolve
 mc "I lied bitch, take that! RHAAA!"
 window hide
 with fastflash
 pi "NOOOO, you're BLASTING insde me!"
 scene ivyfuckcum03c with dissolve
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 mc "I've got some more for you, whether you like or not, RHAAA!"
 window hide
 with hpunch
 pi "ASSHOLE! * sob*"
 scene ivyfuckcum03b with dissolve
-play channel1 "v031/boyorgasm02.mp3"
+play channel1 "images/v031/boyorgasm02.mp3"
 mc "And even MORE to come! I'm seeding you, you should like that being a plant person and all that, no?"
 scene ivyfuckcum03c with dissolve
 $ renpy.pause(.5, hard='True')
@@ -1339,7 +1321,7 @@ jump IvyGallery
 label IvyGallery04:
 stop channel3
 stop music
-play music "sounds/sexy07.mp3"
+play music "images/sounds/sexy07.mp3"
 scene ivyprefuckharem01
 mc "So get into the doggy position, I'm HARD and I don't have all day!"
 pi "I'm kind of busy, I need to feed my pl..."
@@ -1351,36 +1333,23 @@ mc "First, I'll take these panties off, they won't be necessary..."
 pi "Just hurry, I'm getting HORNY too! And I need to feed my plants."
 scene ivyprefuckharem04 with dissolve
 mc "Mmh, yeah, I can see that my little harem slave. You're VERY wet down there. You're really looking forward to getting teared apart by my humongous 18-incher, aren't you?"
-if evilness >= 13:
-    pi "I... You're just so EVIL!"
-if evilness <= 12:
-    pi "Y...YES, I know it will feel so GOOD!"
+pi "I... You're just so EVIL!"
 scene ivyprefuckharem05 with fastdissolve
-play sound "sounds/slap.mp3"
-if evilness >= 13:
-    mc "Sure, but you're a super-villainess so you like that, right?"
-if evilness <= 12:
-    mc "That's right, I'll do you HARD and GOOD!"
+play sound "images/sounds/slap.mp3"
+mc "Sure, but you're a super-villainess so you like that, right?"
 scene ivyprefuckharem04 with dissolve
-if evilness >= 13:
-    pi "No I don't! I like to be evil on my OWN!"
-if evilness <= 12:
-    pi "I'm so evil, I deserve it, I deserve to be put into my place by my GOOD harem Master!"
+pi "No I don't! I like to be evil on my OWN!"
 scene ivyprefuckharem05 with fastdissolve
-play sound "sounds/slap.mp3"
-if evilness >= 13:
-    mc "You sure? Your wet fuckhole says otherwise. Now take your boots off, I like to fuck \"au naturel\"."
-if evilness <= 12:
-    pi "That's right, and I can tell that your wet fuckhole is really looking forward to it! Now take your boots off, I like to fuck \"au naturel\"."
+play sound "images/sounds/slap.mp3"
+mc "You sure? Your wet fuckhole says otherwise. Now take your boots off, I like to fuck \"au naturel\"."
 scene ivyprefuckharem06 with fastdissolve
 if age >= 20:
     pi "Like this? I'm ready for your monster dong, Master! Drill my naughty super-villain hole with it, I beg you!"
 if age >= 18 and age <= 19:
     pi "Like this? I'm ready for your teenage monster dong, Master! Drill my naughty super-villain hole with it, I beg you!"
 mc "That's what I thought... You're horny for my massive weapon and you're going to get it. HARD and DEEP!"
-
 $ ivyharemfuckfirstx = False
-play channel1 "sounds/womansex04.mp3"
+play channel1 "images/sounds/womansex04.mp3"
 label IvyHaremFuckSlowx:
 $ ivyharemfuckfastx = False
 window hide
@@ -1439,7 +1408,7 @@ hide pov
 with dissolve
 if ivyharemfuckfastx == False:
     $ ivyharemfuckfastx = True    
-    mc "Now I'm really giving to you, cos you're my HAREM BITCH!"
+    mc "Now I'm really giving it to you, cos you're my HAREM BITCH!"
     pi "Oh Master, you're so BRUTAL! But I LOVE IT!"
 window hide
 show cum:
@@ -1520,7 +1489,7 @@ hide slower
 hide pov
 if ivyharemfuckfastx == False:
     $ ivyharemfuckfastx = True    
-    mc "Now I'm really giving to you, cos you're my HAREM BITCH!"
+    mc "Now I'm really giving it to you, cos you're my HAREM BITCH!"
     pi "Oh Master, you're so BRUTAL! But I LOVE IT!"
 window hide
 show cum:
@@ -1558,12 +1527,12 @@ mc "You did good, Poison Ivy, you're about to make my [age]yo ALPHA-DONG CUM BIG
 pi "* Puff * Well, get on with it then!"
 scene ivyfuckharemcum01 with dissolve
 stop channel1
-play channel1 "sounds/boyorgasm01.mp3"
-play channel2 "sounds/splooge02.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
+play channel2 "images/sounds/splooge02.mp3"
 mc "First, I will flood your insides with my ALPHA-SPUNK! RHAAA!"
 window hide
 with hpunch
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 pi "Noooo! I can't get pregnant, I need to take care of my plants!"
 scene ivyfuckharemcum02 with dissolve
 mc "Too late, here comes my baby-making ball-batter, AAAHH!"
@@ -1575,7 +1544,7 @@ stop channel2
 mc "Fine, but still gonna PLASTER your body in my cream though, FU-UUU-UCCCK!"
 window hide
 with hpunch
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 pi "You filthy boy, I can feel your vile scum on me!"
 scene ivyfuckharemcum04 with dissolve
 mc "I'm your HAREM MASTER, so take these heavy shots to remind you, OOOOH!"
@@ -1589,7 +1558,7 @@ with fastflash
 pi "My Master's cum is so... disgusting. But so enthralling at the same time."
 scene ivyfuckharemcum06 with dissolve
 stop channel1
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 mc "You got that right. And I'll be back to give you MORE. And remind you that you belong to MY Harem now!"
 pi "Y.. Yes Master..."
 stop music
@@ -1598,7 +1567,7 @@ jump IvyGallery
 label IvyGallery05:
 stop channel3
 stop music
-play music "sounds/sexy07.mp3"
+play music "images/sounds/sexy07.mp3"
 scene ivyprefuckharem01
 mc "I want a nice titfuck between your soft pillows until I blow my nut, you hear me?"
 pi "I'm kind of busy, I need to feed my pl..."
@@ -1610,36 +1579,27 @@ mc "First, I'll take these panties off, they won't be necessary..."
 pi "Just hurry, I'm getting HORNY too! And I need to feed my plants."
 scene ivyprefuckharem04 with dissolve
 mc "Mmh, yeah, I can see that my little harem slave. You're VERY wet down there. You're really looking forward to getting teared apart by my humongous 18-incher, aren't you?"
-if evilness >= 13:
-    pi "I... You're just so EVIL!"
-if evilness <= 12:
-    pi "Y...YES, I know it will feel so GOOD!"
+pi "I... You're just so EVIL!"
 scene ivyprefuckharem05 with fastdissolve
-play sound "sounds/slap.mp3"
-if evilness >= 13:
-    mc "Sure, but you're a super-villainess so you like that, right?"
-if evilness <= 12:
-    mc "That's right, I'll do you HARD and GOOD!"
+play sound "images/sounds/slap.mp3"
+mc "Sure, but you're a super-villainess so you like that, right?"
 scene ivyprefuckharem04 with dissolve
-if evilness >= 13:
-    pi "No I don't! I like to be evil on my OWN!"
-if evilness <= 12:
-    pi "I'm so evil, I deserve it, I deserve to be put into my place by my GOOD harem Master!"
+pi "No I don't! I like to be evil on my OWN!"
 scene ivyprefuckharem05 with fastdissolve
-play sound "sounds/slap.mp3"
-if evilness >= 13:
-    mc "You sure? Your wet fuckhole says otherwise. Now take your boots off, I like to fuck \"au naturel\"."
-if evilness <= 12:
-    pi "That's right, and I can tell that your wet fuckhole is really looking forward to it! Now take your boots off, I like to fuck \"au naturel\"."
-scene ivyprefuckharem06 with fastdissolve
+play sound "images/sounds/slap.mp3"
+mc "You sure? Your wet fuckhole says otherwise. Now take your boots off, I like to titfuck \"au naturel\"."
+scene ivypretitfuckharem01 with fastdissolve
+mc "Now that's better."
+pi "Are you going to lick my pussy first, Master?"
+mc "Na. This harem thing is about YOU servicing ME. Not the other way around. So lie on your back!"
+scene ivypretitfuckharem02 with fastdissolve
 if age >= 20:
-    pi "Like this? I'm ready for your monster dong, Master! Drill my naughty super-villain hole with it, I beg you!"
+    pi "I'm ready for your monster dong, Master! Pound your battering ram between my reasonably-sized pillows, I beg you!"
 if age >= 18 and age <= 19:
-    pi "Like this? I'm ready for your teenage monster dong, Master! Drill my naughty super-villain hole with it, I beg you!"
-mc "That's what I thought... You're horny for my massive weapon and you're going to get it. HARD and DEEP!"
-
+    pi "I'm ready for your teenage monster dong, Master! Pound your battering ram between my reasonably-sized pillows, I beg you!"
+mc "That's what I thought... You just can't wait to get my massive weapon between your breasts. So get ready for my 18 inches of rock-hard love muscle!"
 $ ivyharemtitfuckslowx = False
-play channel2 "sounds/wetmassage.mp3"
+play channel2 "images/sounds/wetmassage.mp3"
 label IvyHaremTitfuckSlowx:
 $ ivyharemtitfuckfastx = False
 window hide
@@ -1647,7 +1607,7 @@ show ivyharemtitfuckslowvideo behind ivyharemtitfuckfastvideo
 show ivyharemtitfuckslowvideo behind ivyharemtitfuckfrontslowvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/boymoan04.mp3"
+play channel1 "images/sounds/boymoan04.mp3"
 hide ivyharemtitfuckfastvideo
 hide ivyharemtitfuckfrontslowvideo
 hide cum
@@ -1662,7 +1622,7 @@ if ivyharemtitfuckslowx == False:
         pi "Do you like my tits Master? Do they wrap nicely around your giant ALPHA-DICK?"
     if age >= 18 and age <= 19:
         pi "Do you like my tits Master? Do they wrap nicely around your giant TEEN ALPHA-DICK?"
-    mc "Even though your tits are not as MASSIVE than that first time, there's still plenty of boobflesh to rub against my hard pole!"
+    mc "Even though your tits are not as MASSIVE as that first time, there's still plenty of boobflesh to rub against my hard pole!"
 show cum:
     xpos 1750 ypos 1020    
 show faster:
@@ -1695,7 +1655,7 @@ show ivyharemtitfuckfastvideo behind ivyharemtitfuckslowvideo
 show ivyharemtitfuckfastvideo behind ivyharemtitfuckfrontfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/boymoan02.mp3"
+play channel1 "images/sounds/boymoan02.mp3"
 hide ivyharemtitfuckfrontfastvideo
 hide ivyharemtitfuckslowvideo
 hide cum
@@ -1740,7 +1700,7 @@ show ivyharemtitfuckfrontslowvideo behind ivyharemtitfuckslowvideo
 show ivyharemtitfuckfrontslowvideo behind ivyharemtitfuckfrontfastvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/boymoan04.mp3"
+play channel1 "images/sounds/boymoan04.mp3"
 hide ivyharemtitfuckfrontfastvideo
 hide ivyharemtitfuckslowvideo
 hide cum
@@ -1788,7 +1748,7 @@ show ivyharemtitfuckfrontfastvideo behind ivyharemtitfuckfastvideo
 show ivyharemtitfuckfrontfastvideo behind ivyharemtitfuckfrontslowvideo
 $ renpy.pause(1.0, hard='True')
 stop channel1
-play channel1 "sounds/boymoan02.mp3"
+play channel1 "images/sounds/boymoan02.mp3"
 hide ivyharemtitfuckfastvideo
 hide ivyharemtitfuckfrontslowvideo
 hide cum
@@ -1836,14 +1796,14 @@ pi "Spew that load already and be gone!"
 scene ivytitfuckharemcum01 with dissolve
 stop channel2
 stop channel1
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 mc "...anytime... RHAAA!"
 window hide
 with hpunch
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 pi "You're EXPLODING like a cum firehose!"
 scene ivytitfuckharemcum02 with dissolve
-play channel1 "v031/boyorgasm02.mp3"
+play channel1 "images/v031/boyorgasm02.mp3"
 mc "I've got a HUGE SUPPLY of young spunk for you, Poison Ivy, YEAH!"
 window hide
 with fastflash
@@ -1860,7 +1820,7 @@ with fastflash
 pi "Your huge cumstreaks are so... scalding hot!"
 scene ivytitfuckharemcum05 with dissolve
 stop channel1
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 pi "My Master's cum is so... disgusting. But so enthralling and tasty at the same time."
 scene ivytitfuckharemcum06:
     subpixel True

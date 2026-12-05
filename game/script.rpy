@@ -90,16 +90,6 @@ init:
     define ultrafastdissolve = Dissolve(0.1)
     define flash  = Fade(.25, 0.0, .5, color="#fff")
     define fastflash  = Fade(.2, 0.0, .3, color="#fff")
-    style say_dialogue2:
-        size 40
-        font "gui/Boogaloo-Regular.ttf"
-        xpos 300
-        ypos 40
-        xmaximum 1500
-        bold False
-        color "#e2edff"
-        justify True
-        line_spacing 2
 
     style say_dialogue1:
         size 40
@@ -109,6 +99,31 @@ init:
         xmaximum 1500
         bold False
         color "#feedff"
+        outlines [(1, "#000000", 0, 0), (2, "#000000", 0, 0),  (1, "#000000", 0, 0)]
+        justify True
+        line_spacing 2
+
+    style say_dialogue2:
+        size 40
+        font "gui/Boogaloo-Regular.ttf"
+        xpos 300
+        ypos 40
+        xmaximum 1500
+        bold False
+        color "#e2edff"
+        outlines [(1, "#000000", 0, 0), (2, "#000000", 0, 0),  (1, "#000000", 0, 0)]
+        justify True
+        line_spacing 2
+
+    style say_dialogue3:
+        size 40
+        font "gui/Boogaloo-Regular.ttf"
+        xpos 300
+        ypos 40
+        xmaximum 1500
+        bold False
+        color "#D3D3D3"
+        outlines [(1, "#000000", 0, 0), (2, "#000000", 0, 0),  (1, "#000000", 0, 0)]
         justify True
         line_spacing 2
 
@@ -149,10 +164,10 @@ init:
 init:
     screen screenmcdossier():
         modal True
-        add "icons/dossierbackground.png"
-        add "icons/backicon.png" at posbackicon
-        add "icons/dossierbackgroundmc.png"
-        add "icons/paperclip.png"
+        add "images/icons/dossierbackground.png"
+        add "images/icons/backicon.png" at posbackicon
+        add "images/icons/dossierbackgroundmc.png"
+        add "images/icons/paperclip.png"
         button:
             xpos 1730
             ypos 1020
@@ -191,10 +206,10 @@ init:
 
     screen screenwidowdossier():
         modal True
-        add "icons/dossierbackground.png"
-        add "icons/backicon.png" at posbackicon
-        add "icons/dossierbackgroundwidow.png"
-        add "icons/paperclip.png"
+        add "images/icons/dossierbackground.png"
+        add "images/icons/backicon.png" at posbackicon
+        add "images/icons/dossierbackgroundwidow.png"
+        add "images/icons/paperclip.png"
         button:
             xpos 1730
             ypos 1020
@@ -208,25 +223,25 @@ init:
         text "{font=Gui/Heroes Legend.ttf}      Black Widow{/font}" color "#FF0000" size 50 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHero
         text "{font=Gui/Heroes Legend.ttf}Age: 32{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosAge
         text "{font=Gui/Heroes Legend.ttf}Height: 5ft3{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHeight
-        add "icons/textcombat.png" at PowerName01
-        add "icons/supercombat.png" at Power01a
-        add "icons/supercombat.png" at Power01b
-        add "icons/supercombat.png" at Power01c
+        add "images/icons/textcombat.png" at PowerName01
+        add "images/icons/supercombat.png" at Power01a
+        add "images/icons/supercombat.png" at Power01b
+        add "images/icons/supercombat.png" at Power01c
 
-        add "icons/textagility.png" at PowerName02
-        add "icons/superagility.png" at Power02a
-        add "icons/superagility.png" at Power02b
-        add "icons/superagilitygrey.png" at Power02c
+        add "images/icons/textagility.png" at PowerName02
+        add "images/icons/superagility.png" at Power02a
+        add "images/icons/superagility.png" at Power02b
+        add "images/icons/superagilitygrey.png" at Power02c
             
         text "- Still has subconscious loyalty to Communist Russia and is vulnerable to mind control" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line11
         text "by infiltrated Red Agents in Cockham City" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line12
 
     screen screenwonderdossier():
         modal True
-        add "icons/dossierbackground.png"
-        add "icons/backicon.png" at posbackicon
-        add "icons/dossierbackgroundwonder.png"
-        add "icons/paperclip.png"
+        add "images/icons/dossierbackground.png"
+        add "images/icons/backicon.png" at posbackicon
+        add "images/icons/dossierbackgroundwonder.png"
+        add "images/icons/paperclip.png"
         button:
             xpos 1730
             ypos 1020
@@ -240,40 +255,40 @@ init:
         text "{font=Gui/Heroes Legend.ttf}      Wonder Woman{/font}" color "#FF0000" size 50 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHero
         text "{font=Gui/Heroes Legend.ttf}Age: unknown{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosAge
         text "{font=Gui/Heroes Legend.ttf}Height: 5ft5{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHeight
-        add "icons/textcombat.png" at PowerName01
-        add "icons/supercombat.png" at Power01a
-        add "icons/supercombat.png" at Power01b
-        add "icons/supercombatgrey.png" at Power01c
+        add "images/icons/textcombat.png" at PowerName01
+        add "images/icons/supercombat.png" at Power01a
+        add "images/icons/supercombat.png" at Power01b
+        add "images/icons/supercombatgrey.png" at Power01c
 
-        add "icons/textsenses.png" at PowerName02
-        add "icons/supersenses.png" at Power02a
-        add "icons/supersenses.png" at Power02b
-        add "icons/supersensesgrey.png" at Power02c
+        add "images/icons/textsenses.png" at PowerName02
+        add "images/icons/supersenses.png" at Power02a
+        add "images/icons/supersenses.png" at Power02b
+        add "images/icons/supersensesgrey.png" at Power02c
 
-        add "icons/textagility.png" at PowerName03
-        add "icons/superagility.png" at Power03a
-        add "icons/superagilitygrey.png" at Power03b
-        add "icons/superagilitygrey.png" at Power03c
+        add "images/icons/textagility.png" at PowerName03
+        add "images/icons/superagility.png" at Power03a
+        add "images/icons/superagilitygrey.png" at Power03b
+        add "images/icons/superagilitygrey.png" at Power03c
             
-        add "icons/texthealing.png" at PowerName04
-        add "icons/superhealing.png" at Power04a
-        add "icons/superhealinggrey.png" at Power04b
-        add "icons/superhealinggrey.png" at Power04c
+        add "images/icons/texthealing.png" at PowerName04
+        add "images/icons/superhealing.png" at Power04a
+        add "images/icons/superhealinggrey.png" at Power04b
+        add "images/icons/superhealinggrey.png" at Power04c
 
-        add "icons/textstrength.png" at PowerName05
-        add "icons/superstrength.png" at Power05a
-        add "icons/superstrengthgrey.png" at Power05b
-        add "icons/superstrengthgrey.png" at Power05c
+        add "images/icons/textstrength.png" at PowerName05
+        add "images/icons/superstrength.png" at Power05a
+        add "images/icons/superstrengthgrey.png" at Power05b
+        add "images/icons/superstrengthgrey.png" at Power05c
 
         text "- Becomes submissive if bound or tied up" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line11
         text "- Has no clue about the real modern world" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line12
 
     screen screencatwomandossier():
         modal True
-        add "icons/dossierbackground.png"
-        add "icons/backicon.png" at posbackicon
-        add "icons/dossierbackgroundcatwoman.png"
-        add "icons/paperclip.png"
+        add "images/icons/dossierbackground.png"
+        add "images/icons/backicon.png" at posbackicon
+        add "images/icons/dossierbackgroundcatwoman.png"
+        add "images/icons/paperclip.png"
         button:
             xpos 1730
             ypos 1020
@@ -287,29 +302,29 @@ init:
         text "{font=Gui/Heroes Legend.ttf}        Catwoman{/font}" color "#FF0000" size 50 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHero
         text "{font=Gui/Heroes Legend.ttf}Age: 30{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosAge
         text "{font=Gui/Heroes Legend.ttf}Height: 5ft8{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHeight
-        add "icons/textagility.png" at PowerName01
-        add "icons/superagility.png" at Power01a
-        add "icons/superagility.png" at Power01b
-        add "icons/superagility.png" at Power01c
+        add "images/icons/textagility.png" at PowerName01
+        add "images/icons/superagility.png" at Power01a
+        add "images/icons/superagility.png" at Power01b
+        add "images/icons/superagility.png" at Power01c
 
-        add "icons/textsenses.png" at PowerName02
-        add "icons/supersenses.png" at Power02a
-        add "icons/supersenses.png" at Power02b
-        add "icons/supersensesgrey.png" at Power02c
+        add "images/icons/textsenses.png" at PowerName02
+        add "images/icons/supersenses.png" at Power02a
+        add "images/icons/supersenses.png" at Power02b
+        add "images/icons/supersensesgrey.png" at Power02c
 
-        add "icons/textcombat.png" at PowerName03
-        add "icons/supercombat.png" at Power03a
-        add "icons/supercombatgrey.png" at Power03b
-        add "icons/supercombatgrey.png" at Power03c
+        add "images/icons/textcombat.png" at PowerName03
+        add "images/icons/supercombat.png" at Power03a
+        add "images/icons/supercombatgrey.png" at Power03b
+        add "images/icons/supercombatgrey.png" at Power03c
 
         text "- Anything that glitters distracts her immediately" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line11
 
     screen screenmilfdossier():
         modal True
-        add "icons/dossierbackground.png"
-        add "icons/backicon.png" at posbackicon
-        add "icons/dossierbackgroundmilf.png"
-        add "icons/paperclip.png"
+        add "images/icons/dossierbackground.png"
+        add "images/icons/backicon.png" at posbackicon
+        add "images/icons/dossierbackgroundmilf.png"
+        add "images/icons/paperclip.png"
         button:
             xpos 1730
             ypos 1020
@@ -323,45 +338,45 @@ init:
         text "{font=Gui/Heroes Legend.ttf}    Captain MILF{/font}" color "#FF0000" size 50 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHero
         text "{font=Gui/Heroes Legend.ttf}Age: 40{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosAge
         text "{font=Gui/Heroes Legend.ttf}Height: 5ft6{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHeight
-        add "icons/textresistance.png" at PowerName01
-        add "icons/superresistance.png" at Power01a
-        add "icons/superresistance.png" at Power01b
-        add "icons/superresistance.png" at Power01c
+        add "images/icons/textresistance.png" at PowerName01
+        add "images/icons/superresistance.png" at Power01a
+        add "images/icons/superresistance.png" at Power01b
+        add "images/icons/superresistance.png" at Power01c
 
-        add "icons/textseduction.png" at PowerName02
-        add "icons/superseduction.png" at Power02a
-        add "icons/superseduction.png" at Power02b
-        add "icons/superseduction.png" at Power02c
+        add "images/icons/textseduction.png" at PowerName02
+        add "images/icons/superseduction.png" at Power02a
+        add "images/icons/superseduction.png" at Power02b
+        add "images/icons/superseduction.png" at Power02c
 
-        add "icons/textstrength.png" at PowerName03
-        add "icons/superstrength.png" at Power03a
-        add "icons/superstrength.png" at Power03b
-        add "icons/superstrengthgrey.png" at Power03c
+        add "images/icons/textstrength.png" at PowerName03
+        add "images/icons/superstrength.png" at Power03a
+        add "images/icons/superstrength.png" at Power03b
+        add "images/icons/superstrengthgrey.png" at Power03c
 
-        add "icons/texthealing.png" at PowerName04
-        add "icons/superhealing.png" at Power04a
-        add "icons/superhealing.png" at Power04b
-        add "icons/superhealinggrey.png" at Power04c
+        add "images/icons/texthealing.png" at PowerName04
+        add "images/icons/superhealing.png" at Power04a
+        add "images/icons/superhealing.png" at Power04b
+        add "images/icons/superhealinggrey.png" at Power04c
 
-        add "icons/textcombat.png" at PowerName05
-        add "icons/supercombat.png" at Power05a
-        add "icons/supercombatgrey.png" at Power05b
-        add "icons/supercombatgrey.png" at Power05c
+        add "images/icons/textcombat.png" at PowerName05
+        add "images/icons/supercombat.png" at Power05a
+        add "images/icons/supercombatgrey.png" at Power05b
+        add "images/icons/supercombatgrey.png" at Power05c
             
-        add "icons/textagility.png" at PowerName06
-        add "icons/superagility.png" at Power06a
-        add "icons/superagilitygrey.png" at Power06b
-        add "icons/superagilitygrey.png" at Power06c
+        add "images/icons/textagility.png" at PowerName06
+        add "images/icons/superagility.png" at Power06a
+        add "images/icons/superagilitygrey.png" at Power06b
+        add "images/icons/superagilitygrey.png" at Power06c
             
         text "- Huge cocks make her weak in the knees and reduces her superpowers" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line11
         text "- Scared of heights" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line12
 
     screen screensuperdossier():
         modal True
-        add "icons/dossierbackground.png"
-        add "icons/backicon.png" at posbackicon
-        add "icons/dossierbackgroundsuper.png"
-        add "icons/paperclip.png"
+        add "images/icons/dossierbackground.png"
+        add "images/icons/backicon.png" at posbackicon
+        add "images/icons/dossierbackgroundsuper.png"
+        add "images/icons/paperclip.png"
         button:
             xpos 1730
             ypos 1020
@@ -369,51 +384,51 @@ init:
             action [renpy.hide_screen("screensuperdossier"), Show ("screenredfolder")]
         text "Superman is a powerful superhero born on planet Krypton. He landed on Earth as a boy" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line01    
         text "and was constantly made fun of at school for not having a dick." color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line02
-        text "He has a regular undercover job as a reporter at the Cockham Planet and has fallen." color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line03
+        text "He has a regular undercover job as a reporter at the Cockham Planet and has fallen" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line03
         text "in love with his co-worker Lois Pane (but he can't get to third base obviously...)." color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line04
         text "His arch-enemy is Sexy Luthor, who keeps escaping over and over again." color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line05
         text "{font=Gui/Heroes Legend.ttf}           Superman{/font}" color "#FF0000" size 50 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHero
         text "{font=Gui/Heroes Legend.ttf}Age: 33{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosAge
         text "{font=Gui/Heroes Legend.ttf}Height: 6ft0{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHeight
-        add "icons/textstrength.png" at PowerName01
-        add "icons/superstrength.png" at Power01a
-        add "icons/superstrength.png" at Power01b
-        add "icons/superstrength.png" at Power01c
+        add "images/icons/textstrength.png" at PowerName01
+        add "images/icons/superstrength.png" at Power01a
+        add "images/icons/superstrength.png" at Power01b
+        add "images/icons/superstrength.png" at Power01c
 
-        add "icons/textcombat.png" at PowerName02
-        add "icons/supercombat.png" at Power02a
-        add "icons/supercombat.png" at Power02b
-        add "icons/supercombat.png" at Power02c
+        add "images/icons/textcombat.png" at PowerName02
+        add "images/icons/supercombat.png" at Power02a
+        add "images/icons/supercombat.png" at Power02b
+        add "images/icons/supercombat.png" at Power02c
 
-        add "icons/textflight.png" at PowerName03
-        add "icons/superflight.png" at Power03a
-        add "icons/superflight.png" at Power03b
-        add "icons/superflight.png" at Power03c
+        add "images/icons/textflight.png" at PowerName03
+        add "images/icons/superflight.png" at Power03a
+        add "images/icons/superflight.png" at Power03b
+        add "images/icons/superflight.png" at Power03c
 
-        add "icons/textresistance.png" at PowerName04
-        add "icons/superresistance.png" at Power04a
-        add "icons/superresistance.png" at Power04b
-        add "icons/superresistancegrey.png" at Power04c
+        add "images/icons/textresistance.png" at PowerName04
+        add "images/icons/superresistance.png" at Power04a
+        add "images/icons/superresistance.png" at Power04b
+        add "images/icons/superresistancegrey.png" at Power04c
 
-        add "icons/textagility.png" at PowerName05
-        add "icons/superagility.png" at Power05a
-        add "icons/superagility.png" at Power05b
-        add "icons/superagilitygrey.png" at Power05c
+        add "images/icons/textagility.png" at PowerName05
+        add "images/icons/superagility.png" at Power05a
+        add "images/icons/superagility.png" at Power05b
+        add "images/icons/superagilitygrey.png" at Power05c
             
-        add "icons/textsenses.png" at PowerName06
-        add "icons/supersenses.png" at Power06a
-        add "icons/supersenses.png" at Power06b
-        add "icons/supersensesgrey.png" at Power06c
+        add "images/icons/textsenses.png" at PowerName06
+        add "images/icons/supersenses.png" at Power06a
+        add "images/icons/supersenses.png" at Power06b
+        add "images/icons/supersensesgrey.png" at Power06c
             
         text "- Proximity with Kryptonite turns Superman into a weakling" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line11
         text "- Doesn't even have a dick" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line12
 
     screen screenpowerdossier():
         modal True
-        add "icons/dossierbackground.png"
-        add "icons/backicon.png" at posbackicon
-        add "icons/dossierbackgroundpower.png"
-        add "icons/paperclip.png"
+        add "images/icons/dossierbackground.png"
+        add "images/icons/backicon.png" at posbackicon
+        add "images/icons/dossierbackgroundpower.png"
+        add "images/icons/paperclip.png"
         button:
             xpos 1730
             ypos 1020
@@ -428,39 +443,39 @@ init:
         text "{font=Gui/Heroes Legend.ttf}Age: 18{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosAge
         text "{font=Gui/Heroes Legend.ttf}Height: 5ft5{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHeight
 
-        add "icons/textflight.png" at PowerName01
-        add "icons/superflight.png" at Power01a
-        add "icons/superflight.png" at Power01b
-        add "icons/superflightgrey.png" at Power01c
+        add "images/icons/textflight.png" at PowerName01
+        add "images/icons/superflight.png" at Power01a
+        add "images/icons/superflight.png" at Power01b
+        add "images/icons/superflightgrey.png" at Power01c
 
-        add "icons/textcombat.png" at PowerName02
-        add "icons/supercombat.png" at Power02a
-        add "icons/supercombatgrey.png" at Power02b
-        add "icons/supercombatgrey.png" at Power02c
+        add "images/icons/textcombat.png" at PowerName02
+        add "images/icons/supercombat.png" at Power02a
+        add "images/icons/supercombatgrey.png" at Power02b
+        add "images/icons/supercombatgrey.png" at Power02c
 
-        add "icons/textsenses.png" at PowerName03
-        add "icons/supersenses.png" at Power03a
-        add "icons/supersensesgrey.png" at Power03b
-        add "icons/supersensesgrey.png" at Power03c
+        add "images/icons/textsenses.png" at PowerName03
+        add "images/icons/supersenses.png" at Power03a
+        add "images/icons/supersensesgrey.png" at Power03b
+        add "images/icons/supersensesgrey.png" at Power03c
 
-        add "icons/textresistance.png" at PowerName04
-        add "icons/superresistance.png" at Power04a
-        add "icons/superresistancegrey.png" at Power04b
-        add "icons/superresistancegrey.png" at Power04c
+        add "images/icons/textresistance.png" at PowerName04
+        add "images/icons/superresistance.png" at Power04a
+        add "images/icons/superresistancegrey.png" at Power04b
+        add "images/icons/superresistancegrey.png" at Power04c
             
-        add "icons/textstrength.png" at PowerName05
-        add "icons/superstrength.png" at Power05a
-        add "icons/superstrengthgrey.png" at Power05b
-        add "icons/superstrengthgrey.png" at Power05c
+        add "images/icons/textstrength.png" at PowerName05
+        add "images/icons/superstrength.png" at Power05a
+        add "images/icons/superstrengthgrey.png" at Power05b
+        add "images/icons/superstrengthgrey.png" at Power05c
 
-        text "- weakened by natural elements such as plants which she hates" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line11
+        text "- Weakened by natural elements such as plants which she hates" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line11
 
     screen screenbatmandossier():
         modal True
-        add "icons/dossierbackground.png"
-        add "icons/backicon.png" at posbackicon
-        add "icons/dossierbackgroundbatman.png"
-        add "icons/paperclip.png"
+        add "images/icons/dossierbackground.png"
+        add "images/icons/backicon.png" at posbackicon
+        add "images/icons/dossierbackgroundbatman.png"
+        add "images/icons/paperclip.png"
         button:
             xpos 1730
             ypos 1020
@@ -468,35 +483,35 @@ init:
             action [renpy.hide_screen("screenbatmandossier"), Show ("screenredfolder")]
         text "Batman is a billionaire who goes by the name of Bruce Vayne in real life." color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line01    
         text "While the Head of Vayne Enterprises, he doesn't really take care of his company and" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line02
-        text "prefers to scour the city at nights in search of criminals, most especially, the elusive." color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line03
+        text "prefers to scour the city at nights in search of criminals, most especially the elusive" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line03
         text "Joker and his acolyte, Harley Quiff, who are his arch-enemies." color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line04
         text "{font=Gui/Heroes Legend.ttf}           Batman{/font}" color "#FF0000" size 50 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHero
         text "{font=Gui/Heroes Legend.ttf}Age: 35{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosAge
         text "{font=Gui/Heroes Legend.ttf}Height: 5ft10{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHeight
-        add "icons/textflight.png" at PowerName01
-        add "icons/superflight.png" at Power01a
-        add "icons/superflightgrey.png" at Power01b
-        add "icons/superflightgrey.png" at Power01c
+        add "images/icons/textflight.png" at PowerName01
+        add "images/icons/superflight.png" at Power01a
+        add "images/icons/superflightgrey.png" at Power01b
+        add "images/icons/superflightgrey.png" at Power01c
 
-        add "icons/textcombat.png" at PowerName02
-        add "icons/supercombat.png" at Power02a
-        add "icons/supercombatgrey.png" at Power02b
-        add "icons/supercombatgrey.png" at Power02c
+        add "images/icons/textcombat.png" at PowerName02
+        add "images/icons/supercombat.png" at Power02a
+        add "images/icons/supercombatgrey.png" at Power02b
+        add "images/icons/supercombatgrey.png" at Power02c
 
-        add "icons/textagility.png" at PowerName03
-        add "icons/superagility.png" at Power03a
-        add "icons/superagilitygrey.png" at Power03b
-        add "icons/superagilitygrey.png" at Power03c
+        add "images/icons/textagility.png" at PowerName03
+        add "images/icons/superagility.png" at Power03a
+        add "images/icons/superagilitygrey.png" at Power03b
+        add "images/icons/superagilitygrey.png" at Power03c
 
         text "- His superpowers are the product of enhanced technology and not mutation, therefore," color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line11
         text "without it, he is no longer a superhero" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line12
 
     screen screenauditdossier():
         modal True
-        add "icons/dossierbackground.png"
-        add "icons/backicon.png" at posbackicon
-        add "icons/dossierbackgroundaudit.png"
-        add "icons/paperclip.png"
+        add "images/icons/dossierbackground.png"
+        add "images/icons/backicon.png" at posbackicon
+        add "images/icons/dossierbackgroundaudit.png"
+        add "images/icons/paperclip.png"
         button:
             xpos 1730
             ypos 1020
@@ -510,25 +525,25 @@ init:
         text "{font=Gui/Heroes Legend.ttf}         Audit Girl{/font}" color "#FF0000" size 50 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHero
         text "{font=Gui/Heroes Legend.ttf}Age: 18{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosAge
         text "{font=Gui/Heroes Legend.ttf}Height: 5ft2{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHeight
-        add "icons/textbrain.png" at PowerName01
-        add "icons/superbrain.png" at Power01a
-        add "icons/superbrain.png" at Power01b
-        add "icons/superbrain.png" at Power01c
+        add "images/icons/textbrain.png" at PowerName01
+        add "images/icons/superbrain.png" at Power01a
+        add "images/icons/superbrain.png" at Power01b
+        add "images/icons/superbrain.png" at Power01c
 
-        add "icons/texthealing.png" at PowerName02
-        add "icons/superhealing.png" at Power02a
-        add "icons/superhealing.png" at Power02b
-        add "icons/superhealing.png" at Power02c
+        add "images/icons/texthealing.png" at PowerName02
+        add "images/icons/superhealing.png" at Power02a
+        add "images/icons/superhealing.png" at Power02b
+        add "images/icons/superhealing.png" at Power02c
 
         text "- Doesn't have a superhero costume and therefore never goes out of the compound" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line11
         text "- Untrained for any form of combat" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line12
 
     screen screenlaradossier():
         modal True
-        add "icons/dossierbackground.png"
-        add "icons/backicon.png" at posbackicon
-        add "icons/dossierbackgroundlara.png"
-        add "icons/paperclip.png"
+        add "images/icons/dossierbackground.png"
+        add "images/icons/backicon.png" at posbackicon
+        add "images/icons/dossierbackgroundlara.png"
+        add "images/icons/paperclip.png"
         button:
             xpos 1730
             ypos 1020
@@ -542,29 +557,29 @@ init:
         text "{font=Gui/Heroes Legend.ttf}         Lara Crotch{/font}" color "#FF0000" size 50 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHero
         text "{font=Gui/Heroes Legend.ttf}Age: 28{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosAge
         text "{font=Gui/Heroes Legend.ttf}Height: 5ft10{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHeight
-        add "icons/textagility.png" at PowerName01
-        add "icons/superagility.png" at Power01a
-        add "icons/superagility.png" at Power01b
-        add "icons/superagility.png" at Power01c
+        add "images/icons/textagility.png" at PowerName01
+        add "images/icons/superagility.png" at Power01a
+        add "images/icons/superagility.png" at Power01b
+        add "images/icons/superagility.png" at Power01c
 
-        add "icons/textsenses.png" at PowerName02
-        add "icons/supersenses.png" at Power02a
-        add "icons/supersenses.png" at Power02b
-        add "icons/supersenses.png" at Power02c
+        add "images/icons/textsenses.png" at PowerName02
+        add "images/icons/supersenses.png" at Power02a
+        add "images/icons/supersenses.png" at Power02b
+        add "images/icons/supersenses.png" at Power02c
 
-        add "icons/textcombat.png" at PowerName03
-        add "icons/supercombat.png" at Power03a
-        add "icons/supercombatgrey.png" at Power03b
-        add "icons/supercombatgrey.png" at Power03c
+        add "images/icons/textcombat.png" at PowerName03
+        add "images/icons/supercombat.png" at Power03a
+        add "images/icons/supercombatgrey.png" at Power03b
+        add "images/icons/supercombatgrey.png" at Power03c
 
         text "- Often takes unnecessary risks that put her in danger" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line11
 
     screen screenhulkdossier():
         modal True
-        add "icons/dossierbackground.png"
-        add "icons/backicon.png" at posbackicon
-        add "icons/dossierbackgroundhulk.png"
-        add "icons/paperclip.png"
+        add "images/icons/dossierbackground.png"
+        add "images/icons/backicon.png" at posbackicon
+        add "images/icons/dossierbackgroundhulk.png"
+        add "images/icons/paperclip.png"
         button:
             xpos 1730
             ypos 1020
@@ -578,29 +593,29 @@ init:
         text "{font=Gui/Heroes Legend.ttf}         She-Hulk{/font}" color "#FF0000" size 50 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHero
         text "{font=Gui/Heroes Legend.ttf}Age: 18{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosAge
         text "{font=Gui/Heroes Legend.ttf}Height: 6ft10{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHeight
-        add "icons/textstrength.png" at PowerName01
-        add "icons/superstrength.png" at Power01a
-        add "icons/superstrength.png" at Power01b
-        add "icons/superstrength.png" at Power01c
+        add "images/icons/textstrength.png" at PowerName01
+        add "images/icons/superstrength.png" at Power01a
+        add "images/icons/superstrength.png" at Power01b
+        add "images/icons/superstrength.png" at Power01c
 
-        add "icons/texthealing.png" at PowerName02
-        add "icons/superhealing.png" at Power02a
-        add "icons/superhealing.png" at Power02b
-        add "icons/superhealinggrey.png" at Power02c
+        add "images/icons/texthealing.png" at PowerName02
+        add "images/icons/superhealing.png" at Power02a
+        add "images/icons/superhealing.png" at Power02b
+        add "images/icons/superhealinggrey.png" at Power02c
 
-        add "icons/textcombat.png" at PowerName03
-        add "icons/supercombat.png" at Power03a
-        add "icons/supercombatgrey.png" at Power03b
-        add "icons/supercombatgrey.png" at Power03c
+        add "images/icons/textcombat.png" at PowerName03
+        add "images/icons/supercombat.png" at Power03a
+        add "images/icons/supercombatgrey.png" at Power03b
+        add "images/icons/supercombatgrey.png" at Power03c
 
         text "- Can go berserk once again if pushed into anger territory" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line11
 
     screen screensupergirldossier():
         modal True
-        add "icons/dossierbackground.png"
-        add "icons/backicon.png" at posbackicon
+        add "images/icons/dossierbackground.png"
+        add "images/icons/backicon.png" at posbackicon
         add "v03/dossierbackgroundsupergirl.png"
-        add "icons/paperclip.png"
+        add "images/icons/paperclip.png"
         button:
             xpos 1730
             ypos 1020
@@ -614,39 +629,39 @@ init:
         text "{font=Gui/Heroes Legend.ttf}         Supergirl{/font}" color "#FF0000" size 50 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHero
         text "{font=Gui/Heroes Legend.ttf}Age: 18{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosAge
         text "{font=Gui/Heroes Legend.ttf}Height: 5ft2{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHeight
-        add "icons/textstrength.png" at PowerName01
-        add "icons/superstrength.png" at Power01a
-        add "icons/superstrength.png" at Power01b
-        add "icons/superstrengthgrey.png" at Power01c
+        add "images/icons/textstrength.png" at PowerName01
+        add "images/icons/superstrength.png" at Power01a
+        add "images/icons/superstrength.png" at Power01b
+        add "images/icons/superstrengthgrey.png" at Power01c
 
-        add "icons/textsenses.png" at PowerName02
-        add "icons/supersenses.png" at Power02a
-        add "icons/supersenses.png" at Power02b
-        add "icons/supersensesgrey.png" at Power02c
+        add "images/icons/textsenses.png" at PowerName02
+        add "images/icons/supersenses.png" at Power02a
+        add "images/icons/supersenses.png" at Power02b
+        add "images/icons/supersensesgrey.png" at Power02c
 
-        add "icons/textflight.png" at PowerName03
-        add "icons/superflight.png" at Power03a
-        add "icons/superflight.png" at Power03b
-        add "icons/superflightgrey.png" at Power03c
+        add "images/icons/textflight.png" at PowerName03
+        add "images/icons/superflight.png" at Power03a
+        add "images/icons/superflight.png" at Power03b
+        add "images/icons/superflightgrey.png" at Power03c
 
-        add "icons/textcombat.png" at PowerName04
-        add "icons/supercombat.png" at Power04a
-        add "icons/supercombatgrey.png" at Power04b
-        add "icons/supercombatgrey.png" at Power04c
+        add "images/icons/textcombat.png" at PowerName04
+        add "images/icons/supercombat.png" at Power04a
+        add "images/icons/supercombatgrey.png" at Power04b
+        add "images/icons/supercombatgrey.png" at Power04c
 
-        add "icons/textresistance.png" at PowerName05
-        add "icons/superresistance.png" at Power05a
-        add "icons/superresistancegrey.png" at Power05b
-        add "icons/superresistancegrey.png" at Power05c
+        add "images/icons/textresistance.png" at PowerName05
+        add "images/icons/superresistance.png" at Power05a
+        add "images/icons/superresistancegrey.png" at Power05b
+        add "images/icons/superresistancegrey.png" at Power05c
 
         text "- Feels inadequate breast- and muscle-wise compared to her cousin Powergil" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line11
 
     screen screenpoisondossier():
         modal True
-        add "icons/dossierbackground.png"
-        add "icons/backicon.png" at posbackicon
-        add "v03/dossierbackgroundivy.png"
-        add "icons/paperclip.png"
+        add "images/icons/dossierbackground.png"
+        add "images/icons/backicon.png" at posbackicon
+        add "images/v03/dossierbackgroundivy.png"
+        add "images/icons/paperclip.png"
         button:
             xpos 1730
             ypos 1020
@@ -661,36 +676,36 @@ init:
         text "{font=Gui/Heroes Legend.ttf}          Poison Ivy{/font}" color "#FF0000" size 50 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHero
         text "{font=Gui/Heroes Legend.ttf}Age: 22{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosAge
         text "{font=Gui/Heroes Legend.ttf}Height: 5ft7{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHeight
-        add "icons/textplant.png" at PowerName01
-        add "icons/plantcontrol.png" at Power01a
-        add "icons/plantcontrol.png" at Power01b
-        add "icons/plantcontrol.png" at Power01c
+        add "images/icons/textplant.png" at PowerName01
+        add "images/icons/plantcontrol.png" at Power01a
+        add "images/icons/plantcontrol.png" at Power01b
+        add "images/icons/plantcontrol.png" at Power01c
 
-        add "icons/textagility.png" at PowerName02
-        add "icons/superagility.png" at Power02a
-        add "icons/superagility.png" at Power02b
-        add "icons/superagility.png" at Power02c
+        add "images/icons/textagility.png" at PowerName02
+        add "images/icons/superagility.png" at Power02a
+        add "images/icons/superagility.png" at Power02b
+        add "images/icons/superagility.png" at Power02c
 
-        add "icons/textresistance.png" at PowerName03
-        add "icons/superresistance.png" at Power03a
-        add "icons/superresistance.png" at Power03b
-        add "icons/superresistance.png" at Power03c
+        add "images/icons/textresistance.png" at PowerName03
+        add "images/icons/superresistance.png" at Power03a
+        add "images/icons/superresistance.png" at Power03b
+        add "images/icons/superresistance.png" at Power03c
 
-        add "icons/textcombat.png" at PowerName04
-        add "icons/supercombat.png" at Power04a
-        add "icons/supercombatgrey.png" at Power04b
-        add "icons/supercombatgrey.png" at Power04c
+        add "images/icons/textcombat.png" at PowerName04
+        add "images/icons/supercombat.png" at Power04a
+        add "images/icons/supercombatgrey.png" at Power04b
+        add "images/icons/supercombatgrey.png" at Power04c
 
         text "- Her hatred of humanity leads to her loneliness and can depress her at times" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line11
 
     screen screenwangdossier():
         modal True
-        add "icons/dossierbackground.png"
-        add "icons/backicon.png" at posbackicon
-        add "icons/dossierbackgroundwang.png"
-        add "icons/paperclip.png"
+        add "images/icons/dossierbackground.png"
+        add "images/icons/backicon.png" at posbackicon
+        add "images/icons/dossierbackgroundwang.png"
+        add "images/icons/paperclip.png"
         if mission08mafiawin:
-            add "v051/neutralized.png"
+            add "images/v051/neutralized.png"
         button:
             xpos 1730
             ypos 1020
@@ -703,29 +718,29 @@ init:
         text "{font=Gui/Heroes Legend.ttf}            Ada Wang{/font}" color "#FF0000" size 50 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHero
         text "{font=Gui/Heroes Legend.ttf}Age: 32{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosAge
         text "{font=Gui/Heroes Legend.ttf}Height: 5ft7{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHeight
-        add "icons/textseduction.png" at PowerName01
-        add "icons/superseduction.png" at Power01a
-        add "icons/superseduction.png" at Power01b
-        add "icons/superseductiongrey.png" at Power01c
+        add "images/icons/textseduction.png" at PowerName01
+        add "images/icons/superseduction.png" at Power01a
+        add "images/icons/superseduction.png" at Power01b
+        add "images/icons/superseductiongrey.png" at Power01c
 
-        add "icons/textcombat.png" at PowerName02
-        add "icons/supercombat.png" at Power02a
-        add "icons/supercombatgrey.png" at Power02b
-        add "icons/supercombatgrey.png" at Power02c
+        add "images/icons/textcombat.png" at PowerName02
+        add "images/icons/supercombat.png" at Power02a
+        add "images/icons/supercombatgrey.png" at Power02b
+        add "images/icons/supercombatgrey.png" at Power02c
 
-        add "icons/textagility.png" at PowerName03
-        add "icons/superagility.png" at Power03a
-        add "icons/superagilitygrey.png" at Power03b
-        add "icons/superagilitygrey.png" at Power03c
+        add "images/icons/textagility.png" at PowerName03
+        add "images/icons/superagility.png" at Power03a
+        add "images/icons/superagilitygrey.png" at Power03b
+        add "images/icons/superagilitygrey.png" at Power03c
 
         text "- No known weaknesses" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line11
 
     screen screenharleydossier():
         modal True
-        add "icons/dossierbackground.png"
-        add "icons/backicon.png" at posbackicon
-        add "icons/dossierbackgroundharley.png"
-        add "icons/paperclip.png"
+        add "images/icons/dossierbackground.png"
+        add "images/icons/backicon.png" at posbackicon
+        add "images/icons/dossierbackgroundharley.png"
+        add "images/icons/paperclip.png"
         button:
             xpos 1730
             ypos 1020
@@ -738,29 +753,29 @@ init:
         text "{font=Gui/Heroes Legend.ttf}         Harley Quiff{/font}" color "#FF0000" size 50 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHero
         text "{font=Gui/Heroes Legend.ttf}Age: 27{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosAge
         text "{font=Gui/Heroes Legend.ttf}Height: 5ft6{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHeight
-        add "icons/textseduction.png" at PowerName01
-        add "icons/superseduction.png" at Power01a
-        add "icons/superseduction.png" at Power01b
-        add "icons/superseduction.png" at Power01c
+        add "images/icons/textseduction.png" at PowerName01
+        add "images/icons/superseduction.png" at Power01a
+        add "images/icons/superseduction.png" at Power01b
+        add "images/icons/superseduction.png" at Power01c
 
-        add "icons/textcombat.png" at PowerName02
-        add "icons/supercombat.png" at Power02a
-        add "icons/supercombatgrey.png" at Power02b
-        add "icons/supercombatgrey.png" at Power02c
+        add "images/icons/textcombat.png" at PowerName02
+        add "images/icons/supercombat.png" at Power02a
+        add "images/icons/supercombatgrey.png" at Power02b
+        add "images/icons/supercombatgrey.png" at Power02c
 
-        add "icons/textagility.png" at PowerName03
-        add "icons/superagility.png" at Power03a
-        add "icons/superagilitygrey.png" at Power03b
-        add "icons/superagilitygrey.png" at Power03c
+        add "images/icons/textagility.png" at PowerName03
+        add "images/icons/superagility.png" at Power03a
+        add "images/icons/superagilitygrey.png" at Power03b
+        add "images/icons/superagilitygrey.png" at Power03c
 
         text "- Bat-shit crazy which can be used against her" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line11
 
     screen screenfrostdossier():
         modal True
-        add "icons/dossierbackground.png"
-        add "icons/backicon.png" at posbackicon
-        add "icons/dossierbackgroundfrost.png"
-        add "icons/paperclip.png"
+        add "images/icons/dossierbackground.png"
+        add "images/icons/backicon.png" at posbackicon
+        add "images/icons/dossierbackgroundfrost.png"
+        add "images/icons/paperclip.png"
         button:
             xpos 1730
             ypos 1020
@@ -775,41 +790,41 @@ init:
         text "{font=Gui/Heroes Legend.ttf}         Emma Frost{/font}" color "#FF0000" size 50 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHero
         text "{font=Gui/Heroes Legend.ttf}Age: 45{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosAge
         text "{font=Gui/Heroes Legend.ttf}Height: 5ft8{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHeight
-        add "icons/textprojection.png" at PowerName01
-        add "icons/astralprojection.png" at Power01a
-        add "icons/astralprojection.png" at Power01b
-        add "icons/astralprojection.png" at Power01c
+        add "images/icons/textprojection.png" at PowerName01
+        add "images/icons/astralprojection.png" at Power01a
+        add "images/icons/astralprojection.png" at Power01b
+        add "images/icons/astralprojection.png" at Power01c
 
-        add "icons/textmind.png" at PowerName02
-        add "icons/mindcontrol.png" at Power02a
-        add "icons/mindcontrol.png" at Power02b
-        add "icons/mindcontrol.png" at Power02c
+        add "images/icons/textmind.png" at PowerName02
+        add "images/icons/mindcontrol.png" at Power02a
+        add "images/icons/mindcontrol.png" at Power02b
+        add "images/icons/mindcontrol.png" at Power02c
 
-        add "icons/textbrain.png" at PowerName03
-        add "icons/superbrain.png" at Power03a
-        add "icons/superbrain.png" at Power03b
-        add "icons/superbraingrey.png" at Power03c
+        add "images/icons/textbrain.png" at PowerName03
+        add "images/icons/superbrain.png" at Power03a
+        add "images/icons/superbrain.png" at Power03b
+        add "images/icons/superbraingrey.png" at Power03c
 
-        add "icons/textstrength.png" at PowerName04
-        add "icons/superstrength.png" at Power04a
-        add "icons/superstrengthgrey.png" at Power04b
-        add "icons/superstrengthgrey.png" at Power04c
+        add "images/icons/textstrength.png" at PowerName04
+        add "images/icons/superstrength.png" at Power04a
+        add "images/icons/superstrengthgrey.png" at Power04b
+        add "images/icons/superstrengthgrey.png" at Power04c
 
-        add "icons/textcombat.png" at PowerName05
-        add "icons/supercombat.png" at Power05a
-        add "icons/supercombatgrey.png" at Power05b
-        add "icons/supercombatgrey.png" at Power05c
+        add "images/icons/textcombat.png" at PowerName05
+        add "images/icons/supercombat.png" at Power05a
+        add "images/icons/supercombatgrey.png" at Power05b
+        add "images/icons/supercombatgrey.png" at Power05c
 
         text "- Her fashion desires may hinder her mobility during combat" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line11
 
     screen screenkeendossier():
         modal True
-        add "icons/dossierbackground.png"
-        add "icons/backicon.png" at posbackicon
+        add "images/icons/dossierbackground.png"
+        add "images/icons/backicon.png" at posbackicon
         if mission07win:
-            add "v051/neutralized.png"
-        add "icons/dossierbackgroundkeen.png"
-        add "icons/paperclip.png"
+            add "images/v051/neutralized.png"
+        add "images/icons/dossierbackgroundkeen.png"
+        add "images/icons/paperclip.png"
         button:
             xpos 1730
             ypos 1020
@@ -823,38 +838,38 @@ init:
         text "{font=Gui/Heroes Legend.ttf}       Barbara Keen{/font}" color "#FF0000" size 50 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHero
         text "{font=Gui/Heroes Legend.ttf}Age: 32{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosAge
         text "{font=Gui/Heroes Legend.ttf}Height: 5ft3{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHeight
-        add "icons/textsummoning.png" at PowerName01
-        add "icons/astralprojection.png" at Power01a
-        add "icons/astralprojection.png" at Power01b
-        add "icons/astralprojectiongrey.png" at Power01c
+        add "images/icons/textsummoning.png" at PowerName01
+        add "images/icons/astralprojection.png" at Power01a
+        add "images/icons/astralprojection.png" at Power01b
+        add "images/icons/astralprojectiongrey.png" at Power01c
 
-        add "icons/textbrain.png" at PowerName02
-        add "icons/superbrain.png" at Power02a
-        add "icons/superbrain.png" at Power02b
-        add "icons/superbraingrey.png" at Power02c
+        add "images/icons/textbrain.png" at PowerName02
+        add "images/icons/superbrain.png" at Power02a
+        add "images/icons/superbrain.png" at Power02b
+        add "images/icons/superbraingrey.png" at Power02c
 
-        add "icons/textcombat.png" at PowerName03
-        add "icons/supercombat.png" at Power03a
-        add "icons/supercombatgrey.png" at Power03b
-        add "icons/supercombatgrey.png" at Power03c
+        add "images/icons/textcombat.png" at PowerName03
+        add "images/icons/supercombat.png" at Power03a
+        add "images/icons/supercombatgrey.png" at Power03b
+        add "images/icons/supercombatgrey.png" at Power03c
 
         text "- Deep down still in love with Mayor Krass" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line11
 
     screen screenexcelladossier():
         modal True
-        add "icons/dossierbackground.png"
-        add "icons/backicon.png" at posbackicon
-        add "icons/dossierbackgroundexcella.png"
-        add "icons/paperclip.png"
+        add "images/icons/dossierbackground.png"
+        add "images/icons/backicon.png" at posbackicon
+        add "images/icons/dossierbackgroundexcella.png"
+        add "images/icons/paperclip.png"
         if mission08triadwin:
-            add "v051/neutralized.png"
+            add "images/v051/neutralized.png"
         button:
             xpos 1730
             ypos 1020
             xysize(120, 50)        
             action [renpy.hide_screen("screenexcelladossier"), Show ("screenbluefolder")]
-        text "Excella Gionne is the young wife of mafia boss Sam \"The Cigar\" but is the de facto" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0), (1, "#fffc", 0, 0)] at Line01
-        text "leader of the local mafia due to her powers of seduction over men. She demands" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0), (1, "#fffc", 0, 0)] at Line02
+        text "Excella Gionne is the young wife of Mafia boss Sam \"The Cigar\" but is the de facto" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0), (1, "#fffc", 0, 0)] at Line01
+        text "leader of the local Mafia due to her powers of seduction over men. She demands" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0), (1, "#fffc", 0, 0)] at Line02
         text "complete loyalty from Sam's henchmen and sees the Cockham League of Justice as" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0), (1, "#fffc", 0, 0)] at Line03
         text "a small nuisance to her criminal enterprise. She is more concerned about the" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0), (1, "#fffc", 0, 0)] at Line04
         text "Chinese Triad or the Joker's misdeeds and may help the MC under certain" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0), (1, "#fffc", 0, 0)] at Line05
@@ -862,19 +877,19 @@ init:
         text "{font=Gui/Heroes Legend.ttf}     Excella Gionne{/font}" color "#FF0000" size 50 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHero
         text "{font=Gui/Heroes Legend.ttf}Age: 38{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosAge
         text "{font=Gui/Heroes Legend.ttf}Height: 5ft9{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHeight
-        add "icons/textseduction.png" at PowerName01
-        add "icons/superseduction.png" at Power01a
-        add "icons/superseduction.png" at Power01b
-        add "icons/superseductiongrey.png" at Power01c
+        add "images/icons/textseduction.png" at PowerName01
+        add "images/icons/superseduction.png" at Power01a
+        add "images/icons/superseduction.png" at Power01b
+        add "images/icons/superseductiongrey.png" at Power01c
 
         text "- No known weaknesses" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line11
 
     screen screenjokerdossier():
         modal True
-        add "icons/dossierbackground.png"
-        add "icons/backicon.png" at posbackicon
-        add "icons/dossierbackgroundjoker.png"
-        add "icons/paperclip.png"
+        add "images/icons/dossierbackground.png"
+        add "images/icons/backicon.png" at posbackicon
+        add "images/icons/dossierbackgroundjoker.png"
+        add "images/icons/paperclip.png"
         button:
             xpos 1730
             ypos 1020
@@ -888,35 +903,35 @@ init:
         text "{font=Gui/Heroes Legend.ttf}        The Joker{/font}" color "#FF0000" size 50 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHero
         text "{font=Gui/Heroes Legend.ttf}Age: 39{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosAge
         text "{font=Gui/Heroes Legend.ttf}Height: 5ft9{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHeight
-        add "icons/textbrain.png" at PowerName01
-        add "icons/superbrain.png" at Power01a
-        add "icons/superbrain.png" at Power01b
-        add "icons/superbrain.png" at Power01c
+        add "images/icons/textbrain.png" at PowerName01
+        add "images/icons/superbrain.png" at Power01a
+        add "images/icons/superbrain.png" at Power01b
+        add "images/icons/superbrain.png" at Power01c
 
-        add "icons/textmind.png" at PowerName02
-        add "icons/mindcontrol.png" at Power02a
-        add "icons/mindcontrolgrey.png" at Power02b
-        add "icons/mindcontrolgrey.png" at Power02c
+        add "images/icons/textmind.png" at PowerName02
+        add "images/icons/mindcontrol.png" at Power02a
+        add "images/icons/mindcontrolgrey.png" at Power02b
+        add "images/icons/mindcontrolgrey.png" at Power02c
 
-        add "icons/textcombat.png" at PowerName03
-        add "icons/supercombat.png" at Power03a
-        add "icons/supercombatgrey.png" at Power03b
-        add "icons/supercombatgrey.png" at Power03c
+        add "images/icons/textcombat.png" at PowerName03
+        add "images/icons/supercombat.png" at Power03a
+        add "images/icons/supercombatgrey.png" at Power03b
+        add "images/icons/supercombatgrey.png" at Power03c
 
-        add "icons/textsenses.png" at PowerName04
-        add "icons/supersenses.png" at Power04a
-        add "icons/supersensesgrey.png" at Power04b
-        add "icons/supersensesgrey.png" at Power04c
+        add "images/icons/textsenses.png" at PowerName04
+        add "images/icons/supersenses.png" at Power04a
+        add "images/icons/supersensesgrey.png" at Power04b
+        add "images/icons/supersensesgrey.png" at Power04c
 
         text "- Ugly as fuck, he is rejected by all women and is incapable of love" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line11
 
 
     screen screenluthordossier():
         modal True
-        add "icons/dossierbackground.png"
-        add "icons/backicon.png" at posbackicon
-        add "icons/dossierbackgroundluthor.png"
-        add "icons/paperclip.png"
+        add "images/icons/dossierbackground.png"
+        add "images/icons/backicon.png" at posbackicon
+        add "images/icons/dossierbackgroundluthor.png"
+        add "images/icons/paperclip.png"
         button:
             xpos 1730
             ypos 1020
@@ -930,31 +945,31 @@ init:
         text "{font=Gui/Heroes Legend.ttf}      Sexy Luthor{/font}" color "#FF0000" size 50 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHero
         text "{font=Gui/Heroes Legend.ttf}Age: 35{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosAge
         text "{font=Gui/Heroes Legend.ttf}Height: 5ft10{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHeight
-        add "icons/textbrain.png" at PowerName01
-        add "icons/superbrain.png" at Power01a
-        add "icons/superbrain.png" at Power01b
-        add "icons/superbrain.png" at Power01c
+        add "images/icons/textbrain.png" at PowerName01
+        add "images/icons/superbrain.png" at Power01a
+        add "images/icons/superbrain.png" at Power01b
+        add "images/icons/superbrain.png" at Power01c
 
-        add "icons/textseduction.png" at PowerName02
-        add "icons/superseduction.png" at Power02a
-        add "icons/superseduction.png" at Power02b
-        add "icons/superseduction.png" at Power02c
+        add "images/icons/textseduction.png" at PowerName02
+        add "images/icons/superseduction.png" at Power02a
+        add "images/icons/superseduction.png" at Power02b
+        add "images/icons/superseduction.png" at Power02c
 
-        add "icons/textstrength.png" at PowerName03
-        add "icons/superstrength.png" at Power03a
-        add "icons/superstrength.png" at Power03b
-        add "icons/superstrengthgrey.png" at Power03c
+        add "images/icons/textstrength.png" at PowerName03
+        add "images/icons/superstrength.png" at Power03a
+        add "images/icons/superstrength.png" at Power03b
+        add "images/icons/superstrengthgrey.png" at Power03c
 
         text "- Fear of getting injured leads her to always attempt to flee fights" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line11
 
     screen screenstalliondossier():
         modal True
-        add "icons/dossierbackground.png"
-        add "icons/backicon.png" at posbackicon
-        add "icons/dossierbackgroundstallion.png"
-        add "icons/paperclip.png"
+        add "images/icons/dossierbackground.png"
+        add "images/icons/backicon.png" at posbackicon
+        add "images/icons/dossierbackgroundstallion.png"
+        add "images/icons/paperclip.png"
         if mission06win:
-            add "v051/neutralized.png"
+            add "images/v051/neutralized.png"
         button:
             xpos 1730
             ypos 1020
@@ -968,26 +983,26 @@ init:
         text "{font=Gui/Heroes Legend.ttf}      The Stallion{/font}" color "#FF0000" size 50 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHero
         text "{font=Gui/Heroes Legend.ttf}Age: 44{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosAge
         text "{font=Gui/Heroes Legend.ttf}Height: 6ft8{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHeight
-        add "icons/textstrength.png" at PowerName01
-        add "icons/superstrength.png" at Power01a
-        add "icons/superstrength.png" at Power01b
-        add "icons/superstrength.png" at Power01c
+        add "images/icons/textstrength.png" at PowerName01
+        add "images/icons/superstrength.png" at Power01a
+        add "images/icons/superstrength.png" at Power01b
+        add "images/icons/superstrength.png" at Power01c
 
-        add "icons/textstud.png" at PowerName02
-        add "icons/superstud.png" at Power02a
-        add "icons/superstud.png" at Power02b
-        add "icons/superstudgrey.png" at Power02c
+        add "images/icons/textstud.png" at PowerName02
+        add "images/icons/superstud.png" at Power02a
+        add "images/icons/superstud.png" at Power02b
+        add "images/icons/superstudgrey.png" at Power02c
 
         text "- Without its gold coating, his cock loses its appeal to women" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line11
 
     screen screenstroheimdossier():
         modal True
-        add "icons/dossierbackground.png"
-        add "icons/backicon.png" at posbackicon
-        add "icons/dossierbackgroundstroheim.png"
-        add "icons/paperclip.png"
+        add "images/icons/dossierbackground.png"
+        add "images/icons/backicon.png" at posbackicon
+        add "images/icons/dossierbackgroundstroheim.png"
+        add "images/icons/paperclip.png"
         if quest07end:
-            add "v051/neutralized.png"
+            add "images/v051/neutralized.png"
         button:
             xpos 1730
             ypos 1020
@@ -1001,31 +1016,31 @@ init:
         text "{font=Gui/Heroes Legend.ttf}          Stroheim{/font}" color "#FF0000" size 50 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHero
         text "{font=Gui/Heroes Legend.ttf}Age: 33{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosAge
         text "{font=Gui/Heroes Legend.ttf}Height: 6ft2{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHeight
-        add "icons/textbrain.png" at PowerName01
-        add "icons/superbrain.png" at Power01a
-        add "icons/superbraingrey.png" at Power01b
-        add "icons/superbraingrey.png" at Power01c
+        add "images/icons/textbrain.png" at PowerName01
+        add "images/icons/superbrain.png" at Power01a
+        add "images/icons/superbraingrey.png" at Power01b
+        add "images/icons/superbraingrey.png" at Power01c
 
-        add "icons/textstrength.png" at PowerName02
-        add "icons/superstrength.png" at Power02a
-        add "icons/superstrengthgrey.png" at Power02b
-        add "icons/superstrengthgrey.png" at Power02c
+        add "images/icons/textstrength.png" at PowerName02
+        add "images/icons/superstrength.png" at Power02a
+        add "images/icons/superstrengthgrey.png" at Power02b
+        add "images/icons/superstrengthgrey.png" at Power02c
 
-        add "icons/textcombat.png" at PowerName03
-        add "icons/supercombat.png" at Power03a
-        add "icons/supercombatgrey.png" at Power03b
-        add "icons/supercombatgrey.png" at Power03c
+        add "images/icons/textcombat.png" at PowerName03
+        add "images/icons/supercombat.png" at Power03a
+        add "images/icons/supercombatgrey.png" at Power03b
+        add "images/icons/supercombatgrey.png" at Power03c
 
         text "- Adolf Hitler's burnt body parts are the seat of his evil desires" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line11
 
     screen screennatalyadossier():
         modal True
-        add "icons/dossierbackground.png"
-        add "icons/backicon.png" at posbackicon
-        add "v06/dossierbackgroundnatalya.png"
-        add "icons/paperclip.png"
+        add "images/icons/dossierbackground.png"
+        add "images/icons/backicon.png" at posbackicon
+        add "images/v06/dossierbackgroundnatalya.png"
+        add "images/icons/paperclip.png"
         if seennatalyawidow:
-            add "v051/neutralized.png"
+            add "images/v051/neutralized.png"
         button:
             xpos 1730
             ypos 1020
@@ -1038,15 +1053,15 @@ init:
         text "{font=Gui/Heroes Legend.ttf}   Agent Natalya{/font}" color "#FF0000" size 50 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHero
         text "{font=Gui/Heroes Legend.ttf}Age: 30{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosAge
         text "{font=Gui/Heroes Legend.ttf}Height: 5ft11{/font}" color "#FF0000" size 22 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at PosHeight
-        add "icons/textmind.png" at PowerName01
-        add "icons/mindcontrol.png" at Power01a
-        add "icons/mindcontrol.png" at Power01b
-        add "icons/mindcontrolgrey.png" at Power01c
+        add "images/icons/textmind.png" at PowerName01
+        add "images/icons/mindcontrol.png" at Power01a
+        add "images/icons/mindcontrol.png" at Power01b
+        add "images/icons/mindcontrolgrey.png" at Power01c
 
-        add "icons/textcombat.png" at PowerName02
-        add "icons/supercombat.png" at Power02a
-        add "icons/supercombat.png" at Power02b
-        add "icons/supercombatgrey.png" at Power02c
+        add "images/icons/textcombat.png" at PowerName02
+        add "images/icons/supercombat.png" at Power02a
+        add "images/icons/supercombat.png" at Power02b
+        add "images/icons/supercombatgrey.png" at Power02c
 
         text "- Failing her mission means being sent to a Siberian gulag" color "#1c73ff" size 30 outlines [(3, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at Line11
 

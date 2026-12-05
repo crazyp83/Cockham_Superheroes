@@ -16,7 +16,7 @@ if mission07win and mission07mayorpresent == False:
         mk "A rare piece of Kryptonite I borrowed from the Museum of Extraterrestrial Minerals and forgot to return. And now it is yours."
         window hide
         $ inventorykryptonite = True
-        play sound "sounds/achievement.mp3"
+        play sound "images/sounds/achievement.mp3"
         show acquiredkryptonite at poslocation
         $ renpy.pause(0.5, hard='True')
         pause
@@ -31,7 +31,7 @@ if mission07win and mission07mayorpresent == False:
         mk "An exquisite samurai sword that was handed to me by my great-granduncle after the War. And now it is yours."
         window hide
         $ samuraisword = True
-        play sound "sounds/achievement.mp3"
+        play sound "images/sounds/achievement.mp3"
         show acquiredsamurai at poslocation
         $ renpy.pause(0.5, hard='True')
         pause
@@ -89,7 +89,7 @@ scene mayorsoffice01 with fade
 show mayor01 with dissolve
 mk "Captain MILF and... What's his name again?"
 mc "[hero]. My name is [hero]."
-play sound "sounds/skill.mp3"
+play sound "images/sounds/skill.mp3"
 window hide
 show locationmayors at poslocation
 $ renpy.pause(0.5, hard=True)
@@ -135,14 +135,14 @@ cm "Be careful [name], we wouldn't want this thing to blow up."
 scene catherine08 with dissolve
 mc "Blowing up such a fine ass would indeed be a crime."
 ck "This is so embarrassing..."
-play sound "sounds/buzz.mp3"
+play sound "images/sounds/buzz.mp3"
 mc "Ah, I hear that buzzing sound."
 cm "Then stop pulling, we must find another way."
 scene catherine09 with dissolve
 ck "So what are you going to do?"
 mc "I'll find the culprits, I promise you, Catherine."
 window hide
-play sound "sounds/achievement.mp3"
+play sound "images/sounds/achievement.mp3"
 $ mission03 = True
 show missionicon03 at poslocation
 $ renpy.pause(0.5, hard=True)
@@ -194,7 +194,7 @@ with fastdissolve
 cm "That is for YOU to find out. But I would consider Barbara Keen to be a prime suspect considering her romantic past with the Mayor."
 $ locsirens = True
 window hide
-play sound "sounds/skill.mp3"
+play sound "images/sounds/skill.mp3"
 show locationsirens at poslocation
 $ renpy.pause(0.5, hard=True)
 cm "In any case, I'm leaving you in charge of the investigation, I have too much paperwork to finish..."
@@ -202,7 +202,7 @@ mc "Roger that, Captain MILF."
 jump Main
 
 label Mission03Office:
-play music "sounds/covertmusic.mp3"
+play music "images/sounds/covertmusic.mp3"
 scene mayorsoffice01
 show mayorsofficehonoka01
 with fade
@@ -280,7 +280,7 @@ stop music
 jump Main
 
 label Mission03Officeb:
-play music "sounds/covertmusic.mp3"
+play music "images/sounds/covertmusic.mp3"
 scene mayorsoffice01
 show mayorsofficehonoka01
 with fade
@@ -302,36 +302,36 @@ ho "I can't sir, I can't tell you, I'm sorry! It's too DANGEROUS! For YOU too!"
 mc "Dangerous? Danger is my middle name! Now get undressed, I'm doing a FULL CAVITY SEARCH this time!"
 stop music
 $ renpy.start_predict("v02/honokalick.webm")
-play music "sounds/sexy06.mp3"
+play music "images/sounds/sexy06.mp3"
 scene honokaprelick01 with fade
 mc "Are you hiding it in your pussy? Or your ass? Seems to be a favorite hiding place for keys these days..."
 ho "No sir, I swear!"
 mc "I don't believe you, I'm gonna have to lick that pussy of yours until you squirt it out!"
 scene honokalickvideo with dissolve
-play channel2 "sounds/womansex05.mp3"
-play channel1 "sounds/lick01.ogg"
+play channel2 "images/sounds/womansex05.mp3"
+play channel1 "images/sounds/lick01.ogg"
 $ renpy.pause(2.0, hard='True')
 ho "Oooh, sir... My pussy... You're..."
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 window hide
 $ renpy.pause(2.0, hard='True')
 pause
 ho "...going to make me cum soon!"
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 window hide
 $ renpy.pause(2.0, hard='True')
 pause
 scene honokalickcum01 with dissolve
 stop channel1
 stop channel2
-play sound "sounds/womancum01.mp3"
+play sound "images/sounds/womancum01.mp3"
 ho "AAAH, you've made me squirt!"
 window hide
 with fastflash
 mc " * Bingo! Now where is that key? *"
 $ renpy.stop_predict("v02/honokalick.webm")
 scene honokalickcum02 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 mc "Come on, squirt it out and stop plastering my face in your juices!"
 window hide
 with fastflash
@@ -349,13 +349,13 @@ scene honokaprefuck01 with dissolve
 mc "Are you ready for it Honoka? Or would you rather talk NOW?"
 ho "Oooh, please fuck me first. I can't think right now."
 scene honokaprefuck02 with dissolve
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 mc "I bet you're doing a ahegao face right now. Which means you're enjoying it, aren't you?"
 ho "Yes... YES SIR! FUCK ME! FUCK MY TIGHT LITTLE ASIAN PUSSY WITH YOUR WHITE MONSTER BOYCOCK!"
 mc "Alright, here we go..."
 label HonokaSlowFuck:
 $ honokaharder = False
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 scene honokafuckbackground blurred
 show honokafuckslowvideo
 with dissolve
@@ -363,9 +363,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show front:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen honokafuckslow()
 screen honokafuckslow():
     modal True
@@ -390,7 +390,7 @@ if honokaharder == False:
     ho "Please sir... AAAH! My pussy... I want to be fucked HARDER!"
     $ honokaharder = True
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 scene honokafuckbackground blurred
 show honokafuckfastvideo
 with dissolve
@@ -399,9 +399,9 @@ window hide
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show front:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen honokafuckfast()
 screen honokafuckfast():
     modal True
@@ -423,7 +423,7 @@ screen honokafuckfast():
 
 label HonokaFaceSlow:
 $ honokaharder = False
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 scene honokafuckfacebackground blurred
 show honokafaceslowvideo
 with dissolve
@@ -431,9 +431,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen honokafacefuckslow()
 screen honokafacefuckslow():
     modal True
@@ -458,7 +458,7 @@ if honokaharder == False:
     ho "Please sir... AAAH! My pussy... I want to be fucked HARDER!"
     $ honokaharder = True
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 scene honokafuckfacebackground blurred
 show honokafacefastvideo
 with dissolve
@@ -467,9 +467,9 @@ window hide
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show sceneicon:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen honokafacefuckfast()
 screen honokafacefuckfast():
     modal True
@@ -495,8 +495,8 @@ scene honokafuckfacebackground blurred
 show honokafuckcum01
 with dissolve
 stop channel1
-play channel1 "sounds/splooge02.mp3"
-play sound "sounds/moan03.mp3"
+play channel1 "images/sounds/splooge02.mp3"
+play sound "images/sounds/moan03.mp3"
 ho "Oh my God, sir, you're pumping your seed so DEEP inside me!"
 window hide
 with fastflash
@@ -528,7 +528,7 @@ window hide
 with fastflash
 ho "I have it, I have it, I'll give it to you, sir!"
 scene honokafuckcum05 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 ho "I'm CAKED in your scalding boycum, sir..."
 mc "Yep, you've been SUPER-STUDDED! Now hand over the key, Honoka..."
 stop music
@@ -550,6 +550,7 @@ menu:
 
 $ mission03win = True
 $ mission03end = True
+label CatherineFuckScene:
 scene catherine02 with fade
 mc "I have the key to your chastity device, Catherine!"
 scene catherine03 with dissolve
@@ -557,16 +558,16 @@ ck "Really? I'm so relieved! Please take this damn thing off NOW!"
 scene catherine05 with dissolve
 mc "Sure, sure, I'll do that right away. Where is the key? Oh, there it is. Right away, right away, not admiring your ass at all, just doing my job..."
 scene catherinepost01 with dissolve
-play sound "sounds/click.mp3"
+play sound "images/sounds/click.mp3"
 mc "There, it's off, and thanks to me, you'll be able to go to cocaine-fuelled 70s parties again!"
 window hide
-play sound "sounds/winning.mp3"
+play sound "images/sounds/winning.mp3"
 show missionicon03 at poslocation
 $ renpy.pause(0.5, hard='True')
 show winicon at poswin
 pause
 scene catherinepost02 with dissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 ck "How about a party right here with me. Right NOW!"
 mc "And what do you have in mind?..."
 ck "I need to take a shower. Why don't you join me?"
@@ -576,7 +577,7 @@ ck "Carry me there in your strong arms... HERO."
 hide screen calendar
 hide screen statscreenicon
 hide screen questscreenicon
-play channel1 "sounds/sexy05.mp3"
+play channel1 "images/sounds/sexy05.mp3"
 scene catherineshower01 with fade
 ck "Don't be shy, get out of your thong... Your cock looks like it's STRAINING to come out!"
 scene catherineshower02:
@@ -586,7 +587,7 @@ scene catherineshower02:
 with dissolve
 ck "I'm getting in. Join me when you're ready."
 scene catherineshower03 with dissolve
-play channel2 "sounds/shower.mp3"
+play channel2 "images/sounds/shower.mp3"
 mc " * Damn, what a THICC ass... I'm getting ROCKHARD right now! * "
 scene catherineshower04 with dissolve
 mc "Is the water hot yet? I only take HOT showers."
@@ -602,7 +603,7 @@ if age >= 18 and age <= 19:
     mc "Fifteen inches of teenage boymeat for you, Catherine!"
 ck "Damn, that's ssso BIG! Come closer, [name]..."
 scene catherineshower07 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 ck "Mmh, just like that... Lick me clean, [name]!"
 scene catherineshower08a with dissolve
 mc "How about I rub my shaft against your dirty pussy to make it cleaner..."
@@ -614,7 +615,7 @@ if age >= 20:
 if age >= 18 and age <= 19:
     ck "Oh FUCK! Your cock is so MASSIVE! I bet you have TONS of virile teenage sperm to unleash, don't you?"
 scene catherineshower08c with dissolve
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 mc "AAAH! Look what you've made me do with your sexy talk!"
 window hide
 with fastflash
@@ -624,7 +625,7 @@ ck "You've got more for me, STUD?"
 scene catherineshower08c
 show catherineshower08d
 with dissolve
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 mc "AH, FUCK!"
 window hide
 with fastflash
@@ -632,7 +633,7 @@ ck "Mmmh, yeah, pump that cream, [name], all over the place!"
 scene catherineshower08a with dissolve
 ck "Keep blasting, I want to see how POWERFUL your superhero monstercock is!"
 scene catherineshower08c with dissolve
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 mc "Damn it, RHAAAA!"
 window hide
 with fastflash
@@ -640,7 +641,7 @@ ck "Oooh, still more for ME?"
 scene catherineshower08c
 show catherineshower08d
 with fastdissolve
-play sound "sounds/boymoan.mp3"
+play sound "images/sounds/boymoan.mp3"
 ck "Now I wonder if you'll even have some left for my PUSSY..."
 scene catherineshower08b with dissolve
 mc "That was just a small appetizer. I'll show you how truly POWERFUL my cock is NOW!"
@@ -660,7 +661,7 @@ hide cum
 hide faster
 hide slower
 stop music
-play music "sounds/womansex03.mp3"
+play music "images/sounds/womansex03.mp3"
 show catherineshowerslowvideo behind catherineshowerfastvideo
 $ renpy.pause(1.0, hard='True')
 hide catherineshowerfastvideo
@@ -670,7 +671,7 @@ if catherineshowertold01 == False:
     window hide
     $ catherineshowertold01 = True
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 
 call screen catherineshowerslow()
 screen catherineshowerslow():
@@ -693,11 +694,11 @@ hide catherineshowerslowvideo
 with dissolve
 ck "Oh God, yes, YES, DO IT!"
 stop music
-play music "sounds/womansex04.mp3"
+play music "images/sounds/womansex04.mp3"
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 
 call screen catherineshowerfast()
 screen catherineshowerfast():
@@ -723,15 +724,15 @@ stop music
 scene catherineshowercum01 with dissolve
 hide catherineshowerfastvideo
 hide catherineshowerslowvideo
-play music "sounds/splooge02.mp3"
-play channel1 "sounds/boyorgasm01.mp3"
+play music "images/sounds/splooge02.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 mc "...AAAAH, here it COMES!"
 window hide
 with fastflash
 ck "What? But... You just came TONS and you're spewing ANOTHER MEGA-LOAD???"
 scene catherineshowercum02 with dissolve
 mc "You'd better believe it! RHAAA!"
-play sound "sounds/womancum01.mp3"
+play sound "images/sounds/womancum01.mp3"
 window hide
 with fastflash
 ck "You cum factories must have been so BLOATED!"
@@ -751,17 +752,19 @@ ck "FORCE IT OUT, I beg you!"
 scene catherineshowercum05 with dissolve
 stop music
 stop channel1
-play sound "sounds/splooge01.mp3"
-play music "sounds/boymoan02.mp3"
+play sound "images/sounds/splooge01.mp3"
+play music "images/sounds/boymoan02.mp3"
 mc "Ah, finally! And now I can liberally DOUSE your shower room!"
 stop music
 window hide
 with fastflash
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 ck "Oh my God, your baby-batter is CASCADING out of my pussy... Ooooh!"
 scene catherineshowercum06 with dissolve
 mc "Your pussy must have been cleaned up pretty good by now, I think we should probably call it a day. And call Honoka to clean up the shower room."
 ck "Ooh... My poor pussy..."                                                                                         
+$ renpy.end_replay()
+
 show screen calendar
 show screen statscreenicon
 show screen questscreenicon
@@ -844,7 +847,7 @@ label MayorGift01:
 mk "That's an exquisite samurai sword that was handed to me by my great-granduncle after the War. And now it is yours."
 window hide
 $ samuraisword = True
-play sound "sounds/achievement.mp3"
+play sound "images/sounds/achievement.mp3"
 show acquiredsamurai at poslocation
 $ renpy.pause(0.5, hard='True')
 pause
@@ -859,7 +862,7 @@ label MayorGift02:
 mk "That's a rare piece of Kryptonite I borrowed from the Museum of Extraterrestrial Minerals and forgot to return. And now it is yours."
 window hide
 $ inventorykryptonite = True
-play sound "sounds/achievement.mp3"
+play sound "images/sounds/achievement.mp3"
 show acquiredkryptonite at poslocation
 $ renpy.pause(0.5, hard='True')
 pause
@@ -947,32 +950,32 @@ if spokehonoka:
     jump HonokaSexAgain02
     
 label HonokaSexAgain02:
-play music "sounds/sexy06.mp3"
+play music "images/sounds/sexy06.mp3"
 scene honokaprelick01 with fade
 mc "First, I'm gonna lick that dirty pussy clean. WITH MY TONGUE!"
 ho "Ooh, sir, I'm sure you're gonna make me squirt in no time with your expert tongue!"
 scene honokalickvideo with dissolve
-play channel1 "sounds/lick01.ogg"
+play channel1 "images/sounds/lick01.ogg"
 $ renpy.pause(2.0, hard='True')
 ho "Oooh, sir... My pussy... You're..."
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 window hide
 $ renpy.pause(2.0, hard='True')
 pause
 ho "...going to make me cum soon!"
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 window hide
 $ renpy.pause(2.0, hard='True')
 pause
 scene honokalickcum01 with dissolve
 stop channel1
-play sound "sounds/womancum01.mp3"
+play sound "images/sounds/womancum01.mp3"
 ho "AAAH, you've made me squirt!"
 window hide
 with fastflash
 mc " * Bingo! *"
 scene honokalickcum02 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 mc "Come on, squirt it all out like a good girl, and try and aim better, you're plastering my face in your juices!"
 window hide
 with fastflash
@@ -985,13 +988,13 @@ scene honokaprefuck01 with dissolve
 mc "Yeah, that tight pussy is enticing me... TO FUCK IT!"
 ho "I've been playing with my pussy all morning thinking about your cock, sir!"
 scene honokaprefuck02 with dissolve
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 mc "Yeah? Now get the REAL thing then!"
 ho "THANK YOU SIR! THANK YOU FOR FUCKING MY TIGHT LITTLE ASIAN PUSSY WITH YOUR WHITE MONSTER BOYCOCK!"
 mc "And now, here we go..."
 label HonokaSlowFuckb:
 $ honokaharder = False
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 scene honokafuckbackground blurred
 show honokafuckslowvideo
 with dissolve
@@ -999,9 +1002,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show front:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen honokafuckslowb()
 screen honokafuckslowb():
     modal True
@@ -1026,7 +1029,7 @@ if honokaharder == False:
     ho "Please sir... AAAH! My pussy... I want to be fucked HARDER!"
     $ honokaharder = True
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 scene honokafuckbackground blurred
 show honokafuckfastvideo
 with dissolve
@@ -1035,9 +1038,9 @@ window hide
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show front:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen honokafuckfastb()
 screen honokafuckfastb():
     modal True
@@ -1059,7 +1062,7 @@ screen honokafuckfastb():
 
 label HonokaFaceSlowb:
 $ honokaharder = False
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 scene honokafuckfacebackground blurred
 show honokafaceslowvideo
 with dissolve
@@ -1067,9 +1070,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen honokafacefuckslowb()
 screen honokafacefuckslowb():
     modal True
@@ -1094,7 +1097,7 @@ if honokaharder == False:
     ho "Please sir... AAAH! My pussy... I want to be fucked HARDER!"
     $ honokaharder = True
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 scene honokafuckfacebackground blurred
 show honokafacefastvideo
 with dissolve
@@ -1103,9 +1106,9 @@ window hide
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show sceneicon:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen honokafacefuckfastb()
 screen honokafacefuckfastb():
     modal True
@@ -1132,8 +1135,8 @@ scene honokafuckfacebackground blurred
 show honokafuckcum01
 with dissolve
 stop channel1
-play channel1 "sounds/splooge02.mp3"
-play sound "sounds/moan03.mp3"
+play channel1 "images/sounds/splooge02.mp3"
+play sound "images/sounds/moan03.mp3"
 ho "Oh my God, sir, you're pumping your seed so DEEP inside me!"
 window hide
 with fastflash
@@ -1166,8 +1169,9 @@ window hide
 with fastflash
 mc "A good reason for the Mayor to keep you in that job then, RHAAA!"
 scene honokafuckcum05 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 ho "I'm CAKED in your scalding boycum, sir..."
 mc "Yep, you've been SUPER-STUDDED! AGAIN... Time to leave you to your cleaning."
+$ renpy.end_replay()
 stop music
 jump Main

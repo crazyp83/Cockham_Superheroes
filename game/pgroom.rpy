@@ -45,7 +45,7 @@ menu:
         jump MainTime
 
 label PowerYoga:
-play channel1 "sounds/relax.mp3"
+play channel1 "images/sounds/relax.mp3"
 scene poweryoga04 with dissolve        
 voice "power/yoga05"
 pg "Just relax. Let all the tension in your muscles fade away..."
@@ -114,7 +114,7 @@ stop channel1
 jump Main
 
 label PowerYoga02:
-play channel1 "sounds/relax.mp3"
+play channel1 "images/sounds/relax.mp3"
 scene poweryoga11 with dissolve
 voice "power/yoga20"
 pg "Let's start off with a bit of stretching to clear our minds..."
@@ -132,7 +132,7 @@ mc "I AM aware. Very aware. I have Super-Senses now, remember?"
 scene poweryoga05 with dissolve        
 voice "power/yoga23"
 pg "Stop talking and CONCENTRATE."
-mc "Sure, sis, sorry."
+mc "Sure, sorry."
 scene poweryoga06 with dissolve
 $ renpy.pause(1.0, hard=True)
 mc "I don't think I can levitate like you do though..."
@@ -154,7 +154,7 @@ mc "I can feel it, my senses are super-sensitive..."
 scene poweryoga10a with dissolve
 voice "power/yoga27"
 pg "That's exactly where I wanted you to be."
-mc "Thanks, sis, this was an amazing experience..."
+mc "Thanks Kara, this was an amazing experience..."
 voice "power/yoga28"
 pg "You're welcome, [name]..."
 stop channel1
@@ -171,12 +171,64 @@ if d10locnight >= 6:
         jump PGRoomNight02
 
 scene compoundpowerroomnight with fade
-mc "Powergirl isn't there. She's got a nice rooom though."
+mc "Powergirl isn't there. She's got a nice room though."
 jump MainTime
 
 label PGRoomNight01:
-play music "sounds/sexy06.mp3"
+play music "images/sounds/sexy06.mp3"
 scene compoundpowerroomnight with fade
+if mission08triadwin or mission08mafiawin and powerharem == False:
+    show powerpj03 at centerleft:
+        breathe
+    with dissolve
+    pg "Oh it's you... [hero]."
+    mc "I was thinking I should keep you company tonight. You know, in case you are attacked."
+    hide powerpj03
+    show powerpj02 at centerleft
+    with fastdissolve    
+    pg "So you think I can't defend myself?"
+    mc "Err, no, that's not what I meant..."
+    pg "I challenge you to a pillow fight! Like when we were younger..."
+    mc "We were younger???"
+    hide powerpj02
+    show powerpj01 at centerleft
+    with fastdissolve
+    pg "Of course we were, silly! And we used to have pillow fights. Don't you remember???"    
+    mc "Ah yes, I remember now."
+    pg "Good. I thought you had become senile for a moment. Come with me."
+    label PowergirlNEW:
+    scene powerbed01 with dissolve
+    pg "And do you remember that I would ALWAYS beat you?"
+    mc "Err, that's because I LET you win. But not this time Kara!"
+    scene powerbed02 with dissolve
+    pg "Pff! You're just scared you're going to lose again. And you'll have to SUBMIT to my will..."
+    mc "That won't happen! I'm a super-powerful Level 2 super-hero now! I am UNBEATABLE! At pillow fighting."
+    scene powerbed03 with dissolve
+    pg "We'll see about that... I think you're just always too distracted to ever win..."
+    scene powerbed03b with dissolve
+    mc "* Damn it, I really need to get her into my harem, she's one of the last girls and the game is nearing its end... *"
+    pg "You'd better grab a pillow instead of day-dreaming [name]..."
+    scene powerpillow01:
+        subpixel True
+        xpos -0.01 ypos -0.01 zoom 1
+        linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+    with dissolve
+    pg "...because I'm about to PILLOW-STRIKE and win again!"
+    call screen usepower("useagility", "PowerpillowNoAgility", "PowerpillowAgility") with dissolve
+    label PowerpillowAgility:
+    if mcagility >= 2 and usedagility >= 3:
+        $ usedagility += 1
+        scene powerpillow02 with dissolve
+        play sound "images/sounds/whoosh.mp3"
+        mc "Missed! Your attacks are no match for my super-Agility, Kara!"
+        jump PillowFightNext
+    label PowerpillowNoAgility:
+    if mcagility <= 1 or usedagility <= 2:
+        scene powerpillow04 with dissolve
+        play sound "images/sounds/punch.mp3" volume 0.5
+        pg "Got you! Hee Hee!"
+        jump PillowFightNext
+    
 if helpedpowergirl == False and unlockedpowergirl:
     show powerhot00 at centerleft with moveinright
     show powerhot00 at centerleft:
@@ -261,7 +313,7 @@ menu:
         hide powerpj05
         show powerpj04 at centerleft
         with fastdissolve
-        pg "You'll have to seduce me first. I'm not an easy girl... * wink*"
+        pg "You'll have to seduce me first. I'm not an easy girl... * wink *"
         hide powerpj04
         show powerpj03 at centerleft
         with fastdissolve 
@@ -340,7 +392,7 @@ show compoundpowerroomnightwindows
 with fade
 mc "Well, where is she?"
 window hide
-play sound "sounds/powergirl.mp3"
+play sound "images/sounds/powergirl.mp3"
 hide compoundpowerroomnightwindows
 show powerenterroom01
 with dissolve
@@ -443,7 +495,7 @@ menu:
 
 label PowerFlying:
 stop music
-play channel2 "sounds/coldwind.mp3"
+play channel2 "images/sounds/coldwind.mp3"
 show cockham01:
     subpixel True
     zoom 1.2 xpos 0.0 ypos -0.15
@@ -475,10 +527,10 @@ show arkhamabove:
     linear 10.0 xpos -0.1 ypos 0.0
 show powerflight04
 with dissolve
-play channel1 "sounds/nightsounds.mp3"
+play channel1 "images/sounds/nightsounds.mp3"
 mc "What a spooky place..."
 window hide
-play sound "sounds/skill.mp3"
+play sound "images/sounds/skill.mp3"
 show locationarkham at poslocation
 $ renpy.pause(0.5, hard=True)
 pause
@@ -490,7 +542,7 @@ label PowerLingerie:
 hide screen calendar
 hide screen statscreenicon
 hide screen questscreenicon
-play music "sounds/sexy09.mp3"
+play music "images/sounds/sexy09.mp3"
 scene powerlingeriebackground01
 show powerlingerie01:
     zoom 1.0 xoffset -1000 yoffset 0
@@ -617,12 +669,12 @@ pg "I can see that. You're sporting a massive hardon in front of your landlady's
 mc "Well, you did show me your tits, so you're responsible."
 scene powerlingerie22 with dissolve
 pg "So I'm responsible for that great big drooling tentpole?"
-play sound "sounds/boymoan.mp3"
+play sound "images/sounds/boymoan.mp3"
 pg "What's the matter? You can't take a little bit of TEASING?"
 scene powerlingerie23 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 pg "I think you should learn to control your libido, [name]..."
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 mc "Are you... going to blow me?"
 scene powerlingerie24 with dissolve
 pg "No. That would make you cum TOO EASILY... Like right now, you're already spurting filthy pre-cum all over the place..."
@@ -631,7 +683,7 @@ scene powerlingerie25 with dissolve
 pg "I'll provide relief. with my FEET!"
 scene powerlingerie26 with dissolve
 pg "Look at you. I simply wanted your opinion about which lingerie set I should wear and you ended up sporting a great big erection right in front of your landlady's daughter!"
-play channel1 "sounds/wank.mp3"
+play channel1 "images/sounds/wank.mp3"
 window hide
 
 label PowerFootSlowFuck:
@@ -647,7 +699,7 @@ hide powerfootsceneslowvideo
 hide powerfootjobfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan04.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 $ powerfoottalkfast = False
 if powerfoottalkslow == False:
     pg "You're just such a DIRTY landboy!"
@@ -655,9 +707,9 @@ if powerfoottalkslow == False:
 window hide
 pause
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen powerfootpovslow()
 screen powerfootpovslow():
     modal True
@@ -685,7 +737,7 @@ hide powerfootjobslowvideo
 hide powerfootscenefastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 $ powerfoottalkslow = False
 if powerfoottalkfast == False:
     pg "You have no self-control. As soon as you see a scantily-clad woman, you get HARD as a rock. Even if it's your landlady's DAUGHTER!"
@@ -695,9 +747,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen powerfootpovfast()
 screen powerfootpovfast():
     modal True
@@ -730,7 +782,7 @@ hide powerfootjobslowvideo
 hide powerfootscenefastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 $ powerfoottalkfast = False
 if powerfoottalkslow == False:
     pg "You're just such a DIRTY landboy!"
@@ -738,9 +790,9 @@ if powerfoottalkslow == False:
 window hide
 pause
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen powerfootsceneslow()
 screen powerfootsceneslow():
     modal True
@@ -768,7 +820,7 @@ hide powerfootsceneslowvideo
 hide powerfootjobfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan04.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 $ powerfoottalkslow = False
 if powerfoottalkfast == False:
     pg "You have no self-control. As soon as you see a scantily-clad woman, you get HARD as a rock. Even if it's your landlady's DAUGHTER!"
@@ -778,9 +830,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen powerfootscenefast()
 screen powerfootscenefast():
     modal True
@@ -815,7 +867,7 @@ hide powerfootsceneslowvideo
 hide powerfootscenefastvideo
 stop channel1
 stop channel2
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 mc "... I NEED TO COME, AAAAHHHH!"
 window hide
 with fastflash
@@ -826,27 +878,27 @@ window hide
 with fastflash
 pg "I want you to REACH THE CEILING WITH YOUR NEXT SHOT!"
 if inventorylustring:
-    play sound "sounds/magic.mp3"
+    play sound "images/sounds/magic.mp3"
     scene powerlingeriecum03a with dissolve    
     mc "RHAAAA! MAXIMUM CUMSHOT POWER!"
     window hide
     with hpunch
-    play sound "sounds/splat.ogg"
+    play sound "images/sounds/splat.ogg"
     pg "Oh my god, your cumshots are sssooo POWERFUL!"
     window hide 
     with fastflash
-    play sound "sounds/splat.ogg"
+    play sound "images/sounds/splat.ogg"
     mc "Your feet... I can't stop CU-UUU-MMMING!"
     scene powerlingeriecum04
     pg "You're cumming sssooo MUCH, [name]! Does your landlady's daughter excite you THAT MUCH?"
     window hide
     with fastflash
     stop channel1
-    play sound "sounds/boymoan03.mp3"
+    play sound "images/sounds/boymoan03.mp3"
     mc "Uuuh...Y...YES! AAAAH!"
     stop sound
     scene powerlingeriecum05 with dissolve
-    play sound "sounds/panting.mp3"
+    play sound "images/sounds/panting.mp3"
     if age >= 20:
         pg "That is so FILTHY! You've CAKED my ceiling with your spunk!"
     if age >= 18 and age <= 19:
@@ -854,7 +906,7 @@ if inventorylustring:
     scene powerlingeriecum06 with dissolve
     pg "Because of you and your great big fat MONSTERLOADS, I'm gonna end up sleeping in SPUNK-COVERED BEDSHEETS!"
     mc "You asked me to reach the ceiling!"
-    play sound "sounds/lick03.mp3"
+    play sound "images/sounds/lick03.mp3"
     pg "That's IRRELEVANT! * slurp * "
     stop sound
 
@@ -866,17 +918,17 @@ if inventorylustring == False:
     pg "You're ALMOST reaching the ceiling. But not quite..."
     window hide 
     with fastflash
-    play sound "sounds/boymoan05.mp3"
+    play sound "images/sounds/boymoan05.mp3"
     mc "But I'm cumming as HARD as I can! RHAAA!"
     scene powerlingeriecum04b with dissolve
     pg "You ARE cumming hard, just not HARD enough! Doesn't your landlady's daughter excite you ENOUGH?"
     scene powerlingeriecum05 with dissolve
-    play sound "sounds/panting.mp3"
+    play sound "images/sounds/panting.mp3"
     mc "Uuuh...Y...YES! You do!"
     scene powerlingeriecum06 with dissolve
     pg "Because of you and your great big fat LOADS, I'm gonna end up sleeping in SPUNK-COVERED BEDSHEETS!"
     mc "You asked me to cum a lot!"
-    play sound "sounds/lick03.mp3"
+    play sound "images/sounds/lick03.mp3"
     pg "And you did... But not ENOUGH! You'll need to UP YOUR GAME if you want MORE! * wink *"
 
 scene powerlingeriecum07:
@@ -901,20 +953,20 @@ hide screen statscreenicon
 hide screen questscreenicon
 $ seensuperpowergirl = True
 scene powersuper01 with fade
-play music "sounds/sexy07.mp3"
+play music "images/sounds/sexy07.mp3"
 mc "Well, hello there ladies, what have we got going here? I think I might join!"
 scene powersuper02 with dissolve
 pg "This is a girls night ONLY! You're not invited, [name]."
 mc "What? But I..."
 sg "I'm on assignment with Powergirl, not YOU today..."
 scene powersuper03 with dissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 pg "And after our tough day fighting crime, we deserve some relaxing time together, don't you agree, [name]?"
 scene powersuper04 with dissolve
 mc "Yeah, sure, but I've been fighting crime too! I deserve something too!"
 pg "Don't interrupt us! You can watch, but you'd better shut up..."
 scene powersuper05 with dissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 sg "Mmh..."
 mc "* God, this is so Super-Sexy *"
 scene powersuper06 with dissolve
@@ -935,7 +987,7 @@ hide powersuperfrontslowvideo
 hide powersuperfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan04.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 $ powersupertalkfast = False
 if powersupertalkslow == False:
     sg "Mmh, Kara, just like that!"
@@ -943,9 +995,9 @@ if powersupertalkslow == False:
 window hide
 pause
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show front:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen powersuperslow()
 screen powersuperslow():
     modal True
@@ -973,7 +1025,7 @@ hide powersuperslowvideo
 hide powersuperfrontfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 $ powersupertalkslow = False
 if powersupertalkfast == False:
     pg "Oooh! UUUH, it feels so good rubbing our pussies together!"
@@ -983,9 +1035,9 @@ pause
 show nexticon:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show front:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen powersuperfast()
 screen powersuperfast():
     modal True
@@ -1019,7 +1071,7 @@ hide powersuperslowvideo
 hide powersuperfrontfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 $ powersupertalkfast = False
 if powersupertalkslow == False:
     sg "Mmh, Kara, just like that!"
@@ -1027,9 +1079,9 @@ if powersupertalkslow == False:
 window hide
 pause
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sideicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen powersuperfrontslow()
 screen powersuperfrontslow():
     modal True
@@ -1058,7 +1110,7 @@ hide powersuperfrontslowvideo
 hide powersuperfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan04.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 $ powersupertalkslow = False
 if powersupertalkfast == False:
     pg "Oooh! UUUH, it feels so good rubbing our pussies together!"
@@ -1068,9 +1120,9 @@ pause
 show nexticon:
     xpos 1750 ypos 1020    
 show sideicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen powersuperfrontfast()
 screen powersuperfrontfast():
     modal True
@@ -1101,36 +1153,36 @@ pg "[name] is being a naughty boy, he's rubbing himself while he's admiring the 
 sg "A NAUGHTY, DIRTY boy! Knowing that he's getting hard watching us makes me want to cum... Even if boys' thingies are DISGUSTING."
 scene powersupercum01 with dissolve
 pg "Then let me help you reach that climax, Linda!"
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 scene powersupercum02 with dissolve
-play channel1 "sounds/moan02.mp3"
+play channel1 "images/sounds/moan02.mp3"
 sg "... AAAAH!"
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 window hide
 with hpunch
 pg "UUUUH, come for me Supergirl!"
 scene powersupercum03 with dissolve
 stop channel1
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 pg "Mmmh, she squirted so much, it must have been REAL GOOD..."
 scene powersupercum04 with dissolve
 sg "Oooh... This is the BEST orgasm I ever had..."
 scene powersupercum05 with dissolve
-sg "But... You're all DIRTY with my juices, Kara. I need to clean up my mess.."
+sg "But... You're all DIRTY with my juices, Kara. I need to clean up my mess..."
 mc "I'll help you!"
 pg "No you WON'T! I want her feminine touch and not your ROUGH hands and tongue on my breasts..."
-play channel1 "sounds/lick01.ogg"
+play channel1 "images/sounds/lick01.ogg"
 scene powersuperbreast
 $ renpy.pause(1.0, hard='True') 
 pause
 stop channel1
 pg "I think I'm all clean... Now it 's YOUR turn, Linda."
-play channel1 "sounds/lick03.mp3"
+play channel1 "images/sounds/lick03.mp3"
 scene powersuperpussy
 $ renpy.pause(1.0, hard='True') 
 pause
 stop channel1
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 scene powersuper10 with dissolve
 sg "Oh my God, you lick pussy sssoo well! Where did you learn that?"
 pg "It seems you're not the only one with some SUPER-SEX superpowers, [name]!"
@@ -1149,7 +1201,7 @@ hide screen calendar
 hide screen statscreenicon
 hide screen questscreenicon
 stop music
-play music "sounds/sexy09.mp3"
+play music "images/sounds/sexy09.mp3"
 scene powerlingeriebackground01
 show powerhot01:
     zoom 1.0 xoffset -1000 yoffset 0
@@ -1209,7 +1261,7 @@ pg "And if you ARE as HARD as I want you to be, maybe I'll take my bra off for y
 scene powerhot08 with dissolve
 pg "I'll give you a sneak peek... Cos you're such a naughty boy."
 scene powerhot09 with dissolve
-play sound "sounds/wow.mp3"
+play sound "images/sounds/wow.mp3"
 pg "Wow, you really are SUPER-HARD for me..."
 mc "You've got to do something about it, I don't know how long I can..."
 scene powerhot10:
@@ -1220,17 +1272,17 @@ with dissolve
 pg "... You poor thing, you need some relief, don't you? You'd love to stick that big fat pile-driver right up my wet pussy, wouldn't you?"
 mc "Yes, YES, I NEED TO! I beg you, Kara!"
 scene powerhot11 with dissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 pg "Just kiss me first, silly boy, try and make this WORTH it for me too..."
 scene powerhot12 with dissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 pg "That's it, with your tongue, I LOVE French-kissing... While I grind my butt on your ROCK-HARD shaft..."
 scene powerhot13 with dissolve
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 mc "Please, Kara, let me put it inside you..."
 scene powerhot14 with dissolve
 pg "Not yet cowboy, what would be the fun in that? I want to take it SLOWLY. Meaning, I'll use my lovely feet first..."
-play channel1 "sounds/wetmassage.mp3"
+play channel1 "images/sounds/wetmassage.mp3"
 
 label PowerFootHotSlow:
 hide cum
@@ -1245,7 +1297,7 @@ hide powerfootfastvideo
 hide powerfootsideslowvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan04.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 $ powerhottalkfast = False
 if powerhottalkslow == False:
     pg "I'm in control now, [name]. In control of YOUR horny [age]yo MONSTERCOCK!"
@@ -1253,9 +1305,9 @@ if powerhottalkslow == False:
 window hide
 pause
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sideicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen powerfootslow()
 screen powerfootslow():
     modal True
@@ -1283,7 +1335,7 @@ hide powerfootslowvideo
 hide powerfootsidefastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 $ powerhottalkslow = False
 if powerhottalkfast == False:
     pg "You need some sweet relief, don't you? Let my feet take you over the edge, give me a truly SUPERHERO load of sweet young cum!"
@@ -1293,9 +1345,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sideicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen powerfootfast()
 screen powerfootfast():
     modal True
@@ -1328,7 +1380,7 @@ hide powerfootslowvideo
 hide powerfootsidefastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 $ powerhottalkfast = False
 if powerhottalkslow == False:
     pg "I'm in control now, [name]. In control of YOUR horny [age]yo MONSTERCOCK!"
@@ -1336,9 +1388,9 @@ if powerhottalkslow == False:
 window hide
 pause
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen powerfootsideslow()
 screen powerfootsideslow():
     modal True
@@ -1366,7 +1418,7 @@ hide powerfootsideslowvideo
 hide powerfootfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan04.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 $ powerhottalkslow = False
 if powerhottalkfast == False:
     pg "You need some sweet relief, don't you? Let my feet take you over the edge, give me a truly SUPERHERO load of sweet young cum!"
@@ -1376,9 +1428,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen powerfootsidefast()
 screen powerfootsidefast():
     modal True
@@ -1409,7 +1461,7 @@ mc "Oh Kara, I'm gonna cum, gonna cum so much for you!"
 scene powerhotfootcum01 with dissolve
 mc "FUCK, here it comes, AAAH!"
 stop channel2
-play channel2 "v031/boyorgasm02.mp3"
+play channel2 "images/v031/boyorgasm02.mp3"
 window hide
 with hpunch
 pg "Mmmh, yeah, I love seeing that great big fat donkey-cock CONVULSING with pleasure!"
@@ -1436,10 +1488,10 @@ pg "You're such a good boy, pumping all that sweet cum just for me..."
 stop channel2
 stop channel1
 scene powerhotfootcum05 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 pg "Now, your giant cock had better not go soft on me..."
 scene powerhotfootcum06 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 pg "Cos I have MUCH MORE in store for it..."
 scene powerhotfootcum07 with dissolve
 pg "But I should really take my panties off if you plan to get that rod inside me, right?"
@@ -1450,18 +1502,18 @@ if age >= 20:
 if age >= 18 and age <= 19:
     pg "You're still so HARD for me! My feet didn't pump enough cream out of your giant teenage cum factories after all..."
 scene powerhotfootcum09 with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 pg "Maybe I should help you replenish them to FULL CAPACITY. With MY cream! Hi hi!"
 scene powerhotfootcum10 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 pg "That's it, suck up that milk, it will make you STRONG [name]! * giggles*"
 scene powerhotfootcum11 with dissolve
 pg "So are you ready for another round of TEASING and CUMMING, [name]?"
-mc "As long as it involved your crotch teasing my pussy and my cock cumming INSIDE you!"
+mc "As long as it involved your crotch teasing my shaft and my cock cumming INSIDE you!"
 scene powerhotfootcum12 with dissolve
 pg "You've got it half-right, naughty landboy! I'll show you..."
 window hide
-play channel1 "sounds/wank.mp3"
+play channel1 "images/sounds/wank.mp3"
 
 label PowerRideHotSlow:
 hide cum
@@ -1476,7 +1528,7 @@ hide powerridefastvideo
 hide powerridepovslowvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan04.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 $ powerridetalkfast = False
 if powerridetalkslow == False:
     mc "You're rubbing your clit on my shaft Kara, Oh God..."
@@ -1485,9 +1537,9 @@ if powerridetalkslow == False:
 window hide
 pause
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen powerrideslow()
 screen powerrideslow():
     modal True
@@ -1515,7 +1567,7 @@ hide powerrideslowvideo
 hide powerridepovfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 $ powerridetalkslow = False
 if powerridetalkfast == False:
     if age >= 20:
@@ -1528,9 +1580,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen powerridefast()
 screen powerridefast():
     modal True
@@ -1563,7 +1615,7 @@ hide powerrideslowvideo
 hide powerridepovfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 $ powerridetalkfast = False
 if powerridetalkslow == False:
     mc "You're rubbing your clit on my shaft Kara, Oh God..."
@@ -1572,9 +1624,9 @@ if powerridetalkslow == False:
 window hide
 pause
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen powerridepovslow()
 screen powerridepovslow():
     modal True
@@ -1602,7 +1654,7 @@ hide powerridepovslowvideo
 hide powerridefastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan04.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 $ powerridetalkslow = False
 if powerridetalkfast == False:
     if age >= 20:
@@ -1615,9 +1667,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen powerridepovfast()
 screen powerridepovfast():
     modal True
@@ -1647,13 +1699,13 @@ pg "Looks like my teasing is going to push you over the edge. AGAIN!"
 scene powerridecum01 with dissolve
 stop channel1
 stop channel2
-play channel2 "sounds/boyorgasm01.mp3"
+play channel2 "images/sounds/boyorgasm01.mp3"
 mc "YES IT IS, AAAH!"
 window hide
 with fastflash
 pg "Mmmh, I love it when you BLAST so POWERFULLY for me!"
 scene powerridecum02 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 pg "That's it, cover my tits in your warm cream!"
 window hide
 with hpunch
@@ -1676,7 +1728,7 @@ mc "Ggg... I... I can't anymore..."
 scene powerridecum06 with dissolve
 stop channel2
 stop channel1
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 pg "You're not tired, are you [name]? Cos you still haven't put your massive 18-incher up my fuckhole..."
 mc "Oh God..."
 scene powerridecum07 with dissolve
@@ -1693,7 +1745,7 @@ if powerfuckfirst == False:
     scene powerridecum08 with dissolve
     pg "But I don't care. Now it's MY turn to ride this wild beast that's been destroying all these hungry holes behind my back!"
 scene powerridecum08 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 pg "But first, I'll clean up the aftermath of your second MONSTER LOAD..."
 scene powerridecum09 with dissolve
 mc "Yeah, fuck, that's keeping me ROCK-HARD for you, Kara!"
@@ -1701,8 +1753,8 @@ pg "I want to check this myself. Hold me in your muscular arms, [name]..."
 scene powerridecum10 with dissolve
 pg "Mmh... I can FEEL its hardness, but... Can it STAY the course? If I rub my hungry snatch all over it?"
 mc "I... err."
-play channel1 "sounds/boymoan02.mp3"
-play channel2 "sounds/wetmassage.mp3"
+play channel1 "images/sounds/boymoan02.mp3"
+play channel2 "images/sounds/wetmassage.mp3"
 window hide
 
 label PowerDickSlow: 
@@ -1719,7 +1771,7 @@ if powerdicktold == False:
 show nexticon:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 
 call screen powerdickslow()
 screen powerdickslow():
@@ -1746,7 +1798,7 @@ hide powerdickslowvideo with dissolve
 show nexticon:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 
 call screen powerdickfast()
 screen powerdickfast():
@@ -1770,19 +1822,19 @@ pg "Well done [name]... You stayed ROCK-HARD for Powergirl. I hope it was good f
 scene powerdickcum01 with dissolve
 stop channel2
 stop channel1
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 pg "Ooh, it WAS good for you, wasn't it?"
 window hide
 with fastflash
-play sound "sounds/wow.mp3"
+play sound "images/sounds/wow.mp3"
 pg "You can't help but spurt some great big globs of yummy spunk from me grinding on your fat [age]yo donkey-dick!"
 stop sound
-play sound "sounds/boymoan.mp3"
+play sound "images/sounds/boymoan.mp3"
 $ renpy.pause(0.5, hard='True')
 scene powerdickcum02 with dissolve
 stop channel1
-play sound "sounds/boymoan02.mp3"
-pg "Are you done wih those  pre-orgasmic spurts? Mmmh, now you're going to be ROCK-HARD for me for a LONG TIME!"
+play sound "images/sounds/boymoan02.mp3"
+pg "Are you done wih those pre-orgasmic spurts? Mmmh, now you're going to be ROCK-HARD for me for a LONG TIME!"
 pg "It's just what I wan..."
 scene powerprefuck01:
     subpixel True
@@ -1793,13 +1845,13 @@ pg "...Ooh, look at you, you're so HORNY, you've decided to MANHANDLE your poor 
 mc "That's right, I can't take it any more, you've teased me too much Kara!"
 scene powerprefuck02 with dissolve
 pg "Are you going to REALLY give it to me? To really POUND my poor little pussy to total oblivion with your massive cunt-splitter?"
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 scene powerprefuck03 with dissolve
 mc "Feel how fucking heavy and hard my cock feels! This is going to SPLIT you in two!"
 scene powerprefuck02 with dissolve
 pg "Do it again, I NEED to feel its POWER!"
 window hide
-play music ["sounds/thud.mp3", "<silence .75>"]
+play music ["images/sounds/thud.mp3", "<silence .75>"]
 scene powercockslap
 pause
 pg "Now SHOW ME, DRILL MY HOLE, you horse-hung STUD!"
@@ -1813,7 +1865,7 @@ show powershortslowvideo behind powershortpovslowvideo
 show powershortslowvideo behind powerhardslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex05.mp3"
+play channel1 "images/sounds/womansex05.mp3"
 hide powershortfastvideo
 hide powershortpovslowvideo
 hide powerhardslowvideo
@@ -1828,9 +1880,9 @@ with dissolve
 show harder:
     xpos 1700 ypos 700    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen powershortslow()
 screen powershortslow():
     modal True
@@ -1858,7 +1910,7 @@ show powershortfastvideo behind powershortpovfastvideo
 show powershortfastvideo behind powerhardfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide powershortslowvideo
 hide powershortpovfastvideo
 hide powerhardfastvideo
@@ -1874,9 +1926,9 @@ window hide
 show harder:
     xpos 1700 ypos 700    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen powershortfast()
 screen powershortfast():
     modal True
@@ -1904,7 +1956,7 @@ show powershortpovslowvideo behind powershortpovfastvideo
 show powershortpovslowvideo behind powerhardpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex05.mp3"
+play channel1 "images/sounds/womansex05.mp3"
 hide powershortslowvideo
 hide powershortpovfastvideo
 hide powerhardpovslowvideo
@@ -1919,9 +1971,9 @@ with dissolve
 show harder:
     xpos 1700 ypos 700    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen powershortpovslow()
 screen powershortpovslow():
     modal True
@@ -1949,7 +2001,7 @@ show powershortpovfastvideo behind powershortfastvideo
 show powershortpovfastvideo behind powerhardpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide powershortpovslowvideo
 hide powershortfastvideo
 hide powerhardpovfastvideo
@@ -1965,9 +2017,9 @@ window hide
 show harder:
     xpos 1700 ypos 700    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen powershortpovfast()
 screen powershortpovfast():
     modal True
@@ -1998,7 +2050,7 @@ show powerhardslowvideo behind powerhardpovslowvideo
 show powerhardslowvideo behind powershortslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex05.mp3"
+play channel1 "images/sounds/womansex05.mp3"
 hide powerhardfastvideo
 hide powerhardpovslowvideo
 hide powershortslowvideo
@@ -2015,9 +2067,9 @@ show nexticon:
 show softer:
     xpos 1700 ypos 300    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen powerhardlow()
 screen powerhardlow():
     modal True
@@ -2053,7 +2105,7 @@ show powerhardfastvideo behind powerhardpovfastvideo
 show powerhardfastvideo behind powershortfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide powerhardslowvideo
 hide powerhardpovfastvideo
 hide powershortfastvideo
@@ -2071,9 +2123,9 @@ show nexticon:
 show softer:
     xpos 1700 ypos 300    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen powerhardfast()
 screen powerhardfast():
     modal True
@@ -2109,7 +2161,7 @@ show powerhardpovslowvideo behind powerhardpovfastvideo
 show powerhardpovslowvideo behind powershortpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex05.mp3"
+play channel1 "images/sounds/womansex05.mp3"
 hide powerhardslowvideo
 hide powerhardpovfastvideo
 hide powershortpovslowvideo
@@ -2126,9 +2178,9 @@ show nexticon:
 show softer:
     xpos 1700 ypos 300    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen powerhardpovslow()
 screen powerhardpovslow():
     modal True
@@ -2164,7 +2216,7 @@ show powerhardpovfastvideo behind powerhardfastvideo
 show powerhardpovfastvideo behind powershortpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide powerhardpovslowvideo
 hide powerhardfastvideo
 hide powershortpovfastvideo
@@ -2182,9 +2234,9 @@ show nexticon:
 show softer:
     xpos 1700 ypos 300    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen powerhardpovfast()
 screen powerhardpovfast():
     modal True
@@ -2223,7 +2275,7 @@ pg "Now I don't want you to come just yet, so pull out your donkey-dick, I'm gon
 mc "I'm so close though, so, so very close..."
 pg "PULL OUT GODAMMIT!"
 mc "Oh God, too late, I..."
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 show powerpullcumend behind powerpullanimvideo
 hide powerhardfastvideo
 hide powershortpovfastvideo
@@ -2239,7 +2291,7 @@ with fastdissolve
 $ renpy.pause(1.33, hard='True')
 scene powerpull01 with dissolve
 stop channel1
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 pg "That's just... NASTY! You just blurped a great big wad of cum on my tummy! My pussy was just sooo enticing, wasn't it?"
 mc "Y... yes, I just couldn't hold off... Sorry, Kara..."
 scene powerpull02:
@@ -2252,7 +2304,7 @@ mc "Uh oh..."
 scene powerfuckpreride01 with dissolve
 pg "Just keep that great big [age]yo whopper steady..."
 scene powerfuckpreride02 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 pg "It's so BIG! AAAH!!!"
 mc "That's just my helmet Kara. You've got 15 more inches to go."
 scene powerfuckpreride03 with dissolve
@@ -2271,17 +2323,17 @@ hide powercowgirlfastvideo
 hide powercowgirlfrontslowvideo
 with dissolve
 stop channel2
-play channel2 "sounds/womansex04.mp3"
+play channel2 "images/sounds/womansex04.mp3"
 $ powercowgirltalkfast = False
 if powercowgirltalkslow == False:
-    mc "That's it, you've getting the hang of it, nice and slow..."
+    mc "That's it, you're getting the hang of it, nice and slow..."
     $ powercowgirltalkslow = True
 window hide
 pause
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show front:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen powercowgirlslow()
 screen powercowgirlslow():
     modal True
@@ -2309,7 +2361,7 @@ hide powercowgirlslowvideo
 hide powercowgirlfrontfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/womansex04.mp3"
+play channel2 "images/sounds/womansex04.mp3"
 $ powercowgirltalkslow = False
 if powercowgirltalkfast == False:
     mc "Damn Kara, you're really riding my dong now!"
@@ -2323,9 +2375,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show front:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen powercowgirlfast()
 screen powercowgirlfast():
     modal True
@@ -2358,17 +2410,17 @@ hide powercowgirlslowvideo
 hide powercowgirlfrontfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/womansex04.mp3"
+play channel2 "images/sounds/womansex04.mp3"
 $ powercowgirltalkfast = False
 if powercowgirltalkslow == False:
-    mc "That's it, you've getting the hang of it, nice and slow..."
+    mc "That's it, you're getting the hang of it, nice and slow..."
     $ powercowgirltalkslow = True
 window hide
 pause
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen powercowgirlfrontslow()
 screen powercowgirlfrontslow():
     modal True
@@ -2396,7 +2448,7 @@ hide powercowgirlfrontslowvideo
 hide powercowgirlfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/womansex04.mp3"
+play channel2 "images/sounds/womansex04.mp3"
 $ powercowgirltalkslow = False
 if powercowgirltalkfast == False:
     mc "Damn Kara, you're really riding my dong now!"
@@ -2410,9 +2462,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen powercowgirlfrontfast()
 screen powercowgirlfrontfast():
     modal True
@@ -2443,38 +2495,38 @@ pg "I want you to COME now [name], the BIGGEST LOAD OF CUM YOU CAN MUSTER FOR ME
 mc "But... I..."
 scene powerridefuckcum01 with dissolve
 pg "CUM NOW FOR POWERGIRL!"
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 stop channel2
 window hide
 with hpunch
-play channel2 "sounds/boyorgasm01.mp3"
+play channel2 "images/sounds/boyorgasm01.mp3"
 mc "AAAH!"
 scene powerridefuckcum02 with dissolve
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 pg "That's it, just KEEP PUMPING THAT SPUNK INSIDE ME!"
 window hide
 with fastflash
 mc "My balls... they're EXPLODING, RHAAA!"
 scene powerridefuckcum03 with dissolve
-play sound "sounds/womancum01.mp3"
+play sound "images/sounds/womancum01.mp3"
 pg "Let me make them BURST even more then!"
 window hide
 with hpunch
 mc "AAAAH, this is sssooo GOOOOOD!"
 scene powerridefuckcum04 with dissolve
-play sound "sounds/splooge03.mp3"
+play sound "images/sounds/splooge03.mp3"
 pg "Powergirl's pussy is just the BEST pussy, isn't it?"
 window hide
 with fastflash
 mc "Y... YES, UUUUH, BLASTING SOME MORE!"
 scene powerridefuckcum03 with vpunch
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 pg "Good, cos I want you to COME some more!..."
 scene powerridefuckcum04 with dissolve
-play sound "sounds/splooge03.mp3"
+play sound "images/sounds/splooge03.mp3"
 pg "... To TOTALLY EMPTY YOUR BALLS FOR ME!"
 scene powerridefuckcum03 with vpunch
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 pg "KEEP PUMPING YOUR SEED UNTIL I TELL YOU STOP!"
 scene powerridefuckcum05 with dissolve
 mc "OOOOH, I'm..."
@@ -2488,13 +2540,510 @@ with fastflash
 mc "AAAAH! I can't... I'm..."
 scene powerridefuckcum07 with dissolve
 stop channel2
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 pg "... DRAINED by Powergirl!"
 scene powerridefuckcum08 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 pg "Well, look at you. You look like a tired superhero. I suppose after that MANY loads, I can let you go back to your room."
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Ggg... Thanks Kara."
+show screen calendar
+show screen statscreenicon
+show screen questscreenicon
+jump Main
+
+label PillowFightNext:
+hide screen calendar
+hide screen statscreenicon
+hide screen questscreenicon
+scene powerpillow05 with dissolve
+mc "Now you've made me angry!"
+pg "Hee hee!"
+scene powerpillow06:
+    subpixel True
+    xpos -0.01 ypos -0.01 zoom 1
+    linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+with dissolve
+mc "Do you submit Kara? Just admit that I beat you this time!"
+pg "Not a chance [name]!"
+scene powerpillow07 with dissolve
+mc "Then I'll have to MAKE YOU SUBMIT!"
+pg "Hey! That's not how the game is played! You're going too far!"
+scene powerpillow08:
+    subpixel True
+    xpos -0.01 ypos -0.01 zoom 1
+    linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+with dissolve
+mc "Damn those massive pillows, they are making me so HORNY!"
+scene powerpillow09 with dissolve
+play sound "images/sounds/femalegrunt01.mp3" volume 0.75
+pg "You stupid OAF! Get off me!"
+scene powerpillow10:
+    subpixel True
+    xpos 0.0
+    linear 6.0 xpos -0.1
+with dissolve
+play sound "images/sounds/whoosh.mp3"
+pg "You want POWERGIRL to submit? That's my answer!"
+play sound "images/sounds/punch.mp3"
+$ renpy.pause(1.0, hard='True')
+scene powerpillow11:
+    subpixel True
+    xpos -0.01 ypos -0.01 zoom 1
+    linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+with dissolve
+mc "Uuuh..."
+pg "That's right! You CAN'T BEAT ME!"
+scene powerpillow12 with dissolve
+pg "But you can be of some use to me in this position..."
+mc "Wh... What do you mean?"
+scene powerpillow13:
+    subpixel True
+    xpos -0.01 ypos -0.01 zoom 1
+    linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+with dissolve
+pg "Maybe YOU should join MY harem? What do you say? Or what does that massive cock of yours say?"
+if evilness >= 13:
+    jump PowerNewEvil
+if evilness <= 12:
+    jump PowerNewGood
+
+label PowerNewEvil:
+scene powerpillow14 with dissolve
+mc "I don't think so! I've been waiting to use this carnivorous PLANT on you for a while now Kara..."
+scene powerpillow15 with dissolve
+play sound "images/sounds/whoosh.mp3"
+pg "Have you... turned Super-Villain?"
+mc "And your Super-Senses dind't even see it coming! Now do as I say or I'll unleash my little vegetal familiar on your BOOBS! He's very VORACIOUS..."
+scene powerpillow16 with dissolve
+pg "No, please! [name], how could you do this to your landlady's daughter?"
+mc "I don't have time to explain the player's evil motivations, just SUBMIT and JOIN MY HAREM!"
+pg "Alright, alright, get this thing off me I beg you!"
+scene powerhandstart with dissolve
+window hide
+play sound "images/sounds/achievement.mp3"
+show haremgirlpower at posharem
+$ renpy.pause(0.5, hard='True')
+show haremgirltext at posharemtext
+pause
+$ powerharem = True
+pg "I submit to your will, Harem Master..."
+hide haremgirlpower
+hide haremgirltext
+mc "Good. Or should I say evil really. Now get going on my hard slab of boymeat to show your slavish obedience to it."
+$ evilness += 1
+
+stop music
+play music "images/sounds/sexy06.mp3" volume 0.5
+play channel2 "images/sounds/wetmassage.mp3"
+
+label PowerHandSlow:
+$ powerhandfast = False
+hide slower
+hide faster
+hide nexticon
+hide sceneicon
+hide pov
+scene powerhandslowvideo with fastdissolve
+if powerhandslow == False:
+    mc "Yeah, jerk me off just like that. Use both hands. Are you enjoying it?"
+    pg "I..I suppose so... It's so BIG..."
+    $ powerhandslow = True
+$ renpy.pause(1.0, hard='True')
+window hide
+show faster:
+    xpos 50 ypos 500
+show pov:
+    xpos 1700 ypos 500
+call screen powerhandslow()
+screen powerhandslow():
+    modal True
+    button:
+        xpos 50
+        ypos 500
+        xysize(200, 60)        
+        action Jump ("PowerHandFast")
+    button:
+        xpos 1700
+        ypos 500
+        xysize(120, 60)        
+        action Jump ("PowerHandPOVSlow")
+
+label PowerHandFast:
+$ powerhandslow = False
+hide slower
+hide faster
+hide nexticon
+hide sceneicon
+hide pov
+if powerhandfast == False:
+    mc "Now get moving faster, as my Harem SLAVE, it is your duty to make me CUM!"
+    pg "Y..Yes, Master..."
+    $ powerhandfast = True
+scene powerhandfastvideo with fastdissolve
+$ renpy.pause(1.0, hard='True')
+window hide
+show slower:
+    xpos 50 ypos 500
+show nexticon:
+    xpos 1750 ypos 1020
+show pov:
+    xpos 1700 ypos 500
+call screen powerhandfast()
+screen powerhandfast():
+    modal True
+    button:
+        xpos 50
+        ypos 500
+        xysize(200, 60)        
+        action Jump ("PowerHandSlow")
+    button:
+        xpos 1700
+        ypos 500
+        xysize(120, 60)        
+        action Jump ("PowerHandPOVFast")
+    button:
+        xpos 1750
+        ypos 1020
+        xysize(150, 60)        
+        action Jump ("PowerHandEnd")
+
+label PowerHandPOVSlow:
+$ powerhandfast = False
+hide slower
+hide faster
+hide nexticon
+hide sceneicon
+hide pov
+scene powerhandpovslowvideo with fastdissolve
+if powerhandslow == False:
+    mc "Yeah, jerk me off just like that. Use both hands. Are you enjoying it?"
+    pg "I..I suppose so... It's so BIG..."
+    $ powerhandslow = True
+$ renpy.pause(1.0, hard='True')
+window hide
+show faster:
+    xpos 50 ypos 500
+show sceneicon:
+    xpos 1700 ypos 500
+call screen powerhandslowpov()
+screen powerhandslowpov():
+    modal True
+    button:
+        xpos 50
+        ypos 500
+        xysize(200, 60)        
+        action Jump ("PowerHandPOVFast")
+    button:
+        xpos 1700
+        ypos 500
+        xysize(150, 60)        
+        action Jump ("PowerHandSlow")
+
+label PowerHandPOVFast:
+$ powerhandslow = False
+hide slower
+hide faster
+hide nexticon
+hide sceneicon
+hide pov
+if powerhandfast == False:
+    mc "Now get moving faster, as my Harem SLAVE, it is your duty to make me CUM!"
+    pg "Y..Yes, Master..."
+    $ powerhandfast = True
+scene powerhandpovfastvideo with fastdissolve
+$ renpy.pause(1.0, hard='True')
+window hide
+show slower:
+    xpos 50 ypos 500
+show nexticon:
+    xpos 1750 ypos 1020
+show sceneicon:
+    xpos 1700 ypos 500
+call screen powerhandfastpov()
+screen powerhandfastpov():
+    modal True
+    button:
+        xpos 50
+        ypos 500
+        xysize(200, 60)        
+        action Jump ("PowerHandPOVSlow")
+    button:
+        xpos 1700
+        ypos 500
+        xysize(150, 60)        
+        action Jump ("PowerHandFast")
+    button:
+        xpos 1750
+        ypos 1020
+        xysize(150, 60)        
+        action Jump ("PowerHandEnd")
+
+label PowerHandEnd:
+hide nexticon
+hide pov
+hide sceneicon
+hide faster
+hide slower
+mc "You've done good Kara, now is the time for your..."
+play channel2 "images/sounds/boyorgasm01.mp3"
+scene powerpillowhandcum01 with dissolve
+mc "...CREAMY REWARD!!!"
+window hide
+with fastflash
+mc "AAAH!!"
+scene powerpillowhandcum02 with dissolve
+play sound "images/sounds/splooge01.mp3" volume 0.5
+pg "You're coming with such FORCE Master!"
+window hide
+with hpunch
+mc "RHAAAAA!"
+scene powerpillowhandcum03 with dissolve
+play sound "images/sounds/moan03.mp3" volume 0.5
+pg "I'm getting brutally CAKED in your scum!"
+window hide
+with fastflash
+play sound "images/sounds/splooge02.mp3" volume 0.75
+mc "That's on purpose, I OWN YOU NOW, AAAHHH!"
+scene powerpillowhandcum04:
+    subpixel True
+    xpos -0.01 ypos -0.01 zoom 1
+    linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+with dissolve
+pg "There's too much of it... I... totally submit to it..."
+window hide
+with vpunch
+mc "Because you are now my little cum-whore, RHAAA!!!"
+scene powerpillowhandcum05 with dissolve
+stop channel2
+play sound "images/sounds/panting.mp3"
+pg "Yes I am. You can come back anytime to use me as your cum-slave from now on Master [name]."
+mc "I definitely will, I definitely will."
+
+$ renpy.end_replay()
+
+$ powerharemevil = True
+show screen calendar
+show screen statscreenicon
+show screen questscreenicon
+jump Main
+
+label PowerNewGood:
+$ powerharemgood = True
+mc "Your harem? I didn't know you had one. I mean, it's for..."
+scene powerpillow20 with dissolve
+pg "...boys? I was only kidding don't worry, I'm not some cheap whore who fucks just about anybody. Like you."
+mc "Phew, that's a relief. So you'll join my harem then?"
+scene powerpillow21:  
+    subpixel True
+    xoffset 0 yoffset -1400 
+    linear 8.0 xoffset -50 yoffset 0
+with dissolve
+$ renpy.pause(3.0, hard='True')
+pg "What kind of stupid question is this to ask a girl? You've got a potty mouth on you, I'd better shut it up..."
+scene powerpillow22:
+    subpixel True
+    xpos -0.01 ypos -0.01 zoom 1
+    linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+with dissolve
+pg "With my PUSSY! You want me to sit on your face with it?"
+mc "Err..."
+pg "SAY YES you idiot!"
+mc "Yes then I guess."
+scene powerpillowlickstart with dissolve
+pg "Now show me what a GOOD boy you are so I finally join your stupid harem. And you'd better LICK ME GOOD!"
+play channel2 "images/sounds/lick03.mp3"
+
+label PowerLickNewSlow:
+$ powerlickfast = False
+hide slower
+hide faster
+hide nexticon
+hide sceneicon
+hide closer
+scene powerpillowlickslowvideo with fastdissolve
+if powerlickslow == False:
+    pg "Oooh, you know how to please a girl don't you... Such a GOOD boy..."
+    $ powerlickslow = True
+$ renpy.pause(1.0, hard='True')
+window hide
+show faster:
+    xpos 50 ypos 500
+show closer:
+    xpos 1700 ypos 500
+call screen powerlickslow()
+screen powerlickslow():
+    modal True
+    button:
+        xpos 50
+        ypos 500
+        xysize(200, 60)        
+        action Jump ("PowerLickNewFast")
+    button:
+        xpos 1700
+        ypos 500
+        xysize(120, 60)        
+        action Jump ("PowerLickNewPOVSlow")
+
+label PowerLickNewFast:
+$ powerlickslow = False
+hide slower
+hide faster
+hide nexticon
+hide sceneicon
+hide closer
+scene powerpillowlickfastvideo with fastdissolve
+if powerlickfast == False:
+    play sound "images/sounds/moan05.mp3" volume 0.75
+    pg "Mmmh... You're going to make me come if you keep this up..."
+    $ powerlickfast = True
+$ renpy.pause(1.0, hard='True')
+window hide
+show slower:
+    xpos 50 ypos 500
+show nexticon:
+    xpos 1750 ypos 1020
+show closer:
+    xpos 1700 ypos 500
+call screen powerlickfast()
+screen powerlickfast():
+    modal True
+    button:
+        xpos 50
+        ypos 500
+        xysize(200, 60)        
+        action Jump ("PowerLickNewSlow")
+    button:
+        xpos 1700
+        ypos 500
+        xysize(120, 60)        
+        action Jump ("PowerLickNewPOVFast")
+    button:
+        xpos 1750
+        ypos 1020
+        xysize(150, 60)        
+        action Jump ("PowerLickNewEnd")
+
+label PowerLickNewPOVSlow:
+$ powerlickfast = False
+hide slower
+hide faster
+hide nexticon
+hide sceneicon
+hide closer
+scene powerpillowcloseslowvideo with fastdissolve
+if powerlickslow == False:
+    pg "Oooh, you know how to please a girl don't you... Such a GOOD boy..."
+    $ powerlickslow = True
+$ renpy.pause(1.0, hard='True')
+window hide
+show faster:
+    xpos 50 ypos 500
+show sceneicon:
+    xpos 1700 ypos 500
+call screen powerlickslowcloser()
+screen powerlickslowcloser():
+    modal True
+    button:
+        xpos 50
+        ypos 500
+        xysize(200, 60)        
+        action Jump ("PowerLickNewPOVFast")
+    button:
+        xpos 1700
+        ypos 500
+        xysize(150, 60)        
+        action Jump ("PowerLickNewSlow")
+
+label PowerLickNewPOVFast:
+$ powerlickslow = False
+hide slower
+hide faster
+hide nexticon
+hide sceneicon
+hide closer
+scene powerpillowclosefastvideo with fastdissolve
+if powerlickfast == False:
+    play sound "images/sounds/moan05.mp3" volume 0.75
+    pg "Mmmh... You're going to make me come if you keep this up..."
+    $ powerlickfast = True
+$ renpy.pause(1.0, hard='True')
+window hide
+show slower:
+    xpos 50 ypos 500
+show nexticon:
+    xpos 1750 ypos 1020
+show sceneicon:
+    xpos 1700 ypos 500
+call screen powerlickfastcloser()
+screen powerlickfastcloser():
+    modal True
+    button:
+        xpos 50
+        ypos 500
+        xysize(200, 60)        
+        action Jump ("PowerLickNewPOVSlow")
+    button:
+        xpos 1700
+        ypos 500
+        xysize(150, 60)        
+        action Jump ("PowerLickNewFast")
+    button:
+        xpos 1750
+        ypos 1020
+        xysize(150, 60)        
+        action Jump ("PowerLickNewEnd")
+
+label PowerLickNewEnd:
+hide nexticon
+hide closer
+hide sceneicon
+hide faster
+hide slower
+scene powerpillowlickcum01 with dissolve
+pg "[name]... You're such a sweet super-hero. I'm..."
+stop channel2
+play channel2 "images/sounds/womancum02.mp3"
+scene powerpillowlickcum02 with dissolve
+pg "...CUMMING!!!"
+window hide
+with fastflash
+pg "UUUUHHH!"
+stop channel2
+scene powerpillowlickcum03:
+    subpixel True
+    xpos -0.01 ypos -0.01 zoom 1
+    linear 6 xpos -0.05 ypos -0.05 zoom 1.05
+with dissolve
+play sound "images/sounds/moan01.mp3"
+pg "You made me squirt, but I NEED to come again, get back to work with that tongue!"
+scene powerpillowlickcum02 with dissolve
+pg "Keep going, make me..."
+window hide
+with hpunch
+play sound "images/sounds/moan04.ogg"
+pg "...CUM AGAIN!!!"
+scene powerpillowlickcum05 with dissolve
+play sound "images/sounds/panting.mp3"
+pg "Thank you [name]. Now I am ready to join your GOOD harem."
+window hide
+play sound "images/sounds/achievement.mp3"
+show haremgirlpower at posharem
+$ renpy.pause(0.5, hard='True')
+show haremgirltext at posharemtext
+pause
+$ powerharem = True
+pg "I submit to your will, Harem Master..."
+hide haremgirlpower
+hide haremgirltext
+scene powerpillowlickcum06 with dissolve
+play sound "images/sounds/kiss.mp3"
+pg "And to make you more SUPER-HERO than Super-Villain with a kiss..."
+
+$ renpy.end_replay()
+
+if evilness >= 1:
+    $ evilness -= 1
 show screen calendar
 show screen statscreenicon
 show screen questscreenicon

@@ -4,23 +4,44 @@ if d10locday >= 7 and wonderbirth:
     scene wonderroomday with fade
     mc "Wonder Woman is not around. And there's nothing to do in this room at this stage without her in it..."
     jump MainTime
-if d10locday <= 3 and wonderbirth: 
+if d10locday <= 3 and wonderbirth and mclevel03 == False: 
     scene wonderroomday
     show wonderbaby01 at centerleft
     with fade
     jump WonderLevel02NewDialogues
+
+if d10locday <= 3 and wonderbirth and mclevel03: 
+    scene wonderroomday
+    show wonderbaby03 at centerleft:
+        zoom 0.5
+    with fade
+    play sound "images/v051/babycrying.mp3"
+    ww "I'm too busy feeding YOUR incredibly fast growing baby [name]..."
+    mc "I see. Sorry for the bother."
+    jump Main
+
 if d10locday >= 4 and d10locday <= 6 and wonderbirth:
     jump WonderBirthAuditDialogues
 stop music
 scene wonderroomday with fade
-mc "Wonder Woman is not around. She must be fighting nazis somewhere. And there's nothing to do in this room at this stage without her in it..."
+mc "Wonder Woman is not around. She must be fighting Nazis somewhere. And there's nothing to do in this room at this stage without her in it..."
 jump MainTime
 
 label WWRoomNight:
 stop music
+if  mclevel03: 
+    scene wonderroomnight01
+    show wonderbaby03 at centerleft:
+        zoom 0.5
+    with fade
+    play sound "images/v051/babycrying.mp3"
+    ww "I'm too busy feeding YOUR incredibly fast growing baby [name]..."
+    mc "I see. Sorry for the bother."
+    jump Main
+
 if d10locnight >= 3 and d10locnight <= 7: 
     scene wonderroomnight01 with fade
-    mc "Wonder Woman is not around. She must be fighting nazis somewhere. And there's nothing to do in this room at this stage without her in it..."
+    mc "Wonder Woman is not around. She must be fighting Nazis somewhere. And there's nothing to do in this room at this stage without her in it..."
     jump MainTime
     
 if d10locnight == 1 or d10locnight == 2 or d10locnight == 9 or d10locnight == 10: 
@@ -42,7 +63,7 @@ if mclevel02:
     with fade
     jump WonderLevel02Dialogues
     
-play sound "sounds/wwomanmusic02.mp3"
+play sound "images/sounds/wwomanmusic02.mp3"
 scene wonderroomnight02 with fade
 show wonder01 at centerleft with moveinleft
 ww "Who comes hither?"
@@ -67,7 +88,7 @@ menu:
         ww "Not in 1977. They play BOARD GAMES."
         mc "Ah, so that's the year we're in then. And I need to find a board game."
         window hide
-        play sound "sounds/skill.mp3"
+        play sound "images/sounds/skill.mp3"
         $ questtwister = True
         show questwondertwister at poslocation
         $ renpy.pause(0.5, hard=True)
@@ -155,7 +176,7 @@ menu:
         hide wonder06
         show wonder03 at centerleft
         with fastdissolve
-        ww "Photography is an invention of THIS world! I only have memories. Of my beautiful island. *sighs* Please leave me alone while I reminisce..."
+        ww "Photography is an invention of THIS world! I only have memories. Of my beautiful island. *sigh* Please leave me alone while I reminisce..."
         mc "Ah, okay. Wrong dialogue choice then."
         jump Main
     "Do you always wear your costume?":
@@ -168,12 +189,12 @@ menu:
         show wonder03 at centerleft
         with fastdissolve
         ww "It's true that I would prefer something lighter. But I need it for protection. Day AND night. From Nazis."
-        mc "I think you're just so damn obsessed with these nazis that you think they are everywhere, like a kid who thinks there's a monster under his bed..."
+        mc "I think you're just so damn obsessed with these Nazis that you think they are everywhere, like a kid who thinks there's a monster under his bed..."
         hide wonder03
         show wonder06 at centerleft
         with fastdissolve
         ww "And that is why Wonder Woman's bed doesn't have ANY SPACE underneath it!"
-        mc "*sigh* I give up."
+        mc "* sigh * I give up."
         hide wonder06
         show wonder05 at centerleft
         with fastdissolve        
@@ -194,7 +215,7 @@ menu:
         hide wondereyeblink
         show wonder04 at centerleft
         with fastdissolve
-        ww "You should be more careful in the future which door you pick. I ALMOST chopped you into pieces. Thinking you were a nazi."
+        ww "You should be more careful in the future which door you pick. I ALMOST chopped you into pieces. Thinking you were a Nazi."
         mc "Err, okay. Goodnight, Diana."
         hide wonder04
         show wonder05 at centerleft
@@ -233,7 +254,7 @@ scene twister05b with dissolve
 voice "wonder/twister08"
 ww "Do a twisting somersault. The game is called twister right?"
 scene twister05c with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "I can do it..."
 if mcagility >= 1:
     call screen usepower("useagility", "TwisterLose", "TwisterWin") with dissolve
@@ -242,7 +263,7 @@ label TwisterLose:
 scene twister05d with dissolve
 mc "AAAh, my agility is not high enough!"
 scene twister05e with dissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 voice "wonder/twister09"
 ww "Really? ZERO super-agility in action right there. You LOSE!"
 mc "It's unfair, I got to skip my turn!"
@@ -264,21 +285,21 @@ voice "wonder/twister13"
 ww "And use it to lick my pussy. And relieve me of the stress of the day."
 mc "Alright Princess Diana, I'll try my best."
 window hide
-play channel2 "sounds/lick01.ogg"
+play channel2 "images/sounds/lick01.ogg"
 show twisterwonderlick with dissolve
 pause
 voice "wonder/twister14"
 ww "Yes, just like that... Just like th..."
 scene twister15 with dissolve
 stop channel2
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 voice "wonder/twister15"
 ww "Aaah, I'm CUMMING!"
 window hide
 with fastflash
 mc "I made you SQUIRT! Like a true SUPER-STUD! And I didn't even use my super-cock."
 scene twister16 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 voice "wonder/twister16"
 ww "God! I'm emptying my pussyjuices all over your face!"
 window hide
@@ -288,8 +309,8 @@ stop sound
 scene twister19 with dissolve
 voice "wonder/twister17"
 ww "Now I feel better and I'll sleep VERY WELL. Thank you, [name], you can go."
-play sound "sounds/slurp.mp3"
-mc " Sure, after I've licked my face clean... *lick*"
+play sound "images/sounds/slurp.mp3"
+mc " Sure, after I've licked my face clean... * lick *"
 jump Main
 
 label TwisterWin:
@@ -297,7 +318,7 @@ if usedtwisteragility == False:
     $ usedagility += 1
     $ usedtwisteragility = True    
 scene twister06 with dissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 mc "Perfect landing! Now you get to have to reach out for a green dot with your right arm."
 scene twister07 with dissolve
 voice "wonder/twister18"
@@ -321,13 +342,13 @@ mc "And now you're WONDERING what I have in mind for you, aren't you?"
 scene twister21 with dissolve
 voice "wonder/twister23"
 ww "I'm warning you, you are not TAKING MY VIRGINITY!"
-mc "Fine, if you insist, Princess... But I am taking some jug-milk for you then! Come and SIT on my hard prong and feed me those hard milky nipples..."
+mc "Fine, if you insist, Princess... But I am taking some jug-milk from you then! Come and SIT on my hard prong and feed me those hard milky nipples..."
 scene twister22 with dissolve
 voice "wonder/twister24"
 ww "You're lucky they produce a WONDERFUL quality milk..."
 mc "Oooh, I can't wait to taste it!"
 scene twister17 with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 voice "wonder/twister25"
 ww "You were thirsty, weren't you, naughty boy?"
 scene twister18 with dissolve
@@ -337,7 +358,7 @@ voice "wonder/twister26"
 ww "That was not really part of the deal. But if that can make you leave my bedroom fully satisfied, then so be it."
 window hide
 
-play channel1 "sounds/wank.mp3"
+play channel1 "images/sounds/wank.mp3"
 show twistergrindvideo with dissolve
 $ renpy.pause(2.0, hard='True')
 voice "wonder/twister27"
@@ -354,7 +375,7 @@ $ renpy.pause(2.0, hard='True')
 stop channel1
 scene twistergrindcum01 with dissolve
 hide twistergrindvideo
-play channel2 "sounds/splooge02.mp3"
+play channel2 "images/sounds/splooge02.mp3"
 mc "Oh fuck, I'm blowing SUPER BIG-TIME!"
 window hide
 with fastflash
@@ -374,7 +395,7 @@ with fastflash
 mc "I just NEEDED that release, RHAAA!"
 stop channel2
 scene twistergrindcum03 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 voice "wonder/twister31"
 ww "Finally... You made such a BIG mess. Fortunately, most of your spunk landed on the twister mat."
 mc "That was... sssoo good."
@@ -440,7 +461,7 @@ menu:
         with fastdissolve
         ww "Will you help me?"
         menu:
-            "Of course I will, Princess Diana of Themyscara. (+1 Super-Hero)":
+            "Of course I will, Princess Diana of Themyscira. (+1 Super-Hero)":
                 call Good from _call_Good_8
                 hide wonderlingerie03
                 show wonderlingerie04 at centerleft
@@ -457,7 +478,7 @@ menu:
         hide wonderlingerie01
         show wonderlingerie04 at centerleft
         with fastdissolve   
-        ww "You should be more careful in the future which door you pick. I ALMOST chopped you into pieces. Thinking you were a nazi."
+        ww "You should be more careful in the future which door you pick. I ALMOST chopped you into pieces. Thinking you were a Nazi."
         mc "Err, okay. Goodnight, Diana."
         hide wonderlingerie04
         show wonderlingerie03 at centerleft
@@ -469,7 +490,7 @@ label WWomanBed:
 hide screen calendar
 hide screen statscreenicon
 hide screen questscreenicon
-play music "sounds/sexy14.mp3"
+play music "images/sounds/sexy14.mp3"
 scene wonderbedlingerie01 with fade
 ww "So, what do you have to say to Wonder woman?"
 mc "I will always protect you, Princess Diana. Mark my superhero words!"
@@ -490,7 +511,7 @@ if evilness <= 12:
     ww "I will entrust you with getting the right information to save me... And our child... Sit down next to me, [name]..."
 if evilness >= 13:
     mc "It was just some kind of space portal, not a time portal clearly. Otherwise, he would have used it to go back to warn Hitler."
-    ww "That is what Wonder Woman wanted to hear. Sit down next to me, [name], I need some reassurnace in these dire times."
+    ww "That is what Wonder Woman wanted to hear. Sit down next to me, [name], I need some reassurance in these dire times."
 scene wonderbedlingerie05 with dissolve
 if evilness <= 12:
     ww "I'm scared. I've never been pregnant before... What if the child has a defect? It would be the end of my people."
@@ -515,7 +536,7 @@ show screen questscreenicon
 jump Main 
 
 label WonderBirth:
-play music "sounds/relax.mp3"
+play music "images/sounds/relax.mp3"
 scene wonderroombirth01 with fade
 show auditnurse01 at centerleft with moveinleft
 ag "Thanks God you're here, [name]!"
@@ -544,18 +565,18 @@ scene wonderroombirth05 with dissolve
 ww "AAAH! My water just broke! It's coming!"
 ag "Get her to hold still, [name]!"
 scene wonderroombirth06 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 ww "I'm in so much PAIN!"
 mc "Come on now, calm down, bigger things have gone through that ho..."
 ww "SHUT THE HADES UP!"
 scene wonderroombirth07 with dissolve
-play sound "sounds/femalegrunt01.mp3"
+play sound "images/sounds/femalegrunt01.mp3"
 ag "I can see its head! PUSH, PUSH HARDER!"
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 ww "AAAAAAAAAAAAHHHHHHHH!"
-play sound "v041/plop.mp3"
+play sound "images/v041/plop.mp3"
 scene wonderroombirth08 with dissolve
-play sound "v051/babycrying.mp3"
+play sound "images/v051/babycrying.mp3"
 ag "Look at this perfectly healthy wonderful baby!"
 mc "Does he have a little Hitler moustache?"
 ag "It's a girl."
@@ -572,15 +593,15 @@ ww "No! It's because it's the first letter in the Greek alphabet!"
 mc "So if you have a boy next, you'll call him \"Beta-Boy\"?"
 ww "Maybe not. Ok, I admit it, it is in your honor... Do you want to meet your daughter, [name]?"
 scene wonderroombirth12 with dissolve
-play sound "v051/babytalk.mp3"
+play sound "images/v051/babytalk.mp3"
 mc "Well, hello there, oochie-coochie-coo! Who's your daddy, hey? Who's your daddy?"
 scene wonderroombirth13 with fastdissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 mc "Hey!"
 ag "She's got a nice punch already!"
 scene wonderroombirth14 with dissolve
 mc "Okay, she'll definitely make a fine Amazon warrior. Not sure about becoming a good wife though..."
-ww "Amazon princesses don't have husbands. They are bred by a harem of stud slaves we keep locked up underground."
+ww "Amazon princesses don't have husbands. They are bred by a Harem of stud slaves we keep locked up underground."
 mc "Right. Remind me never to travel back in time to Ancient Greece then..."
 ag "Wonder Woman and her baby need to rest. And you probably need to put some ice on that black eye..."
 mc "Right..."
@@ -601,7 +622,7 @@ menu:
         show wonderbaby03 at centerleft:
             zoom 0.5
         with fastdissolve
-        play sound "v051/babycrying.mp3"
+        play sound "images/v051/babycrying.mp3"
         ww "Shush! Don't raise your voice, you're making her cry!"
         mc "Ah, sorry..."
         hide wonderbaby03
@@ -631,7 +652,7 @@ menu:
         show wonderbaby02 at centerleft
         with dissolve
         jump WonderLevel02NewDialogues02
-    "What are you going to do now that we got rid of your nazi enemies?":
+    "What are you going to do now that we got rid of your Nazi enemies?":
         hide wonderbaby02
         show wonderbaby01 at centerleft
         with fastdissolve   
@@ -641,7 +662,7 @@ menu:
         show wonderbaby03 at centerleft:
             zoom 0.5
         with fastdissolve   
-        ww "There are other portals. I didn't come here through a nazi one. I must find MY portal that will take me back to MY home."
+        ww "There are other portals. I didn't come here through a Nazi one. I must find MY portal that will take me back to MY home."
         hide wonderbaby03
         show wonderbaby02 at centerleft
         with fastdissolve           
@@ -682,7 +703,7 @@ if sawauditbaby:
     hide auditbaby01
     show auditbaby02
     with fastdissolve
-    play sound "sounds/lick01.ogg"
+    play sound "images/sounds/lick01.ogg"
     ag "She's doing just fine, she's been sucking on my nipple for over an hour again."
     mc "She's definitely my daughter. We both had the same idea."
     hide auditbaby02
@@ -697,7 +718,7 @@ if sawauditbaby == False:
     show auditbaby02
     with fastdissolve
     ag "Wonder Woman needed a babysitter. And my tits are so fat and full of milk that I volunteered to feed Alpha-Girl..."    
-    play sound "sounds/lick01.ogg"
+    play sound "images/sounds/lick01.ogg"
     ag "She seems to like it, she's been sucking on my nipple for over an hour now!"
     mc "I see you have a free nipple. One that could feed another hungry mouth..."
     hide auditbaby02
@@ -717,32 +738,32 @@ ag "That just feels... wrong..."
 hide auditbaby04
 show auditbaby05 at centerleft
 with fastdissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 ag "Don't be so rough..."    
 scene wonderroomday blurred:
     zoom 1.6
 show auditbaby06
 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 ag "Uhhh!"
 hide auditbaby06
 show auditbaby07
 with fastdissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 ag "You're milking me like a fat cow, AAAH!"
-play sound "v051/babycrying.mp3"
+play sound "images/v051/babycrying.mp3"
 ag "Oh no, you made Alpha-Girl cry!"
 hide auditbaby07
 show auditbaby08
 with fastdissolve
-play sound "sounds/punch.mp3"
+play sound "images/sounds/punch.mp3"
 mc "Ouch!"
 ag "She also pack a mighty kick!"
 scene wonderroomday
 show auditbaby02
 show mcauditbaby02 at farleft
 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 ag "You'd better go back to your room and put some ice on that dislocated jaw, [name]..."
 mc "mmuu...mmmaaa...mmmeee."
 ag "Sorry, didn't get you just said..."
@@ -752,7 +773,7 @@ label WonderRoomBigTits:
 hide screen calendar
 hide screen statscreenicon
 hide screen questscreenicon
-play music "sounds/sexy03.mp3"
+play music "images/sounds/sexy03.mp3"
 scene wonderroomnight02
 show wonderworn01 at centerleft
 with fade
@@ -800,18 +821,18 @@ hide wonderworn07
 show wonderworn08 at centerleft
 with fastdissolve
 mc "...THAT!"
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 ww "Uuuhhh..."
 scene wonderroomnight03 blurred:
     zoom 1.2
 show wonderworn09 
 with fastdissolve
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 mc "It's working, let's get more titty juice flowing..."
 hide wonderworn09
 show wonderworn10
 with fastdissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 ww "My boobs are growing! You're doing it all WRONG!"
 hide wonderworn10
 show wonderworn11
@@ -841,9 +862,9 @@ scene wonderworn16 with dissolve
 mc "First, let me introduce my big friend here..."
 ww "I remember him. He's hard-headed and ends up spewing non-stop nonsense."
 scene wonderworn17 with dissolve
-play sound "sounds/thud.mp3"
+play sound "images/sounds/thud.mp3"
 mc "You feel that? That's your way out of this predicament..."
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 ww "Uuuh..."
 window hide
 show wondertitslap
@@ -852,7 +873,7 @@ scene wonderworn18 with dissolve
 mc "Err. Just let me place my dong right between..."
 mc "...those soft tittes, AAAH!"
 
-play channel1 "sounds/wank.mp3"
+play channel1 "images/sounds/wank.mp3"
 label WonderWornSlow:
 hide cum
 hide faster
@@ -866,7 +887,7 @@ hide wonderwornfastvideo
 hide wonderwornpovslowvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan04.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 $ wonderworntalkfast = False
 if wonderworntalkslow == False:
     ww "This doesn't seem to work, I still feel PAIN in my boobs!"
@@ -875,9 +896,9 @@ if wonderworntalkslow == False:
 window hide
 pause
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen wonderwornslow()
 screen wonderwornslow():
     modal True
@@ -905,7 +926,7 @@ hide wonderwornslowvideo
 hide wonderwornpovfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 $ wonderworntalkslow = False
 if wonderworntalkfast == False:
     ww "Come on, please, help me get my tits back to normal, [name]!"
@@ -916,9 +937,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen wonderwornfast()
 screen wonderwornfast():
     modal True
@@ -951,7 +972,7 @@ hide wonderwornslowvideo
 hide wonderwornpovfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 $ wonderworntalkfast = False
 if wonderworntalkslow == False:
     ww "This doesn't seem to work, I still feel PAIN in my boobs!"
@@ -960,9 +981,9 @@ if wonderworntalkslow == False:
 window hide
 pause
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen wonderwornpovslow()
 screen wonderwornpovslow():
     modal True
@@ -990,7 +1011,7 @@ hide wonderwornpovslowvideo
 hide wonderwornfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan04.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 $ wonderworntalkslow = False
 if wonderworntalkfast == False:
     ww "Come on, please, help me get my tits back to normal, [name]!"
@@ -1001,9 +1022,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen wonderwornpovfast()
 screen wonderwornpovfast():
     modal True
@@ -1033,7 +1054,7 @@ ww "They're still MASSIVE!"
 mc "Not for long, I'm about to..."
 scene wonderbedtitcum01 with dissolve
 stop channel2
-play channel2 "sounds/boyorgasm01.mp3"
+play channel2 "images/sounds/boyorgasm01.mp3"
 mc ".... BLOW MY NUT!"
 window hide
 with hpunch
@@ -1055,7 +1076,7 @@ with fastflash
 ww "Keep pumping, if what you say is true, they need to be COVERED in it!"
 scene wonderbedtitcum05 with dissolve
 stop channel2
-play sound "sounds/femalegrunt01.mp3"
+play sound "images/sounds/femalegrunt01.mp3"
 ww "This had better work! My breasts are aching so much!"
 scene wonderbedtitcum06 with dissolve
 ww "AAAAH! Finally, they seem to... get smaller..."
@@ -1075,7 +1096,7 @@ label WonderRoomFuck:
 hide screen calendar
 hide screen statscreenicon
 hide screen questscreenicon
-play music "sounds/sexy03.mp3"
+play music "images/sounds/sexy03.mp3"
 scene wonderroomnight02
 show wonderlingerie03 at centerleft
 if wonderharem == False:
@@ -1209,7 +1230,7 @@ if wonderharem:
         mc "You know this for the best, since a SEX Super-Hero like me needs a heavy does of love-making to keep going..."
 window hide
 
-play channel1 "sounds/wank.mp3"
+play channel1 "images/sounds/wank.mp3"
 label WonderAssSlow:
 hide cum
 hide faster
@@ -1223,7 +1244,7 @@ hide wonderassfastvideo
 hide wonderasspovslowvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan04.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 $ wonderasstalkfast = False
 if wonderasstalkslow == False:
     ww "Is my ass making your cock SUPER-HARD, [name]?"
@@ -1232,9 +1253,9 @@ if wonderasstalkslow == False:
 window hide
 pause
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen wonderassslow()
 screen wonderassslow():
     modal True
@@ -1262,7 +1283,7 @@ hide wonderassslowvideo
 hide wonderasspovfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 $ wonderasstalkslow = False
 if wonderasstalkfast == False:
     ww "And what if I slid down your shaft a bit faster... Would that make you EXPLODE?"
@@ -1273,9 +1294,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen wonderassfast()
 screen wonderassfast():
     modal True
@@ -1308,7 +1329,7 @@ hide wonderassslowvideo
 hide wonderasspovfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 $ wonderasstalkfast = False
 if wonderasstalkslow == False:
     ww "Is my ass making your cock SUPER-HARD, [name]?"
@@ -1317,9 +1338,9 @@ if wonderasstalkslow == False:
 window hide
 pause
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen wonderasspovslow()
 screen wonderasspovslow():
     modal True
@@ -1347,7 +1368,7 @@ hide wonderasspovslowvideo
 hide wonderassfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan04.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 $ wonderasstalkslow = False
 if wonderasstalkfast == False:
     ww "And what if I slid down your shaft a bit faster... Would that make you EXPLODE?"
@@ -1358,9 +1379,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen wonderasspovfast()
 screen wonderasspovfast():
     modal True
@@ -1394,11 +1415,11 @@ scene wonderroompretits02 with dissolve
 ww "Fine, go ahead, I'm here to serve you after all..."
 mc "That's a good girl."
 scene wonderroompretits03 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 mc "Now let's see if there's still some titty-milk left in there for ME!"
 ww "Aaaah..."
 scene wonderroompretits04 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 mc "Ta-da!"
 scene wonderroompretits05 with dissolve
 ww "That was embarrassing, it should have been for Alpha-Girl."
@@ -1410,17 +1431,17 @@ if wonderharem:
     ww "As your harem slave, I am bound to find this funny. Even if I didn't get it. Let me get you off with my tits, and this time, Wonder Woman will succeed!"
 mc "Alright! Let's see what you've got in store for me then!"
 scene wonderroompretits07 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 scene wonderroompretits08 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 ww "Too much for you, [name]?"
-play sound "sounds/boymoan.mp3"
+play sound "images/sounds/boymoan.mp3"
 mc "Uuuh.... It's just a small plume of premature cum, not to worry..."
 scene wonderroompretits09 with dissolve
-play sound "v032/gulp.mp3"
+play sound "images/v032/gulp.mp3"
 ww "Is that so? Then let's make this cock REALLY EXPLODE!"
 window hide
-play channel1 "sounds/wank.mp3"
+play channel1 "images/sounds/wank.mp3"
 
 label WonderTitSlow:
 hide cum
@@ -1435,7 +1456,7 @@ hide wondertitfastvideo
 hide wondertitpovslowvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan04.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 $ wondertittalkfast = False
 if wondertittalkslow == False:
     ww "This time, don't even try and resist."
@@ -1443,9 +1464,9 @@ if wondertittalkslow == False:
 window hide
 pause
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen wondertitslow()
 screen wondertitslow():
     modal True
@@ -1473,7 +1494,7 @@ hide wondertitslowvideo
 hide wondertitpovfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 $ wondertittalkslow = False
 if wondertittalkfast == False:
     if age >= 20:
@@ -1487,9 +1508,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen wondertitfast()
 screen wondertitfast():
     modal True
@@ -1522,7 +1543,7 @@ hide wondertitslowvideo
 hide wondertitpovfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 $ wondertittalkfast = False
 if wondertittalkslow == False:
     ww "This time, don't even try and resist."
@@ -1530,9 +1551,9 @@ if wondertittalkslow == False:
 window hide
 pause
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen wondertitpovslow()
 screen wondertitpovslow():
     modal True
@@ -1560,7 +1581,7 @@ hide wondertitpovslowvideo
 hide wondertitfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan04.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 $ wondertittalkslow = False
 if wondertittalkfast == False:
     if age >= 20:
@@ -1574,9 +1595,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen wondertitpovfast()
 screen wondertitpovfast():
     modal True
@@ -1605,14 +1626,14 @@ hide pov
 ww "Come on, come for me, come for WONDER WOMAN!"
 scene wwomantitcum01 with dissolve
 stop channel2
-play sound "sounds/boymoan03.mp3"
+play sound "images/sounds/boymoan03.mp3"
 mc "Alrigh,t here it comes, AAAH!"
 window hide
 with fastflash
-play channel2 "v031/boyorgasm02.mp3"
+play channel2 "images/v031/boyorgasm02.mp3"
 ww "Yes, YES!"
 scene wwomantitcum02 with dissolve
-play sound "sounds/wow.mp3"
+play sound "images/sounds/wow.mp3"
 ww "I did it, I made you come!"
 window hide
 with hpunch
@@ -1625,26 +1646,26 @@ mc "RHOOOOO!"
 scene wwomantitcum04 with dissolve
 stop channel1
 stop channel2
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 ww "Once again, Wonder Woman defeats her beastly opponent."
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 mc "Gggg...."
 scene wwomantitcum05:
     subpixel True
     xpos 0.0
     linear 3.0 xpos -0.1    
 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 ww "Mmh, it's wonderfully tasty..."
 mc "I agree, I tasted it myself when, err... the Black Widow forced me to."
 scene wwomantitcum06 with dissolve
 ww "But that wasn't enough for you, was it?"
 mc "What? I mean, yeah, one is NEVER enough!"
 scene wwomantitcum07 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 ww "So I NEED to make you explode AGAIN, right?"
 scene wwomantitcum08 with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 mc "Indeed, you have your need, I have my needs too!"
 scene wwomantitcum09 with dissolve
 if age >= 20:
@@ -1672,18 +1693,18 @@ scene wwomantitcum13 with dissolve
 ww "You promise you'll be gentle?"
 mc "Of course, Pricness Diana."
 scene wwomantitcum14 with dissolve
-play sound "sounds/gasp.mp3"
+play sound "images/sounds/gasp.mp3"
 mc "What harm could THIS weapon possibly do?"
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 ww "It's so BIG..."
 scene wwomantitcum15 with dissolve
 mc "Get on top of me and let me gently pleasure... your backdoor."
 scene wwomantitcum16 with dissolve
-play sound "sounds/womangroan.mp3"
+play sound "images/sounds/womangroan.mp3"
 ww "My ass! It's distending so much!"
 scene wwomantitcum17 with dissolve
 mc "NOT ENOUGH FOR MY DONG!"
-play channel1 "sounds/wank.mp3"
+play channel1 "images/sounds/wank.mp3"
 
 label WonderBedAnalSlow:
 hide cum
@@ -1698,7 +1719,7 @@ hide wonderbedanalfastvideo
 hide wonderbedanalfrontslowvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan04.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 $ wonderbedanaltalkfast = False
 if wonderbedanaltalkslow == False:
     ww "Oh God, it's so BIG in my ass!"
@@ -1706,9 +1727,9 @@ if wonderbedanaltalkslow == False:
 window hide
 pause
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show front:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen wonderbedanalslow()
 screen wonderbedanalslow():
     modal True
@@ -1736,7 +1757,7 @@ hide wonderbedanalslowvideo
 hide wonderbedanalfrontfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 $ wonderbedanaltalkslow = False
 if wonderbedanaltalkfast == False:
     mc "Yeah, that's it, ride my fat dong faster, you know you want to!"
@@ -1747,9 +1768,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show front:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen wonderbedanalfast()
 screen wonderbedanalfast():
     modal True
@@ -1782,7 +1803,7 @@ hide wonderbedanalslowvideo
 hide wonderbedanalfrontfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan02.mp3"
+play channel2 "images/sounds/boymoan02.mp3"
 $ wonderbedanaltalkfast = False
 if wonderbedanaltalkslow == False:
     ww "Oh God, it's so BIG in my ass!"
@@ -1790,9 +1811,9 @@ if wonderbedanaltalkslow == False:
 window hide
 pause
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen wonderbedanalfrontslow()
 screen wonderbedanalfrontslow():
     modal True
@@ -1820,7 +1841,7 @@ hide wonderbedanalfrontslowvideo
 hide wonderbedanalfastvideo
 with dissolve
 stop channel2
-play channel2 "sounds/boymoan04.mp3"
+play channel2 "images/sounds/boymoan04.mp3"
 $ wonderbedanaltalkslow = False
 if wonderbedanaltalkfast == False:
     mc "Yeah, that's it, ride my fat dong faster, you know you want to!"
@@ -1831,9 +1852,9 @@ pause
 show cum:
     xpos 1750 ypos 1020    
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 call screen wonderbedanalfrontfast()
 screen wonderbedanalfrontfast():
     modal True
@@ -1866,8 +1887,8 @@ if wonderharem == False:
     mc "Is that what you want? I'll turn you into my harem slave with my spunk!"
 scene wwomananalcum01 with dissolve
 stop channel2
-play channel2 "v031/boyorgasm02.mp3"
-play channel1 "sounds/splooge01.mp3"
+play channel2 "images/v031/boyorgasm02.mp3"
+play channel1 "images/sounds/splooge01.mp3"
 mc "AAAH! FU-UUUUCK!!!"
 window hide
 with fastflash
@@ -1881,7 +1902,7 @@ scene wwomananalcum03 with dissolve
 mc "I've got more in store for you, Wonder Woman! RHAAA!"
 window hide
 with fastflash
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 ww "AAAAAH, By Zeus, you're coming so DEEP inside me!"
 scene wwomananalcum04 with dissolve
 ww "I'm just ass-blowing your cum now, there's just too much of it!"
@@ -1899,17 +1920,17 @@ with fastflash
 mc "Damn right, AAAH!"
 scene wwomananalcum06 with dissolve
 stop channel2
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 ww "You came so much..."
 mc "Phew, thanks to your HOT BOD, Princess Diana!"
 scene wwomananalcum07 with dissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 if wonderharem:
     ww "That's such a sweet thing to say. Kiss me, my beloved BREEDING STUD!"
 if wonderharem == False:
     ww "You fucked me so WONDERFULLY... You are a true HAREM MASTER!"
     window hide
-    play sound "sounds/achievement.mp3"
+    play sound "images/sounds/achievement.mp3"
     show haremgirlwonder at posharem
     $ renpy.pause(0.5, hard='True')
     show haremgirltext at posharemtext

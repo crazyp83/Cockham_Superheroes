@@ -1,6 +1,6 @@
 label AuditGallery:
 stop channel3
-play channel3 "sounds/sexy02.mp3"
+play channel3 "images/sounds/sexy02.mp3"
 scene auditbackground with dissolve
 show auditmaingallery at gallerypos01 with moveinleft
 call screen galleryaudit()
@@ -22,101 +22,115 @@ screen galleryaudit():
             xysize(300, 60)
             action [Hide ("galleryaudit"), Jump ("AuditGalleryAnim")]
      
-    if renpy.seen_image("lingeriestore03"):
+    if renpy.seen_image("lingeriestore03") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/auditgallery01.png" xpos 400 ypos 100
             hover "gallery/auditgallery01.png"
             action Jump ("AuditGallery01")
     text "{font=Gui/Heroes Legend.ttf}Costume Store{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext01
-    if renpy.seen_image("lingeriestore03") == False:
+    if renpy.seen_image("lingeriestore03") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 400 ypos 100
             hover "gallery/gallerylocked.png"
             action Jump ("AuditGallery")
 
-    if renpy.seen_image("auditmassage00"):
+    if renpy.seen_image("auditmassage00") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/auditgallery02.png" xpos 750 ypos 100
             hover "gallery/auditgallery02.png"
             action Jump ("AuditGallery02")
     text "{font=Gui/Heroes Legend.ttf}Tit Massage{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext02
-    if renpy.seen_image("auditmassage00") == False:
+    if renpy.seen_image("auditmassage00") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 750 ypos 100
             hover "gallery/gallerylocked.png"
             action Jump ("AuditGallery")
 
-    if renpy.seen_image("auditjacuzzi04"):
+    if renpy.seen_image("auditjacuzzi04") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/auditgallery03.png" xpos 1100 ypos 100
             hover "gallery/auditgallery03.png"
             action Jump ("AuditGallery03")
     text "{font=Gui/Heroes Legend.ttf}Jacuzzi Cleaning{/font}" color "#FF0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext03
-    if renpy.seen_image("auditjacuzzi04") == False:
+    if renpy.seen_image("auditjacuzzi04") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 1100 ypos 100
             hover "gallery/gallerylocked.png"
             action Jump ("AuditGallery")
 
-    if renpy.seen_image("auditjacuzzi41"):
+    if renpy.seen_image("auditjacuzzi41") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/auditgallery04.png" xpos 1450 ypos 100
             hover "gallery/auditgallery04.png"
             action Jump ("AuditGallery04")
     text "{font=Gui/Heroes Legend.ttf}Jacuzzi Cleaning 02{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext04
-    if renpy.seen_image("auditjacuzzi41") == False:
+    if renpy.seen_image("auditjacuzzi41") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 1450 ypos 100
             hover "gallery/gallerylocked.png"
             action Jump ("AuditGallery")
 
-    if renpy.seen_image("auditgirlgym01"):
+    if renpy.seen_image("auditgirlgym01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/auditgallery05.png" xpos 400 ypos 380
             hover "gallery/auditgallery05.png"
             action Jump ("AuditGallery05")
     text "{font=Gui/Heroes Legend.ttf}Sexy Gym Training{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext05
-    if renpy.seen_image("auditgirlgym01") == False:
+    if renpy.seen_image("auditgirlgym01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 400 ypos 380
             hover "gallery/gallerylocked.png"
             action Jump ("AuditGallery")
 
-    if renpy.seen_image("auditstretch01"):
+    if renpy.seen_image("auditstretch01") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/auditgallery06.png" xpos 750 ypos 380
             hover "gallery/auditgallery06.png"
             action Jump ("AuditGallery06")
     text "{font=Gui/Heroes Legend.ttf}Sexy Gym Liftup{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext06
-    if renpy.seen_image("auditstretch01") == False:
+    if renpy.seen_image("auditstretch01") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 750 ypos 380
             hover "gallery/gallerylocked.png"
             action Jump ("AuditGallery")
 
-    if renpy.seen_image("auditstretch22"):
+    if renpy.seen_image("auditstretch22") or persistent.galUnlock:
         imagebutton:
             focus_mask True
             idle "gallery/auditgallery07.png" xpos 1100 ypos 380
             hover "gallery/auditgallery07.png"
             action Jump ("AuditGallery07")
     text "{font=Gui/Heroes Legend.ttf}Gym Pounding{/font}" color "#c90076" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext07
-    if renpy.seen_image("auditstretch22") == False:
+    if renpy.seen_image("auditstretch22") == False and persistent.galUnlock == False:
         imagebutton:
             focus_mask True
             idle "gallery/gallerylocked.png" xpos 1100 ypos 380
+            hover "gallery/gallerylocked.png"
+            action Jump ("AuditGallery")
+
+    if renpy.seen_image("auditjacuzzinew01") or persistent.galUnlock:
+        imagebutton:
+            focus_mask True
+            idle "v081/auditgallery08.png" xpos 1450 ypos 380
+            hover "v081/auditgallery08.png"
+            action [Hide ("galleryaudit"), Jump ("AuditGallery08")]
+    text "{font=Gui/Heroes Legend.ttf}Jacuzzi Cleaning 03{/font}" color "#8B0000" size 20 outlines [(2, "#fff4", 0, 0), (2, "#fff8", 0, 0),  (1, "#fffc", 0, 0)] at gallerytext08
+    if renpy.seen_image("auditjacuzzinew01") == False and persistent.galUnlock == False:
+        imagebutton:
+            focus_mask True
+            idle "gallery/gallerylocked.png" xpos 1450 ypos 380
             hover "gallery/gallerylocked.png"
             action Jump ("AuditGallery")
 
@@ -182,7 +196,7 @@ screen screenanimaudit():
             
 label AuditGallery01:
 stop channel3
-play music "sounds/storemusic.mp3"
+play music "images/sounds/storemusic.mp3"
 scene lingeriestore03
 ka "Please take off your... auditing garments Ms Audit Girl, so I can take your measurements."
 ag "But... In front of [hero]?"
@@ -380,7 +394,7 @@ jump AuditGallery
 label AuditGallery02:
 stop channel3
 scene auditmassage00
-play channel1 "sounds/relax.mp3"
+play channel1 "images/sounds/relax.mp3"
 mc "Ooh, you're in that sexy lingerie again?"
 scene auditmassage01 with dissolve
 voice "audit/massage03"
@@ -392,14 +406,14 @@ ag "Yes, I'll give you a back rub first."
 scene auditmassage02 with dissolve
 voice "audit/massage05"
 ag "You seem very tense. Your back muscles are super-hard. I hope my hands will help relieve the tension."
-play sound "sounds/boymoan.mp3"
+play sound "images/sounds/boymoan.mp3"
 voice "audit/massage06"
 ag "Yes, relax your muscles [name]. Just like that."
 scene auditmassage03 with dissolve
 voice "audit/massage07"
 ag "And now I'm going to use my elbow to really push on the tension points..."
 scene auditmassage04 with dissolve
-play sound "sounds/boymoan02.mp3"
+play sound "images/sounds/boymoan02.mp3"
 mc "Yeah, that's good..."
 scene auditmassage05 with dissolve
 voice "audit/massage08"
@@ -419,7 +433,7 @@ if renpy.seen_image("auditmassage06"):
 
 label AuditMassageFirstx:
 scene auditmassage06 with dissolve
-play sound "sounds/bonecrack.mp3"
+play sound "images/sounds/bonecrack.mp3"
 mc "Oh God, AAAH!"
 scene auditmassage08 with dissolve
 voice "audit/massage11"
@@ -449,7 +463,7 @@ mc "Oooh! I'm READY, Kayla!"
 scene auditmassage14 with dissolve
 voice "audit/massage17"
 ag "Alright, let me get into position. Placing my big fat dirty tits on your muscular back..."
-play channel2 "sounds/wetmassage.mp3"
+play channel2 "images/sounds/wetmassage.mp3"
 window hide
 scene auditbackmassagea with dissolve
 voice "audit/massage18"
@@ -499,7 +513,7 @@ voice "audit/massage28"
 ag "Still so HUGE! The perfect size for my HUGE MOUNDS!"
 mc "That's what I was thinking too."
 scene auditmassage24 with dissolve
-play sound "sounds/kiss.mp3"
+play sound "images/sounds/kiss.mp3"
 voice "audit/massage29"
 ag "Let me help you get even more ROCK-HARD and SUPER-BIG for my monster boobs... By kissing the tip."
 mc "Are you planning on a tit massage Kayla?"
@@ -509,7 +523,7 @@ ag "Isn't that what you wanted, [name]?"
 mc "Fuck yeah!"
 voice "audit/massage31"
 ag "Just lie back and let me take care of your HUGE cock."
-play channel2 "sounds/wank.mp3"
+play channel2 "images/sounds/wank.mp3"
 window hide
 
 label AuditTitsAnimx:
@@ -524,9 +538,9 @@ $ renpy.pause(2.0, hard='True')
 mc "Damn that's good... Nice and slow between those huge tiddies..."
 window hide
 show alternatetitfuck:
-     xpos 50 ypos 500
+    xpos 50 ypos 500
 show cum:
-     xpos 1700 ypos 500
+    xpos 1700 ypos 500
 call screen audittitfuckx()
 screen audittitfuckx():
     modal True
@@ -553,9 +567,9 @@ $ renpy.pause(1.0, hard='True')
 window hide
 hide auditmassage01video with dissolve
 show titfucking:
-     xpos 50 ypos 500
+    xpos 50 ypos 500
 show cum:
-     xpos 1700 ypos 500
+    xpos 1700 ypos 500
 
 call screen audittitfuckupx()
 screen audittitfuckupx():
@@ -585,7 +599,7 @@ stop channel2
 scene audittitcum01 with dissolve
 hide auditmassage01video
 hide auditmassage02video
-play sound "sounds/boyorgasm01.mp3"
+play sound "images/sounds/boyorgasm01.mp3"
 mc "...IT! AAAH!"
 window hide
 with fastflash
@@ -605,7 +619,7 @@ with fastflash
 mc "I am, I am, FU-UUU-CK!"
 stop sound
 scene audittitcum04 with dissolve
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 voice "audit/massage37"
 ag "There you go [name]. Did my filthy tits do a good job?"
 mc "Yeah... A damn good job, Kayla... Phew..."
@@ -619,11 +633,11 @@ stop channel3
 scene auditjacuzzi01
 mc "I'll get in first and turn the water heating up for you..."
 ag "I'll... change in my bikini in the meantime then..."
-play channel1 "sounds/jacuzzi.mp3"
+play channel1 "images/sounds/jacuzzi.mp3"
 scene auditjacuzzi02 with dissolve
 ag "Is it warm yet? Can I get in?"
 mc "Yeah, sure, it's the perfect temperature right now..."
-play channel2 "sounds/sexy03.mp3"
+play channel2 "images/sounds/sexy03.mp3"
 scene auditjacuzzi03:
     subpixel True
     ypos 0.0
@@ -665,9 +679,9 @@ mc "But you didn't clean your nipples properly. And there's only one proper way 
 ag "Al...alright, if you say so..."
 scene auditjacuzzi10 with dissolve
 mc "Try not to move as I suck up all the dirt from those fat nipples of yours..."
-play channel1 "sounds/lick03.mp3"
+play channel1 "images/sounds/lick03.mp3"
 scene auditjacuzzi11 with dissolve
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 ag "Oooh, I can feel some...milk coming out...!"
 scene auditjacuzzi12 with dissolve
 mc "And I can taste it... Definitely yummy warm breastmilk!"
@@ -690,15 +704,15 @@ $ renpy.pause(1.0, hard='True')
 pause
 scene auditjacuzzi13 with dissolve
 stop channel1
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 ag "You're... MILKING ME! AAAH!"
 scene auditjacuzzi14 with dissolve
 mc "Damn, there was a LOT of milk in those fat udders of yours..."
 scene auditjacuzzi14 with fastflash
-play sound "sounds/splooge01.mp3"
+play sound "images/sounds/splooge01.mp3"
 ag "Plese don't say that, I'm not a cow!"
 scene auditjacuzzi14b with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 mc "Now, there's still another place that might still be dirty and needs cleaning..."
 ag "Wh... What? But where?...."
 mc "Turn around and I'll show you where..."
@@ -711,21 +725,21 @@ mc "Damn, these are some FAT pussylips...!"
 ag "Don't say that, this is just so embarrassing..."
 mc "I'm gonna have to really stick my tongue in there to clean you up properly, Kayla!"
 ag "O...Okay, but try and be quick please, it feels so LEWD!"
-play channel1 "sounds/lick01.ogg"
+play channel1 "images/sounds/lick01.ogg"
 window hide
 show auditmunchvideo
 with dissolve
 $ renpy.pause(4.0, hard='True')
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 ag "OOOH, your tongue... It's so... ROUGH!"
 window hide
 pause
 scene auditjacuzzi17 with dissolve
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 ag "AAAH!"
 scene auditjacuzzi18 with dissolve
 mc "Damn girl, you're squirting BIG TIME!"
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 window hide
 with fastflash
 ag "It's your fault, you made me do it, UUUH, AAAH!"
@@ -748,9 +762,9 @@ menu:
 scene auditfuckpre01 with dissolve
 mc "You'll see, once I'm done with your womb, it will be squeaky clean!"
 scene auditfuckpre02 with dissolve
-play sound "sounds/moan01.mp3"
+play sound "images/sounds/moan01.mp3"
 ag "It's so BIG!"
-mc "I'm not even halway in yet! Wait for the remaining 12 inches before you start moaning."
+mc "I'm not even halfway in yet! Wait for the remaining 12 inches before you start moaning."
 ag "TWELVE more inches! But..."
 window hide
 $ toldauditjacuzzix = True
@@ -761,7 +775,7 @@ show auditjacuzzislowvideo behind auditjacuzzifastvideo
 show auditjacuzzislowvideo behind auditjacuzzipovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex05.mp3"
+play channel1 "images/sounds/womansex05.mp3"
 hide auditjacuzzifastvideo
 hide auditjacuzzipovslowvideo
 hide cum
@@ -776,9 +790,9 @@ if toldauditjacuzzix == False:
 show cum:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen auditjacuzzifuckslowx()
 screen auditjacuzzifuckslowx():
     modal True
@@ -804,7 +818,7 @@ show auditjacuzzifastvideo behind auditjacuzzislowvideo
 show auditjacuzzifastvideo behind auditjacuzzipovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex05.mp3"
+play channel1 "images/sounds/womansex05.mp3"
 hide auditjacuzzislowvideo
 hide auditjacuzzipovfastvideo
 hide cum
@@ -821,9 +835,9 @@ window hide
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show pov:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen auditjacuzzifuckfastx()
 screen auditjacuzzifuckfastx():
     modal True
@@ -849,7 +863,7 @@ show auditjacuzzipovslowvideo behind auditjacuzzislowvideo
 show auditjacuzzipovslowvideo behind auditjacuzzipovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex03.mp3"
+play channel1 "images/sounds/womansex03.mp3"
 hide auditjacuzzislowvideo
 hide auditjacuzzipovfastvideo
 hide cum
@@ -861,9 +875,9 @@ with dissolve
 show cum:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen auditjacuzzisidefuckslowx()
 screen auditjacuzzisidefuckslowx():
     modal True
@@ -889,7 +903,7 @@ show auditjacuzzipovfastvideo behind auditjacuzzipovslowvideo
 show auditjacuzzipovfastvideo behind auditjacuzzifastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex03.mp3"
+play channel1 "images/sounds/womansex03.mp3"
 hide auditjacuzzifastvideo
 hide auditjacuzzipovslowvideo
 hide cum
@@ -905,9 +919,9 @@ window hide
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500     
+    xpos 1700 ypos 500     
 show sceneicon:
-     xpos 50 ypos 500     
+    xpos 50 ypos 500     
 call screen auditjacuzzisidefuckfastx()
 screen auditjacuzzisidefuckfastx():
     modal True
@@ -936,15 +950,15 @@ hide pov
 mc "I'm gonna clean your womb, Kayla!"
 ag "How???"
 stop channel1
-play channel1 "sounds/splooge02.mp3"
-play sound "sounds/moan03.mp3"
+play channel1 "images/sounds/splooge02.mp3"
+play sound "images/sounds/moan03.mp3"
 scene auditjacuzzicum01 with dissolve
 hide auditjacuzzipovfastvideo
 hide auditjacuzzipovslowvideo
 hide auditjacuzzifastvideo
 hide auditjacuzzislowvideo
 mc "Like this, RHAAAA!"
-play sound "sounds/boymoan05.mp3"
+play sound "images/sounds/boymoan05.mp3"
 window hide
 with hpunch
 ag "With your CUM? AAAAH!"
@@ -955,13 +969,13 @@ with fastflash
 mc "Yeah, that's the idea, WHITEWASHING YOU! AAAH!"
 scene auditjacuzzicum03 with dissolve
 mc "Fuck yeah, need to BLOW some MOARRRR!"
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 window hide
 with hpunch
 ag "My poor pussy, I'm FULL already!"
 scene auditjacuzzicum04 with dissolve
 stop channel1
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 mc "Then I'll clean your back too with my SPECIAL GEL!!!"
 window hide
 with fastflash
@@ -976,13 +990,13 @@ if age >= 18 and age <= 19:
     ag "I'm getting DRENCHED with your filthy teenage scum!"
 scene auditjacuzzicum06 with dissolve
 stop channel1
-mc "Phew, that was damn GOOD? Audit Girl..."
+mc "Phew, that was damn GOOD, Audit Girl..."
 ag "You're very naughty, I didn't ask for this..."
-play sound "sounds/slap.mp3"
+play sound "images/sounds/slap.mp3"
 scene auditjacuzzicum07 with dissolve
 mc "I told you you had to get cleaned very THOROUGHLY..."
-play channel1 "sounds/moan02.mp3"
-play music [ "sounds/slap.mp3", "<silence .8>"]
+play channel1 "images/sounds/moan02.mp3"
+play music [ "images/sounds/slap.mp3", "<silence .8>"]
 scene auditjacuzzisplash
 $ renpy.pause(3.0, hard='True')
 pause
@@ -997,11 +1011,11 @@ ag "No, YOU need to clean it! With your TONGUE!"
 ag "But I..."
 mc "No buts, the faster you clean my knob, the faster you'll be able to get back to your library and your nerdy books."
 scene auditjacuzzicum10 with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 ag "Like this?"
 mc "It's a good start but you have 15 full inches to clean with your tongue..."
 scene auditjacuzzicum11 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 ag "Gblike... glthat?"
 if age >= 20:
     mc "Yeah, keep going... Slide that fat mouth of yours on my giant dong!"
@@ -1012,7 +1026,7 @@ label AuditJacuzziSuckSlowx:
 hide nexticon
 hide faster
 hide slower
-play music "sounds/blow01.mp3"
+play music "images/sounds/blow01.mp3"
 window hide
 show auditsuckslowvideo behind auditsuckfastvideo
 $ renpy.pause(1.0, hard='True')
@@ -1020,7 +1034,7 @@ hide auditsuckfastvideo with dissolve
 show nexticon:
     xpos 1700 ypos 1020     
 show faster:
-     xpos 1750 ypos 500
+    xpos 1750 ypos 500
 call screen auditjacuzzisuckslowx()
 screen auditjacuzzisuckslowx():
     modal True
@@ -1039,7 +1053,7 @@ label AuditJacuzziSuckFastx:
 hide faster
 hide slower
 hide nexticon
-play music "sounds/blow02.mp3"
+play music "images/sounds/blow02.mp3"
 mc "You might clean FASTER if you SUCKED FASTER!"
 window hide
 show auditsuckfastvideo behind auditsuckslowvideo
@@ -1048,7 +1062,7 @@ hide auditsuckslowvideo with dissolve
 show nexticon:
     xpos 1700 ypos 1020   
 show slower:
-     xpos 50 ypos 500
+    xpos 50 ypos 500
 call screen auditjacuzzisuckfastx()
 screen auditjacuzzisuckfastx():
     modal True
@@ -1072,17 +1086,17 @@ stop music
 scene auditjacuzzicum12 with dissolve
 mc "Yep, just as I predicted, ALMOST all clean. Still some spunk on my fat balls though... So get going, Kayla."
 scene auditjacuzzicum13 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 mc "Oooh, I love your warm tongue on my balls..."
 scene auditjacuzzicum14 with dissolve
 ag "Gglllbbb...."
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 mc "Mmmh, yeah, that's it, lick all that nasty cum, SWALLOW IT TOO!"
 scene auditjacuzzicum15 with dissolve
-play sound "sounds/lick03.mp3"
+play sound "images/sounds/lick03.mp3"
 mc "And the final dregs... Still enough to give you a mouthfull..."
 scene auditjacuzzicum16 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 ag "Your fat dong is resting on my head... But I hope it's clean enough for you to remove it now..."
 mc "I'd say you did a decent job and you're fine to go. My jacuzzi is full of spunk however, I'm gonna have to change the water..."
 stop channel2
@@ -1093,9 +1107,9 @@ label AuditGallery04:
 stop music
 stop channel3
 scene auditjacuzzi41 with fade
-play channel1 "sounds/jacuzzi.mp3"
+play channel1 "images/sounds/jacuzzi.mp3"
 mc "Come on Kayla, the water is super-warm and I can smell your stench from here."
-play channel2 "sounds/sexy03.mp3"
+play channel2 "images/sounds/sexy03.mp3"
 scene auditjacuzzi42:
     subpixel True
     ypos 0.0
@@ -1155,7 +1169,7 @@ ag "O...okay, but your cock... It might be TOO big!"
 scene auditjacuzzi53 with dissolve
 mc "There's only one way to find out!"
 scene auditjacuzzi54 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 mc "See? It fits just PERFECTLY.. Thanks to my abundant pre-cum and your FAT backdoor hole!"
 $ auditupslowx = False
 $ auditupfirstx = False
@@ -1167,7 +1181,7 @@ show auditupslowvideo behind auditupfastvideo
 show auditupslowvideo behind auditupsideslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide auditupfastvideo
 hide auditupsideslowvideo
 hide cum
@@ -1186,9 +1200,9 @@ if auditupfirst == False:
 show cum:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show sideicon:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen auditupslowx()
 screen auditupslowx():
     modal True
@@ -1215,7 +1229,7 @@ show auditupfastvideo behind auditupslowvideo
 show auditupfastvideo behind auditupsidefastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide auditupsidefastvideo
 hide auditupslowvideo
 hide cum
@@ -1231,9 +1245,9 @@ window hide
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show sideicon:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen auditupfastx()
 screen auditupfastx():
     modal True
@@ -1260,7 +1274,7 @@ show auditupsideslowvideo behind auditupslowvideo
 show auditupsideslowvideo behind auditupsidefastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide auditupsidefastvideo
 hide auditupslowvideo
 hide cum
@@ -1275,9 +1289,9 @@ if auditupslowx == False:
 show cum:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show sceneicon:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen auditupsidefuckslowx()
 screen auditupsidefuckslowx():
     modal True
@@ -1304,7 +1318,7 @@ show auditupsidefastvideo behind auditupfastvideo
 show auditupsidefastvideo behind auditupsideslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide auditupfastvideo
 hide auditupsideslowvideo
 hide cum
@@ -1319,9 +1333,9 @@ window hide
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show sceneicon:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen auditupsidefuckfastx()
 screen auditupsidefuckfastx():
     modal True
@@ -1350,11 +1364,11 @@ hide sideicon
 stop channel2
 mc "That ass... It's just too good!"
 scene auditfuckcum01 with dissolve
-play channel2 "sounds/boyorgasm01.mp3"
+play channel2 "images/sounds/boyorgasm01.mp3"
 mc "So good I'm gonna FLOOD IT with spunk! AAAAH!"
 window hide
 with hpunch
-play sound "sounds/moan06.ogg"
+play sound "images/sounds/moan06.ogg"
 ag "You're going to make it all DIRTY again!"
 scene auditfuckcum02 with dissolve
 mc "Nonsense, a cum enema is good for CLEANING the insides of naughty girls like you, RHAAAA!"
@@ -1376,20 +1390,20 @@ window hide
 with fastflash
 ag "You're gonna make me..."
 scene auditfuckcum03 with dissolve
-play sound "sounds/womancum01.mp3"
+play sound "images/sounds/womancum01.mp3"
 ag "... AAAH, I'm cumming too! AAAH!"
 window hide
 with fastflash
 mc "Feel the POWER of my SUPERHERO BLASTS!"
 scene auditfuckcum04 with dissolve
-play sound "sounds/womancum02.mp3"
+play sound "images/sounds/womancum02.mp3"
 mc "I'm coming so much, I think I'd better pull out..."
 window hide
 with fastflash
 ag "Yes please, I've have too much of your heavy spunk inside me!"
 scene auditfuckcum05 with dissolve
 stop channel2
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 ag "Your cum is just... POURING out of my ass! It's so filthy!"
 mc "Maybe, but now you're squeaky clean up there I reckon."
 scene auditfuckcum06 with dissolve
@@ -1415,7 +1429,7 @@ show auditsideslowvideo behind auditsidefastvideo
 show auditsideslowvideo behind auditpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide auditsidefastvideo
 hide auditpovslowvideo
 hide cum
@@ -1430,9 +1444,9 @@ if auditsideslowx == False:
 show cum:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show pov:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen auditsideslowx()
 screen auditsideslowx():
     modal True
@@ -1459,7 +1473,7 @@ show auditsidefastvideo behind auditsideslowvideo
 show auditsidefastvideo behind auditpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide auditpovfastvideo
 hide auditsideslowvideo
 hide cum
@@ -1475,9 +1489,9 @@ window hide
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show pov:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen auditsidefastx()
 screen auditsidefastx():
     modal True
@@ -1504,7 +1518,7 @@ show auditpovslowvideo behind auditsideslowvideo
 show auditpovslowvideo behind auditpovfastvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex01.mp3"
+play channel1 "images/sounds/womansex01.mp3"
 hide auditpovfastvideo
 hide auditsideslowvideo
 hide cum
@@ -1519,9 +1533,9 @@ if auditsideslowx == False:
 show cum:
     xpos 1750 ypos 1020    
 show faster:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show sceneicon:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen auditpovfuckslowx()
 screen auditpovfuckslowx():
     modal True
@@ -1548,7 +1562,7 @@ show auditpovfastvideo behind auditsidefastvideo
 show auditpovfastvideo behind auditpovslowvideo
 pause 1.0
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 hide auditsidefastvideo
 hide auditpovslowvideo
 hide cum
@@ -1563,9 +1577,9 @@ window hide
 show cum:
     xpos 1750 ypos 1020    
 show slower:
-     xpos 1700 ypos 500    
+    xpos 1700 ypos 500    
 show sceneicon:
-     xpos 50 ypos 500    
+    xpos 50 ypos 500    
 call screen auditpovfuckfastx()
 screen auditpovfuckfastx():
     modal True
@@ -1594,8 +1608,8 @@ hide pov
 mc "I think I'm about to clean your dirty fuck..."
 scene auditfucknewcum01 with dissolve
 stop channel1
-play channel1 "v031/boyorgasm02.mp3"
-play channel2 "sounds/splooge03.mp3"
+play channel1 "images/v031/boyorgasm02.mp3"
+play channel2 "images/sounds/splooge03.mp3"
 mc "... HOLE! RHAAA!"
 window hide
 with fastflash
@@ -1611,7 +1625,7 @@ window hide
 with fastflash
 mc "Yes you CAN, you NEED to, I'm STILLLLLL CUMMMING!"
 scene auditfucknewcum04 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 ag "I'm also cumming now, I can't help myself, OOOOHHH!"
 window hide
 with fastflash
@@ -1641,7 +1655,7 @@ jump AuditGallery
 label AuditGallery05:
 stop channel3
 scene auditgirlgym01 with dissolve
-play music "sounds/gymmusic.mp3"
+play music "images/sounds/gymmusic.mp3"
 mc "Hey Kayla, how is your new gym regimen going?"
 ag "I... I'm working hard as you can see."
 mc "Something else is about to work HARD around here if you get my drift."  
@@ -1663,7 +1677,7 @@ if age >= 18 and age <= 19:
 scene auditgirlgym07 with dissolve
 ag "I know. You're... incredibly muscular. And BIG."
 stop music
-play music "sounds/sexy10.mp3"
+play music "images/sounds/sexy10.mp3"
 window hide
 show auditpushupvideo with fastdissolve
 pause
@@ -1680,7 +1694,7 @@ scene auditgirlgym08 with dissolve
 mc "So you're ready to do crunches now? I'll get the sit-up bench."
 ag "I suppose so, although I was hoping to be alone so you wouldn't ask me to..."
 scene auditgirlgym09 with dissolve
-mc "...take your top off? Well, I'm here and I am reminding you that is is ESSENTIAL that you remove your constraining top."
+mc "...take your top off? Well, I'm here and I am reminding you that it is ESSENTIAL that you remove your constraining top."
 scene auditgirlgym10 with dissolve
 ag "I just knew you were going to say something like that..."
 mc "You know me, I'm a perfectionist. I'll be back in a sec!"
@@ -1710,13 +1724,13 @@ ag "And... how do you plan on doing that?"
 mc "With my expert tongue obviously."
 ag "I just knew you were going to say something like that..."
 scene auditgirlgym15 with dissolve
-play sound "sounds/lick01.ogg"
+play sound "images/sounds/lick01.ogg"
 ag "This is... so lewd. And so nice at the same time, your tongue is tickling my big fat boobs!"
 scene auditgirlgym16 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 mc "That's it, enjoy my soft tongue, Kayla..."
 scene auditgirlgym17 with dissolve
-play sound "sounds/lick02.mp3"
+play sound "images/sounds/lick02.mp3"
 mc "Now I see some sweat on your stomach, need to clean that too..."
 ag "Oooh..."
 scene auditgirlgym18 with dissolve
@@ -1726,34 +1740,34 @@ scene auditgirlgym19 with dissolve
 mc "That's right, and it looks like you're leaking quite a bit, aren't you? You're getting aroused by all this..."
 ag "No! I... It was just your ton..."
 scene auditgirlgym20 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 ag "...Oooooh, you're getting very naughty, [name]!"
 scene auditgirlgym21 with dissolve
 mc "But it looks like you like it, don't you?"
-play sound "sounds/moan03.mp3"
+play sound "images/sounds/moan03.mp3"
 ag "Aah, your fingers are rubbing against my clit!"
 scene auditgirlgym22:
     subpixel True
     xpos -0.1
     linear 3.0 xpos 0.0
 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 mc "You're getting REALLY wet down there."
 scene auditgirlgym23 with dissolve
 mc "Actually, SO WET that I'm going to need to CLEAN that wet muff..."
-ag "But... What is someone comes in right now?"
+ag "But... What if someone comes in right now?"
 mc "Well, you're the one who's naked, not me..."
 scene auditgirlgym24 with dissolve
-play sound "sounds/slurp.mp3"
+play sound "images/sounds/slurp.mp3"
 ag "This is so... naughty! AAAH!"
 scene auditgirlgym25 with dissolve
-play channel1 "sounds/moan01.mp3"
-play sound "sounds/lick02.mp3"
+play channel1 "images/sounds/moan01.mp3"
+play sound "images/sounds/lick02.mp3"
 ag "Uhh... Oooh!"
 scene auditgirlgym26 with dissolve
-play channel1 "sounds/womancum01.mp3"
-play sound "sounds/splooge01.mp3"
-mc "Nice. You came. I had my muff lunch. I thin we're done here."
+play channel1 "images/sounds/womancum01.mp3"
+play sound "images/sounds/splooge01.mp3"
+mc "Nice. You came. I had my muff lunch. I think we're done here."
 stop channel1
 ag "But... You're going to leave me like that?"
 mc "I strongly suggest you pull your clothes back on before you leave, Kayla..."
@@ -1771,7 +1785,7 @@ mc "I have something in my thong that's toning up right now..."
 scene auditstretch02 with dissolve
 ag "Eew, that's just... so CRUDE."
 scene auditstretch03 with dissolve
-mc "How about you show me where you're up too in your routine, I might be able to help. After all, I am a gym BUFF."
+mc "How about you show me where you're up to in your routine, I might be able to help. After all, I am a gym BUFF."
 ag "I suppose so..."
 scene auditstretch04 with dissolve
 ag "Why are you looking at me like that?"
@@ -1801,10 +1815,10 @@ scene auditstretch11 with dissolve
 ag "Don't go away please!"
 mc "I have to. You need to do it without my help."
 scene auditstretch12 with dissolve
-play sound "sounds/womangroan.mp3"
+play sound "images/sounds/womangroan.mp3"
 ag "It's too hard... I'm just too FAT and FLABBY!"
 scene auditstretch13 with dissolve
-ag "Oh no! MY top stretched too much and now my dirty tits are exposed. This is so embarrassing..."    
+ag "Oh no! My top stretched too much and now my dirty tits are exposed. This is so embarrassing..."    
 scene auditstretch14 with dissolve
 ag "Please help me down, [name]..."
 mc "Hang on a minute, I need to check something..."
@@ -1815,7 +1829,7 @@ ag "The problem is that I'm hanging from that pull-up bar with my flabby boobs h
 scene auditstretch16 with dissolve
 mc "Na. That's definitely NOT a problem."
 scene auditstretch17 with dissolve
-play sound "sounds/womancum02.mp3"
+play sound "images/sounds/womancum02.mp3"
 mc "THIS is your problem. You've carrying too much titmilk around in those giant funbags of yours. It weighs you down."
 ag "Oooh..."
 scene auditstretch18 with dissolve
@@ -1826,9 +1840,9 @@ scene auditstretch19 with dissolve
 mc "Some people have accused the dev of not being able to do squishy milkjugs. So I'm here to prove them wrong."
 ag "Uuuh! You're SQUISHING my boobs!"
 scene auditstretch20 with dissolve
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 mc "That's the idea. They seem perfectly soft and bouncy, no issue there. And there's even more titmilk splurting out when I dig my fingers into them."
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 ag "...Oooooh, you're getting very naughty, [name]!"
 scene auditstretch21 with dissolve
 mc "Well, you have a clean bill of health from me and the dev. Good luck with your exercises, Kayla!"
@@ -1857,11 +1871,11 @@ scene auditstretch24 with dissolve
 mc "Now take your top off for me, Kayla..."
 ag "But... I... What if somebod..."
 scene auditstretch25 with dissolve
-play sound "sounds/ripping.mp3"
+play sound "images/sounds/ripping.mp3"
 ag "My poor shorts!..."
 mc "That's the thrill of it! I'm sure you'll appreciate this as an opportunity to boost your CONFIDENCE!"
 scene auditstretch26 with dissolve
-play sound "sounds/ripping.mp3"
+play sound "images/sounds/ripping.mp3"
 mc "And in solidarity with your plight, my hardening rod is ripping my thong apart!"
 ag "That's so dirty!"
 scene auditstretch27:
@@ -1875,14 +1889,14 @@ mc "Yes?"
 ag "It's not fair! Your cock is making me so wet! And... dirty..."
 scene auditstretch28 with dissolve
 mc "Then it's time for you to open up that dirty snatch REAL WIDE for me!"
-play sound "sounds/moan02.mp3"
+play sound "images/sounds/moan02.mp3"
 ag "Uuuhh... Please be careful, you're so HUGE..."
 scene auditstretch29:
     subpixel True
     xpos 0.0
     linear 6.0 xpos -0.1
 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 if age>= 20:
     ag "AAAH, you're so BIG! But your giant boymeat feels so GOOD inside me!"
 if age >= 18 and age <= 19:
@@ -1890,9 +1904,9 @@ if age >= 18 and age <= 19:
 mc "So, will you be a GOOD girl and join my harem?"
 ag "I... Just FUCK ME PLEASE!"
 scene auditgirlpregymfuck01 with dissolve
-play sound "sounds/moan05.mp3"
+play sound "images/sounds/moan05.mp3"
 mc "I'll take this as a YES!"
-play sound "sounds/womancum02.mp3"
+play sound "images/sounds/womancum02.mp3"
 $ auditassslowx = True
 window hide
 
@@ -1918,12 +1932,12 @@ hide auditgymfuckveryfastvideo
 with dissolve
 stop sound
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 with dissolve
 show assview:
-     xpos 50 ypos 500
+    xpos 50 ypos 500
 show faster:
-     xpos 1700 ypos 500
+    xpos 1700 ypos 500
 call screen auditgymsidescreenx()
 screen auditgymsidescreenx():
     modal True
@@ -1959,11 +1973,11 @@ hide auditgymassfastvideo
 hide auditgymassveryfastvideo
 with dissolve
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 show sceneicon:
-     xpos 50 ypos 500
+    xpos 50 ypos 500
 show faster:
-     xpos 1700 ypos 500
+    xpos 1700 ypos 500
 call screen auditgymassscreenx()
 screen auditgymassscreenx():
     modal True
@@ -1996,13 +2010,13 @@ hide auditgymfuckslowvideo
 hide auditgymfuckveryfastvideo
 with dissolve
 stop channel1
-play channel1 "sounds/womansex03.mp3"
+play channel1 "images/sounds/womansex03.mp3"
 show assview:
-     xpos 50 ypos 500
+    xpos 50 ypos 500
 show slower:
     xpos 1700 ypos 400    
 show insanelyfast:
-     xpos 1600 ypos 600
+    xpos 1600 ypos 600
 call screen auditgymsidefastscreenx()
 screen auditgymsidefastscreenx():
     modal True
@@ -2040,13 +2054,13 @@ hide auditgymfuckfastvideo
 hide auditgymfuckveryfastvideo
 with dissolve
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 show sceneicon:
-     xpos 50 ypos 500
+    xpos 50 ypos 500
 show slower:
     xpos 1700 ypos 400    
 show insanelyfast:
-     xpos 1600 ypos 600
+    xpos 1600 ypos 600
 call screen auditgymassfastscreenx()
 screen auditgymassfastscreenx():
     modal True
@@ -2086,13 +2100,13 @@ hide auditgymfuckfastvideo
 hide auditgymfuckslowvideo
 with dissolve
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 show nexticon:
     xpos 1700 ypos 1020    
 show assview:
-     xpos 50 ypos 500
+    xpos 50 ypos 500
 show slower:
-     xpos 1700 ypos 500
+    xpos 1700 ypos 500
 call screen auditgymsideveryscreenx()
 screen auditgymsideveryscreenx():
     modal True
@@ -2132,13 +2146,13 @@ hide auditgymassfastvideo
 hide auditgymassslowvideo
 with dissolve
 stop channel1
-play channel1 "sounds/womansex02.mp3"
+play channel1 "images/sounds/womansex02.mp3"
 show nexticon:
     xpos 1700 ypos 1020    
 show sceneicon:
-     xpos 50 ypos 500
+    xpos 50 ypos 500
 show slower:
-     xpos 1700 ypos 500
+    xpos 1700 ypos 500
 call screen auditgymassveryscreenx()
 screen auditgymassveryscreenx():
     modal True
@@ -2170,7 +2184,7 @@ mc "Fuck... Getting close to blowing big time..."
 ag "DO IT! I want to be your fat booty harem cum dumpster girl!"
 scene auditgymfuckcum01 with dissolve
 stop channel1
-play channel1 "sounds/boyorgasm01.mp3"
+play channel1 "images/sounds/boyorgasm01.mp3"
 mc "Will you? RHAAA!"
 window hide
 with fastflash
@@ -2180,13 +2194,13 @@ scene auditgymfuckcum02:
     xpos -0.01 ypos -0.01 zoom 1
     linear 6 xpos -0.05 ypos -0.05 zoom 1.05
 with dissolve
-play sound "sounds/moan04.ogg"
+play sound "images/sounds/moan04.ogg"
 mc "Then I'll FILL YOU UP, AAAH!"
 window hide
 with vpunch
 ag "Oh God, Y...YES!!!"
 scene auditgymfuckcum03 with dissolve
-play sound "sounds/splooge02.mp3"
+play sound "images/sounds/splooge02.mp3"
 mc "CUMMING SO MUCH!!!"
 window hide
 with fastflash
@@ -2198,7 +2212,7 @@ with hpunch
 mc "You're making me BLAST so HARD, I don't know if I can h..."
 scene auditgymfuckcum05 with dissolve
 stop sound
-play sound "sounds/splooge03.mp3"
+play sound "images/sounds/splooge03.mp3"
 mc "...HOLD OFF, AAAH! FUCK, YEAH!!!"
 window hide
 with fastflash
@@ -2218,7 +2232,7 @@ if age >= 18 and age <= 19:
     ag "And you're STILL spewing great big globs of SUPER-HOT TEEN SPUNK!"
 scene auditgymfuckcum07 with dissolve
 stop channel1
-play sound "sounds/panting.mp3"
+play sound "images/sounds/panting.mp3"
 mc "Damn it, Kayla, you made me cum... so much..."
 ag "How are we going to clean this mess? Anyone could walk in..."
 scene auditgymfuckcum08 with dissolve
@@ -2228,4 +2242,12 @@ mc "Tss, tss... Harem girls are SLAVES. So YOU clean this up while I go and take
 stop music
 stop channel2
 stop sound
+jump AuditGallery
+
+label AuditGallery08:
+$ renpy.call_replay("AuditJacuzziLevel03")
+stop music
+stop channel2
+stop channel1
+stop channel3
 jump AuditGallery
