@@ -36,8 +36,13 @@ def main() -> int:
     info["LSRequiresIPhoneOS"] = True
     info["ITSAppUsesNonExemptEncryption"] = False
     info["CFBundleSupportedPlatforms"] = ["iPhoneOS"]
-    if not info.get("MinimumOSVersion"):
-        info["MinimumOSVersion"] = "13.0"
+    # Ren'Py 8.6 does not run on iOS 13 or 14. The Xcode project sets
+    # IPHONEOS_DEPLOYMENT_TARGET to 15.0, which usually writes this key.
+    # Keep the plist on that floor when the key is missing or older.
+    minimum = str(info.get("MinimumOSVersion") or "0")
+    minimum_parts = tuple(int(part) for part in minimum.split(".") if part.isdigit())
+    if minimum_parts < (15,):
+        info["MinimumOSVersion"] = "15.0"
 
     executable = info.get("CFBundleExecutable")
     if not executable or not isinstance(executable, str):
