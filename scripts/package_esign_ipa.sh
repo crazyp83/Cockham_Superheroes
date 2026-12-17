@@ -180,7 +180,9 @@ if zipinfo -1 "$OUTPUT" | grep -v "^Payload/" | grep -q .; then
   zipinfo -1 "$OUTPUT" | grep -v "^Payload/" | head
   exit 1
 fi
-if ! zipinfo -1 "$OUTPUT" | grep -q "^Payload/$APP_NAME/Info.plist$"; then
+# grep -c reads the whole listing. grep -q would stop early, zipinfo would die
+# with SIGPIPE, and pipefail would report a missing plist that is present.
+if [[ "$(zipinfo -1 "$OUTPUT" | grep -c "^Payload/$APP_NAME/Info.plist$")" -lt 1 ]]; then
   echo "IPA is missing Payload/$APP_NAME/Info.plist" >&2
   exit 1
 fi
